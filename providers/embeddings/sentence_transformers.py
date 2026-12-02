@@ -13,9 +13,9 @@ class SentenceTransformersEmbeddingAdapter(BaseEmbeddingAdapter):
         self.model_name = (
             config.get("model")
             or config.get("model_id")
-            or "sentence-transformers/all-MiniLM-L6-v2"
+            or "intfloat/multilingual-e5-base"
         )
-        self.dimension = int(config.get("dimension") or config.get("dimensions") or 384)
+        self.dimension = int(config.get("dimension") or config.get("dimensions") or 768)
 
     _GLOBAL_MODELS: Dict[str, Any] = {}
     _GLOBAL_LOCK: Lock = Lock()

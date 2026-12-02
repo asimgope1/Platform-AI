@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 GEMMA_BASE_URL = os.getenv(
     "OLLAMA_BASE_URL",
-    getattr(settings, "OLLAMA_BASE_URL", "https://complicated-owners-fabrics-hardly.trycloudflare.com/v1"),
+    os.getenv("COLAB_GEMMA_BASE_URL") or os.getenv("OLLAMA_BASE_URL") or "http://192.168.1.101:11434/v1",
 ).rstrip("/")
 GEMMA_MODEL = os.getenv("OLLAMA_GEMMA_MODEL", "gemma4:latest")
 
@@ -62,7 +62,7 @@ class GemmaKnowledgeTrainer:
             '  "topic": "Concise topic title",\n'
             '  "key_qa": [\n'
             '    {"q_en": "...", "a_en": "...", "q_or": "...", "a_or": "..."}\n'
-            "  ],\n'
+            '  ],\n'
             '  "eligibility_facts": ["fact 1", "fact 2"],\n'
             '  "required_documents": ["doc 1", "doc 2"],\n'
             '  "enriched_chunk_text": "Dense, factual narrative text combining all rules, steps, and details for RAG embedding."\n'
@@ -71,28 +71,29 @@ class GemmaKnowledgeTrainer:
 
         user_content = f"Guide Section:\n{section_text[:2500]}"
 
+        ollama_root = self.base_url[:-3] if self.base_url.endswith("/v1") else self.base_url
         payload = {
             "model": self.model_name,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_content},
             ],
-            "temperature": 0.1,
-            "max_tokens": 1200,
+            "think": False,
+            "stream": False,
+            "format": "json",
+            "options": {"temperature": 0.1, "num_predict": 800},
         }
 
         def _do_request() -> str:
             req = urllib.request.Request(
-                f"{self.base_url}/chat/completions",
+                f"{ollama_root}/api/chat",
                 data=json.dumps(payload).encode("utf-8"),
                 headers={"Content-Type": "application/json"},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=45) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                choice = data.get("choices", [{}])[0]
-                msg = choice.get("message", {})
-                return msg.get("content") or msg.get("reasoning") or ""
+                return (data.get("message", {}) or {}).get("content") or ""
 
         try:
             raw_output = await asyncio.to_thread(_do_request)

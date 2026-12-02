@@ -7,6 +7,7 @@ interface without requiring any FastAPI dependency in the connector layer.
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 
 logger = logging.getLogger(__name__)
@@ -21,12 +22,15 @@ class PBXWebSocketAdapter:
 
     def __init__(self, ws):
         self._ws = ws
+        self._send_lock = asyncio.Lock()
 
     async def send_text(self, data: str) -> None:
-        await self._ws.send(data)
+        async with self._send_lock:
+            await self._ws.send(data)
 
     async def send_bytes(self, data: bytes) -> None:
-        await self._ws.send(data)
+        async with self._send_lock:
+            await self._ws.send(data)
 
     async def close(self) -> None:
         try:

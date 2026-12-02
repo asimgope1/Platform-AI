@@ -92,7 +92,7 @@ SERVICE_NAMES: Dict[str, Dict[str, str]] = {
 }
 
 SERVICE_ACKS: Dict[str, str] = {
-    "en": "Sure, I can help you with {service_name}. Please explain your issue, I'm listening.",
+    "en": "Sure, I can help you with {service_name}. Please explain your query, I'm listening.",
     "hi": "धन्यवाद। मैं आपकी {service_name} में मदद कर सकती हूँ। कृपया अपनी समस्या बताएं, मैं सुन रही हूँ।",
     "or": "ଧନ୍ୟବାଦ। ମୁଁ ଆପଣଙ୍କ {service_name} ରେ ସାହାଯ୍ୟ କରି ପାରିବି। ଦୟାକରି ଆପଣଙ୍କ ସମସ୍ୟା କୁହନ୍ତୁ, ମୁଁ ଶୁଣୁଛି।",
 }

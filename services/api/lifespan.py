@@ -97,9 +97,21 @@ async def lifespan(app: FastAPI):
     except Exception as warmup_err:
         logger.warning(f"[AI Warmup] Failed to launch AI warmup daemon: {warmup_err}")
 
+    # Background Knowledge Ingestion Worker (processes queued uploads into draft chunks)
+    try:
+        from services.knowledge.ingestion_worker import start_ingestion_worker
+        start_ingestion_worker()
+    except Exception as worker_err:
+        logger.warning(f"[IngestionWorker] Failed to launch ingestion worker: {worker_err}")
+
     yield
 
     # Shutdown
+    try:
+        from services.knowledge.ingestion_worker import stop_ingestion_worker
+        stop_ingestion_worker()
+    except Exception:
+        pass
     try:
         from services.ai_warmup_daemon import stop_ai_keepalive_loop
         stop_ai_keepalive_loop()

@@ -84,7 +84,10 @@ MENU_TIMEOUT_SECONDS = 9.0
 class IVRMenuStateMachine:
     """Deterministic IVR menu state machine for handling DTMF transitions."""
 
-    def __init__(self):
+    def __init__(self, service_categories: Optional[Dict[str, Dict[str, str]]] = None):
+        self._service_categories: Dict[str, Dict[str, str]] = (
+            service_categories if service_categories is not None else SERVICE_CATEGORIES
+        )
         self.state: IVRState = IVRState.WELCOME
         self.language: str = "en"
         self.service_key: Optional[str] = None
@@ -134,9 +137,9 @@ class IVRMenuStateMachine:
             return self.state, "INVALID_INPUT"
 
         elif self.state == IVRState.SERVICE_SELECTION:
-            if digit in SERVICE_CATEGORIES:
-                self.service_key = SERVICE_CATEGORIES[digit]["key"]
-                self.service_info = SERVICE_CATEGORIES[digit]
+            if digit in self._service_categories:
+                self.service_key = self._service_categories[digit]["key"]
+                self.service_info = self._service_categories[digit]
                 self.state = IVRState.AI_CONVERSATION
                 self.retries = 0
                 return self.state, "SERVICE_SELECTED"

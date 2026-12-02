@@ -267,6 +267,11 @@ async def learn_from_voice_turn(
         logger.debug("[Voice Learning] Skipped low-quality / uncertain / unresolved transcript turn.")
         return False
 
+    reply_lower = (reply_text or "").strip().lower()
+    if "already tried this earlier" in reply_lower or reply_lower.startswith(("context:", "topic:", "category:", "title:")):
+        logger.debug("[Voice Learning] Skipped storing reply with apology/metadata prefix.")
+        return False
+
     if not is_informative_interaction(user_text, reply_text):
         return False
 

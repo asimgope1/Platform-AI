@@ -167,7 +167,7 @@ class KnowledgeLearningService:
             chunk.content = verified_content
             chunk.meta_json = json.dumps(meta, ensure_ascii=False)
             if emb:
-                chunk.embedding = emb if len(emb) == 384 else None
+                chunk.embedding = emb if len(emb) == 768 else None
                 chunk.embedding_768 = emb if len(emb) == 768 else None
                 chunk.embedding_json = json.dumps(emb)
 

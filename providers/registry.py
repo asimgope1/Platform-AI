@@ -46,7 +46,7 @@ class ProviderRegistry:
     def _seed_default_adapters(self) -> None:
         self.embedding_adapters["mock_embeddings"] = MockEmbeddingAdapter("mock_embeddings", {})
         self.embedding_adapters["sentence_transformers"] = SentenceTransformersEmbeddingAdapter("sentence_transformers", {})
-        self.embedding_adapters["google_genai"] = GoogleGenAIEmbeddingAdapter("google_genai", {"dimension": 384})
+        self.embedding_adapters["google_genai"] = GoogleGenAIEmbeddingAdapter("google_genai", {"dimension": 768})
         self.embedding_adapters["default"] = self.embedding_adapters["google_genai"]
 
         self.stt_adapters["whisper_local"] = WhisperLocalSpeechToTextAdapter("whisper_local", {})

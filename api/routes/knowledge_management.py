@@ -677,3 +677,235 @@ async def list_audit_logs(
         }
         for a in res.scalars().all()
     ]
+
+
+@router.post("/ingest", status_code=202)
+async def ingest_government_guide(
+    file: UploadFile = File(...),
+    service_code: Optional[str] = Form(default=None),
+    department: Optional[str] = Form(default=None),
+    source_name: Optional[str] = Form(default=None),
+    source_url: Optional[str] = Form(default=None),
+    language: str = Form(default="auto"),
+    auto_process: bool = Form(default=True),
+    auto_publish: bool = Form(default=False),
+    context: TenantContext = Depends(get_current_tenant),
+    session: AsyncSession = Depends(get_db_session),
+):
+    """Single-API government knowledge ingestion (Phase 1: durable job creation & validation)."""
+    from services.knowledge.job_worker import create_durable_ingestion_job
+
+    # Master-key auth uses virtual "tenant-master" (no DB row) — map it to the
+    # real default tenant UUID so the knowledge_ingestion_jobs FK passes.
+    _DEFAULT_TENANT_UUID = "879e9bda-8049-4824-9aa0-fc5e9f0012d9"
+    effective_tenant_id = (
+        _DEFAULT_TENANT_UUID if context.tenant_id == "tenant-master" else context.tenant_id
+    )
+
+    raw = await file.read()
+    try:
+        job, is_duplicate = await create_durable_ingestion_job(
+            session,
+            tenant_id=effective_tenant_id,
+            filename=file.filename or "upload.txt",
+            mime_type=file.content_type or "application/octet-stream",
+            content=raw,
+            service_code=service_code,
+            department=department,
+            source_name=source_name,
+            source_url=source_url,
+            language=language,
+            auto_process=auto_process,
+            auto_publish=auto_publish,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    meta = json.loads(job.metadata_json or "{}")
+    await _log_audit(
+        session,
+        effective_tenant_id,
+        "INGEST_DUPLICATE" if is_duplicate else "INGEST_QUEUED",
+        "knowledge_ingestion_job",
+        job.id,
+        {"filename": job.filename, "file_hash": job.file_hash, "service_code": service_code},
+    )
+    await session.commit()
+
+    return {
+        "job_id": job.id,
+        "job_code": meta.get("job_code"),
+        "status": job.status,
+        "duplicate": is_duplicate,
+        "file_hash": job.file_hash,
+        "service_code": meta.get("service_code"),
+        "department": meta.get("department"),
+        "pipeline": meta.get("pipeline", []),
+    }
+
+
+@router.get("/jobs/{job_id}")
+async def get_ingestion_job_status(
+    job_id: str,
+    context: TenantContext = Depends(get_current_tenant),
+    session: AsyncSession = Depends(get_db_session),
+):
+    """Fetch durable ingestion job status, stage, progress, and retry count."""
+    from services.knowledge.job_worker import get_job_for_tenant
+
+    effective_tenant_id = (
+        "879e9bda-8049-4824-9aa0-fc5e9f0012d9"
+        if context.tenant_id == "tenant-master"
+        else context.tenant_id
+    )
+    job = await get_job_for_tenant(session, effective_tenant_id, job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Ingestion job not found")
+
+    meta = json.loads(job.metadata_json or "{}")
+    return {
+        "job_id": job.id,
+        "job_code": meta.get("job_code"),
+        "tenant_id": job.tenant_id,
+        "filename": job.filename,
+        "file_hash": job.file_hash,
+        "status": job.status,
+        "stage": meta.get("stage", job.status),
+        "progress_pct": meta.get("progress_pct", 0),
+        "retry_count": meta.get("retry_count", 0),
+        "total_chunks": job.total_chunks,
+        "embedded_chunks": job.embedded_chunks,
+        "error_message": job.error_message,
+        "service_code": meta.get("service_code"),
+        "department": meta.get("department"),
+        "created_at": job.created_at.isoformat() if job.created_at else None,
+        "updated_at": job.updated_at.isoformat() if job.updated_at else None,
+    }
+
+
+@router.get("/documents/{document_id}/facts")
+async def list_document_facts(
+    document_id: str,
+    category: Optional[str] = None,
+    verification_status: Optional[str] = None,
+    context: TenantContext = Depends(get_current_tenant),
+    session: AsyncSession = Depends(get_db_session),
+):
+    """List persisted structured facts for a document with optional filters."""
+    from storage.models.knowledge import StructuredKnowledgeFact
+
+    stmt = select(StructuredKnowledgeFact).where(StructuredKnowledgeFact.document_id == document_id)
+    if category:
+        stmt = stmt.where(StructuredKnowledgeFact.fact_category == category)
+    if verification_status:
+        stmt = stmt.where(StructuredKnowledgeFact.verification_status == verification_status)
+    res = await session.execute(stmt.order_by(StructuredKnowledgeFact.source_page.asc()))
+    return [
+        {
+            "fact_id": f.id,
+            "document_id": f.document_id,
+            "fact_category": f.fact_category,
+            "fact_type": f.fact_type,
+            "subject": f.subject,
+            "fact_text": f.fact_text,
+            "language": f.language,
+            "source_page": f.source_page,
+            "source_section": f.source_section,
+            "source_evidence": f.source_evidence,
+            "confidence": f.confidence,
+            "verification_status": f.verification_status,
+            "created_at": f.created_at.isoformat() if f.created_at else None,
+        }
+        for f in res.scalars().all()
+    ]
+
+
+@router.get("/facts/{fact_id}")
+async def get_individual_fact(
+    fact_id: str,
+    context: TenantContext = Depends(get_current_tenant),
+    session: AsyncSession = Depends(get_db_session),
+):
+    """Retrieve an individual structured fact and its source provenance."""
+    from storage.models.knowledge import StructuredKnowledgeFact
+
+    res = await session.execute(select(StructuredKnowledgeFact).where(StructuredKnowledgeFact.id == fact_id))
+    f = res.scalar_one_or_none()
+    if f is None:
+        raise HTTPException(status_code=404, detail="Fact not found")
+    return {
+        "fact_id": f.id,
+        "document_id": f.document_id,
+        "source_version": f.source_version,
+        "fact_category": f.fact_category,
+        "fact_type": f.fact_type,
+        "subject": f.subject,
+        "attributes": json.loads(f.attributes_json or "{}"),
+        "fact_text": f.fact_text,
+        "language": f.language,
+        "source_page": f.source_page,
+        "source_section": f.source_section,
+        "source_evidence": f.source_evidence,
+        "confidence": f.confidence,
+        "verification_status": f.verification_status,
+        "created_at": f.created_at.isoformat() if f.created_at else None,
+    }
+
+
+@router.get("/documents/{document_id}/questions")
+async def list_document_questions(
+    document_id: str,
+    language: Optional[str] = None,
+    context: TenantContext = Depends(get_current_tenant),
+    session: AsyncSession = Depends(get_db_session),
+):
+    """List generated questions for a document."""
+    from storage.models.knowledge import GeneratedKnowledgeQuestion
+
+    stmt = select(GeneratedKnowledgeQuestion).where(GeneratedKnowledgeQuestion.document_id == document_id)
+    if language:
+        stmt = stmt.where(GeneratedKnowledgeQuestion.language == language)
+    res = await session.execute(stmt.order_by(GeneratedKnowledgeQuestion.source_page.asc()))
+    return [
+        {
+            "question_id": q.id,
+            "document_id": q.document_id,
+            "fact_id": q.fact_id,
+            "question_text": q.question_text,
+            "language": q.language,
+            "question_type": q.question_type,
+            "source_page": q.source_page,
+            "confidence": q.confidence,
+            "created_at": q.created_at.isoformat() if q.created_at else None,
+        }
+        for q in res.scalars().all()
+    ]
+
+
+@router.get("/jobs/{job_id}/learning")
+async def get_job_learning_counts(
+    job_id: str,
+    context: TenantContext = Depends(get_current_tenant),
+    session: AsyncSession = Depends(get_db_session),
+):
+    """Get persisted learning counts for an ingestion job."""
+    from services.knowledge.job_worker import get_job_for_tenant
+
+    effective_tenant_id = (
+        "879e9bda-8049-4824-9aa0-fc5e9f0012d9"
+        if context.tenant_id == "tenant-master"
+        else context.tenant_id
+    )
+    job = await get_job_for_tenant(session, effective_tenant_id, job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Ingestion job not found")
+    meta = json.loads(job.metadata_json or "{}")
+    return {
+        "job_id": job.id,
+        "document_id": job.document_id,
+        "status": job.status,
+        "total_chunks": job.total_chunks,
+        "embedded_chunks": job.embedded_chunks,
+        "structured_facts_count": meta.get("structured_facts_count", 0),
+        "generated_questions_count": meta.get("generated_questions_count", 0),
+    }

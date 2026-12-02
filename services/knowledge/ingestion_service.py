@@ -105,7 +105,7 @@ class KnowledgeIngestionService:
                     first.content = searchable_text
                     first.meta_json = json.dumps(meta, ensure_ascii=False)
                     if emb:
-                        first.embedding = emb if len(emb) == 384 else None
+                        first.embedding = emb if len(emb) == 768 else None
                         first.embedding_768 = emb if len(emb) == 768 else None
                         first.embedding_json = json.dumps(emb)
                     await session.commit()

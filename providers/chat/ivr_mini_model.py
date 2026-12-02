@@ -61,24 +61,29 @@ AUTONOMOUS_KNOWLEDGE = {
         "or": "ସୁଭଦ୍ରା ଯୋଜନା ଅଧୀନରେ ଓଡ଼ିଶାର ୧୮ ରୁ ୬୦ ବର୍ଷ ବୟସ୍କା ମହିଳା (ପାରିବାରିକ ଆୟ ୨.୫ ଲକ୍ଷରୁ କମ୍) ୫୦,୦୦୦ ଟଙ୍କା ପର୍ଯ୍ୟନ୍ତ ସହାୟତା ପାଇପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଆଧାର କାର୍ଡ, ଆୟ ପ୍ରମାଣପତ୍ର, ବାସସ୍ଥାନ ପ୍ରମାଣପତ୍ର, ବ୍ୟାଙ୍କ ପାସବୁକ୍ ଏବଂ ଫଟୋ।",
     },
     "caste_certificate": {
-        "en": "To apply for a Caste Certificate (SC/ST/OBC/SEBC), you need your RoR land record, family caste certificate copy, voter ID or Aadhaar, and photo. Applications can be submitted at your nearest Jana Seva Kendra.",
-        "hi": "जाति प्रमाण पत्र (SC/ST/OBC/SEBC) के लिए जमीन का खतियान (RoR), परिवार का जाति प्रमाण पत्र, आधार या वोटर कार्ड और फोटो आवश्यक है। आवेदन जन सेवा केंद्र से किया जा सकता है।",
-        "or": "ଜାତି ପ୍ରମାଣପତ୍ର ପାଇଁ ଜମି ପଟ୍ଟା (RoR), ପରିବାରର ଜାତି ପ୍ରମାଣପତ୍ର, ଆଧାର କାର୍ଡ ଏବଂ ଫଟୋ ଆବଶ୍ୟକ। ଆପଣ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ରରୁ ଆବେଦନ କରିପାରିବେ।",
+        "en": "You can apply for a Caste Certificate (SC/ST/OBC/SEBC) at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in. Required documents: RoR land record, family caste certificate copy, voter ID or Aadhaar, and photo.",
+        "hi": "जाति प्रमाण पत्र (SC/ST/OBC/SEBC) के लिए आप अपने नजदीकी जन सेवा केंद्र पर या ऑनलाइन edistrict.odisha.gov.in पर आवेदन कर सकते हैं। आवश्यक दस्तावेज: जमीन का खतियान (RoR), परिवार का जाति प्रमाण पत्र, आधार या वोटर कार्ड और फोटो।",
+        "or": "ଜାତି ପ୍ରମାଣପତ୍ର (SC/ST/OBC/SEBC) ପାଇଁ ଆପଣ ନିଜ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ର କିମ୍ବା ଅନଲାଇନରେ edistrict.odisha.gov.in ରେ ଆବେଦନ କରିପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଜମି ପଟ୍ଟା (RoR), ପରିବାରର ଜାତି ପ୍ରମାଣପତ୍ର, ଆଧାର ବା ଭୋଟର କାର୍ଡ ଏବଂ ଫଟୋ।",
     },
     "income_certificate": {
-        "en": "For an Income Certificate, submit your salary slip or ITR, land revenue receipt, Aadhaar card, and self-declaration. The local Revenue Inspector conducts verification before issuance.",
-        "hi": "आय प्रमाण पत्र के लिए वेतन पर्ची (Salary Slip), जमीन का लगान रसीद, आधार कार्ड और स्व-घोषणा पत्र आवश्यक है। राजस्व अधिकारी द्वारा सत्यापन के बाद यह जारी होता है।",
-        "or": "ଆୟ ପ୍ରମାଣପତ୍ର ପାଇଁ ଦରମା ସ୍ଲିପ୍ ବା ଆଇଟିଆର୍, ଜମି ଖଜଣା ରସିଦ, ଆଧାର କାର୍ଡ ଆବଶ୍ୟକ। ରାଜସ୍ୱ ନିରୀକ୍ଷକଙ୍କ ଯାଞ୍ଚ ପରେ ଏହା ପ୍ରଦାନ କରାଯାଏ।",
+        "en": "You can apply for an Income Certificate at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in. Required documents: salary slip or ITR, land revenue receipt, Aadhaar card, and self-declaration.",
+        "hi": "आय प्रमाण पत्र के लिए आप अपने नजदीकी जन सेवा केंद्र पर या ऑनलाइन edistrict.odisha.gov.in पर आवेदन कर सकते हैं। आवश्यक दस्तावेज: वेतन पर्ची (Salary Slip), जमीन का लगान रसीद, आधार कार्ड और स्व-घोषणा पत्र।",
+        "or": "ଆୟ ପ୍ରମାଣପତ୍ର ପାଇଁ ଆପଣ ନିଜ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ର କିମ୍ବା ଅନଲାଇନରେ edistrict.odisha.gov.in ରେ ଆବେଦନ କରିପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଦରମା ସ୍ଲିପ୍ ବା ଆଇଟିଆର୍, ଜମି ଖଜଣା ରସିଦ ଏବଂ ଆଧାର କାର୍ଡ।",
     },
     "residence_certificate": {
-        "en": "For a Residence / Domicile Certificate, you must be a resident of Odisha. Required documents are your RoR land record or house tax receipt, electricity bill, Aadhaar card, and educational records.",
-        "hi": "निवास प्रमाण पत्र के लिए ओडिशा का निवासी होना आवश्यक है। आवश्यक दस्तावेज: जमीन का खतियान, बिजली बिल या हाउस टैक्स रसीद, आधार कार्ड और शैक्षणिक प्रमाण पत्र।",
-        "or": "ବାସସ୍ଥାନ ପ୍ରମାଣପତ୍ର ପାଇଁ ଓଡ଼ିଶାର ବାସିନ୍ଦା ହେବା ଆବଶ୍ୟକ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଜମି ପଟ୍ଟା, ବିଦ୍ୟୁତ ବିଲ୍, ଆଧାର କାର୍ଡ ଏବଂ ଶିକ୍ଷାଗତ ପ୍ରମାଣପତ୍ର।",
+        "en": "You can apply for a Residence / Domicile Certificate at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in (you must be a resident of Odisha). Required documents: RoR land record or house tax receipt, electricity bill, Aadhaar card, and educational records.",
+        "hi": "निवास प्रमाण पत्र के लिए आप अपने नजदीकी जन सेवा केंद्र पर या ऑनलाइन edistrict.odisha.gov.in पर आवेदन कर सकते हैं। आवश्यक दस्तावेज: जमीन का खतियान, बिजली बिल या हाउस टैक्स रसीद, आधार कार्ड और शैक्षणिक प्रमाण पत्र।",
+        "or": "ବାସସ୍ଥାନ ପ୍ରମାଣପତ୍ର ପାଇଁ ଆପଣ ନିଜ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ର କିମ୍ବା ଅନଲାଇନରେ edistrict.odisha.gov.in ରେ ଆବେଦନ କରିପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଜମି ପଟ୍ଟା, ବିଦ୍ୟୁତ ବିଲ୍, ଆଧାର କାର୍ଡ ଏବଂ ଶିକ୍ଷାଗତ ପ୍ରମାଣପତ୍ର।",
     },
     "bonafide_certificate": {
-        "en": "Bonafide certificates verify genuine student enrollment. Required documents: Institute ID card, admission fee receipt, mark sheet, and Aadhaar card.",
-        "hi": "बोनाफाइड प्रमाण पत्र छात्रों के वैध नामांकन के लिए जारी होता है। आवश्यक दस्तावेज: संस्थान का आईडी कार्ड, प्रवेश शुल्क रसीद और आधार कार्ड।",
-        "or": "ବୋନାଫାଇଡ୍ ପ୍ରମାଣପତ୍ର ଛାତ୍ରଛାତ୍ରୀଙ୍କ ନାମଲେଖା ପ୍ରମାଣ ପାଇଁ ଦିଆଯାଏ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: କଲେଜ ଆଇଡି କାର୍ଡ, ଫିସ୍ ରସିଦ ଏବଂ ଆଧାର କାର୍ଡ।",
+        "en": "You can apply for a Bonafide Certificate at your school, college, or nearest Jana Seva Kendra. Required documents: Institute ID card, admission fee receipt, mark sheet, and Aadhaar card.",
+        "hi": "बोनाफाइड प्रमाण पत्र के लिए आप अपने स्कूल, कॉलेज या नजदीकी जन सेवा केंद्र पर आवेदन कर सकते हैं। आवश्यक दस्तावेज: संस्थान का आईडी कार्ड, प्रवेश शुल्क रसीद और आधार कार्ड।",
+        "or": "ବୋନାଫାଇଡ୍ ପ୍ରମାଣପତ୍ର ପାଇଁ ଆପଣ ନିଜ ସ୍କୁଲ, କଲେଜ କିମ୍ବା ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ରରେ ଆବେଦନ କରିପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: କଲେଜ ଆଇଡି କାର୍ଡ, ଫିସ୍ ରସିଦ ଏବଂ ଆଧାର କାର୍ଡ।",
+    },
+    "where_to_apply": {
+        "en": "You can apply at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in for certificates.",
+        "hi": "आप अपने नजदीकी जन सेवा केंद्र पर या प्रमाण पत्रों के लिए ऑनलाइन edistrict.odisha.gov.in पर आवेदन कर सकते हैं।",
+        "or": "ଆପଣ ନିଜ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ରରେ କିମ୍ବା ପ୍ରମାଣପତ୍ର ପାଇଁ ଅନଲାଇନରେ edistrict.odisha.gov.in ରେ ଆବେଦନ କରିପାରିବେ।",
     },
     "aadhaar_services": {
         "en": "For Aadhaar services, visit an authorized Aadhaar Seva Kendra for biometric updates, mobile number linking, or address change using valid proof of identity and address.",
@@ -141,9 +146,9 @@ AUTONOMOUS_KNOWLEDGE = {
         "or": "ଆପଣଙ୍କୁ ସ୍ୱାଗତ! ଆପଣଙ୍କ ଦିନଟି ଶୁଭମୟ ହେଉ!",
     },
     "fallback": {
-        "en": "Could you please clarify? How can I assist you with Subhadra Scheme, certificates, or citizen services today?",
-        "hi": "माफ़ कीजिए, क्या आप दोहरा सकते हैं? मैं सुभद्रा योजना, प्रमाण पत्र या नागरिक सेवाओं में आपकी क्या मदद करूँ?",
-        "or": "କ୍ଷମା କରିବେ, ଆଉଥରେ କହିବେ କି? ମୁଁ ସୁଭଦ୍ରା ଯୋଜନା, ପ୍ରମାଣପତ୍ର ବା ନାଗରିକ ସେବାରେ କିପରି ସାହାଯ୍ୟ କରିବି?",
+        "en": "I don't have the knowledge about this. If you want, I can connect you to an agent for more information regarding your query.",
+        "hi": "मुझे इस विषय की जानकारी नहीं है। यदि आप चाहें, तो मैं आपके प्रश्न की अधिक जानकारी के लिए आपको एक एजेंट से जोड़ सकती हूँ।",
+        "or": "ମୋ ପାଖରେ ଏ ବିଷୟରେ ସୂଚନା ନାହିଁ। ଆପଣ ଚାହିଁଲେ, ଆପଣଙ୍କ ପ୍ରଶ୍ନର ଅଧିକ ସୂଚନା ପାଇଁ ମୁଁ ଆପଣଙ୍କୁ ଜଣେ ପ୍ରତିନିଧିଙ୍କ ସହ ଯୋଡ଼ିପାରିବି।",
     },
     "capabilities": {
         "en": "I can assist you with Subhadra Scheme, Caste, Income, and Residence certificates, Aadhaar, PAN card, Voter ID, and citizen grievance registration.",
@@ -176,9 +181,9 @@ AUTONOMOUS_KNOWLEDGE = {
         "or": "ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରି ମୁଁ ଖୁସି! ଆପଣଙ୍କ ସମସ୍ୟାର ସମାଧାନ ହୋଇଗଲା କି?",
     },
     "unrelated_general": {
-        "en": "I specialize exclusively in Jana Seva Odisha citizen government services and grievance registration. How may I assist you today?",
-        "hi": "मैं विशेष रूप से जन सेवा ओडिशा नागरिक सेवाओं और शिकायत पंजीकरण के लिए उपलब्ध हूँ। बताइए मैं क्या सहायता करूँ?",
-        "or": "ମୁଁ କେବଳ ଜନ ସେବା ଓଡ଼ିଶା ନାଗରିକ ସେବା ଏବଂ ଅଭିଯୋଗ ପଞ୍ଜୀକରଣ ପାଇଁ ଉପଲବ୍ଧ। କୁହନ୍ତୁ ମୁଁ କିପରି ସାହାଯ୍ୟ କରିବି?",
+        "en": "I specialize in Jana Seva Odisha citizen government services and don't have information on that topic. If you want, I can connect you to an agent for more information.",
+        "hi": "मैं जन सेवा ओडिशा नागरिक सेवाओं में सहायता करती हूँ और मुझे इस विषय की जानकारी नहीं है। यदि आप चाहें, तो मैं आपको अधिक जानकारी के लिए एजेंट से जोड़ सकती हूँ।",
+        "or": "ମୁଁ ଜନ ସେବା ଓଡ଼ିଶା ନାଗରିକ ସେବାରେ ସାହାଯ୍ୟ କରେ ଏବଂ ମୋ ପାଖରେ ଏହି ବିଷୟରେ ସୂଚନା ନାହିଁ। ଆପଣ ଚାହିଁଲେ, ମୁଁ ଆପଣଙ୍କୁ ଅଧିକ ସୂଚନା ପାଇଁ ପ୍ରତିନିଧିଙ୍କ ସହ ଯୋଡ଼ିପାରିବି।",
     },
     "order_status_ask_digits": {
         "en": "Certainly! Please tell me the last 4 digits of your Order ID so I can check and share its complete status.",
@@ -1137,7 +1142,7 @@ class IVRRAGMiniModel:
         has_complaint_kw = any(w in clean for w in ("complaint", "complain", "grievance", "ticket", "शिकायत", "अभिযোগ", "ଅଭିଯୋଗ"))
         if has_complaint_kw and tokens.intersection({"register", "lodge", "file", "book", "new", "fresh", "दर्ज", "पंजीकृत", "पंजीकरण", "दाखिल", "नया", "नई", "ଦାଖଲ", "ପଞ୍ଜୀକରଣ", "ନୂଆ", "ନୂତନ"}):
             return True
-        if tokens.intersection({"register", "lodge", "file", "book", "दर्ज", "पंजीकृत", "पंजीकरण", "दाखिल", "ଦାଖଲ", "ପଞ୍ଜୀକରଣ"}) and not any(w in clean for w in ("pan", "card", "aadhaar", "voter", "certificate", "पैन", "आधार", "प्रमाण")):
+        if tokens.intersection({"register", "lodge", "file", "book", "दर्ज", "पंजीकृत", "पंजीकरण", "दाखिल", "ଦାଖଲ", "ପଞ୍ଜୀକରଣ"}) and has_complaint_kw:
             return True
         if "new one" in clean or "fresh complaint" in clean or "new complaint" in clean or "register one" in clean or "a new one" in clean:
             return True
@@ -1216,8 +1221,10 @@ class IVRRAGMiniModel:
         if not messages:
             return False
         for m in reversed(messages):
-            if m.role == "assistant" and m.content:
-                c = str(m.content).lower()
+            role = m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+            content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+            if role == "assistant" and content:
+                c = str(content).lower()
                 return any(
                     marker in c
                     for marker in (
@@ -1235,8 +1242,10 @@ class IVRRAGMiniModel:
         if not messages:
             return False
         for m in reversed(messages):
-            if m.role == "assistant" and m.content:
-                c = str(m.content).lower()
+            role = m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+            content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+            if role == "assistant" and content:
+                c = str(content).lower()
                 return any(
                     marker in c
                     for marker in (
@@ -1258,8 +1267,10 @@ class IVRRAGMiniModel:
             "how can i help you today", "what else i can help you", "sure, please let me know"
         )
         for m in reversed(messages):
-            if m.role == "assistant" and m.content:
-                c = str(m.content).lower().strip()
+            role = m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+            content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+            if role == "assistant" and content:
+                c = str(content).lower().strip()
                 if not any(f in c for f in fillers):
                     return c
         return None
@@ -1354,8 +1365,10 @@ class IVRRAGMiniModel:
         if not messages:
             return False
         for m in reversed(messages):
-            if m.role == "assistant" and m.content:
-                c = str(m.content).lower()
+            role = m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+            content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+            if role == "assistant" and content:
+                c = str(content).lower()
                 return any(
                     marker in c
                     for marker in (
@@ -1374,8 +1387,10 @@ class IVRRAGMiniModel:
         if not messages:
             return False
         for m in reversed(messages):
-            if m.role == "assistant" and m.content:
-                c = str(m.content).lower()
+            role = m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+            content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+            if role == "assistant" and content:
+                c = str(content).lower()
                 return any(
                     marker in c
                     for marker in (
@@ -1587,8 +1602,9 @@ class IVRRAGMiniModel:
         clean_query = (user_query or "").strip()
 
         # Telephony Whisper acoustic normalization for Indian English & regional terms
-        clean_query = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha)\s*(?:scheme|team|stream|screen|scene)?\b', 'Subhadra Scheme', clean_query)
-        clean_query = re.sub(r'(?i)\bsubhadra\s+(?:team|stream|screen|scene)\b', 'Subhadra Scheme', clean_query)
+        clean_query = re.sub(r'(?i)\byou\s+can\s+apply\b', 'who can apply', clean_query)
+        clean_query = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha|svadraski|sub-?adraski|sub-?adurai)\s*(?:scheme|sikim|team|stream|screen|scene)?\b', 'Subhadra Scheme', clean_query)
+        clean_query = re.sub(r'(?i)\b(?:subhadra\s+(?:team|stream|screen|scene)|subhadraskim|submit\s+the\s+rights\s+team)\b', 'Subhadra Scheme', clean_query)
         clean_query = re.sub(r'(?i)\bsubadra\b', 'Subhadra', clean_query)
         clean_query = re.sub(r'(?i)\b(?:cur|car|cor|kas|kos|cas)[\w]*s?atificat\w*\b', 'caste certificate', clean_query)
         clean_query = re.sub(r'(?i)\b(?:cost|cast|coast|cars)\s+certificates?\b', 'caste certificate', clean_query)
@@ -1628,6 +1644,16 @@ class IVRRAGMiniModel:
                 else:
                     return "Yes, I am listening. How can I help you today?"
             return AUTONOMOUS_KNOWLEDGE["greeting"][lang]
+
+        # 2b. Bare acknowledgements must not trigger ticket/phone lookup
+        _bare_acks = {"okay", "ok", "alright", "yes", "hmm", "got it", "understood"}
+        _ack_clean = re.sub(r"[^\w\s]", "", lower_query).strip()
+        if _ack_clean in _bare_acks:
+            return {
+                "en": "Okay! How else can I assist you today?",
+                "hi": "ठीक है! बताइए, मैं आपकी और क्या सहायता कर सकती हूँ?",
+                "or": "ଠିକ୍ ଅଛି! କୁହନ୍ତୁ, ମୁଁ ଆପଣଙ୍କୁ ଆଉ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
+            }.get(lang, "Okay! How else can I assist you today?")
 
         # 3. Check for voice clarity / hearing check
         if any(w in lower_query for w in ["hear me", "loud and clear", "awaaz", "awaz", "sound", "आवाज़", "slow down", "dheere", "धीरे", "ଶୁଣା"]):
@@ -1935,14 +1961,7 @@ class IVRRAGMiniModel:
         emo = (emotion or "neutral").strip().lower()
         lang_key = lang if lang in ("en", "hi", "or") else "en"
 
-        if emo in ("frustrated", "angry") or previous_attempts >= 2:
-            if previous_attempts >= 2:
-                retry_map = {
-                    "en": "I understand you've already tried this earlier — let me help you with the next option right away. ",
-                    "hi": "मैं समझती हूँ कि आप पहले भी प्रयास कर चुकी हैं, चलिए मैं तुरंत अगले समाधान में मदद करती हूँ। ",
-                    "or": "ମୁଁ ବୁଝିପାରୁଛି ଆପଣ ପୂର୍ବରୁ ଚେଷ୍ଟା କରିଛନ୍ତି, ଚାଲନ୍ତୁ ମୁଁ ତୁରନ୍ତ ପରବର୍ତ୍ତୀ ସମାଧାନରେ ସାହାଯ୍ୟ କରୁଛି। ",
-                }
-                return retry_map[lang_key]
+        if emo in ("frustrated", "angry"):
             frustrated_map = {
                 "en": "I completely understand your frustration, and I'm right here to help sort this out. ",
                 "hi": "मैं आपकी परेशानी समझ सकती हूँ, आप बिल्कुल चिंता मत कीजिए, मैं अभी मदद करती हूँ। ",
@@ -1995,8 +2014,10 @@ class IVRRAGMiniModel:
         # 1. Check system message instructions
         if messages:
             for m in messages:
-                if m.role == "system" and m.content:
-                    c = str(m.content).lower()
+                role = m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+                content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+                if role == "system" and content:
+                    c = str(content).lower()
                     lang_match = re.search(r'language:\s*(?:always\s*respond\s*in\s*(?:natural,\s*)?conversational\s*)?(hindi|odia|english)', c)
                     if lang_match:
                         matched = lang_match.group(1).lower()
@@ -2089,9 +2110,13 @@ class IVRRAGMiniModel:
         # Subhadra Scheme / Citizen Schemes (evaluated before individual certificates)
         if (
             any(w in lower_query for w in [
-                "subhadra", "सुभद्रा", "ସୁଭଦ୍ରା", "50000", "50,000", "women scheme", "women financial",
+                "subhadra", "subadra", "subhadhra", "suvadra",
+                "सुभद्रा", "सु बदद्र", "सुबदद्र", "सुभद्र", "सुभदरा",
+                "ସୁଭଦ୍ରା", "ସୁ ବଦଦ୍ର", "ସୁଭଦ୍ର",
+                "50000", "50,000", "women scheme", "women financial",
                 "women assistance", "scheme", "schemes", "the scheme", "about the scheme", "tell me about the scheme",
-                "yojana", "योजना", "ଯୋଜନା", "sarkari yojana", "sarkari scheme", "government scheme",
+                "yojana", "योजना", "योदना", "योजाना", "ଯୋଜନା", "ଯୋଦନା",
+                "sarkari yojana", "sarkari scheme", "government scheme",
                 "citizen scheme", "financial scheme",
             ])
             or bool(tokens.intersection({"subhadra", "yojana", "scheme", "schemes"}))
@@ -2099,7 +2124,7 @@ class IVRRAGMiniModel:
             return "subhadra_scheme"
 
         # Caste Certificate (strictly token-bounded for short codes like SC/ST/OBC/SEBC to prevent substring false-positives)
-        caste_phrases = ["caste", "jati", "caste certificate", "जाति", "जाति प्रमाण", "ଜାତି", "ଜାତି ପ୍ରମାଣପତ୍ର"]
+        caste_phrases = ["caste", "jati", "caste certificate", "cost certificate", "cast certificate", "जाति", "जाति प्रमाण", "ଜାତି", "ଜାତି ପ୍ରମାଣପତ୍ର"]
         caste_short_codes = {"sc", "st", "obc", "sebc", "jati"}
         if (
             any(w in lower_query for w in caste_phrases)
@@ -2120,27 +2145,27 @@ class IVRRAGMiniModel:
         # Residence / Domicile Certificate
         if (
             any(w in lower_query for w in [
-                "residence", "residential", "domicile", "niwas", "basasthana", "निवास प्रमाण", "निवास", "ବାସସ୍ଥାନ",
+                "residence", "residential", "resident certificate", "domicile", "niwas", "basasthana", "निवास प्रमाण", "निवास", "ବାସସ୍ଥାନ",
             ])
-            or bool(tokens.intersection({"domicile", "niwas"}))
+            or bool(tokens.intersection({"domicile", "niwas", "resident"}))
         ):
             return "residence_certificate"
 
         # Bonafide Certificate
         if (
             any(w in lower_query for w in [
-                "bonafide", "student certificate", "बोनाफाइड", "ବୋନାଫାଇଡ୍",
+                "bonafide", "bona fide", "bonafied", "bona fied", "student certificate", "बोनाफाइड", "ବୋନାଫାଇଡ୍",
             ])
-            or bool(tokens.intersection({"bonafide"}))
+            or bool(tokens.intersection({"bonafide", "bonafied"}))
         ):
             return "bonafide_certificate"
 
         # Aadhaar Card Services
         if (
             any(w in lower_query for w in [
-                "aadhaar", "adhar", "uidai", "aadhar card", "आधार", "ଆଧାର",
+                "aadhaar", "aadhhar", "aadhar", "adhaar", "adhar", "uidai", "aadhar card", "आधार", "ଆଧାର",
             ])
-            or bool(tokens.intersection({"aadhaar", "aadhar", "uidai"}))
+            or bool(tokens.intersection({"aadhaar", "aadhhar", "aadhar", "adhaar", "adhar", "uidai"}))
         ):
             return "aadhaar_services"
 
@@ -2161,6 +2186,14 @@ class IVRRAGMiniModel:
             or bool(tokens.intersection({"voter", "epic"}))
         ):
             return "voter_id"
+
+        # Where to apply (generic follow-up, evaluated after explicit services)
+        if any(w in lower_query for w in [
+            "where to apply", "where can i apply", "where i can apply", "where should i apply",
+            "where do i apply", "where are you gonna play", "to where",
+            "कहाँ आवेदन", "कहां आवेदन", "କେଉଁଠାରେ ଆବେଦନ",
+        ]) and not any(w in lower_query for w in ("legal", "affidavit", "agreement", "stamp", "notary")):
+            return "where_to_apply"
 
         # Legal Documents & Affidavits
         if (
@@ -2228,8 +2261,27 @@ class IVRRAGMiniModel:
         # Multi-turn context resolution: if caller asks an anaphoric follow-up ("how much time?", "documents required?")
         if messages and len(messages) >= 2:
             prev_turns = " ".join(
-                str(m.content or "") for m in messages[-4:] if m.role in ("user", "assistant")
+                str(m.get("content") if isinstance(m, dict) else getattr(m, "content", "") or "")
+                for m in messages[-4:]
+                if (m.get("role") if isinstance(m, dict) else getattr(m, "role", None)) in ("user", "assistant")
             ).lower()
+            if any(w in lower_query for w in (
+                "cost", "fee", "fees", "charge", "charges", "document", "documents", "required",
+                "how much", "how long", "kaise", "kahan", "kitna", "kaun", "କେମିତି", "କେତେ",
+            )):
+                for kw, intent_name in (
+                    ("income", "income_certificate"),
+                    ("caste", "caste_certificate"),
+                    ("residence", "residence_certificate"),
+                    ("domicile", "residence_certificate"),
+                    ("bonafide", "bonafide_certificate"),
+                    ("subhadra", "subhadra_scheme"),
+                    ("aadhaar", "aadhaar_services"),
+                    ("pan ", "pan_card"),
+                    ("voter", "voter_id"),
+                ):
+                    if kw in prev_turns:
+                        return intent_name
 
             if any(w in lower_query for w in ["apply", "how to apply", "where to apply", "process", "procedure", "kaise apply", "kahan"]):
                 if "caste" in prev_turns or "jati" in prev_turns:
@@ -2312,6 +2364,57 @@ class IVRRAGMiniModel:
         """
         if not rag_context or not rag_context.strip():
             return None
+
+        ctx_lower = rag_context.lower()
+
+        # Grounding guard: never claim positive government affiliation without supporting evidence
+        is_gov_query = any(k in lower_query for k in ("government", "affiliated", "connected", "official")) and any(
+            k in lower_query for k in ("jana seva", "organisation", "organization", "centre", "center", "odisha")
+        )
+        if is_gov_query:
+            has_non_gov_evidence = any(
+                k in ctx_lower
+                for k in ("not a government", "not affiliated", "not directly connected", "independent", "private")
+            )
+            has_pos_gov_evidence = "is a government" in ctx_lower or "directly connected to the odisha government" in ctx_lower
+            if not has_non_gov_evidence and not has_pos_gov_evidence:
+                return (
+                    "The available guide does not confirm that Jana Seva is a government organisation "
+                    "or directly connected to the Odisha Government."
+                )
+
+        # Grounding guard: lost PAN card procedure must not invent external steps
+        is_lost_pan = "pan" in lower_query and any(k in lower_query for k in ("lose", "lost", "misplaced", "missing"))
+        if is_lost_pan and "lost pan" not in ctx_lower and "income tax department" not in ctx_lower:
+            return (
+                "The available guide does not specify the exact procedure for a lost PAN card. "
+                "It supports PAN correction or reprint through an authorised PAN service provider or official PAN channel."
+            )
+
+        # 0. Prefer deterministic section_summary blocks when section title matches query
+        # Also support question-aware follow-up routing (location, eligibility, documents, steps)
+        _is_loc = any(k in lower_query for k in ("where can i apply", "where to apply", "where i can apply", "apply for this", "application location"))
+        _is_elig = any(k in lower_query for k in ("who is eligible", "eligibility", "who can apply"))
+        _is_docs = any(k in lower_query for k in ("what documents", "documents required", "document checklist", "required documents"))
+
+        for block in rag_context.split("[SECTION_SUMMARY:"):
+            if "]" not in block:
+                continue
+            title_part, body_part = block.split("]", 1)
+            sec_title = title_part.strip().lower()
+            summary_text = body_part.strip().splitlines()[0].strip()
+            title_words = {w for w in re.findall(r"\w+", sec_title) if len(w) > 2}
+            q_words = {w for w in re.findall(r"\w+", lower_query) if len(w) > 2}
+            matched = bool(title_words and q_words and len(title_words.intersection(q_words)) >= 1)
+            if (matched or _is_loc or _is_elig or _is_docs) and len(summary_text) >= 20:
+                if _is_loc and "Application steps:" in summary_text:
+                    return summary_text.split("Application steps:", 1)[1].strip()
+                if _is_elig and "Eligibility:" in summary_text:
+                    return summary_text.split("Eligibility:", 1)[1].split("Required documents:")[0].strip()
+                if _is_docs and "Required documents:" in summary_text:
+                    return summary_text.split("Required documents:", 1)[1].split("Application steps:")[0].strip()
+                if matched and not (_is_loc or _is_elig or _is_docs):
+                    return summary_text
 
         # 1. Direct High-Precision Resolution Match from verified Q&A chunks
         resolutions: List[str] = []
@@ -2403,10 +2506,13 @@ class IVRRAGMiniModel:
                 if not is_who_eligible and any(w in query_words for w in ("apply", "application", "process", "procedure", "register", "enroll", "submit", "आवेदन", "प्रक्रिया", "ଆବେଦନ", "ପ୍ରକ୍ରିୟା")):
                     if any(a in r_lower for a in ("visit", "portal", "kendra", "submit", "form", "anganwadi", "csc", "online", "offline", "आवेदन", "ଆବେଦନ")):
                         score += 45.0
-                    if r_lower.startswith("no.") or r_lower.startswith("yes, all eligible") or "excluded" in r_lower:
+                    if r_lower.startswith("no.") or r_lower.startswith("yes, all eligible") or r_lower.startswith("subhadra scheme is an odisha") or "excluded" in r_lower:
                         score -= 30.0
-                elif is_who_eligible and r_lower.startswith("yes, all eligible"):
-                    score += 45.0
+                elif is_who_eligible:
+                    if r_lower.startswith("yes, all eligible"):
+                        score += 45.0
+                    if r_lower.startswith("subhadra scheme is an odisha"):
+                        score -= 25.0
 
                 if "age" in query_words and any(a in r_lower for a in ("18 to 60", "18–60", "उम्र", "ବୟସ")):
                     score += 20.0
@@ -2480,6 +2586,15 @@ class IVRRAGMiniModel:
 
             # Skip lines that end with '?'
             if l.endswith("?"):
+                continue
+
+            # Skip portal/source-reference lists, navigation/directory listings, and document headers
+            if any(ref in lower_l for ref in [
+                "government portals", "official subhadra portal", "uidai,",
+                "income tax department/pan", "research date:", "service directory |",
+                "visibly lists", "service cards:", "scope and how to use", "end of guide",
+                "http://", "https://",
+            ]):
                 continue
 
             # Echo Guard: reject lines that repeat the caller's spoken words (>60% word overlap)
@@ -2556,8 +2671,10 @@ class IVRRAGMiniModel:
         if not messages:
             return False
         for m in reversed(messages):
-            if m.role == "assistant" and m.content:
-                c = str(m.content).lower()
+            role = m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+            content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+            if role == "assistant" and content:
+                c = str(content).lower()
                 return any(
                     marker in c
                     for marker in ("last 4 digits", "अंतिम 4 अंक", "ଅର୍ଡର ଆଇଡିର ଶେଷ")
@@ -2600,8 +2717,10 @@ class IVRRAGMiniModel:
         if not messages:
             return False
         for m in reversed(messages):
-            if m.role == "assistant" and m.content:
-                c = str(m.content).lower()
+            role = m.get("role") if isinstance(m, dict) else getattr(m, "role", None)
+            content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
+            if role == "assistant" and content:
+                c = str(content).lower()
                 return any(
                     marker in c
                     for marker in (
@@ -2653,6 +2772,58 @@ class IVRRAGMiniModelAdapter(BaseChatAdapter):
         super().__init__(provider_id, config or {})
         self.brain = ivr_mini_brain
 
+    async def _confirm_topic_with_gemma(self, user_query: str, rag_context: str) -> Optional[str]:
+        """Ask Gemma 2B to confirm whether the query should be answered from RAG chunks."""
+        if not rag_context.strip() or not user_query.strip():
+            return None
+        try:
+            import os
+            import time
+            import httpx
+            base_url = os.getenv("OLLAMA_BASE_URL", "").rstrip("/")
+            model_name = os.getenv("OLLAMA_GEMMA_MODEL", "")
+            if not base_url or not model_name:
+                return None
+            try:
+                timeout_sec = float(os.getenv("GEMMA_TOPIC_TIMEOUT_SECONDS", "3.5"))
+                if timeout_sec <= 0:
+                    timeout_sec = 3.5
+            except ValueError:
+                timeout_sec = 3.5
+            snippet = rag_context[:1200]
+            prompt = (
+                "You are a topic router. Given the caller's question and retrieved document snippets, "
+                "reply with ONLY one word: 'rag' if the snippets directly answer the question, "
+                "or 'fallback' if they do not.\n\n"
+                f"Question: {user_query}\n\nSnippets:\n{snippet}"
+            )
+            t0 = time.perf_counter()
+            async with httpx.AsyncClient(timeout=timeout_sec) as client:
+                resp = await client.post(
+                    f"{base_url}/chat/completions",
+                    json={
+                        "model": model_name,
+                        "messages": [{"role": "user", "content": prompt}],
+                        "max_tokens": 8,
+                        "temperature": 0.0,
+                    },
+                )
+                dur_ms = round((time.perf_counter() - t0) * 1000, 1)
+                if resp.status_code == 200:
+                    ans = resp.json()["choices"][0]["message"]["content"].strip().lower()
+                    logger.info(
+                        f"[IVR] Gemma topic check model={model_name} duration_ms={dur_ms} "
+                        f"timeout_seconds={timeout_sec} result={'rag' if 'rag' in ans else 'fallback'}"
+                    )
+                    if "rag" in ans:
+                        return "rag"
+        except Exception as exc:
+            logger.warning(
+                f"[IVR] Gemma topic check failed/timed out ({type(exc).__name__}); "
+                f"falling back to extractive RAG."
+            )
+        return None
+
     async def chat_completion(
         self,
         request: NormalizedChatRequest,
@@ -2686,12 +2857,25 @@ class IVRRAGMiniModelAdapter(BaseChatAdapter):
                     rag_context += "\n" + s
 
         detected_lang = self.brain._detect_language(user_query, request.messages)
-        reply_content = self.brain.synthesize(
-            user_query=user_query,
-            messages=request.messages,
-            rag_context=rag_context,
-            language=detected_lang,
-        )
+        confirmed_topic = await self._confirm_topic_with_gemma(user_query, rag_context)
+        if confirmed_topic == "rag" and rag_context.strip():
+            rag_ans = self.brain._synthesize_from_rag_chunks(rag_context, user_query.lower(), detected_lang)
+            if rag_ans:
+                reply_content = rag_ans
+            else:
+                reply_content = self.brain.synthesize(
+                    user_query=user_query,
+                    messages=request.messages,
+                    rag_context=rag_context,
+                    language=detected_lang,
+                )
+        else:
+            reply_content = self.brain.synthesize(
+                user_query=user_query,
+                messages=request.messages,
+                rag_context=rag_context,
+                language=detected_lang,
+            )
 
         model_name = model_meta.alias if model_meta else "ivr-rag-mini"
         return NormalizedChatResponse(

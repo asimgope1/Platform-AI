@@ -82,8 +82,8 @@ MAX_SPEECH_BYTES = PBX_SAMPLE_RATE * 2 * 10          # 10 seconds hard cap
 
 # Adaptive silence gap before closing an utterance for STT:
 # Conversational speech needs ~1.05s so callers can speak natural phrases without cutoff; short replies need 0.70s.
-SILENCE_GAP_CONVERSATION = float(os.getenv("IVR_SILENCE_GAP_CONVERSATION", "1.05"))
-SILENCE_GAP_SHORT_REPLY = float(os.getenv("IVR_SILENCE_GAP_SHORT_REPLY", "0.70"))
+SILENCE_GAP_CONVERSATION = float(os.getenv("IVR_SILENCE_GAP_CONVERSATION", "0.65"))
+SILENCE_GAP_SHORT_REPLY = float(os.getenv("IVR_SILENCE_GAP_SHORT_REPLY", "0.45"))
 SILENCE_GAP_SECONDS = SILENCE_GAP_CONVERSATION
 
 # Delay between sending 20 ms PCM reply frames (throttles playback to real-time)
@@ -270,8 +270,27 @@ class IVRCallSession:
         self.ignore_pbx_transcript: bool = PBX_IGNORE_TRANSCRIPT
         self.tenant_id = os.getenv("IVR_TENANT_ID", "879e9bda-8049-4824-9aa0-fc5e9f0012d9")
 
-        # IVR Keypad Menu State Machine
+        # IVR Keypad Menu State Machine + Per-Call Immutable Config Snapshot
         self.menu_machine = IVRMenuStateMachine()
+        try:
+            import copy
+            from services.ivr.dynamic_config import ivr_config_registry
+            self.ivr_config_snapshot = copy.deepcopy(ivr_config_registry.get_active())
+        except Exception:
+            from services.ivr.dynamic_config import build_initial_snapshot
+            self.ivr_config_snapshot = build_initial_snapshot()
+        self.ivr_config_version_id: str = self.ivr_config_snapshot.version_id
+        snapshot_categories = {
+            s.digit: {
+                "key": s.service_key,
+                "label": s.display_name.get("en", s.service_key),
+                "description": s.description.get("en", s.service_key),
+                "intent": s.intent_mapping,
+            }
+            for s in self.ivr_config_snapshot.services
+            if s.enabled
+        }
+        self.menu_machine = IVRMenuStateMachine(service_categories=snapshot_categories or None)
         self.selected_language: str = "en"
         self.selected_service: Optional[str] = None
         self._menu_timeout_task: Optional[asyncio.Task] = None
@@ -371,6 +390,15 @@ class IVRCallSession:
         logger.info(
             f"[IVR] 📞 Call started: uuid={self.call_uuid} | Caller: {self.caller_number} | State: {self.menu_machine.state}"
         )
+        try:
+            from telephony.call_control import call_control_manager
+            call_control_manager.start_call(
+                self.call_uuid,
+                caller=self.caller_number,
+                queue=getattr(self, "service_category", "general") or "general",
+            )
+        except Exception:
+            pass
 
         # Launch the initial Welcome & Language Selection menu flow
         asyncio.create_task(self._play_welcome_and_language_menu())
@@ -380,6 +408,11 @@ class IVRCallSession:
         if self.menu_machine.state == IVRState.CALL_END:
             return  # Already concluded
         logger.info(f"[IVR] 📵 Call ended: uuid={self.call_uuid}")
+        try:
+            from telephony.call_control import call_control_manager
+            call_control_manager.end_call(self.call_uuid)
+        except Exception:
+            pass
         self.menu_machine.state = IVRState.CALL_END
         self._is_playing = False
         self._cancel_menu_timeout()
@@ -639,7 +672,36 @@ class IVRCallSession:
     async def _play_welcome_and_language_menu(self) -> None:
         """Plays the initial multilingual greeting and language selection prompt."""
         try:
-            await self._play_prompt(WELCOME_AND_LANGUAGE)
+            try:
+                from storage.database import async_session
+                from services.ivr.dynamic_config import load_active_snapshot_for_call
+
+                async with async_session() as db_session:
+                    db_snap = await load_active_snapshot_for_call(db_session)
+                    if db_snap and db_snap.version_id != self.ivr_config_version_id:
+                        self.ivr_config_snapshot = db_snap
+                        self.ivr_config_version_id = db_snap.version_id
+                        snapshot_categories = {
+                            s.digit: {
+                                "key": s.service_key,
+                                "label": s.display_name.get("en", s.service_key),
+                                "description": s.description.get("en", s.service_key),
+                                "intent": s.intent_mapping,
+                            }
+                            for s in db_snap.services
+                            if s.enabled
+                        }
+                        if snapshot_categories:
+                            self.menu_machine._service_categories = snapshot_categories
+            except Exception as snap_exc:
+                logger.warning(f"[IVR] Could not refresh DB IVR snapshot: {snap_exc}")
+
+            snap_welcome = (
+                self.ivr_config_snapshot.welcome_greetings.get(self.selected_language, "")
+                or self.ivr_config_snapshot.welcome_greetings.get("en", "")
+            )
+            prompt = snap_welcome.strip() if len(snap_welcome.strip()) >= 15 else WELCOME_AND_LANGUAGE
+            await self._play_prompt(prompt)
             self._schedule_menu_timeout(MENU_TIMEOUT_SECONDS)
         except asyncio.CancelledError:
             pass
@@ -647,7 +709,9 @@ class IVRCallSession:
     async def _play_service_menu(self) -> None:
         """Plays the service category menu in the chosen language."""
         try:
-            prompt = SERVICE_MENUS.get(self.selected_language, SERVICE_MENUS["en"])
+            snap_prompt = self.ivr_config_snapshot.service_menus.get(self.selected_language, "")
+            default_prompt = SERVICE_MENUS.get(self.selected_language, SERVICE_MENUS["en"])
+            prompt = snap_prompt if len(snap_prompt.strip()) >= 15 else default_prompt
             await self._play_prompt(prompt)
             self._schedule_menu_timeout(MENU_TIMEOUT_SECONDS)
         except asyncio.CancelledError:
@@ -659,13 +723,23 @@ class IVRCallSession:
         and transitions call into AI_CONVERSATION.
         """
         self._cancel_menu_timeout()
-        service_info = SERVICE_BY_KEY.get(self.selected_service or "citizen_services", SERVICE_CATEGORIES["1"])
-        service_name = service_info.get(f"name_{self.selected_language}", service_info.get("name_en", "Customer Support"))
+        snap_service = next(
+            (s for s in self.ivr_config_snapshot.services if s.enabled and s.service_key == self.selected_service),
+            None,
+        )
+        if snap_service is not None:
+            service_name = snap_service.display_name.get(
+                self.selected_language,
+                snap_service.display_name.get("en", self.selected_service or "Customer Support"),
+            )
+        else:
+            service_info = SERVICE_BY_KEY.get(self.selected_service or "citizen_services", SERVICE_CATEGORIES["1"])
+            service_name = service_info.get(f"name_{self.selected_language}", service_info.get("name_en", "Customer Support"))
 
         # Configure specialized system prompt for natural human customer conversation
         lang_name = {"en": "English", "hi": "Hindi", "or": "Odia"}.get(self.selected_language, "English")
         service_system_prompt = (
-            f"You are a friendly, polite, and empathetic citizen service specialist for Jana Seva Kendra on a live phone call specializing in {service_name}. "
+            f"You are a friendly, polite, and empathetic helpline specialist on a live phone call specializing in {service_name}. "
             f"Guidelines for natural telephone conversation:\n"
             f"1. Speak naturally like a real human citizen helpline representative — never say you are an AI, bot, virtual assistant, or language model.\n"
             f"2. Use conversational openings when appropriate (e.g. 'Sure, I can check that for you', 'Don't worry', 'Ji bilkul', 'Aap chinta mat kijiye', 'Samajh gaya', 'Aagnya').\n"
@@ -757,7 +831,8 @@ class IVRCallSession:
         self._barge_in_voice_frames = 0
         try:
             pcm_reply = get_cached_prompt_pcm(text)
-            if pcm_reply:
+            min_expected_pcm = max(4000, len(text) * 600)
+            if pcm_reply and len(pcm_reply) >= min_expected_pcm:
                 logger.info(f"[IVR] ⚡ Instant prompt from cache ({len(pcm_reply)} bytes PCM, 0ms latency)")
             else:
                 logger.info(f"[IVR] 🔊 Cache miss, synthesizing prompt ({len(text)} chars): '{text[:60]}...'")
@@ -1026,7 +1101,7 @@ class IVRCallSession:
             self._last_turn_pcm = stt_pcm
             wav_bytes = _raw_pcm_to_wav(stt_pcm, sample_rate=PBX_SAMPLE_RATE)
             try:
-                stt_lang = None if os.getenv("IVR_AUTO_LANG_SWITCH", "true").lower() in ("1", "true", "yes") else self._language
+                stt_lang = None if os.getenv("IVR_AUTO_LANG_SWITCH", "false").lower() in ("1", "true", "yes") else self._language
                 stt_result = await self._audio_service.transcribe(
                     audio_bytes=wav_bytes,
                     filename="call_audio.wav",
@@ -1216,12 +1291,29 @@ class IVRCallSession:
             self.conv_state.awaiting_complaint_slots = False
             self.conv_state.awaiting_feedback = False
             self._order_dtmf_buffer = ""
-            reply_text = AUTONOMOUS_KNOWLEDGE["appreciation"].get(self.selected_language, AUTONOMOUS_KNOWLEDGE["appreciation"]["en"])
-            logger.info(f"[IVR] 📞 Closing farewell turn detected: '{mask_sensitive_text(clean_user)}' -> '{reply_text}'")
+            is_final_no_query = any(
+                kw in lower_user
+                for kw in ("no", "nothing", "nope", "nah", "bye", "goodbye", "don't have", "dont have", "no query", "no more", "नहीं", "कुछ नहीं", "ନାହିଁ", "କିଛି ନାହିଁ")
+            )
+            if is_final_no_query:
+                final_bye = {
+                    "en": "Okay, you can drop the call now. Have a wonderful day!",
+                    "hi": "ठीक है, अब आप कॉल काट सकते हैं। आपका दिन शुभ हो!",
+                    "or": "ଠିକ୍ ଅଛି, ଆପଣ ଏବେ କଲ୍ କାଟିପାରିବେ। ଆପଣଙ୍କ ଦିନ ଶୁଭ ହେଉ!",
+                }
+                reply_text = final_bye.get(self.selected_language, final_bye["en"])
+            else:
+                ask_other = {
+                    "en": "You're welcome! Can I help you with any other queries?",
+                    "hi": "आपका स्वागत है! क्या मैं आपकी किसी अन्य जानकारी में सहायता कर सकती हूँ?",
+                    "or": "ଆପଣଙ୍କୁ ସ୍ୱାଗତ! ମୁଁ ଆପଣଙ୍କୁ ଅନ୍ୟ କୌଣସି ପ୍ରଶ୍ନରେ ସାହାଯ୍ୟ କରିପାରିବି କି?",
+                }
+                reply_text = ask_other.get(self.selected_language, ask_other["en"])
+            logger.info(f"[IVR] 📞 Closing/follow-up turn: '{mask_sensitive_text(clean_user)}' -> '{reply_text}'")
             return await self._finalize_and_speak(effective_user, reply_text)
 
         # If decision manager offered transfer but caller is actively engaged in registering or checking a complaint:
-        if (plan.action in (Action.OFFER_TRANSFER, Action.TRANSFER) or plan.trigger_transfer_event) and is_in_complaint_flow and not self.conv_state.explicit_agent_request:
+        if (plan.action in (Action.OFFER_TRANSFER, Action.TRANSFER) or plan.trigger_transfer_event) and (is_in_complaint_flow or pkg.conversation.intent.intent == "unrelated_general") and not self.conv_state.explicit_agent_request:
             logger.info(f"[IVR] 🛡️ Suppressing unwanted transfer offer during active complaint registration/inquiry flow.")
             plan.action = Action.CONTINUE
             plan.use_llm = True
@@ -1565,7 +1657,8 @@ class IVRCallSession:
         pcm_reply = b""
         try:
             cached_pcm = get_cached_prompt_pcm(spoken_reply)
-            if cached_pcm and len(cached_pcm) > 500:
+            min_expected_pcm = max(4000, len(spoken_reply) * 80)
+            if cached_pcm and len(cached_pcm) >= min_expected_pcm:
                 pcm_reply = cached_pcm
                 logger.info(f"[IVR] ⚡ Instant TTS Cache Hit ({len(spoken_reply)} chars): {len(pcm_reply)} bytes PCM ({len(pcm_reply)/16000:.1f}s)")
             else:
@@ -1668,18 +1761,23 @@ class IVRCallSession:
             marker in reply_text.lower()
             for marker in ("trouble hearing", "please repeat", "repeat your question", "दोबारा", "दोहराएं", "ସ୍ପଷ୍ଟ ଶୁଣାଗଲା ନାହିଁ")
         )
+        is_asking_other_query = any(
+            m in (reply_text or "").lower()
+            for m in ("any other queries", "किसी अन्य जानकारी", "ଅନ୍ୟ କୌଣସି ପ୍ରଶ୍ନ")
+        )
         if (
-            not was_barge_in_interrupted
+            not is_asking_other_query
+            and not was_barge_in_interrupted
             and not is_pending_reply
             and not is_clarify_reply
             and not (self.menu_machine.state == IVRState.FEEDBACK and self.conv_state.awaiting_feedback)
             and is_closing_turn(user_text, reply_text)
         ):
             logger.info(
-                f"[IVR] 📞 Closing farewell turn detected ('{user_text}' → '{reply_text[:50]}...'). "
-                f"Auto-cutting call (uuid={self.call_uuid})..."
+                f"[IVR] 📞 Final farewell turn ('{user_text}' → '{reply_text[:50]}...'). "
+                f"Waiting 5s before auto-dropping call (uuid={self.call_uuid})..."
             )
-            await asyncio.sleep(0.8)
+            await asyncio.sleep(5.0)
             try:
                 if self.call_uuid:
                     await self._ws.send_text(json.dumps({"event": "hangup", "uuid": self.call_uuid}))

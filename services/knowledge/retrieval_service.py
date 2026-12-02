@@ -75,7 +75,8 @@ class HybridRetrievalService:
         if not text:
             return ""
         t = text
-        t = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha)\s*(?:scheme|sikim|team|stream|screen|scene)?\b', 'Subhadra Scheme', t)
+        t = re.sub(r'(?i)\byou\s+can\s+apply\b', 'who can apply', t)
+        t = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha|svadraski|sub-?adraski|sub-?adurai)\s*(?:scheme|sikim|team|stream|screen|scene)?\b', 'Subhadra Scheme', t)
         t = re.sub(r'(?i)\bsubhadra\s+(?:sikim|team|stream|screen|scene)\b', 'Subhadra Scheme', t)
         t = re.sub(r'(?i)\b(?:cur|car|cor|kas|kos|cas)[\w]*s?atificat\w*\b', 'caste certificate', t)
         t = re.sub(r'(?i)\b(?:cost|cast|coast|cars)\s+certificates?\b', 'caste certificate', t)
@@ -110,6 +111,7 @@ class HybridRetrievalService:
         query: str,
         raw_results: List[Tuple[Any, float]],
         preferred_category: Optional[str] = None,
+        metadata_filters: Optional[Dict[str, Any]] = None,
         top_k: int = 4,
     ) -> List[Tuple[Any, float]]:
         """
@@ -133,6 +135,10 @@ class HybridRetrievalService:
             if meta.get("type") == "unanswered_candidate" and meta.get("verified") is False:
                 continue
 
+            if metadata_filters:
+                if any(str(meta.get(k, "")).lower() != str(v).lower() for k, v in metadata_filters.items()):
+                    continue
+
             ask_count = max(1, int(meta.get("ask_count", 1) or 1))
             faq_boost = min(0.05, 0.015 * math.log1p(ask_count - 1))
             verified_boost = 0.03 if meta.get("verified") is True else 0.0
@@ -143,8 +149,19 @@ class HybridRetrievalService:
             )
             # High-precision Q&A resolution boost
             qa_boost = 0.04 if ("Verified Resolution:" in content and lex_score >= 0.25) else 0.0
+            # Scoped organisation-identity boost for government-affiliation queries
+            q_lower = query.lower()
+            c_lower = content.lower()
+            org_query = any(k in q_lower for k in ("government", "affiliated", "connected", "official", "organisation", "organization"))
+            org_evidence = any(k in c_lower for k in ("not a government", "not affiliated", "independent", "not directly connected", "authorised", "facilitation"))
+            org_boost = 0.12 if (org_query and org_evidence) else 0.0
+            # Boost chunks whose section_title directly matches query keywords
+            sec_title = str(meta.get("section_title") or meta.get("section") or "").lower()
+            q_tokens = {w for w in q_lower.split() if len(w) >= 3}
+            t_tokens = {w for w in sec_title.split() if len(w) >= 3}
+            title_boost = 0.10 if (q_tokens and t_tokens and q_tokens.intersection(t_tokens)) else 0.0
 
-            hybrid_score = (0.74 * float(sem_score)) + (0.26 * lex_score) + faq_boost + verified_boost + cat_boost + qa_boost
+            hybrid_score = (0.74 * float(sem_score)) + (0.26 * lex_score) + faq_boost + verified_boost + cat_boost + qa_boost + org_boost + title_boost
             reranked.append((chunk, round(min(1.0, hybrid_score), 4)))
 
         reranked.sort(key=lambda item: item[1], reverse=True)
@@ -162,6 +179,8 @@ class HybridRetrievalService:
         session_factory: Optional[Any] = None,
     ) -> RetrievedContext:
         clean_query = self._normalize_acoustic_phonetics((query or "").strip())
+        if "domicile" in clean_query.lower():
+            clean_query = f"{clean_query} residence certificate"
         if not clean_query:
             eval_empty = evaluate_relevance([])
             return RetrievedContext(chunks=[], chunk_texts=[], scored_chunks=[], evaluation=eval_empty)

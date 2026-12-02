@@ -140,6 +140,7 @@ class DocumentRepository:
         tenant_id: str,
         query_embedding: List[float],
         top_k: int = 5,
+        include_episodes: bool = False,
     ) -> List[Tuple[DocumentChunk, float]]:
         # Native pgvector cosine distance on PostgreSQL
         bind = self.session.bind
@@ -150,15 +151,22 @@ class DocumentRepository:
         if is_postgres:
             try:
                 distance_expr = target_col.cosine_distance(query_embedding)
+                filters = [DocumentChunk.tenant_id == tenant_id, target_col != None]
+                if not include_episodes:
+                    filters.append(~DocumentChunk.content.startswith("Call Conversation Episode"))
+                    filters.append(~DocumentChunk.content.startswith("[CANDIDATE - PENDING REVIEW]"))
                 stmt = (
                     select(DocumentChunk, (1.0 - distance_expr).label("score"))
-                    .where(DocumentChunk.tenant_id == tenant_id, target_col != None)
+                    .where(*filters)
                     .order_by(distance_expr.asc())
                     .limit(top_k)
                 )
                 res = await self.session.execute(stmt)
                 rows = res.all()
-                logger.info(f"Executed native pgvector cosine search for tenant {tenant_id}, found {len(rows)} matching chunks.")
+                logger.info(
+                    f"Executed native pgvector cosine search for tenant {tenant_id}, "
+                    f"selected_chunk_count={len(rows)} include_episodes={include_episodes}."
+                )
                 return [(row[0], round(float(row[1]), 4)) for row in rows]
             except Exception as e:
                 logger.warning(f"Native pgvector search failed ({e}), falling back to in-memory cosine search.")
@@ -167,6 +175,13 @@ class DocumentRepository:
         stmt = select(DocumentChunk).where(DocumentChunk.tenant_id == tenant_id)
         result = await self.session.execute(stmt)
         all_chunks = list(result.scalars().all())
+        if not include_episodes:
+            all_chunks = [
+                c
+                for c in all_chunks
+                if not (c.content or "").startswith("Call Conversation Episode")
+                and not (c.content or "").startswith("[CANDIDATE - PENDING REVIEW]")
+            ]
 
         scored_chunks = []
         for chunk in all_chunks:

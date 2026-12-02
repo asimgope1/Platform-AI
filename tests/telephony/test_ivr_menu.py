@@ -189,7 +189,7 @@ def test_prompt_rendering():
     # Test service ack prompt formatting in all 3 languages
     en_ack = get_service_ack_prompt("en", "upi_payment")
     assert "UPI and Payment Support" in en_ack
-    assert "Please explain your issue" in en_ack
+    assert "Please explain your query" in en_ack
 
     hi_ack = get_service_ack_prompt("hi", "upi_payment")
     assert "यूपीआई" in hi_ack

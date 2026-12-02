@@ -69,7 +69,7 @@ model_aliases:
 
   gemma-gpu:
     provider: colab_gemma_gpu
-    model: gemma4:latest
+    model: gemma2:2b
     description: "Live Google Gemma 4 on T4 GPU via Colab Ollama tunnel"
     capabilities:
       - chat
@@ -140,7 +140,7 @@ embeddings:
   google-embeddings:
     provider: google_genai
     model: text-embedding-004
-    dimension: 384
+    dimension: 768
 
   colab-embeddinggemma-2:
     provider: openai_compatible
@@ -151,13 +151,13 @@ embeddings:
 
   semantic-default:
     provider: sentence_transformers
-    model: sentence-transformers/all-MiniLM-L6-v2
-    dimension: 384
+    model: intfloat/multilingual-e5-base
+    dimension: 768
 
 speech_to_text:
   default:
     provider: whisper_local
-    model: openai/whisper-base
+    model: openai/whisper-small
 
 text_to_speech:
   default:
@@ -168,5 +168,5 @@ vector_store:
   default:
     provider: pgvector
     collection: knowledge_chunks
-    dimensions: 384
+    dimensions: 768
     distance_metric: cosine

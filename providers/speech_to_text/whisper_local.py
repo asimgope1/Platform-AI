@@ -58,6 +58,8 @@ UNIVERSAL_PHONETIC_NORMALIZATION = [
     (r'\b(?:k\s*y\s*c)\b', 'KYC'),
     # PAN / Aadhaar card misrecognitions
     (r'\b(?:pen\s*card|pan\s*car)\b', 'PAN card'),
+    # Agent transfer phonetic misrecognitions
+    (r'\b(?:the\s+negligent|an\s+negligent|a\s+negligent)\b', 'an agent'),
     (r'\b(?:aadhar\s*card|adhar\s*card)\b', 'Aadhaar card'),
     (r'\b(?:aadhar|adhar)\b', 'Aadhaar'),
     # Common mishearings of Hindi "batao" / "bataiye" in Hinglish audio
@@ -286,11 +288,33 @@ class WhisperLocalSpeechToTextAdapter(BaseSpeechToTextAdapter):
         import time
         import zlib
         t_stt_start = time.perf_counter()
-        raw_input = {"raw": audio_data.astype(np.float32), "sampling_rate": samplerate}
-        try:
-            result = pipe(raw_input, generate_kwargs=gen_kwargs, return_timestamps=(duration > 25.0))
-        except Exception:
-            result = pipe(raw_input, generate_kwargs=gen_kwargs)
+        result = None
+        if os.getenv("FASTER_WHISPER_ENABLED", "false").lower() in ("1", "true", "yes"):
+            try:
+                from faster_whisper import WhisperModel
+                if not hasattr(self, "_fw_model") or self._fw_model is None:
+                    self._fw_model = WhisperModel("small", device="cpu", compute_type="int8")
+                fw_lang = (language or "en").split("-")[0].lower()
+                if fw_lang not in ("en", "hi", "or"):
+                    fw_lang = "en"
+                segments, _ = self._fw_model.transcribe(
+                    audio_data.astype(np.float32),
+                    language=fw_lang,
+                    beam_size=1,
+                    vad_filter=True,
+                )
+                fw_text = " ".join(seg.text.strip() for seg in segments if seg.text).strip()
+                result = {"text": fw_text, "chunks": []}
+            except Exception as fw_exc:
+                logger.warning(f"faster-whisper fallback to transformers: {fw_exc}")
+                result = None
+
+        if result is None:
+            raw_input = {"raw": audio_data.astype(np.float32), "sampling_rate": samplerate}
+            try:
+                result = pipe(raw_input, generate_kwargs=gen_kwargs, return_timestamps=(duration > 25.0))
+            except Exception:
+                result = pipe(raw_input, generate_kwargs=gen_kwargs)
 
         raw_text = (result.get("text") or "").strip()
         chunks = result.get("chunks") or []
