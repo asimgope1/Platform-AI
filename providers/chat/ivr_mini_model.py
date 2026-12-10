@@ -1580,9 +1580,19 @@ class IVRRAGMiniModel:
                 "or": "ଠିକ୍ ଅଛି! କୁହନ୍ତୁ, ମୁଁ ଆପଣଙ୍କୁ ଆଉ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
             }.get(lang, "Okay! How else can I assist you today?")
 
-        # 3. Check for voice clarity / hearing check
-        if any(w in lower_query for w in ["hear me", "loud and clear", "awaaz", "awaz", "sound", "आवाज़", "slow down", "dheere", "धीरे", "ଶୁଣା"]):
+        # 3. Check for voice clarity / hearing check (skip if awaiting complaint description)
+        if not self._was_asked_for_complaint_description(messages) and any(
+            w in lower_query for w in ["hear me", "loud and clear", "awaaz", "awaz", "sound", "आवाज़", "slow down", "dheere", "धीरे", "ଶୁଣା"]
+        ):
             return AUTONOMOUS_KNOWLEDGE["voice_clarification"][lang]
+
+        # 3b. Check for previous menu / main menu navigation
+        if any(p in lower_query for p in ["previous menu", "main menu", "go back", "back to menu", "पिछले मेनू", "मुख्य मेनू", "ପୂର୍ବ ମେନୁ"]):
+            return {
+                "en": "Sure! I can help with support questions from our knowledge base, register a complaint, or check your complaint status. Please tell me how I can help, or press 9 to speak with a representative.",
+                "hi": "बिल्कुल! मैं ज्ञान आधार से सहायता संबंधी सवालों में मदद कर सकती हूँ, शिकायत दर्ज कर सकती हूँ, या शिकायत की स्थिति बता सकती हूँ। कृपया बताइए मैं कैसे मदद करूँ, या प्रतिनिधि से बात के लिए 9 दबाएँ।",
+                "or": "ନିଶ୍ଚିତ! ମୁଁ ଜ୍ଞାନ ଆଧାରରୁ ସହାୟତା ପ୍ରଶ୍ନ, ଅଭିଯୋଗ ପଞ୍ଜୀକରଣ, କିମ୍ବା ଅଭିଯୋଗ ସ୍ଥିତି ଯାଞ୍ଚରେ ସାହାଯ୍ୟ କରିପାରିବି। ଦୟାକରି କୁହନ୍ତୁ ମୁଁ କିପରି ସାହାଯ୍ୟ କରିବି, କିମ୍ବା ପ୍ରତିନିଧି ପାଇଁ 9 ଦବାନ୍ତୁ।",
+            }.get(lang, "Sure! I can help with support questions from our knowledge base, register a complaint, or check your complaint status. Please tell me how I can help, or press 9 to speak with a representative.")
 
         # 4. Check for live human agent transfer
         if any(w in lower_query for w in [

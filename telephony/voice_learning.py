@@ -88,6 +88,10 @@ _SERVICE_ONE_WORD = frozenset(
         "pan",
         "aadhaar",
         "aadhar",
+        "aadhaswara",
+        "aadhaswar",
+        "adhar",
+        "adhaar",
         "subhadra",
         "bonafide",
         "caste",
@@ -161,10 +165,13 @@ def is_non_informative_transcript(text: str) -> bool:
         pass
     if re.search(
         r"\b(?:"
-        r"go\s+back|take\s+me\s+back|previous\s+menu|main\s+menu|repeat(?:\s+the)?\s+menu|"
+        r"go\s+back|take\s+me\s+back|previous\s+menu|main\s+menu|"
+        r"repeat\s+(?:(?:the|this|that|your)\s+)?(?:menu|options|choices|services)|"
+        r"(?:menu|options|choices)\s+again|again\s+(?:(?:the|this)\s+)?(?:menu|options)|"
         r"repeat(?:\s+that)?|say\s+again|what\s+can\s+you\s+do|list\s+(?:the\s+)?(?:options|services)|"
         r"bye|goodbye|thank\s+you|thanks|hang\s+up|that'?s\s+all|nothing\s+else|"
-        r"change\s+language|connect\s+(?:me\s+)?(?:to\s+)?(?:an?\s+)?agent"
+        r"change\s+language|connect\s+(?:me\s+)?(?:to\s+)?(?:an?\s+)?agent|"
+        r"video\s*kyc|video\s*kyd|\bkyc\b|\bkyd\b"
         r")\b",
         joined,
         re.I,

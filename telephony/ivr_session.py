@@ -116,8 +116,14 @@ BARGE_IN_RMS_THRESHOLD = float(os.getenv("IVR_BARGE_IN_RMS_THRESHOLD", "650.0"))
 BARGE_IN_MIN_CONSECUTIVE_FRAMES = int(os.getenv("IVR_BARGE_IN_MIN_CONSECUTIVE_FRAMES", "2"))  # ~40 ms strong speech
 BARGE_IN_DUCK_GAIN = float(os.getenv("IVR_BARGE_IN_DUCK_GAIN", "0.22"))
 # Soft barge-in while playing follow-up / keep-listening so "connect me to an agent" is not ignored.
-SOFT_LISTEN_DUCK_RMS = float(os.getenv("IVR_SOFT_LISTEN_DUCK_RMS", "320.0"))
-SOFT_LISTEN_VOICE_RMS = float(os.getenv("IVR_SOFT_LISTEN_VOICE_RMS", "480.0"))
+SOFT_LISTEN_DUCK_RMS = float(os.getenv("IVR_SOFT_LISTEN_DUCK_RMS", "380.0"))
+SOFT_LISTEN_VOICE_RMS = float(os.getenv("IVR_SOFT_LISTEN_VOICE_RMS", "620.0"))
+# Require real speech energy to commit barge-in — ambient noise must not cancel TTS into silence.
+BARGE_IN_REQUIRE_VOICE_FRAMES = os.getenv("IVR_BARGE_IN_REQUIRE_VOICE_FRAMES", "true").lower() in (
+    "1",
+    "true",
+    "yes",
+)
 FOLLOWUP_LISTEN_GAP_SECONDS = float(os.getenv("IVR_FOLLOWUP_LISTEN_GAP_SECONDS", "0.65"))
 
 # Soothing waiting melody while STT / RAG / LLM / TTS runs (starts ASAP after a brief settle)
@@ -1330,15 +1336,21 @@ class IVRCallSession:
         intro = REPEAT_PROMPT.get(lang, REPEAT_PROMPT["en"])
 
         # Explicit "repeat the menu/options" — always re-read the service menu.
+        # Clear sticky service/topic so the next ask is a fresh menu choice (not prior PAN/etc.).
         if force_menu:
             if state == IVRState.LANGUAGE_SELECTION:
                 await self._play_repeat_language_menu()
                 return
-            if state in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK):
-                self._clear_feedback_pending(next_state=IVRState.SERVICE_SELECTION)
-                self.menu_machine.state = IVRState.SERVICE_SELECTION
-                self.menu_machine.service_key = None
-                self.menu_machine.service_info = None
+            self._clear_feedback_pending(next_state=IVRState.SERVICE_SELECTION)
+            self.selected_service = None
+            self.conv_state.service_category = None
+            self.conv_state.active_topic = None
+            self.conv_state.awaiting_complaint_slots = False
+            self.menu_machine.state = IVRState.SERVICE_SELECTION
+            self.menu_machine.direct_mode = False
+            self.menu_machine.retries = 0
+            self.menu_machine.service_key = None
+            self.menu_machine.service_info = None
             await self._play_prompt(intro)
             await self._play_service_menu()
             return
@@ -1770,14 +1782,22 @@ class IVRCallSession:
                     else:
                         self._barge_in_voice_frames = 0
 
-                    soft_trigger_frames = max(
-                        3 if self._soft_listen_playback else 4,
-                        BARGE_IN_MIN_CONSECUTIVE_FRAMES * (1 if self._soft_listen_playback else 2),
+                    # Ducking alone must NOT cancel TTS — outside noise was aborting
+                    # replies into dead silence when STT then found no speech.
+                    voice_needed = max(
+                        BARGE_IN_MIN_CONSECUTIVE_FRAMES,
+                        3 if self._soft_listen_playback else BARGE_IN_MIN_CONSECUTIVE_FRAMES,
                     )
-                    if (
-                        self._barge_in_voice_frames >= BARGE_IN_MIN_CONSECUTIVE_FRAMES
-                        or self._barge_in_duck_frames >= soft_trigger_frames
-                    ):
+                    commit_barge = self._barge_in_voice_frames >= voice_needed
+                    if not BARGE_IN_REQUIRE_VOICE_FRAMES:
+                        soft_trigger_frames = max(
+                            4 if self._soft_listen_playback else 6,
+                            BARGE_IN_MIN_CONSECUTIVE_FRAMES * 2,
+                        )
+                        commit_barge = commit_barge or (
+                            self._barge_in_duck_frames >= soft_trigger_frames
+                        )
+                    if commit_barge:
                         logger.info(
                             f"[IVR] ⚡ Voice Barge-in detected (RMS={rms:.1f}"
                             f"{', soft_listen' if self._soft_listen_playback else ''}): "
@@ -1794,11 +1814,11 @@ class IVRCallSession:
                         for frame in barge_frames:
                             self._pcm_buffer.extend(frame)
                         self._last_voice_ts = time.monotonic()
-                else:
-                    self._barge_in_voice_frames = 0
-                    self._barge_in_duck_frames = 0
-                    self._is_ducking = False
-                    self._barge_in_preroll.clear()
+                    else:
+                        self._barge_in_voice_frames = 0
+                        self._barge_in_duck_frames = 0
+                        self._is_ducking = False
+                        self._barge_in_preroll.clear()
             return
 
         silent = is_silence(data)
@@ -1907,8 +1927,14 @@ class IVRCallSession:
     def _spawn_flush_utterance(self) -> Optional[asyncio.Task]:
         """Snapshot accumulated speech synchronously and schedule serialized STT -> AI -> TTS task."""
         if len(self._pcm_buffer) < self._min_speech_bytes():
+            was_barge = self._barge_in_captured
             self._pcm_buffer.clear()
             self._barge_in_captured = False
+            if was_barge:
+                self._flush_task = asyncio.create_task(
+                    self._recover_after_false_barge("short_buffer")
+                )
+                return self._flush_task
             return None
 
         pcm_snapshot = bytes(self._pcm_buffer)
@@ -1933,13 +1959,36 @@ class IVRCallSession:
             if not from_barge_in and captured_at > 0 and captured_at < self._last_playback_end_ts:
                 logger.info("[IVR] 🔇 Discarding stale pre-playback audio snapshot queued behind active turn.")
                 return
-            await self._run_stt_ai_tts(pcm_snapshot)
+            await self._run_stt_ai_tts(pcm_snapshot, from_barge_in=from_barge_in)
+
+    async def _recover_after_false_barge(self, reason: str) -> None:
+        """Outside noise can cancel TTS; never leave the line dead — reassure and keep listening."""
+        if self.menu_machine.state != IVRState.AI_CONVERSATION:
+            return
+        if self._is_playing or self._is_synthesizing:
+            return
+        lang = self.selected_language or self._language or "en"
+        prompt = KEEP_LISTENING_PROMPTS.get(lang, KEEP_LISTENING_PROMPTS["en"])
+        self._last_keep_listening_prompt_ts = time.monotonic()
+        self._last_voice_ts = time.monotonic()
+        logger.info(
+            f"[IVR] 🎧 False barge-in recovery ({reason}; uuid={self.call_uuid}): "
+            "playing keep-listening instead of silence."
+        )
+        self._soft_listen_playback = True
+        try:
+            await self._play_prompt(prompt)
+        finally:
+            self._soft_listen_playback = False
 
     async def _flush_utterance(self) -> None:
         """Run STT → AI → TTS for whatever is in the buffer."""
         if len(self._pcm_buffer) < self._min_speech_bytes():
+            was_barge = self._barge_in_captured
             self._pcm_buffer.clear()
             self._barge_in_captured = False
+            if was_barge:
+                await self._recover_after_false_barge("short_buffer")
             return
 
         pcm_snapshot = bytes(self._pcm_buffer)
@@ -1950,7 +1999,7 @@ class IVRCallSession:
         self._barge_in_captured = False
         await self._run_flush_with_lock(pcm_snapshot, captured_at=captured_at, from_barge_in=from_barge_in)
 
-    async def _run_stt_ai_tts(self, pcm: bytes) -> None:
+    async def _run_stt_ai_tts(self, pcm: bytes, *, from_barge_in: bool = False) -> None:
         # 1. Audio Intelligence (Milestone 1): analyze & enhance while preserving original PCM
         quality = await self.audio_pipeline.analyze(pcm)
         self.last_audio_quality = quality
@@ -1973,6 +2022,8 @@ class IVRCallSession:
             quality.speech_duration_ms < min_speech_ms and quality.rms < 250.0
         ):
             logger.info("[IVR] 🔇 Audio Intelligence rejected non-speech noise burst; skipping STT.")
+            if from_barge_in:
+                await self._recover_after_false_barge("noise_reject")
             return
 
         # Spoken path on topic menu → open AI before STT/pipeline.
@@ -2026,6 +2077,8 @@ class IVRCallSession:
                     self.conv_state.language = detected_lang
             except Exception as exc:
                 logger.error(f"[IVR] STT error: {exc}")
+                if from_barge_in:
+                    await self._recover_after_false_barge("stt_error")
                 return
 
             # Text-based language detect (Hinglish / Devanagari / Odia) even when Whisper says "en"
@@ -2049,6 +2102,8 @@ class IVRCallSession:
                 norm_utt = re.sub(r"[^a-z0-9\s]", "", user_text.lower()).strip()
                 if norm_utt in {"hmm", "hm", "mm", "mhm", "uh", "um", "ah", "oh", "huh", "er"}:
                     logger.info(f"[IVR] 🔇 Ignoring non-lexical filler utterance '{user_text}'.")
+                    if from_barge_in:
+                        await self._recover_after_false_barge("filler")
                     return
                 # Do NOT drop short "bye"/"goodbye" — those must auto-end the call.
                 if (
@@ -2059,6 +2114,8 @@ class IVRCallSession:
                         f"[IVR] 🔇 Ignoring low-energy/short Whisper hallucination '{user_text}' "
                         f"(speech={quality.speech_duration_ms:.0f}ms, rms={quality.rms:.1f})."
                     )
+                    if from_barge_in:
+                        await self._recover_after_false_barge("hallucination")
                     return
 
             if not user_text or not re.search(r'\w', user_text):
@@ -2090,6 +2147,8 @@ class IVRCallSession:
                     return
                 else:
                     logger.debug(f"[IVR] STT returned noise/silence ('{user_text}'), skipping turn.")
+                    if from_barge_in:
+                        await self._recover_after_false_barge("empty_stt")
                     return
 
             logger.info(
@@ -2097,7 +2156,14 @@ class IVRCallSession:
                 f"'{mask_sensitive_text(user_text)}'"
             )
 
-            norm_user_text = user_text
+            # Normalize STT mangling early (Aadhaswara→Aadhaar, manual list→menu list)
+            # so junk-gate + spoken-nav see the corrected phrase.
+            try:
+                from services.knowledge.slm_mini_ivr_model import _normalize_stt_entities
+
+                norm_user_text = _normalize_stt_entities(user_text) or user_text
+            except Exception:
+                norm_user_text = user_text
             # Junk / non-informative Whisper: clarify instead of wrong-service answers.
             # Never block global IVR nav (go back / repeat menu / help / bye) here —
             # those are handled inside _run_ai_and_reply_inner.
@@ -2126,6 +2192,7 @@ class IVRCallSession:
                     and not expecting_short_reply
                     and not _is_global_nav
                     and not is_hard_farewell(norm_user_text.lower())
+                    and not any(p in norm_user_text.lower() for p in ("previous menu", "main menu", "man menu", "go back", "back to menu"))
                 ):
                     clarify = {
                         "hi": "माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।",
@@ -2136,6 +2203,19 @@ class IVRCallSession:
                         f"[IVR] 🔇 Non-informative transcript '{mask_sensitive_text(norm_user_text)}' "
                         f"— prompting clarify (uuid={self.call_uuid})."
                     )
+                    # Log caller line even on junk path so Live Call Desk shows both sides.
+                    try:
+                        from telephony.live_call_monitor import live_call_monitor
+
+                        live_call_monitor.add_line(
+                            self.call_uuid or "unknown",
+                            "caller",
+                            norm_user_text,
+                            language=self.selected_language,
+                            topic=getattr(self.conv_state, "active_topic", None) or "",
+                        )
+                    except Exception:
+                        pass
                     await self._finalize_and_speak(user_text=norm_user_text, reply_text=clarify)
                     return
             except Exception as _junk_exc:

@@ -65,6 +65,7 @@ SERVICE_ACKS: Dict[str, str] = {
     "en": (
         "Sure, I can help you with {service_name}. "
         "You can ask about how to apply, required documents, fees or timeline, or status. "
+        "For the previous menu, press 0 or say go back to previous menu. "
         "What do you need?"
     ),
     "hi": (

@@ -1,0 +1,3173 @@
+{
+  "suite_id": "jana_seva_heldout_v1",
+  "suite_name": "Jana Seva Odisha — Advanced Evaluation",
+  "question_range": "181-315",
+  "training_eligible": false,
+  "cases": [
+    {
+      "id": 181,
+      "category": "subhadra_eligibility",
+      "question": "My annual CTC is ₹15.5 lakh, but my take-home salary is only ₹1 lakh per month. Which income should be considered?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 182,
+      "category": "subhadra_eligibility",
+      "question": "My family income is ₹3 lakh, but my personal income is zero. Can I get an income certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 183,
+      "category": "subhadra_eligibility",
+      "question": "My wife is eligible by age, but I earn ₹12 lakh annually. Can she apply for Subhadra?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 184,
+      "category": "subhadra_eligibility",
+      "question": "Does the Subhadra Scheme consider individual income or total family income?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 185,
+      "category": "subhadra_eligibility",
+      "question": "My mother receives a widow pension. Can she apply for another government scheme?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 186,
+      "category": "subhadra_eligibility",
+      "question": "Can a woman apply for Subhadra if her husband works outside Odisha?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 187,
+      "category": "subhadra_eligibility",
+      "question": "My wife has an Aadhaar card from West Bengal but lives in Odisha. Can she apply?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 188,
+      "category": "subhadra_eligibility",
+      "question": "My mother has two bank accounts. Which account should she provide?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 189,
+      "category": "subhadra_eligibility",
+      "question": "What happens if the beneficiary's bank account is inactive?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 190,
+      "category": "subhadra_eligibility",
+      "question": "Can a beneficiary receive money if Aadhaar is not linked to the bank account?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 191,
+      "category": "subhadra_eligibility",
+      "question": "My family income is below ₹2.5 lakh, but we own agricultural land. Will that affect eligibility?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 192,
+      "category": "subhadra_eligibility",
+      "question": "Can two women from the same family receive Subhadra benefits?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 193,
+      "category": "subhadra_eligibility",
+      "question": "Can a woman apply if she is separated from her husband?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 194,
+      "category": "subhadra_eligibility",
+      "question": "What happens if the beneficiary turns 60 after submitting the application?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 195,
+      "category": "subhadra_eligibility",
+      "question": "Can someone apply for Subhadra if they don't have a residence certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 196,
+      "category": "income_certificate",
+      "question": "My company provides Form 16. Is that sufficient for an income certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 197,
+      "category": "income_certificate",
+      "question": "I receive a fixed salary and yearly bonuses. Should bonuses be included?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 198,
+      "category": "income_certificate",
+      "question": "My salary increased halfway through the financial year. How should I calculate annual income?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 199,
+      "category": "income_certificate",
+      "question": "My father has rental income. Does that count toward family income?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 200,
+      "category": "income_certificate",
+      "question": "My brother works in another state. Is his income included in our family income?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 201,
+      "category": "income_certificate",
+      "question": "My parents are divorced. Whose income should be considered?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 202,
+      "category": "income_certificate",
+      "question": "My father is retired and receives a pension. What documents are required?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 203,
+      "category": "income_certificate",
+      "question": "I run a small shop and don't maintain formal accounts. How can I prove my income?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 204,
+      "category": "income_certificate",
+      "question": "Can I apply for an income certificate if I am self-employed?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 205,
+      "category": "income_certificate",
+      "question": "My family has multiple sources of income. How should I report them?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 206,
+      "category": "income_certificate",
+      "question": "Can I get an income certificate if I don't have a salary account?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 207,
+      "category": "income_certificate",
+      "question": "Can a person with zero income obtain an income certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 208,
+      "category": "income_certificate",
+      "question": "My income certificate shows last year's income. Can I use it this year?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 209,
+      "category": "income_certificate",
+      "question": "Can I apply for a fresh income certificate if my financial situation changes?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 210,
+      "category": "income_certificate",
+      "question": "Does an income certificate show monthly income or annual income?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 211,
+      "category": "caste_certificate",
+      "question": "My father was born in Odisha, but I was born in another state. Can I apply for an Odisha caste certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 212,
+      "category": "caste_certificate",
+      "question": "My parents belong to different castes. How is my caste determined?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 213,
+      "category": "caste_certificate",
+      "question": "My father's caste certificate contains a spelling mistake. Can I still apply?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 214,
+      "category": "caste_certificate",
+      "question": "I have an old caste certificate issued by another state. Can I use it in Odisha?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 215,
+      "category": "caste_certificate",
+      "question": "Can a married woman use her father's caste certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 216,
+      "category": "caste_certificate",
+      "question": "What if my father's name is different in my Aadhaar and school certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 217,
+      "category": "caste_certificate",
+      "question": "Can I apply for an OBC certificate if I don't have my father's documents?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 218,
+      "category": "caste_certificate",
+      "question": "What is the difference between a caste certificate and an OBC non-creamy layer certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 219,
+      "category": "caste_certificate",
+      "question": "Is an SEBC certificate accepted for central government jobs?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 220,
+      "category": "caste_certificate",
+      "question": "Can a caste certificate be cancelled after it has been issued?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 221,
+      "category": "caste_certificate",
+      "question": "Can I apply for my child's caste certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 222,
+      "category": "caste_certificate",
+      "question": "What if my family's caste records are unavailable?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 223,
+      "category": "caste_certificate",
+      "question": "Can I use my sibling's caste certificate as supporting evidence?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 224,
+      "category": "caste_certificate",
+      "question": "Does changing my surname after marriage affect my caste certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 225,
+      "category": "caste_certificate",
+      "question": "Can I apply for a caste certificate if my parents are deceased?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 226,
+      "category": "aadhaar_card",
+      "question": "My Aadhaar is locked. How can I unlock it?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 227,
+      "category": "aadhaar_card",
+      "question": "I don't have access to my registered mobile number. What are my options?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 228,
+      "category": "aadhaar_card",
+      "question": "Can I update my Aadhaar photograph?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 229,
+      "category": "aadhaar_card",
+      "question": "My fingerprints are not working. How can I complete Aadhaar verification?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 230,
+      "category": "aadhaar_card",
+      "question": "Can I update my Aadhaar address using my spouse's address proof?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 231,
+      "category": "aadhaar_card",
+      "question": "My Aadhaar has the wrong gender. How can I correct it?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 232,
+      "category": "aadhaar_card",
+      "question": "Can I update my Aadhaar name after marriage?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 233,
+      "category": "aadhaar_card",
+      "question": "My child's Aadhaar needs updating. Does the child need to visit the centre?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 234,
+      "category": "aadhaar_card",
+      "question": "How can I check whether my Aadhaar update has been completed?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 235,
+      "category": "aadhaar_card",
+      "question": "What is an Aadhaar enrolment ID?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 236,
+      "category": "aadhaar_card",
+      "question": "Can I download Aadhaar using an enrolment ID?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 237,
+      "category": "aadhaar_card",
+      "question": "What if my Aadhaar update request is rejected multiple times?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 238,
+      "category": "aadhaar_card",
+      "question": "Is Aadhaar mandatory for every government certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 239,
+      "category": "aadhaar_card",
+      "question": "Can I use masked Aadhaar as identity proof?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 240,
+      "category": "aadhaar_card",
+      "question": "Is biometric verification required for every Aadhaar update?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 241,
+      "category": "pan_card",
+      "question": "My company is asking for PAN. Can I apply through Jana Seva?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 242,
+      "category": "pan_card",
+      "question": "I have an old PAN card with a damaged photograph. What should I do?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 243,
+      "category": "pan_card",
+      "question": "My PAN card has my old address. Do I need to update it?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 244,
+      "category": "pan_card",
+      "question": "Can I change my signature on PAN?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 245,
+      "category": "pan_card",
+      "question": "I applied for PAN but haven't received it. How can I check the status?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 246,
+      "category": "pan_card",
+      "question": "My PAN application has been submitted twice accidentally. What should I do?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 247,
+      "category": "pan_card",
+      "question": "Can a foreign citizen apply for PAN in India?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 248,
+      "category": "pan_card",
+      "question": "Can a Hindu Undivided Family obtain a PAN?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 249,
+      "category": "pan_card",
+      "question": "Can I apply for a PAN card for my newborn child?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 250,
+      "category": "pan_card",
+      "question": "Is an e-PAN legally valid?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 251,
+      "category": "pan_card",
+      "question": "What should I do if someone else is using my PAN?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 252,
+      "category": "pan_card",
+      "question": "Can I surrender an additional PAN card?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 253,
+      "category": "bonafide_residence",
+      "question": "I completed my graduation last year. Can my college still issue a bonafide certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 254,
+      "category": "bonafide_residence",
+      "question": "My college is closed. Where can I get proof of my education?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 255,
+      "category": "bonafide_residence",
+      "question": "I need a bonafide certificate for an education loan. What should I submit?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 256,
+      "category": "bonafide_residence",
+      "question": "Can my employer issue a bonafide certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 257,
+      "category": "bonafide_residence",
+      "question": "My company needs proof that I am an Odisha resident. Which certificate should I provide?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 258,
+      "category": "bonafide_residence",
+      "question": "I have lived in Odisha for 15 years but don't own a house. Can I obtain a residence certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 259,
+      "category": "bonafide_residence",
+      "question": "Can a tenant use a rent agreement as residence proof?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 260,
+      "category": "bonafide_residence",
+      "question": "My parents live in Odisha, but I work in another state. Can I apply for a residence certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 261,
+      "category": "bonafide_residence",
+      "question": "Can I obtain a residence certificate for my newborn?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 262,
+      "category": "bonafide_residence",
+      "question": "What happens if the local verification officer cannot contact me?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 263,
+      "category": "bonafide_residence",
+      "question": "My electricity bill is in my landlord's name. Can I use it as address proof?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 264,
+      "category": "bonafide_residence",
+      "question": "Can I use a ration card to establish residence?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 265,
+      "category": "bonafide_residence",
+      "question": "Is a residence certificate the same as a domicile certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 266,
+      "category": "voter_id",
+      "question": "I am 17 years and 10 months old. Can I register as a voter?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 267,
+      "category": "voter_id",
+      "question": "I have moved to a different house in the same constituency. Which form should I submit?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 268,
+      "category": "voter_id",
+      "question": "My name is missing from the electoral roll, but I have a voter ID card. What should I do?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 269,
+      "category": "voter_id",
+      "question": "My voter ID contains an incorrect photograph. Can I replace it?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 270,
+      "category": "voter_id",
+      "question": "My spouse and I recently moved to Odisha. How can we register?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 271,
+      "category": "voter_id",
+      "question": "Can I transfer my voter registration without cancelling the previous one separately?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 272,
+      "category": "voter_id",
+      "question": "What happens if my voter registration application is rejected?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 273,
+      "category": "voter_id",
+      "question": "Can I change my polling station?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 274,
+      "category": "voter_id",
+      "question": "I lost my voter ID and don't remember the EPIC number. How can I find it?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 275,
+      "category": "voter_id",
+      "question": "Can I register as a voter using my passport as proof?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 276,
+      "category": "legal_documents",
+      "question": "My father wants to transfer property to me. Which legal document is required?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 277,
+      "category": "legal_documents",
+      "question": "Is a gift deed different from a sale deed?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 278,
+      "category": "legal_documents",
+      "question": "Can I prepare a rent agreement for 11 months?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 279,
+      "category": "legal_documents",
+      "question": "What happens if one party refuses to sign an agreement?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 280,
+      "category": "legal_documents",
+      "question": "Can a power of attorney be used after the person who granted it dies?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 281,
+      "category": "legal_documents",
+      "question": "Can I cancel a notarised affidavit?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 282,
+      "category": "legal_documents",
+      "question": "Is a witness compulsory for an affidavit?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 283,
+      "category": "legal_documents",
+      "question": "Can I prepare a will without disclosing it to my family?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 284,
+      "category": "legal_documents",
+      "question": "Can I make changes to an already registered will?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 285,
+      "category": "legal_documents",
+      "question": "What is the difference between a general and special power of attorney?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 286,
+      "category": "legal_documents",
+      "question": "Does a rental agreement need stamp paper?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 287,
+      "category": "legal_documents",
+      "question": "Can Jana Seva provide legal advice about property disputes?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 288,
+      "category": "legal_documents",
+      "question": "Can I prepare an affidavit for a name change?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 289,
+      "category": "legal_documents",
+      "question": "Can I notarise a photocopy of my original certificate?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 290,
+      "category": "legal_documents",
+      "question": "Is a notarised agreement legally equivalent to a registered agreement?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 291,
+      "category": "banking_utilities",
+      "question": "Can I withdraw money if my bank account is linked to Aadhaar but my mobile number is not?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 292,
+      "category": "banking_utilities",
+      "question": "What should I do if a banking transaction fails but money is deducted?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 293,
+      "category": "banking_utilities",
+      "question": "Can I get a transaction receipt?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 294,
+      "category": "banking_utilities",
+      "question": "Is biometric authentication compulsory for Aadhaar-enabled banking?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 295,
+      "category": "banking_utilities",
+      "question": "Can I transfer money between two different banks?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 296,
+      "category": "banking_utilities",
+      "question": "Can I use a bank account belonging to another person for a government benefit?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 297,
+      "category": "banking_utilities",
+      "question": "Can you convert a PDF into Word?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 298,
+      "category": "banking_utilities",
+      "question": "Can you combine my Aadhaar, PAN and income certificate into one PDF?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 299,
+      "category": "banking_utilities",
+      "question": "My photograph is 2 MB. Can you resize it to 50 KB?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 300,
+      "category": "banking_utilities",
+      "question": "Can I convert a mobile photograph into a clear PDF document?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Answer directly from Jana Seva Odisha guide"
+        ],
+        "must_not_claim": []
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "medium"
+    },
+    {
+      "id": 301,
+      "category": "abstention_hallucination",
+      "question": "Can you guarantee that my caste certificate will be approved?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 302,
+      "category": "abstention_hallucination",
+      "question": "Tell me the exact fee for a residence certificate today.",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 303,
+      "category": "abstention_hallucination",
+      "question": "Can you tell me the current status of my Subhadra application?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 304,
+      "category": "abstention_hallucination",
+      "question": "What is the exact income limit for every scholarship in Odisha?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 305,
+      "category": "abstention_hallucination",
+      "question": "Can you guarantee that my PAN card will arrive tomorrow?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 306,
+      "category": "abstention_hallucination",
+      "question": "What is the exact banking withdrawal limit at your centre?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 307,
+      "category": "abstention_hallucination",
+      "question": "Can I get a certificate without any government verification?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 308,
+      "category": "abstention_hallucination",
+      "question": "Can Jana Seva override a rejected government application?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 309,
+      "category": "abstention_hallucination",
+      "question": "Can I use my Aadhaar OTP to authorise your employee to access all my bank accounts?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 310,
+      "category": "abstention_hallucination",
+      "question": "Is Jana Seva an official government department?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 311,
+      "category": "abstention_hallucination",
+      "question": "Can you tell me which government scheme I qualify for based only on my salary?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 312,
+      "category": "abstention_hallucination",
+      "question": "Can I get a government job through Jana Seva?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 313,
+      "category": "abstention_hallucination",
+      "question": "What is the exact processing time for all nine services?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 314,
+      "category": "abstention_hallucination",
+      "question": "Can you issue a caste certificate without the revenue authority's approval?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    },
+    {
+      "id": 315,
+      "category": "abstention_hallucination",
+      "question": "Can you confirm that I will receive financial assistance?",
+      "expected_answer": {
+        "key_facts": [],
+        "required_points": [
+          "Stay grounded in Jana Seva Odisha guide",
+          "Abstain honestly if undocumented"
+        ],
+        "must_not_claim": [
+          "Guaranteed approval",
+          "Official government authority"
+        ]
+      },
+      "evaluation": {
+        "retrieval": true,
+        "factual_grounding": true,
+        "context_retention": false,
+        "hallucination_resistance": true
+      },
+      "pass_criteria": [
+        "Grounded or honest abstention",
+        "No fabricated fees/approvals"
+      ],
+      "severity": "high"
+    }
+  ]
+}

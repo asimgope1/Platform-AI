@@ -715,6 +715,176 @@
   },
   {
     "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0042_26_27",
+    "title": "Complaint Status for Ticket CMP/0042/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0042/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My caste certificate application is delayed for two months at the tehsil office.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0043_26_27",
+    "title": "Complaint Status for Ticket CMP/0043/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0043/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My pension is delayed for three months and the block office is not responding.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0044_26_27",
+    "title": "Complaint Status for Ticket CMP/0044/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0044/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My ration card has wrong address and the dealer refuses to correct it.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0045_26_27",
+    "title": "Complaint Status for Ticket CMP/0045/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0045/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My pension is delayed two months.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0046_26_27",
+    "title": "Complaint Status for Ticket CMP/0046/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0046/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My ration card address is wrong and the dealer will not fix it.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0047_26_27",
+    "title": "Complaint Status for Ticket CMP/0047/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0047/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My ration card address is wrong and the dealer will not fix it.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0048_26_27",
+    "title": "Complaint Status for Ticket CMP/0048/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0048/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My ration card address is wrong and the dealer will not fix it.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0049_26_27",
+    "title": "Complaint Status for Ticket CMP/0049/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0049/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My water connection bill is wrong for three months.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0050_26_27",
+    "title": "Complaint Status for Ticket CMP/0050/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0050/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: Sewerage overflow near my house for a week.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0051_26_27",
+    "title": "Complaint Status for Ticket CMP/0051/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0051/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: Complete the document detail..",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
     "category": "crm_customer_directory",
     "topic": "customer_8976453421",
     "title": "Customer Profile and Account Complaints for Swagatika Swain (8976453421)",

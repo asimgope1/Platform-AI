@@ -1164,22 +1164,6 @@
     }
   },
   {
-    "id": "78de655a-882e-4682-8686-7673743c635d",
-    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
-    "document_title": "Continuous Voice Call Learnings",
-    "source_type": "voice_call",
-    "chunk_index": 66,
-    "content": "Call Conversation Episode [Session ffb6f4d0-d72f-411c-8df2-9f13be7fdcee]:\nService Category: legal_documents\nLanguage: en\nDialogue Consultation Flow:\nCaller: Do all partanesh to be identified before?\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: Do all parties need to sign the document?\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: No, no, no. Host signature are required.\nAssistant: Answer: I'm sorry, I didn't fully understand. Could you explain that another way?\nCaller: Hosts, Regression, Al-Equide.\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: Okay, do all parties need to sign the document?\nAssistant: You'll usually need Aadhaar, a bank account in your name that is Aadhaar and D B T enabled, and ration-card or income proofs as asked. Income and residence certificates are often useful. Please confirm the latest checklist on the official Subhadra portal.\nCaller: This identity document are required.\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: A big question, please.\nAssistant: We can help with Aadhaar enrolment, updates, and download. Please use only an authorised Aadhaar centre and follow the current U I D A I process.\nCaller: Do I need to provide the names and address of all parties?\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: The\nAssistant: No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nCaller: I'm a candidate for the National Party.\nAssistant: No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nKey Inquiries: Do all partanesh to be identified before?, Do all parties need to sign the document?, No, no, no. Host signature are required., Hosts, Regression, Al-Equide.",
-    "meta": {
-      "type": "conversation_episode",
-      "call_uuid": "ffb6f4d0-d72f-411c-8df2-9f13be7fdcee",
-      "category": "legal_documents",
-      "language": "en",
-      "turn_count": 20,
-      "verified": true
-    }
-  },
-  {
     "id": "e38ac566-aa0c-4e31-8846-c09c85ad7bb7",
     "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
     "document_title": "Continuous Voice Call Learnings",
@@ -1192,6 +1176,22 @@
       "category": "bonafide_certificate",
       "language": "en",
       "turn_count": 7,
+      "verified": true
+    }
+  },
+  {
+    "id": "78de655a-882e-4682-8686-7673743c635d",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 66,
+    "content": "Call Conversation Episode [Session ffb6f4d0-d72f-411c-8df2-9f13be7fdcee]:\nService Category: legal_documents\nLanguage: en\nDialogue Consultation Flow:\nCaller: Do all partanesh to be identified before?\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: Do all parties need to sign the document?\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: No, no, no. Host signature are required.\nAssistant: Answer: I'm sorry, I didn't fully understand. Could you explain that another way?\nCaller: Hosts, Regression, Al-Equide.\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: Okay, do all parties need to sign the document?\nAssistant: You'll usually need Aadhaar, a bank account in your name that is Aadhaar and D B T enabled, and ration-card or income proofs as asked. Income and residence certificates are often useful. Please confirm the latest checklist on the official Subhadra portal.\nCaller: This identity document are required.\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: A big question, please.\nAssistant: We can help with Aadhaar enrolment, updates, and download. Please use only an authorised Aadhaar centre and follow the current U I D A I process.\nCaller: Do I need to provide the names and address of all parties?\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: The\nAssistant: No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nCaller: I'm a candidate for the National Party.\nAssistant: No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nKey Inquiries: Do all partanesh to be identified before?, Do all parties need to sign the document?, No, no, no. Host signature are required., Hosts, Regression, Al-Equide.",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "ffb6f4d0-d72f-411c-8df2-9f13be7fdcee",
+      "category": "legal_documents",
+      "language": "en",
+      "turn_count": 20,
       "verified": true
     }
   },
@@ -1272,6 +1272,374 @@
       "category": "general",
       "language": "en",
       "turn_count": 9,
+      "verified": true
+    }
+  },
+  {
+    "id": "c63c836e-29af-4533-99a8-7ec6bbf3fde5",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 73,
+    "content": "Call Conversation Episode [Session d798e23c-a507-4b21-8496-e1a0a38a5e28]:\nService Category: subhadra\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: Thank you.\nAssistant: You're welcome! Can I help you with any other queries?\nCaller: Hello, I'll let you.\nAssistant: The contact number listed in is +91 [REDACTED_10DIGITS]. For Subhadra Scheme specifically, the official state helpline is one four six seven eight. Would you also like to know about eligibility, documents, how to apply, fees, or status? Or do you have another question?\nCaller: Yes, how are you?\nAssistant: I'm doing well, thank you for asking. How can I help you today?\nCaller: What you can do for me?\nAssistant: Of course — I can help you with Subhadra Scheme, legal documents, caste certificate, income certificate, Aadhaar, PAN, bonafide, residence certificate, and voter ID. Which one shall we talk about?\nCaller: Video KYD,\nAssistant: The contact number listed in is +91 [REDACTED_10DIGITS]. For Subhadra Scheme specifically, the official state helpline is one four six seven eight. Would you also like to know about eligibility, documents, how to apply, fees, or status? Or do you have another question?\nKey Inquiries: Thank you., Hello, I'll let you., Yes, how are you?, What you can do for me?",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "d798e23c-a507-4b21-8496-e1a0a38a5e28",
+      "category": "subhadra",
+      "language": "en",
+      "turn_count": 11,
+      "verified": true
+    }
+  },
+  {
+    "id": "d85c32e0-4934-47a1-93f7-c60a4e2e1ace",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 74,
+    "content": "Call Conversation Episode [Session 1ad42920-7d10-4972-b090-7408e6bef2af]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Repeat the menu again.\nCaller: PAN,\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nKey Inquiries: Repeat the menu again., PAN,",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "1ad42920-7d10-4972-b090-7408e6bef2af",
+      "category": "general",
+      "language": "en",
+      "turn_count": 4,
+      "verified": true
+    }
+  },
+  {
+    "id": "99c06531-b90f-4443-9d06-24c08d7a9535",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 75,
+    "content": "Call Conversation Episode [Session 5435e0ef-8169-4253-84ce-0761c562caad]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nCaller: Repeat this menu.\nAssistant: I'm sorry, I don't have a previous answer to repeat. Please ask your question again.\nCaller: Repeat this menu.\nAssistant: Sure, I'll say that again. I'm sorry, I don't have a previous answer to repeat. Please ask your question again.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nKey Inquiries: Repeat this menu., Repeat this menu.",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "5435e0ef-8169-4253-84ce-0761c562caad",
+      "category": "general",
+      "language": "en",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "378605a2-b3cc-4166-ab8c-d45cadb4ed73",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 76,
+    "content": "Call Conversation Episode [Session 6259cb8c-5947-4691-9f72-21fb5d7b766c]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Repeat the complete manual list.\nAssistant: Sure, I'll say that again. Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Repeat the menu again.\nCaller: Thank you.\nAssistant: You're welcome! Can I help you with any other queries?\nCaller: Thank you.\nAssistant: You're welcome! Can I help you with any other queries?\nCaller: PAN,\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nCaller: Repeat the menu.\nCaller: PAN,\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nKey Inquiries: Repeat the complete manual list., Repeat the menu again., Thank you., Thank you.",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "6259cb8c-5947-4691-9f72-21fb5d7b766c",
+      "category": "general",
+      "language": "en",
+      "turn_count": 13,
+      "verified": true
+    }
+  },
+  {
+    "id": "ab5a1f6b-7e23-4ce6-bdc3-6d64333117ac",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 77,
+    "content": "Call Conversation Episode [Session 53e22319-f8aa-4a2d-9a9a-3d24cf370cdb]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nCaller: Repeat the menu\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: repeat the menu\nKey Inquiries: Repeat the menu, repeat the menu",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "53e22319-f8aa-4a2d-9a9a-3d24cf370cdb",
+      "category": "general",
+      "language": "en",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "17a5a278-6f13-4520-8d86-6a4d7205d463",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 78,
+    "content": "Call Conversation Episode [Session eae47501-4996-41a2-9729-caa0a7192dfb]:\nService Category: subhadra\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: How I can apply for Subhadrethmi\nAssistant: Apply through the official Subhadra portal subhadra.odisha.gov.in, or get help at a Jana Seva Kendra or C SC with your documents. Money is released only after verification and approval, into your Aadhaar-enabled bank account.\nKey Inquiries: How I can apply for Subhadrethmi",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "eae47501-4996-41a2-9729-caa0a7192dfb",
+      "category": "subhadra",
+      "language": "en",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "634e6303-056d-4cf7-9956-289fd28b2c1d",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 79,
+    "content": "Call Conversation Episode [Session 82f2db9f-216e-4d93-bdf0-76a8bcf51962]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nCaller: What is the complaint status? Complent ID is 0038\nAssistant: The status of complaint ticket 38 is New. Is there anything else I can help you with?\nCaller: Yes, I wanted to register complaint\nAssistant: Certainly! Please let me know what else I can help you with today. Would you also like to know about register a new complaint, check ticket status, or add more details? Or do you have another question?\nCaller: I wanted to register complaint\nAssistant: Certainly! Please describe the issue or problem you are experiencing.\nCaller: The void is too low in the second telephone. Why? Please help me out with your support team\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: I wanted to register complaint\nAssistant: Certainly! Please describe the issue or problem you are experiencing.\nCaller: The device sound is too low\nAssistant: Yes, I can hear you clearly! How can I assist you with your request?\nCaller: I wanted to register complaint\nAssistant: Certainly! Please describe the issue or problem you are experiencing.\nCaller: Complete the document detail\nAssistant: Your complaint has been successfully registered under ticket number 51 (reference CMP 0051). Our support team will investigate the issue and update you shortly. Is there anything else I can help you with?\nCaller: Thank you\nAssistant: You're welcome! Can I help you with any other queries?\nCaller: Thank you. Goodbye\nAssistant: Okay, you can drop the call now. Have a wonderful day!\nKey Inquiries: What is the complaint status? Complent ID is 0038, Yes, I wanted to register complaint, I wanted to register complaint, The void is too low in the second telephone. Why? Please help me out with your support team",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "82f2db9f-216e-4d93-bdf0-76a8bcf51962",
+      "category": "general",
+      "language": "en",
+      "turn_count": 20,
+      "verified": true
+    }
+  },
+  {
+    "id": "99395866-567a-4676-ac92-06f49d386594",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 80,
+    "content": "Call Conversation Episode [Session a5e059d6-6616-49f9-876f-787fe770bc8e]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: Get back to me to the previous menu\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nKey Inquiries: Get back to me to the previous menu",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "a5e059d6-6616-49f9-876f-787fe770bc8e",
+      "category": "general",
+      "language": "en",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "471e5a6a-0567-4cd7-834f-009c67e2b842",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 81,
+    "content": "Call Conversation Episode [Session 9f298e5e-f44c-4caa-aad3-1a6604898702]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Go back to previous menu, or man menu\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nKey Inquiries: Go back to previous menu, or man menu",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "9f298e5e-f44c-4caa-aad3-1a6604898702",
+      "category": "general",
+      "language": "en",
+      "turn_count": 4,
+      "verified": true
+    }
+  },
+  {
+    "id": "dbca969a-b2e0-453b-94ae-3ec60c86af62",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 82,
+    "content": "Call Conversation Episode [Session 450fc93a-a43c-4aa4-b3e7-dda95616b767]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: Go back\nCaller: Thank you\nAssistant: You're welcome! Can I help you with any other queries?\nCaller: Hello\nAssistant: Yes. A bonafide certificate is issued only by your school, college, or workplace. Ask them the request format, take a purpose letter with identity and enrolment proofs, and apply there. Jana Seva can help you prepare the request letter, but we cannot issue the certificate ourselves. Would you also like to know about eligibility, documents, how to apply, fees, or status? Or do you have another question?\nKey Inquiries: Go back, Thank you, Hello",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "450fc93a-a43c-4aa4-b3e7-dda95616b767",
+      "category": "general",
+      "language": "en",
+      "turn_count": 6,
+      "verified": true
+    }
+  },
+  {
+    "id": "b9baea86-a965-4c17-abcd-9da08b0b67d2",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 83,
+    "content": "Call Conversation Episode [Session fd792b12-99d2-4372-bf06-f741e194d18b]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: Go back to the main menu\nCaller: Thank you\nAssistant: You're welcome! Can I help you with any other queries?\nCaller: Thank you\nAssistant: You're welcome! Can I help you with any other queries?\nCaller: Thank you\nAssistant: You're welcome! Can I help you with any other queries?\nKey Inquiries: Go back to the main menu, Thank you, Thank you, Thank you",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "fd792b12-99d2-4372-bf06-f741e194d18b",
+      "category": "general",
+      "language": "en",
+      "turn_count": 8,
+      "verified": true
+    }
+  },
+  {
+    "id": "ad4755ff-e140-4d69-b9f0-27ad3669d45c",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 84,
+    "content": "Call Conversation Episode [Session d4837527-1a3e-41fa-82bc-c7297c82f0f0]:\nService Category: citizen_services\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: Go back to previous menu\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Go back to the previous menu\nCaller: Thank you\nAssistant: You're welcome! Can I help you with any other queries?\nKey Inquiries: Go back to previous menu, Go back to the previous menu, Thank you",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "d4837527-1a3e-41fa-82bc-c7297c82f0f0",
+      "category": "citizen_services",
+      "language": "en",
+      "turn_count": 6,
+      "verified": true
+    }
+  },
+  {
+    "id": "3f1a1328-c954-41b2-b328-f1666d6b9027",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 85,
+    "content": "Call Conversation Episode [Session aed00c50-09bb-4002-b1dd-a3e844fb07c4]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: Go back to the previous menu\nCaller: PAN\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nKey Inquiries: Go back to the previous menu, PAN",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "aed00c50-09bb-4002-b1dd-a3e844fb07c4",
+      "category": "general",
+      "language": "en",
+      "turn_count": 4,
+      "verified": true
+    }
+  },
+  {
+    "id": "5b1cbcbe-4a4a-494b-b10a-5f0e1b71a701",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 86,
+    "content": "Call Conversation Episode [Session 937502cf-fe49-4390-8461-3e958d7b5590]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: What are the documents needed for Subhadra Scheme\nAssistant: You'll usually need Aadhaar, a bank account in your name that is Aadhaar and D B T enabled, and ration-card or income proofs as asked. Income and residence certificates are often useful. Please confirm the latest checklist on the official Subhadra portal. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nCaller: Okay\nAssistant: Alright. If you have another question, I'm right here.\nCaller: Okay, tell me who is the eligible for Subhadra Scheme\nAssistant: In simple terms: you should be a woman resident of Odisha, age twenty-one or more and below sixty on the cut-off date, with Aadhaar date of birth used for age. You should be on an N F S A or S F S S ration card, or if not, family income should not be more than two lakh fifty thousand rupees a year. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nCaller: Yes, what is the benefit from Subhadraskeem\nAssistant: 1. Answer: Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme. 2. Answer: For Subhadra, the applicant must be at least twenty-one years old and below sixty on the qualifying date. The date of birth recorded in Aadhaar is used to decide age. Receiving the benefit is not a guarantee; approval rests with the concerned office. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nCaller: Go back to previous menu\nCaller: Thank you very much, thank you very, very much\nAssistant: You're welcome! Can I help you with any other queries?\nKey Inquiries: What are the documents needed for Subhadra Scheme, Okay, Okay, tell me who is the eligible for Subhadra Scheme, Yes, what is the benefit from Subhadraskeem",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "937502cf-fe49-4390-8461-3e958d7b5590",
+      "category": "general",
+      "language": "en",
+      "turn_count": 12,
+      "verified": true
+    }
+  },
+  {
+    "id": "686339dd-f206-4b91-bf0a-c80f6051349f",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 87,
+    "content": "Call Conversation Episode [Session aefbd570-ab24-4b77-b44f-754b1d2f4356]:\nService Category: citizen_services\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. What do you need?\nCaller: Go back to\nCaller: Go back to Privit Mania\nKey Inquiries: Go back to, Go back to Privit Mania",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "aefbd570-ab24-4b77-b44f-754b1d2f4356",
+      "category": "citizen_services",
+      "language": "en",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "6a1e3f98-32e2-4267-8d42-64dfd35fc736",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 88,
+    "content": "Call Conversation Episode [Session 13b2984f-a36e-4bf9-b61d-492b840eabe3]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: Go back to previous menu\nCaller: PAN\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nKey Inquiries: Go back to previous menu, PAN",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "13b2984f-a36e-4bf9-b61d-492b840eabe3",
+      "category": "general",
+      "language": "en",
+      "turn_count": 4,
+      "verified": true
+    }
+  },
+  {
+    "id": "ba9d6efa-87e3-459a-bc1a-f49c33885509",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 89,
+    "content": "Call Conversation Episode [Session ae2da596-d198-491e-834c-e21475c1250c]:\nService Category: subhadra\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: Tell me about income certificate\nAssistant: An income certificate is the official paper that shows how much you or your family earn. On eDistrict Odisha, income of all members living in a common mess from salary, business, agriculture, and other sources for the previous financial year is considered. Would you also like to know about documents, whose income is counted, how to apply, or student cases? Or do you have another question?\nCaller: How much income should be there to apply the income certificate\nAssistant: Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C SC or Jana Seva Kendra. Keep the application reference to track it.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nKey Inquiries: Tell me about income certificate, How much income should be there to apply the income certificate",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "ae2da596-d198-491e-834c-e21475c1250c",
+      "category": "subhadra",
+      "language": "en",
+      "turn_count": 6,
+      "verified": true
+    }
+  },
+  {
+    "id": "e707a43f-1f99-4df7-bb89-6948ee84e873",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 90,
+    "content": "Call Conversation Episode [Session f8637002-9551-4256-9d1e-bfba5d2319f7]:\nService Category: subhadra\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: Okay, tell me how can I apply for PAN Card and Aadhaar card both\nAssistant: 1. Aadhaar Card — How to apply: First decide whether you need a new enrolment, a name or address update, a biometric update, or just a download. Book an appointment if needed on the U ID A I appointment site, go to an authorised centre, complete verification, and keep your acknowledgement slip. 2. PAN Card — How to apply: Tell us if it's a new PAN, a correction, or a reprint. Then submit the current form and proofs through an authorised PAN channel such as U T I I T S L or the official Income Tax channel, finish authentication, and track with your acknowledgement.\nCaller: I am Aadhi Valkov\nAssistant: You're speaking with the Jana Seva Odisha Service Helpline. I'm here to help with government service information — what can I help you with today?\nCaller: I want to hand the info on the next ministerial\nAssistant: Incorrect or incomplete documents can cause delay, query, or rejection. Check the status reason, correct the documents named there, and resubmit or reapply as the portal or issuing office directs. Keep your acknowledgement number when you ask for help. Would you also like to know about new enrolment, update, download, or nearest centre? Or do you have another question?\nKey Inquiries: Okay, tell me how can I apply for PAN Card and Aadhaar card both, I am Aadhi Valkov, I want to hand the info on the next ministerial",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "f8637002-9551-4256-9d1e-bfba5d2319f7",
+      "category": "subhadra",
+      "language": "en",
+      "turn_count": 7,
+      "verified": true
+    }
+  },
+  {
+    "id": "a7d3bf57-20bd-4cf5-ad1d-267eb05b23f4",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 91,
+    "content": "Call Conversation Episode [Session dacfccb3-adf9-441e-a934-034b21be8474]:\nService Category: general\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: How can you help me\nCaller: PAN\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nCaller: Yes, please continue with what you told\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nCaller: Tell me, how can I link my Aadhaar to my PAN Card\nAssistant: Compare your name, date of birth, and gender on PAN and Aadhaar. Update the incorrect record through the official PAN correction channel or U ID A I, then retry PAN–Aadhaar linking after the correction is processed. Use only official portals and do not share an O T P with an intermediary. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nCaller: PAN\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nKey Inquiries: How can you help me, PAN, Yes, please continue with what you told, Tell me, how can I link my Aadhaar to my PAN Card",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "dacfccb3-adf9-441e-a934-034b21be8474",
+      "category": "general",
+      "language": "en",
+      "turn_count": 10,
+      "verified": true
+    }
+  },
+  {
+    "id": "89b0562d-35ac-4478-a3ab-9ae76b3d0598",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 92,
+    "content": "Call Conversation Episode [Session 50829784-3f2c-4fd8-9c10-e34c10c5529d]:\nService Category: subhadra\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: How to apply for Subhadra Yodhanna\nAssistant: Apply through the official Subhadra portal subhadra.odisha.gov.in, or get help at a Jana Seva Kendra or C SC with your documents. Money is released only after verification and approval, into your Aadhaar-enabled bank account.\nCaller: One check and one check\nAssistant: Check your Subhadra application on the official portal, subhadra.odisha.gov.in, using the status or tracking option and the details requested there. Keep your application or acknowledgement details ready. For help, call the official Subhadra helpline at one four six seven eight. This is separate from a Jana Seva complaint ticket. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nKey Inquiries: How to apply for Subhadra Yodhanna, One check and one check",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "50829784-3f2c-4fd8-9c10-e34c10c5529d",
+      "category": "subhadra",
+      "language": "en",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "9c02d906-be93-4462-8d96-02ed9ca8550b",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 93,
+    "content": "Call Conversation Episode [Session f96e5c96-5cc8-4ffa-8e5d-15aa3a9a6c67]:\nService Category: subhadra\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: How to apply for Subhadra Scheme\nAssistant: Apply through the official Subhadra portal subhadra.odisha.gov.in, or get help at a Jana Seva Kendra or C SC with your documents. Money is released only after verification and approval, into your Aadhaar-enabled bank account.\nKey Inquiries: How to apply for Subhadra Scheme",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "f96e5c96-5cc8-4ffa-8e5d-15aa3a9a6c67",
+      "category": "subhadra",
+      "language": "en",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "6a6318f3-c707-4905-a8dd-8b658bb106f5",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 94,
+    "content": "Call Conversation Episode [Session 34fc0839-6471-4aa7-af6e-412af647a31b]:\nService Category: subhadra\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: Okay, tell me about the Subhadra youjana\nAssistant: No — Subhadra is Odisha's flagship women's financial empowerment scheme, not a maternity or pregnant-women-only scheme. Eligible women can get yearly support under the official rules on subhadra.odisha.gov.in. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nCaller: Okay. How can I apply on this scheme\nAssistant: Apply through the official Subhadra portal subhadra.odisha.gov.in, or get help at a Jana Seva Kendra or C SC with your documents. Money is released only after verification and approval, into your Aadhaar-enabled bank account.\nCaller: PAN\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. Would you also like to know about how to apply, correction, linking with Aadhaar, or status? Or do you have another question?\nKey Inquiries: Okay, tell me about the Subhadra youjana, Okay. How can I apply on this scheme, PAN",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "34fc0839-6471-4aa7-af6e-412af647a31b",
+      "category": "subhadra",
+      "language": "en",
+      "turn_count": 7,
+      "verified": true
+    }
+  },
+  {
+    "id": "f0fcb317-97d5-44d2-a3a8-962a2e73f5d2",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 95,
+    "content": "Call Conversation Episode [Session dd566a93-5a69-433e-8c62-36c06062cf64]:\nService Category: subhadra\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Subhadra Scheme. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: Transfer the call to agent\nKey Inquiries: Transfer the call to agent",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "dd566a93-5a69-433e-8c62-36c06062cf64",
+      "category": "subhadra",
+      "language": "en",
+      "turn_count": 2,
       "verified": true
     }
   },
@@ -1385,10 +1753,11 @@
       "source_type": "structured_web_kb",
       "verified": true,
       "version": "2026-12-09",
-      "ask_count": 9,
-      "last_asked_at": "2026-12-09T11:35:52.893504+00:00",
+      "ask_count": 10,
+      "last_asked_at": "2026-12-10T08:56:55.519688+00:00",
       "variants": [
-        "PAN, PN,"
+        "PAN, PN,",
+        "Okay, tell me how can I apply for PAN Card and Aadhaar card both."
       ]
     }
   },
@@ -1419,7 +1788,11 @@
       "topic": "pan_apply",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 10
+      "ask_count": 12,
+      "last_asked_at": "2026-12-10T05:51:54.353692+00:00",
+      "variants": [
+        "Repeat this menu."
+      ]
     }
   },
   {
@@ -1724,6 +2097,29 @@
     }
   },
   {
+    "id": "a9b647fc-7dfd-45a8-91b3-4e81feaacacf",
+    "document_id": "5848598c-7371-42fe-ab78-eaaad6545da2",
+    "document_title": "Complaint Status for Ticket CMP/0045/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0045/26-27 (Customer)\nService complaint ticket CMP/0045/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My pension is delayed two months.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0045_26_27",
+      "title": "Complaint Status for Ticket CMP/0045/26-27 (Customer)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
     "id": "f173669c-38f7-470c-ae5b-1b3f7dba316c",
     "document_id": "5a6f3381-d0c5-4332-8b6f-59fea6398568",
     "document_title": "Structured KB — Income Certificate (Odisha eDistrict)",
@@ -1996,6 +2392,75 @@
     }
   },
   {
+    "id": "144559a7-b570-469c-bceb-916c4045cf4f",
+    "document_id": "71266522-bbb8-4a8b-885f-2b11d549d968",
+    "document_title": "Complaint Status for Ticket CMP/0048/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0048/26-27 (Customer)\nService complaint ticket CMP/0048/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My ration card address is wrong and the dealer will not fix it.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0048_26_27",
+      "title": "Complaint Status for Ticket CMP/0048/26-27 (Customer)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
+    "id": "4848c2f7-213d-4ea7-aac7-2cddf13704ab",
+    "document_id": "77680d67-c537-4fa1-b0e7-1b9ba47cc2f5",
+    "document_title": "Complaint Status for Ticket CMP/0042/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0042/26-27 (Customer)\nService complaint ticket CMP/0042/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My caste certificate application is delayed for two months at the tehsil office.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0042_26_27",
+      "title": "Complaint Status for Ticket CMP/0042/26-27 (Customer)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
+    "id": "93f5b51a-d5d9-4879-aabf-ce849a797749",
+    "document_id": "785b0ad8-5407-4982-97e8-a4dfe7845699",
+    "document_title": "Complaint Status for Ticket CMP/0043/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0043/26-27 (Customer)\nService complaint ticket CMP/0043/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My pension is delayed for three months and the block office is not responding.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0043_26_27",
+      "title": "Complaint Status for Ticket CMP/0043/26-27 (Customer)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
     "id": "bc8999a3-55d3-43b4-b528-c71c1c2d08d5",
     "document_id": "7926f3f3-5bee-4e1d-97b7-3b3530d76bf9",
     "document_title": "Structured KB — Legal documents",
@@ -2103,14 +2568,14 @@
       "topic": "legal_processing",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 15,
-      "last_asked_at": "2026-12-09T12:00:17.275922+00:00",
+      "ask_count": 16,
+      "last_asked_at": "2026-12-10T06:32:18.223871+00:00",
       "variants": [
-        "Let me disconnect the call.",
         "Okay. Disconnect the call.",
         "No, thank you, please disconnect the call.",
         "We are all welcome.",
-        "No, no, Pishman, question, canceled. All relationship document required."
+        "No, no, Pishman, question, canceled. All relationship document required.",
+        "Thank you. Goodbye."
       ]
     }
   },
@@ -2148,6 +2613,29 @@
       "category": "crm_complaint_status",
       "topic": "complaint_cmp_0036_26_27",
       "title": "Complaint Status for Ticket CMP/0036/26-27 (Customer)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
+    "id": "331e76a6-6c23-4b99-940f-ba28dd3a798b",
+    "document_id": "7eadf051-daac-4080-8f27-81d3cb67a56d",
+    "document_title": "Complaint Status for Ticket CMP/0049/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0049/26-27 (Customer)\nService complaint ticket CMP/0049/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My water connection bill is wrong for three months.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0049_26_27",
+      "title": "Complaint Status for Ticket CMP/0049/26-27 (Customer)",
       "language": [
         "en",
         "hi",
@@ -2594,6 +3082,29 @@
       "category": "crm_complaint_status",
       "topic": "complaint_cmp_0007_26_27",
       "title": "Complaint Status for Ticket CMP/0007/26-27 (aa)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
+    "id": "4b60df75-c60f-4ff3-b53c-0e92244413d2",
+    "document_id": "9751c29e-4e0f-47ed-ac2d-e60fb0b90335",
+    "document_title": "Complaint Status for Ticket CMP/0044/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0044/26-27 (Customer)\nService complaint ticket CMP/0044/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My ration card has wrong address and the dealer refuses to correct it.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0044_26_27",
+      "title": "Complaint Status for Ticket CMP/0044/26-27 (Customer)",
       "language": [
         "en",
         "hi",
@@ -3499,6 +4010,29 @@
     }
   },
   {
+    "id": "c640f261-3c4e-4f11-9f86-f5fe618c41ee",
+    "document_id": "ac29872a-600e-4135-a197-f71a7f8bb9e3",
+    "document_title": "Complaint Status for Ticket CMP/0050/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0050/26-27 (Customer)\nService complaint ticket CMP/0050/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: Sewerage overflow near my house for a week.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0050_26_27",
+      "title": "Complaint Status for Ticket CMP/0050/26-27 (Customer)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
     "id": "efb255b5-cca8-49c8-a817-84ca06973784",
     "document_id": "af4eec4a-75da-4182-a316-fcef65f42620",
     "document_title": "Structured KB — Banking (site nav only)",
@@ -3547,6 +4081,29 @@
       ],
       "ask_count": 1,
       "call_uuid": "07ef0374-2102-4859-acd2-fa1605875406"
+    }
+  },
+  {
+    "id": "895ee5b8-0733-4bf6-a78e-1062c35cc9aa",
+    "document_id": "b09d3fa5-d12a-46ad-84c1-f9a64fe86412",
+    "document_title": "Complaint Status for Ticket CMP/0046/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0046/26-27 (Customer)\nService complaint ticket CMP/0046/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My ration card address is wrong and the dealer will not fix it.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0046_26_27",
+      "title": "Complaint Status for Ticket CMP/0046/26-27 (Customer)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
     }
   },
   {
@@ -4044,7 +4601,11 @@
       "source_version": "1.0",
       "verified": true,
       "effective_date": "2026-11-18",
-      "ask_count": 1
+      "ask_count": 2,
+      "last_asked_at": "2026-12-10T06:28:31.867656+00:00",
+      "variants": [
+        "I wanted to know about the complaint status."
+      ]
     }
   },
   {
@@ -4218,6 +4779,29 @@
     }
   },
   {
+    "id": "93891027-c7b0-4761-8488-07f3bf4e0aa8",
+    "document_id": "ded19d7d-0d9b-4cea-b153-306f35dd8dcd",
+    "document_title": "Complaint Status for Ticket CMP/0051/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0051/26-27 (Customer)\nService complaint ticket CMP/0051/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: Complete the document detail..",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0051_26_27",
+      "title": "Complaint Status for Ticket CMP/0051/26-27 (Customer)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
     "id": "cfad5899-89e5-4a8c-acaa-c86d9b3fdb53",
     "document_id": "e05649c3-1ab7-4f80-9aa1-7db6e76d0859",
     "document_title": "Complaint Status for Ticket CMP/0006/26-27 (Sas)",
@@ -4375,10 +4959,11 @@
       "source_version": "1.0",
       "verified": true,
       "effective_date": "2026-11-18",
-      "ask_count": 2,
-      "last_asked_at": "2026-12-09T04:34:26.510306+00:00",
+      "ask_count": 5,
+      "last_asked_at": "2026-12-10T06:31:20.193940+00:00",
       "variants": [
-        "Okay, I wanted to register a complaint."
+        "Okay, I wanted to register a complaint.",
+        "I wanted to register complaint."
       ]
     }
   },
@@ -4576,6 +5161,29 @@
       "category": "crm_customer_directory",
       "topic": "customer_9937234512",
       "title": "Customer Profile and Account Complaints for Suvarna Sai (9937234512)",
+      "language": [
+        "en",
+        "hi",
+        "or"
+      ],
+      "source": "live_crm_database",
+      "source_version": "1.0",
+      "verified": true,
+      "effective_date": "2026-11-18",
+      "ask_count": 1
+    }
+  },
+  {
+    "id": "f873373e-c55c-4809-b8a4-c692ff4fb8bd",
+    "document_id": "fd9651b2-2cdd-4b14-9a7b-45c8948187cc",
+    "document_title": "Complaint Status for Ticket CMP/0047/26-27 (Customer)",
+    "source_type": "live_crm_database",
+    "chunk_index": 0,
+    "content": "[crm_complaint_status] Complaint Status for Ticket CMP/0047/26-27 (Customer)\nService complaint ticket CMP/0047/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 10 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: My ration card address is wrong and the dealer will not fix it.",
+    "meta": {
+      "category": "crm_complaint_status",
+      "topic": "complaint_cmp_0047_26_27",
+      "title": "Complaint Status for Ticket CMP/0047/26-27 (Customer)",
       "language": [
         "en",
         "hi",

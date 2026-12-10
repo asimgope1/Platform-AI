@@ -453,12 +453,23 @@ def create_app() -> FastAPI:
             topic=str(meta.get("active_topic") or ""),
             latency_ms=getattr(resp, "latency_ms", None),
         )
+        reply_text = (resp.text or "").strip()
+        if resp.grounded and reply_text and not reply_text.endswith("?"):
+            _follow = {
+                "en": "Do you have another question?",
+                "hi": "क्या आपका कोई और सवाल है?",
+                "or": "ଆପଣଙ୍କର ଆଉ କିଛି ପ୍ରଶ୍ନ ଅଛି କି?",
+            }.get(language.lower().split("-")[0], "Do you have another question?")
+            reply_text = f"{reply_text} {_follow}"
+
         return {
-            "text": resp.text,
+            "text": reply_text,
             "source": resp.source,
             "grounded": resp.grounded,
             "latency_ms": getattr(resp, "latency_ms", None),
         }
+
+    _voice_test_tts_cache: dict[str, bytes] = {}
 
     @app.post("/api/v1/voice-test/tts", include_in_schema=False)
     async def voice_test_tts(payload: dict):
@@ -467,9 +478,11 @@ def create_app() -> FastAPI:
         from fastapi.responses import StreamingResponse
 
         text = str(payload.get("text") or "").strip()
-        language = str(payload.get("language") or "en").strip()
         if not text:
             return StreamingResponse(io.BytesIO(b""), media_type="audio/mpeg")
+
+        if text in _voice_test_tts_cache:
+            return StreamingResponse(io.BytesIO(_voice_test_tts_cache[text]), media_type="audio/mpeg")
 
         voice = "en-IN-NeerjaNeural"
         communicate = edge_tts.Communicate(text, voice)
@@ -477,8 +490,10 @@ def create_app() -> FastAPI:
         async for chunk in communicate.stream():
             if chunk["type"] == "audio":
                 buf.write(chunk["data"])
-        buf.seek(0)
-        return StreamingResponse(buf, media_type="audio/mpeg")
+        audio_bytes = buf.getvalue()
+        if audio_bytes and len(_voice_test_tts_cache) < 200:
+            _voice_test_tts_cache[text] = audio_bytes
+        return StreamingResponse(io.BytesIO(audio_bytes), media_type="audio/mpeg")
 
     return app
 

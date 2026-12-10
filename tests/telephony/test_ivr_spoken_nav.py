@@ -48,13 +48,56 @@ def test_go_back_ignores_bare_previous():
 
 
 def test_repeat_menu_and_help_intents():
-    assert detect_intent("repeat the menu").intent == "repeat_menu"
-    assert detect_intent("say the options again").intent == "repeat_menu"
-    assert detect_intent("what are the options").intent == "repeat_menu"
-    assert detect_intent("list the services").intent == "repeat_menu"
+    for phrase in (
+        "repeat the menu",
+        "Repeat this menu.",
+        "please repeat this menu",
+        "okay, repeat the menu again",
+        "can you repeat this menu",
+        "could you say the options again",
+        "say that menu again",
+        "say the options again",
+        "play the menu again",
+        "hear this menu again",
+        "read the services again",
+        "go over the menu",
+        "menu again",
+        "this menu again",
+        "options once more",
+        "again the menu",
+        "again this menu please",
+        "repeat menu",
+        "replay the menu",
+        "what are the options",
+        "what's on the menu",
+        "list the services",
+        "hear the options",
+        "Repeat the complete manual list.",
+        "repeat the manual list",
+        "repeat the complete menu list",
+        "मेनू दोबारा बोलो",
+        "फिर से मेनू",
+        "ମେନୁ ପୁଣି",
+        "ପୁଣି ମେନୁ",
+    ):
+        assert detect_intent(phrase).intent == "repeat_menu", phrase
+        assert detect_intent(phrase).is_global_command, phrase
+    # Answer-repeat must stay distinct from menu-repeat
+    assert detect_intent("Please repeat.").intent == "repeat"
+    assert detect_intent("say that again").intent == "repeat"
     assert detect_intent("what can you do").intent == "help_menu"
     assert detect_intent("how can you help").intent == "help_menu"
     assert detect_intent("I need help").intent == "help_menu"
+
+
+def test_stt_aadhaar_and_manual_list_normalize():
+    from services.knowledge.slm_mini_ivr_model import _normalize_stt_entities
+    from telephony.voice_learning import is_non_informative_transcript
+
+    assert "Aadhaar" in _normalize_stt_entities("Aadhaswara,")
+    assert "menu list" in _normalize_stt_entities("Repeat the complete manual list.").lower()
+    assert is_non_informative_transcript("Aadhaswara,") is False
+    assert detect_intent("Repeat the complete manual list.").intent == "repeat_menu"
 
 
 def test_spoken_menu_replies_include_options():

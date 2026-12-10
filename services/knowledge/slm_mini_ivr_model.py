@@ -226,7 +226,24 @@ def _normalize_stt_entities(text: str) -> str:
     """Rewrite common STT mangling so curated matching sees canonical service names."""
     s = text or ""
     s = _SUBHADRA_STT_RE.sub("Subhadra", s)
+    # Whisper often hears KYC as KYD / K Y C.
+    s = re.sub(r"(?i)\bvideo\s*kyd\b", "Video KYC", s)
+    s = re.sub(r"(?i)\bk\s*y\s*d\b", "KYC", s)
+    s = re.sub(r"(?i)\bk\s*y\s*c\b", "KYC", s)
     s = re.sub(r"(?i)\baadhar\b", "Aadhaar", s)
+    # Whisper mangles Aadhaar → Aadhaswara / Aadhaswar / Adhar / etc.
+    s = re.sub(
+        r"(?i)\ba+d+h+a+[a-z]{0,6}\b|\badhar\b|\badhaar\b|\baadhaa?r\b",
+        "Aadhaar",
+        s,
+    )
+    # Menu STT: "manual list" / "manu list" often means the service menu.
+    s = re.sub(
+        r"(?i)\b(?:complete\s+|full\s+|whole\s+|entire\s+)?"
+        r"(?:manual|manu|meno|menue)\s+list\b",
+        "menu list",
+        s,
+    )
     s = re.sub(r"(?i)\bbona\s*fide\b", "bonafide", s)
     # Filler / hesitation often breaks exact-index keys ("What is legal documents? uh").
     s = re.sub(r"(?i)\b(?:uh+|um+|erm+|ahh+)\b", " ", s)
@@ -1052,6 +1069,17 @@ class SLMMiniIVRModel:
                     "ଅନଲାଇନ୍ କରନ୍ତୁ। ସୁଭଦ୍ରା subhadra.odisha.gov.in ରେ। ଆପଣ କେଉଁ ସେବା ପାଇଁ ଆବେଦନ କରୁଛନ୍ତି?",
                 )
 
+        # Video KYC (STT often hears KYD) — not a Jana Seva catalogue service.
+        if re.search(r"\b(?:video\s*)?kyc\b|\bvideo\s*kyd\b|\bkyd\b", q):
+            return _meta(
+                "I don't handle Video K Y C on this line. I can help with Subhadra Scheme, "
+                "certificates, Aadhaar, PAN, voter ID, or legal documents. Which of those do you need?",
+                "इस लाइन पर वीडियो के वाई सी नहीं होता। मैं सुभद्रा, प्रमाण पत्र, आधार, पैन, "
+                "मतदाता पहचान या कानूनी दस्तावेज़ में मदद कर सकती हूँ। आपको किसकी ज़रूरत है?",
+                "ଏହି ଲାଇନରେ ଭିଡିଓ K Y C ନାହିଁ। ମୁଁ ସୁଭଦ୍ରା, ପ୍ରମାଣପତ୍ର, ଆଧାର, ପ୍ୟାନ, "
+                "ଭୋଟର ଆଇଡି କିମ୍ବା ଆଇନଗତ ଦଲିଲରେ ସାହାଯ୍ୟ କରିପାରିବି। ଆପଣଙ୍କୁ କେଉଁଟି ଦରକାର?",
+            )
+
         # How are you / small talk (do not match "where are you")
         if re.search(
             r"\b(how are you|how r you|how're you|kais[e]? ho|kaise ho|kemon acho|"
@@ -1097,6 +1125,9 @@ class SLMMiniIVRModel:
             # Bare "haan"/"what" alone are too ambiguous for transfer flows — only treat
             # clear repeat phrases, or short "again"/"pardon".
             if q in ("haan", "what", "huh", "han", "ha"):
+                return None
+            # "repeat this/the menu" belongs to IVR spoken nav — do not steal as answer-repeat.
+            if re.search(r"\b(?:menu|options|choices|services)\b", q):
                 return None
             prev = _last_assistant()
             if prev:
@@ -1458,8 +1489,22 @@ class SLMMiniIVRModel:
                 re.I,
             )
         )
+        # Only sticky-bind when the caller is clearly following up on a service topic.
+        # Bare STT junk ("I'll let you", "Video KYC") must NOT become "… Subhadra".
+        _followup_bind_ok = bool(
+            re.search(
+                r"\b(?:apply|application|eligib|document|documents|checklist|process|"
+                r"procedure|steps|benefit|amount|fee|fees|status|helpline|phone|contact|"
+                r"where|when)\b|"
+                r"\b(?:how\s+(?:can|do|to)|who\s+(?:can|may)|what\s+(?:is|are))\b|"
+                r"\b(?:this|that|the)\s+(?:scheme|yojana|benefit|one)\b|"
+                r"\btell me more\b|\bcontinue\b",
+                raw_query,
+                re.I,
+            )
+        )
         # Prefer IVR selected service over history sticky when query has no entity
-        if preferred_entity and not query_entities and not _meta_chitchat:
+        if preferred_entity and not query_entities and not _meta_chitchat and _followup_bind_ok:
             effective_query = f"{raw_query} {preferred_entity}"
             q_tokens = _tokenize(effective_query)
             query_entities = _service_entities(effective_query)
@@ -1468,6 +1513,7 @@ class SLMMiniIVRModel:
             and conversation_history
             and not _meta_chitchat
             and not preferred_entity
+            and _followup_bind_ok
             and (
                 len(q_tokens) <= 4
                 or re.search(
@@ -1611,11 +1657,43 @@ class SLMMiniIVRModel:
                         "explain", "tell", "describe", "about", "mean", "meaning", "information",
                         "details", "detail", "brief", "please", "know", "want", "need", "help",
                         "certificate", "card", "scheme", "services", "service", "yojana", "today",
-                        "name", "your", "weather", "kya", "hai", "hain", "ke", "liye", "batao",
-                        "kaise", "kab", "kitna", "mujhe", "aap",
+                        "name", "your", "you", "let", "ll", "ill", "video", "kyc", "kyd",
+                        "weather", "kya", "hai", "hain", "ke", "liye", "batao",
+                        "kaise", "kab", "kitna", "mujhe", "aap", "call",
                     }
                     content_overlap = {t for t in overlap if t not in _filler}
                     if not content_overlap:
+                        continue
+                # Reject sticky entity-only hits: raw caller words (before topic bind) must
+                # still overlap the card — otherwise "I'll let you" + Subhadra → helpline.
+                if src == "curated_guide" and query_intent == "general":
+                    _raw_toks = set(_tokenize(raw_query))
+                    _sticky_only = {
+                        t
+                        for t in (query_entities or set())
+                        | {preferred_entity or ""}
+                        | {
+                            "scheme", "yojana", "certificate", "card", "service", "services",
+                        }
+                        if t
+                    }
+                    _raw_content = {
+                        t
+                        for t in _raw_toks
+                        if t not in _INTENT_KEEP
+                        and t not in _sticky_only
+                        and t
+                        not in {
+                            "explain", "tell", "describe", "about", "mean", "meaning", "information",
+                            "details", "detail", "brief", "please", "know", "want", "need", "help",
+                            "today", "name", "your", "you", "let", "ll", "ill", "video", "kyc", "kyd",
+                            "call", "kya", "hai", "hain", "ke", "liye", "batao", "kaise", "kab",
+                            "kitna", "mujhe", "aap",
+                        }
+                    }
+                    if _raw_content and not (_raw_content & set(cand_tokens)):
+                        continue
+                    if not _raw_content and not _followup_bind_ok:
                         continue
                 # Reject when caller used distinctive content words absent from the candidate
                 # (e.g. "quantum physics", "weather") so we fall back instead of a wrong card.
@@ -1627,6 +1705,7 @@ class SLMMiniIVRModel:
                             "explain", "tell", "describe", "about", "mean", "meaning", "information",
                             "details", "detail", "brief", "please", "know", "want", "need", "help",
                             "certificate", "card", "scheme", "services", "service", "today", "name",
+                            "your", "you", "let", "ll", "ill", "video", "kyc", "kyd", "call",
                             "kya", "hai", "hain", "ke", "liye", "batao", "kaise", "kab", "kitna",
                             "mujhe", "aap",
                         }

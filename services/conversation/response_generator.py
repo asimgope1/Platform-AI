@@ -892,8 +892,8 @@ def split_subquestions(raw: str) -> List[str]:
     text = _re.sub(r"(?i)\bsubhadr\s+ice[-\s]?cream\b", "Subhadra Scheme", text)
     text = _re.sub(r"(?i)\bsubhadr\b", "Subhadra", text)
 
-    # 1) Sentence-level split, keeping terminal punctuation.
-    parts = _re.findall(r"[^.!?]+[.!?]?", text)
+    # 1) Sentence-level split, keeping terminal punctuation (never split on decimals like 15.5).
+    parts = _re.findall(r"(?:[^.!?]|(?<=\d)\.(?=\d))+[.!?]?", text)
     parts = [p.strip() for p in parts if p.strip() and _re.search(r"[A-Za-z]", p)]
     if len(parts) >= 2:
         # A leading context sentence belongs to the question that follows it:
@@ -1976,6 +1976,40 @@ class RAGFirstResponseGenerator:
                 used_fallback=False,
                 latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
                 offer_transfer=True,
+            )
+
+        # Bare greeting ("hello", "hi", "namaste", etc.) — never run RAG on a greeting
+        _greet_clean = re.sub(r"[^\w\s]", "", (user_message or "").lower()).strip()
+        if _greet_clean in ("hello", "hi", "hey", "namaste", "namaskar", "good morning", "good afternoon", "good evening", "हेलो", "नमस्ते", "ନମସ୍କାର"):
+            _greet_replies = {
+                "en": "Hello! How can I help you today?",
+                "hi": "नमस्ते! बताइए, मैं आपकी क्या सहायता कर सकती हूँ?",
+                "or": "ନମସ୍କାର! କୁହନ୍ତୁ, ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
+            }
+            _lang_key = (language or "en").lower().split("-")[0]
+            return RAGResponse(
+                text=_greet_replies.get(_lang_key, _greet_replies["en"]),
+                source="greeting",
+                grounded=True,
+                used_fallback=False,
+                latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
+            )
+
+        # Menu navigation ("previous menu", "main menu", "go back")
+        _low_nav = (user_message or "").lower()
+        if any(p in _low_nav for p in ("previous menu", "main menu", "man menu", "go back", "back to menu")):
+            _nav_replies = {
+                "en": "Sure! I can help with support questions from our knowledge base, register a complaint, or check your complaint status. Please tell me how I can help, or press 9 to speak with a representative.",
+                "hi": "बिल्कुल! मैं ज्ञान आधार से सहायता संबंधी सवालों में मदद कर सकती हूँ, शिकायत दर्ज कर सकती हूँ, या शिकायत की स्थिति बता सकती हूँ। कृपया बताइए मैं कैसे मदद करूँ, या प्रतिनिधि से बात के लिए 9 दबाएँ।",
+                "or": "ନିଶ୍ଚିତ! ମୁଁ ଜ୍ଞାନ ଆଧାରରୁ ସହାୟତା ପ୍ରଶ୍ନ, ଅଭିଯୋଗ ପଞ୍ଜୀକରଣ, କିମ୍ବା ଅଭିଯୋଗ ସ୍ଥିତି ଯାଞ୍ଚରେ ସାହାଯ୍ୟ କରିପାରିବି। ଦୟାକରି କୁହନ୍ତୁ ମୁଁ କିପରି ସାହାଯ୍ୟ କରିବି, କିମ୍ବା ପ୍ରତିନିଧି ପାଇଁ 9 ଦବାନ୍ତୁ।",
+            }
+            _lang_key = (language or "en").lower().split("-")[0]
+            return RAGResponse(
+                text=_nav_replies.get(_lang_key, _nav_replies["en"]),
+                source="menu_navigation",
+                grounded=True,
+                used_fallback=False,
+                latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
             )
 
         # Complaint cycle FIRST — before SLM meta soft-acks ("okay"/"thanks") which would

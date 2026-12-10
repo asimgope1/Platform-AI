@@ -327,7 +327,7 @@ class MockTextToSpeechAdapter(BaseTextToSpeechAdapter):
 
         # Secondary: Ultra-realistic neural speech modulated by caller emotion
         try:
-            tts_timeout = max(10.0, len(spoken_text) * 0.06)
+            tts_timeout = min(4.5, max(2.5, len(spoken_text) * 0.03))
             edge_audio = await asyncio.wait_for(
                 self._synthesize_edge_tts(spoken_text, neural_voice, rate=speech_rate, pitch=speech_pitch),
                 timeout=tts_timeout
