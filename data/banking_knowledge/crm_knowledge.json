@@ -4,7 +4,7 @@
     "category": "crm_complaint_status",
     "topic": "complaint_cmp_0001_26_27",
     "title": "Complaint Status for Ticket CMP/0001/26-27 (Swagatika Swain)",
-    "content": "Service complaint ticket CMP/0001/26-27 for customer Swagatika Swain (phone number 8976453421) in BBSR, Odisha was booked on 21 September 2026. The current complaint status is 'Canceled'. Issue category is 'Discussion' assigned to Support. Latest progress notes: Initial follow-up created automatically; dgrd; cancel.",
+    "content": "Service complaint ticket CMP/0001/26-27 for customer Swagatika Swain (phone number 8976453421) in BBSR, Odisha was booked on 21 September 2026. The current complaint status is 'New'. Issue category is 'Routing Problem' assigned to Support. Latest progress notes: Initial follow-up created automatically; dgrd; cancel; Reopened.",
     "language": [
       "en",
       "hi",
@@ -38,7 +38,7 @@
     "category": "crm_complaint_status",
     "topic": "complaint_cmp_0003_26_27",
     "title": "Complaint Status for Ticket CMP/0003/26-27 (Swarna)",
-    "content": "Service complaint ticket CMP/0003/26-27 for customer Swarna (phone number 8976453488) in Kendrapada, Odisha was booked on 30 September 2026. The current complaint status is 'Canceled'. Issue category is 'Network Issue' assigned to Epsumlabs. Latest progress notes: Initial follow-up created automatically; solved; canceled.",
+    "content": "Service complaint ticket CMP/0003/26-27 for customer Swarna (phone number 8976453488) in Kendrapada, Odisha was booked on 30 September 2026. The current complaint status is 'Discussion'. Issue category is 'Network Issue' assigned to Epsumlabs. Latest progress notes: Initial follow-up created automatically; solved; canceled; Reopened.",
     "language": [
       "en",
       "hi",
@@ -89,7 +89,7 @@
     "category": "crm_complaint_status",
     "topic": "complaint_cmp_0006_26_27",
     "title": "Complaint Status for Ticket CMP/0006/26-27 (Sas)",
-    "content": "Service complaint ticket CMP/0006/26-27 for customer Sas (phone number aa) in Bhadrak, Odisha was booked on 30 September 2026. The current complaint status is 'New'. Issue category is 'Discussion' assigned to Support. Latest progress notes: Initial follow-up created automatically.",
+    "content": "Service complaint ticket CMP/0006/26-27 for customer Sas (phone number aa) in Bhadrak, Odisha was booked on 30 September 2026. The current complaint status is 'New'. Issue category is 'Routing Problem' assigned to Support. Latest progress notes: Initial follow-up created automatically.",
     "language": [
       "en",
       "hi",
@@ -106,7 +106,7 @@
     "category": "crm_complaint_status",
     "topic": "complaint_cmp_0007_26_27",
     "title": "Complaint Status for Ticket CMP/0007/26-27 (aa)",
-    "content": "Service complaint ticket CMP/0007/26-27 for customer aa (phone number qwq) in aa, aa was booked on 30 September 2026. The current complaint status is 'New'. Issue category is 'New' assigned to Support. Latest progress notes: Initial follow-up created automatically.",
+    "content": "Service complaint ticket CMP/0007/26-27 for customer aa (phone number qwq) in aa, aa was booked on 30 September 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Initial follow-up created automatically.",
     "language": [
       "en",
       "hi",
@@ -123,7 +123,7 @@
     "category": "crm_complaint_status",
     "topic": "complaint_cmp_0008_26_27",
     "title": "Complaint Status for Ticket CMP/0008/26-27 (Suvarna Sai)",
-    "content": "Service complaint ticket CMP/0008/26-27 for customer Suvarna Sai (phone number 9937234512) in BBSR, Odisha was booked on 17 November 2026. The current complaint status is 'Solved'. Issue category is 'General Service Issue' assigned to Customer Support. Latest progress notes: Initial follow-up created automatically; solved.",
+    "content": "Service complaint ticket CMP/0008/26-27 for customer Suvarna Sai (phone number 9937234512) in BBSR, Odisha was booked on 17 November 2026. The current complaint status is 'Solved'. Issue category is 'General Service Issue' assigned to Epsumlabs. Latest progress notes: Initial follow-up created automatically; solved.",
     "language": [
       "en",
       "hi",
@@ -157,7 +157,7 @@
     "category": "crm_complaint_status",
     "topic": "complaint_cmp_0010_26_27",
     "title": "Complaint Status for Ticket CMP/0010/26-27 (Customer)",
-    "content": "Service complaint ticket CMP/0010/26-27 for customer Customer (phone number 9937234512) in Odisha, Odisha was booked on 18 November 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Ticket registered in system.",
+    "content": "Service complaint ticket CMP/0010/26-27 for customer Customer (phone number 9937234512) in Odisha, Odisha was booked on 18 November 2026. The current complaint status is 'Canceled'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: ws.",
     "language": [
       "en",
       "hi",
@@ -429,7 +429,7 @@
     "category": "crm_complaint_status",
     "topic": "complaint_cmp_0026_26_27",
     "title": "Complaint Status for Ticket CMP/0026/26-27 (acddd)",
-    "content": "Service complaint ticket CMP/0026/26-27 for customer acddd (phone number +918340431775) in Odisha, Odisha was booked on 23 November 2026. The current complaint status is 'Discussion'. Issue category is 'General Service Issue' assigned to Customer Support. Latest progress notes: Initial follow-up created automatically.",
+    "content": "Service complaint ticket CMP/0026/26-27 for customer acddd (phone number +918340431775) in Odisha, Odisha was booked on 23 November 2026. The current complaint status is 'Discussion'. Issue category is 'General Service Issue' assigned to Epsumlabs. Latest progress notes: Initial follow-up created automatically.",
     "language": [
       "en",
       "hi",
@@ -511,10 +511,214 @@
   },
   {
     "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0030_26_27",
+    "title": "Complaint Status for Ticket CMP/0030/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0030/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 26 November 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: यह लिजोना को एपलाँ करना में, क्यवा क्र जोञुमन सहे.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0031_26_27",
+    "title": "Complaint Status for Ticket CMP/0031/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0031/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 26 November 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: मूजे, अप, सु बदद्र योदना के बारे में बताटी.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0032_26_27",
+    "title": "Complaint Status for Ticket CMP/0032/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0032/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 26 November 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: सु अथरा, यूजना के बारे में बताँ.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0033_26_27",
+    "title": "Complaint Status for Ticket CMP/0033/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0033/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 26 November 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: User question: Can you tell me about the one-file certificate?\n\nRAG knowledge:\nCall Conversation Episode [Session ea9181a7-df7c-40dc-bc47-f1681db98e18]:\nService Category: citizen_services\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Citizen Services & Welfare Schemes. Please explain your query, I'm listening.\nCaller: How do I apply for card certificate?\nAssistant: I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration.\nCaller: Okay, what is the Subhad\n\nMini-model draft: I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration.\n\nImproved answer:.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0034_26_27",
+    "title": "Complaint Status for Ticket CMP/0034/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0034/26-27 for customer Customer (phone number 9999999999) in Odisha, Odisha was booked on 03 December 2026. The current complaint status is 'New'. Issue category is 'Routing Problem' assigned to Support. Latest progress notes: Voice IVR Registration: From last three days, the water supply is cut down. I want to support from the team..",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0035_26_27",
+    "title": "Complaint Status for Ticket CMP/0035/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0035/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 03 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: I want to register a complaint about water supply.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0036_26_27",
+    "title": "Complaint Status for Ticket CMP/0036/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0036/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 09 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: the internet connection is down from last two days.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0037_26_27",
+    "title": "Complaint Status for Ticket CMP/0037/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0037/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 09 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: my electricity bill shows wrong amount.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0038_26_27",
+    "title": "Complaint Status for Ticket CMP/0038/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0038/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 09 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: I am facing internet down from last two days.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0039_26_27",
+    "title": "Complaint Status for Ticket CMP/0039/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0039/26-27 for customer Customer (phone number 9937234512) in Odisha, Odisha was booked on 09 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: the road is closed how can I go to office; Canceled; Reopened; dss; Reopened; d; Reopened.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0040_26_27",
+    "title": "Complaint Status for Ticket CMP/0040/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0040/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 09 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: From last three days, the Internet connection is down. Please send your support team..",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_complaint_status",
+    "topic": "complaint_cmp_0041_26_27",
+    "title": "Complaint Status for Ticket CMP/0041/26-27 (Customer)",
+    "content": "Service complaint ticket CMP/0041/26-27 for customer Customer (phone number registered phone) in Odisha, Odisha was booked on 09 December 2026. The current complaint status is 'New'. Issue category is 'General Service Issue' assigned to Support. Latest progress notes: Voice IVR Registration: my car has been stolen.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
     "category": "crm_customer_directory",
     "topic": "customer_8976453421",
     "title": "Customer Profile and Account Complaints for Swagatika Swain (8976453421)",
-    "content": "Customer profile for Swagatika Swain: Registered contact phone number is 8976453421, location BBSR, Odisha. Account record has 5 complaint(s) on file: Ticket CMP/0001/26-27 (status: Canceled), Ticket CMP/0002/26-27 (status: New), Ticket CMP/0005/26-27 (status: New), Ticket CMP/0009/26-27 (status: New), Ticket CMP/0023/26-27 (status: Discussion).",
+    "content": "Customer profile for Swagatika Swain: Registered contact phone number is 8976453421, location BBSR, Odisha. Account record has 5 complaint(s) on file: Ticket CMP/0001/26-27 (status: New), Ticket CMP/0002/26-27 (status: New), Ticket CMP/0005/26-27 (status: New), Ticket CMP/0009/26-27 (status: New), Ticket CMP/0023/26-27 (status: Discussion).",
     "language": [
       "en",
       "hi",
@@ -531,7 +735,7 @@
     "category": "crm_customer_directory",
     "topic": "customer_8976453488",
     "title": "Customer Profile and Account Complaints for Swarna (8976453488)",
-    "content": "Customer profile for Swarna: Registered contact phone number is 8976453488, location Kendrapada, Odisha. Account record has 3 complaint(s) on file: Ticket CMP/0003/26-27 (status: Canceled), Ticket CMP/0004/26-27 (status: Discussion), Ticket CMP/0026/26-27 (status: Discussion).",
+    "content": "Customer profile for Swarna: Registered contact phone number is 8976453488, location Kendrapada, Odisha. Account record has 3 complaint(s) on file: Ticket CMP/0003/26-27 (status: Discussion), Ticket CMP/0004/26-27 (status: Discussion), Ticket CMP/0026/26-27 (status: Discussion).",
     "language": [
       "en",
       "hi",
@@ -548,7 +752,7 @@
     "category": "crm_customer_directory",
     "topic": "customer_9937234512",
     "title": "Customer Profile and Account Complaints for Suvarna Sai (9937234512)",
-    "content": "Customer profile for Suvarna Sai: Registered contact phone number is 9937234512, location BBSR, Odisha. Account record has 17 complaint(s) on file: Ticket CMP/0008/26-27 (status: Solved), Ticket CMP/0010/26-27 (status: New), Ticket CMP/0011/26-27 (status: New), Ticket CMP/0012/26-27 (status: New), Ticket CMP/0013/26-27 (status: New), Ticket CMP/0014/26-27 (status: New), Ticket CMP/0015/26-27 (status: New), Ticket CMP/0016/26-27 (status: New), Ticket CMP/0017/26-27 (status: New), Ticket CMP/0018/26-27 (status: New), Ticket CMP/0019/26-27 (status: New), Ticket CMP/0020/26-27 (status: New), Ticket CMP/0021/26-27 (status: New), Ticket CMP/0022/26-27 (status: New), Ticket CMP/0024/26-27 (status: Discussion), Ticket CMP/0023/26-27 (status: New), Ticket CMP/0027/26-27 (status: New).",
+    "content": "Customer profile for Suvarna Sai: Registered contact phone number is 9937234512, location BBSR, Odisha. Account record has 18 complaint(s) on file: Ticket CMP/0008/26-27 (status: Solved), Ticket CMP/0010/26-27 (status: Canceled), Ticket CMP/0011/26-27 (status: New), Ticket CMP/0012/26-27 (status: New), Ticket CMP/0013/26-27 (status: New), Ticket CMP/0014/26-27 (status: New), Ticket CMP/0015/26-27 (status: New), Ticket CMP/0016/26-27 (status: New), Ticket CMP/0017/26-27 (status: New), Ticket CMP/0018/26-27 (status: New), Ticket CMP/0019/26-27 (status: New), Ticket CMP/0020/26-27 (status: New), Ticket CMP/0021/26-27 (status: New), Ticket CMP/0022/26-27 (status: New), Ticket CMP/0024/26-27 (status: Discussion), Ticket CMP/0023/26-27 (status: New), Ticket CMP/0027/26-27 (status: New), Ticket CMP/0039/26-27 (status: New).",
     "language": [
       "en",
       "hi",
@@ -583,6 +787,40 @@
     "topic": "customer_8798654321",
     "title": "Customer Profile and Account Complaints for Rohan kumar (8798654321)",
     "content": "Customer profile for Rohan kumar: Registered contact phone number is 8798654321, location Bhubaneswar, Odisha. Account record has no active complaints on file.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_customer_directory",
+    "topic": "customer_8798654329",
+    "title": "Customer Profile and Account Complaints for Sai Suvarna (8798654329)",
+    "content": "Customer profile for Sai Suvarna: Registered contact phone number is 8798654329, location Bhadrak, Odisha. Account record has no active complaints on file.",
+    "language": [
+      "en",
+      "hi",
+      "or"
+    ],
+    "source": "live_crm_database",
+    "source_version": "1.0",
+    "verified": true,
+    "effective_date": "2026-11-18",
+    "ask_count": 1
+  },
+  {
+    "tenant_id": "879e9bda-8049-4824-9aa0-fc5e9f0012d9",
+    "category": "crm_customer_directory",
+    "topic": "customer_8798654323",
+    "title": "Customer Profile and Account Complaints for Shantunu Kumar (8798654323)",
+    "content": "Customer profile for Shantunu Kumar: Registered contact phone number is 8798654323, location Kendrapada, Odisha. Account record has no active complaints on file.",
     "language": [
       "en",
       "hi",

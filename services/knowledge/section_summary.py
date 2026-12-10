@@ -99,6 +99,41 @@ def parse_sections(pages: list[ExtractedPage]) -> list[ParsedSection]:
     return sections
 
 
+def split_text_sections(text: str, default_title: str = "Overview") -> list[tuple[str, str]]:
+    """Split raw guide text into (title, body) blocks on headings, keeping every line verbatim.
+
+    Numbered headings ("4. Caste Certificate") are preferred; title-case named headings are used
+    only when the text has no numbered headings. Text before the first heading becomes
+    ``default_title``.
+    """
+    lines = (text or "").splitlines()
+    numbered = [i for i, ln in enumerate(lines) if _NUMBERED_HEADING_RE.match(ln.strip()) and not _TOC_LINE_RE.search(ln)]
+    if numbered:
+        starts = numbered
+    else:
+        starts = [i for i, ln in enumerate(lines) if _is_named_heading(ln)]
+
+    def _title(i: int) -> str:
+        m = _NUMBERED_HEADING_RE.match(lines[i].strip())
+        return (m.group(2) if m else lines[i]).strip()
+
+    blocks: list[tuple[str, str]] = []
+    first = starts[0] if starts else len(lines)
+    head = "\n".join(lines[:first]).strip()
+    if head:
+        blocks.append((default_title, head))
+    for n, i in enumerate(starts):
+        end = starts[n + 1] if n + 1 < len(starts) else len(lines)
+        body = "\n".join(lines[i:end]).strip()
+        title = _title(i)
+        # Truncated duplicate headings (e.g. "12. Common citizen p") merge into the next block.
+        if blocks and n + 1 < len(starts) and _title(starts[n + 1]).lower().startswith(title.lower()) and len(body) < 80:
+            continue
+        if body:
+            blocks.append((title, body))
+    return blocks
+
+
 def build_spoken_summary(sec: ParsedSection) -> Optional[str]:
     """Build a concise, source-grounded spoken summary without inventing facts."""
     parts: list[str] = []
@@ -138,6 +173,16 @@ async def refine_spoken_summary_with_gemma(section_title: str, raw_summary: str)
         f"spoken sentences for a phone helpline. Do NOT add or invent any facts.\n\n{raw_summary}"
     )
     try:
+        from providers.chat.ollama_native import is_ollama_url, ollama_chat
+
+        if is_ollama_url(base_url):
+            polished = await ollama_chat(
+                base_url, model_name, [{"role": "user", "content": prompt}],
+                temperature=0.1, max_tokens=120, timeout=5.0,
+            )
+            if len(polished) >= 20:
+                return polished
+            return raw_summary
         async with httpx.AsyncClient(timeout=5.0) as client:
             resp = await client.post(
                 f"{base_url}/chat/completions",

@@ -23,18 +23,12 @@ class RAGPipeline:
         top_k: int = 4,
         min_similarity_score: float = 0.30,
     ) -> str:
-        import re
         from services.knowledge.retrieval_service import HybridRetrievalService
 
         # Acoustic phonetic normalization before vector search
-        norm_q = query or ""
-        norm_q = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha)\s*(?:scheme|team|stream|screen|scene)?\b', 'Subhadra Scheme', norm_q)
-        norm_q = re.sub(r'(?i)\bsubhadra\s+(?:team|stream|screen|scene)\b', 'Subhadra Scheme', norm_q)
-        norm_q = re.sub(r'(?i)\b(?:cur|car|cor|kas|kos|cas)[\w]*s?atificat\w*\b', 'caste certificate', norm_q)
-        norm_q = re.sub(r'(?i)\b(?:cost|cast|coast|cars)\s+certificates?\b', 'caste certificate', norm_q)
-        norm_q = re.sub(r'(?i)\bcertificat\w*\b', 'certificate', norm_q)
+        norm_q = HybridRetrievalService._normalize_acoustic_phonetics(query or "", tenant_id)
 
-        augmented_query = HybridRetrievalService._augment_cross_lingual_query(norm_q)
+        augmented_query = HybridRetrievalService._augment_cross_lingual_query(norm_q, tenant_id)
         results = await self.search_service.hybrid_search(
             tenant_id=tenant_id,
             query=augmented_query,

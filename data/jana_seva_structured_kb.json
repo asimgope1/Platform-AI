@@ -1,0 +1,1700 @@
+{
+  "version": "2026-12-09",
+  "helpline_name": "Jana Seva Odisha Service Helpline",
+  "notes": [
+    "Speakable IVR facts grounded in official Odisha / UIDAI / Income-Tax / ECI sources.",
+    "Jana Seva Odisha is an independent service centre — not a government office; final approvals come from the concerned office.",
+    "Prefer official.gov / UIDAI / eDistrict facts over marketing copy on janasevaodisha.com (e.g. Subhadra is NOT a pregnant-women scheme).",
+    "Never invent centre service charges; government fee and centre service charge are separate."
+  ],
+  "sources": {
+    "subhadra_portal": "https://subhadra.odisha.gov.in/",
+    "subhadra_guideline_wcd": "https://wcd.odisha.gov.in/sites/default/files/2024-08/SUBHADRA%20Guideline-Eng.pdf",
+    "edistrict": "https://edistrict.odisha.gov.in/",
+    "uidai_ask": "https://uidai.gov.in/en/aadhaar-seva-kendra",
+    "uidai_home": "https://uidai.gov.in/en/",
+    "utiitsl_pan": "https://www.pan.utiitsl.com/PAN/",
+    "csc_gov": "https://digitalseva.csc.gov.in/web/services/gov",
+    "janaseva_site": "https://janasevaodisha.com/services"
+  },
+  "topics": {
+    "scope": {
+      "title": "Helpline scope & identity",
+      "facts": [
+        "Helps with Subhadra, legal documents, caste, income, Aadhaar, PAN, bonafide, residence, voter ID.",
+        "Jana Seva Odisha is an independent service centre, not a government office."
+      ],
+      "answers": {
+        "definition": "Of course — I can help you with Subhadra Scheme, legal documents, caste certificate, income certificate, Aadhaar, PAN, bonafide, residence certificate, and voter I D. Which one shall we talk about?",
+        "identity": "You're speaking with the Jana Seva Odisha Service Helpline. I'm here to help with government service information — what can I help you with today?",
+        "jana_seva": "Jana Seva Odisha is an independent service centre — not a government office. We can help you with applications, but the final approval of certificates or benefits always comes from the concerned government office."
+      }
+    },
+    "contact": {
+      "title": "Centre contact (guide listing)",
+      "facts": [
+        "Address listed in guide: Jana Seva Kendra, Kalabuda, Kendrapara, Odisha, PIN 754153.",
+        "Phone listed in guide: +91 1234567890.",
+        "Website: janasevaodisha.com.",
+        "Subhadra official helpline: 14678 (subhadra.odisha.gov.in)."
+      ],
+      "answers": {
+        "address": "Our listed address is Jana Seva Kendra, Kalabuda, Kendrapara, Odisha, pin seven five four one five three.",
+        "phone": "The contact number listed in the guide is +91 1234567890. For Subhadra Scheme specifically, the official state helpline is one four six seven eight.",
+        "website": "The website listed in the guide is janasevaodisha.com. For Subhadra, use the official portal subhadra.odisha.gov.in."
+      }
+    },
+    "subhadra": {
+      "title": "Subhadra Yojana (Odisha)",
+      "official_name": "SUBHADRA",
+      "authority": "Women and Child Development Department, Government of Odisha",
+      "corrections": [
+        "Age is 21 years or more and less than 60 (NOT 18–60).",
+        "Not a pregnant-women maternity scheme; it is a flagship women's financial empowerment scheme.",
+        "Benefit is Rs 50,000 over 5 years (Rs 10,000 per year in two instalments of Rs 5,000), subject to eligibility every year."
+      ],
+      "facts": {
+        "benefit_total": "Rs 50,000 over 5 years (2024-25 to 2028-29)",
+        "benefit_annual": "Rs 10,000 per year",
+        "instalments": "Two instalments of Rs 5,000 — typically around Rakhi Purnima and International Women's Day (8 March)",
+        "payment_mode": "DBT to Aadhaar-enabled, DBT-enabled single-holder bank account in beneficiary's name",
+        "card": "SUBHADRA Card (ATM-cum-debit card) for beneficiaries",
+        "coverage": "All 30 districts of Odisha",
+        "portal": "https://subhadra.odisha.gov.in/",
+        "helpline": "14678",
+        "eligibility": [
+          "Resident of Odisha",
+          "Woman aged 21 years or more and less than 60 on the qualifying date (Aadhaar DOB is final)",
+          "Covered under NFSA / SFSS, OR family without NFSA/SFSS with annual family income not more than Rs 2.50 lakh"
+        ],
+        "ineligibility_summary": [
+          "Receiving govt assistance of Rs 1,500+/month or Rs 18,000+/year",
+          "Self or family: MP/MLA (current/former), income-tax payee, certain elected representatives (Ward Member/Councillor excluded from this bar)",
+          "Self or family: regular/contractual govt/PSU employee or pensioner (honorarium workers like ASHA/AWW and outsourced workers may still qualify if otherwise eligible)",
+          "Owner of a 4-wheeler (except tractor / mini-truck / small commercial / similar LGV)",
+          "Family owns more than 5 acres irrigated or 10 acres non-irrigated land"
+        ],
+        "requirements_to_receive": [
+          "Aadhaar",
+          "Aadhaar-seeded / DBT-enabled bank account in beneficiary's name"
+        ]
+      },
+      "answers": {
+        "definition": "Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme.",
+        "eligibility": "In simple terms: you should be a woman resident of Odisha, age twenty-one or more and below sixty on the cut-off date, with Aadhaar date of birth used for age. You should be on an N F S A or S F S S ration card, or if not, family income should not be more than two lakh fifty thousand rupees a year. Rules and ineligibility lists can change, so please confirm on subhadra.odisha.gov.in or helpline one four six seven eight.",
+        "documents": "You'll usually need Aadhaar, a bank account in your name that is Aadhaar and D B T enabled, and ration-card or income proofs as asked. Income and residence certificates are often useful. Please confirm the latest checklist on the official Subhadra portal.",
+        "apply": "Apply through the official Subhadra portal subhadra.odisha.gov.in, or get help at a Jana Seva Kendra or C S C with your documents. Money is released only after verification and approval, into your Aadhaar-enabled bank account.",
+        "location": "Apply online at subhadra.odisha.gov.in, or take help at a Jana Seva Kendra / C S C. The official Subhadra helpline is one four six seven eight.",
+        "timing": "The yearly ten thousand rupees is usually paid in two instalments of five thousand — often around Rakhi Purnima and International Women's Day on eighth March. Exact release depends on approval and the official schedule, so check the Subhadra portal.",
+        "purpose": "It is meant to financially empower women in Odisha with direct benefit support, digital inclusion, and a Subhadra card — not a pregnancy-only scheme.",
+        "amount": "Eligible women can receive up to fifty thousand rupees over five years — that is ten thousand rupees a year, usually in two instalments of five thousand. Payment goes by D B T to your Aadhaar-enabled bank account. Please confirm current rules on the official Subhadra portal.",
+        "fee": "I don't quote a centre service charge here. Use the official Subhadra portal or helpline one four six seven eight for scheme rules, and ask at the counter if any local service charge applies for assistance.",
+        "processing": "There isn't a single fixed private timeline I can promise. After approval, yearly benefit is released as per the official instalment schedule. Keep your application or acknowledgement details, and track on subhadra.odisha.gov.in or helpline one four six seven eight."
+      },
+      "curated_qas": [
+        {
+          "question": "What is the age limit for Subhadra?",
+          "variants": [
+            "What age is required for Subhadra?",
+            "What is the minimum and maximum age for Subhadra?",
+            "Till what age can women get Subhadra yojana benefit?",
+            "Up to what age can women receive Subhadra benefit?",
+            "Can an 18 year old apply for Subhadra?",
+            "Can a 20 year old apply for Subhadra?"
+          ],
+          "answer": "For Subhadra, the applicant must be at least twenty-one years old and below sixty on the qualifying date. The date of birth recorded in Aadhaar is used to decide age.",
+          "keywords": [
+            "subhadra",
+            "age",
+            "limit",
+            "twenty-one",
+            "below",
+            "sixty",
+            "aadhaar",
+            "date",
+            "birth"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Can a married woman apply for Subhadra?",
+          "variants": [
+            "Can a married woman apply?",
+            "Are married women eligible for Subhadra?",
+            "Can I apply for Subhadra after marriage?",
+            "Is Subhadra only for unmarried women?"
+          ],
+          "answer": "Yes. A married woman can apply for Subhadra if she meets the other eligibility rules. She must not be refused only because she is married.",
+          "keywords": [
+            "subhadra",
+            "married",
+            "woman",
+            "marriage",
+            "eligible",
+            "apply"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Can a woman apply for Subhadra if she does not have an Aadhaar card?",
+          "variants": [
+            "Can a woman apply if she does not have an Aadhaar card?",
+            "Can I apply for Subhadra without Aadhaar?",
+            "Is Aadhaar mandatory for Subhadra?",
+            "I do not have Aadhaar can I get Subhadra?"
+          ],
+          "answer": "No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra.",
+          "keywords": [
+            "subhadra",
+            "without",
+            "aadhaar",
+            "required",
+            "mandatory",
+            "enrolment",
+            "first"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "How can I check my Subhadra application status?",
+          "variants": [
+            "Check Subhadra application status",
+            "Track my Subhadra application",
+            "Where can I see my Subhadra application status?",
+            "What is the status of my Subhadra application?"
+          ],
+          "answer": "Check your Subhadra application on the official portal, subhadra.odisha.gov.in, using the status or tracking option and the details requested there. Keep your application or acknowledgement details ready. For help, call the official Subhadra helpline at one four six seven eight. This is separate from a Jana Seva complaint ticket.",
+          "keywords": [
+            "subhadra",
+            "application",
+            "status",
+            "track",
+            "portal",
+            "acknowledgement",
+            "14678"
+          ],
+          "intent": "processing"
+        },
+        {
+          "question": "What should I do if my Subhadra application gets rejected?",
+          "variants": [
+            "My Subhadra application was rejected",
+            "Why was my Subhadra application rejected?",
+            "Can I reapply after Subhadra rejection?",
+            "How do I correct a rejected Subhadra application?"
+          ],
+          "answer": "Check the rejection reason on the official Subhadra portal. Correct the Aadhaar, bank, eligibility, or document details mentioned there, and submit a correction or fresh application when the portal permits it. If the reason is unclear, call one four six seven eight or get help at a Jana Seva Kendra or C S C. A rejected Subhadra application is not a Jana Seva complaint ticket.",
+          "keywords": [
+            "subhadra",
+            "application",
+            "rejected",
+            "rejection",
+            "reason",
+            "correct",
+            "reapply",
+            "portal"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "Can I apply for Subhadra if I already receive another government benefit?",
+          "variants": [
+            "Can I apply if I already receive another government benefit?",
+            "Can I get Subhadra with another government scheme?",
+            "Am I eligible for Subhadra if I receive a pension?",
+            "Does another government benefit make me ineligible for Subhadra?"
+          ],
+          "answer": "It depends on the amount. Under the Subhadra exclusion rules, a woman receiving government financial assistance of one thousand five hundred rupees or more per month, or eighteen thousand rupees or more per year, is not eligible. A smaller benefit does not by itself exclude her, but all other eligibility rules still apply.",
+          "keywords": [
+            "subhadra",
+            "another",
+            "government",
+            "benefit",
+            "assistance",
+            "pension",
+            "1500",
+            "18000",
+            "ineligible"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Is a bank account mandatory for Subhadra?",
+          "variants": [
+            "Do I need a bank account for Subhadra?",
+            "Can I apply for Subhadra without a bank account?",
+            "What bank account is needed for Subhadra?"
+          ],
+          "answer": "Yes. You need a bank account in the applicant's own name, and it must be Aadhaar-seeded and D B T enabled so the Subhadra benefit can be paid directly.",
+          "keywords": [
+            "subhadra",
+            "bank",
+            "account",
+            "mandatory",
+            "required",
+            "applicant",
+            "aadhaar",
+            "dbt",
+            "enabled"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "My Aadhaar and bank account have different names. Can I still apply for Subhadra?",
+          "variants": [
+            "My Aadhaar and bank account have different names. Can I still apply?",
+            "Aadhaar and bank name mismatch for Subhadra",
+            "Do Aadhaar and bank account names need to match for Subhadra?",
+            "Can Subhadra DBT work if my bank and Aadhaar names differ?"
+          ],
+          "answer": "The name and key details in Aadhaar and the applicant's bank account should match for Aadhaar seeding and D B T. Update the incorrect name with UIDAI or your bank first, make sure the account is Aadhaar-seeded and D B T enabled, and then apply or correct the Subhadra application.",
+          "keywords": [
+            "subhadra",
+            "aadhaar",
+            "bank",
+            "name",
+            "different",
+            "mismatch",
+            "match",
+            "dbt",
+            "update"
+          ],
+          "intent": "eligibility"
+        }
+      ]
+    },
+    "residence": {
+      "title": "Residence / Resident Certificate (Odisha eDistrict)",
+      "authority": "Revenue and Disaster Management Department via eDistrict Odisha",
+      "facts": {
+        "eligibility_rule": "Continuous residence of at least one year in the Tahasil jurisdiction; may be relaxed for transferred government employees and women married within the past one year.",
+        "ortps_days": 10,
+        "gov_service_charge": "None on eDistrict for this service",
+        "apply_channels": [
+          "Online on edistrict.odisha.gov.in",
+          "CSC / Jana Seva Kendra assistance"
+        ],
+        "documents": [
+          "Electricity bill",
+          "Copy of ROR",
+          "EPIC / Aadhaar",
+          "Landline / water bill",
+          "Ration card",
+          "Holding tax receipt",
+          "Lease agreement",
+          "Employer certificate",
+          "Bank passbook first page",
+          "Latest voter list extract",
+          "NREGA job card",
+          "Other relevant residence proof"
+        ]
+      },
+      "answers": {
+        "definition": "A residence or resident certificate shows that you live in a locality in Odisha. On eDistrict Odisha, it is generally for people who have lived continuously for at least one year in that Tahasil — with limited relaxations for transferred government employees and newly married women.",
+        "eligibility": "Usually you should have lived continuously for at least one year in that Tahasil area. Transferred government employees and women married within the past year may get relaxation. The Tahasil decides after checking your proofs.",
+        "documents": "Bring any accepted residence proofs such as Aadhaar or voter I D, ration card, electricity or water bill, R O R or land records, bank passbook first page, lease agreement, or similar — plus photo and signature as asked.",
+        "apply": "You can apply on edistrict.odisha.gov.in after one-time registration, or take help at a C S C / Jana Seva Kendra. Submit the form with proofs and track with your acknowledgement.",
+        "location": "Apply online on eDistrict Odisha, or at a Jana Seva Kendra / C S C / Tahasil with your identity and residence proofs.",
+        "purpose": "You'll need it when school, a scheme, or another office asks you to prove where you live.",
+        "fee": "On the official eDistrict Odisha portal there is no government service charge for residence certificate. A centre may still collect a separate service charge for helping you apply — please ask at the counter.",
+        "processing": "Official eDistrict Odisha O R T P S timeline for residence certificate is about ten working days. Keep your acknowledgement number to track status online."
+      }
+    },
+    "income": {
+      "title": "Income Certificate (Odisha eDistrict)",
+      "authority": "Revenue and Disaster Management Department via eDistrict Odisha",
+      "facts": {
+        "assessment": "Income of all family members living in a common mess from all sources in the financial year prior to application.",
+        "ortps_days": 15,
+        "gov_service_charge": "None on eDistrict for this service",
+        "documents": [
+          "Copy of RoR",
+          "Salary certificate",
+          "IT returns",
+          "Documents supporting other incomes"
+        ]
+      },
+      "answers": {
+        "definition": "An income certificate is the official paper that shows how much you or your family earn. On eDistrict Odisha, income of all members living in a common mess from salary, business, agriculture, and other sources for the previous financial year is considered.",
+        "eligibility": "You'll need to show who you are, where you live, and income proofs for the family as the office asks. They decide the final figure after verification.",
+        "documents": "The Odisha eDistrict service lists a copy of R O R, salary certificate, income-tax returns, and documents supporting other income. Submit the proofs that apply to each family income source, plus any identity, photo, signature, or declaration requested in the application.",
+        "apply": "Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C S C or Jana Seva Kendra. Keep the application reference to track it.",
+        "location": "Apply online on eDistrict Odisha, or at a Jana Seva Kendra / Tahasil with your proofs.",
+        "purpose": "It's mainly for schemes, scholarships, or benefits that need official proof of your income.",
+        "fee": "On the official eDistrict Odisha portal there is no government service charge for income certificate. Ask at the centre about any separate service charge for assistance.",
+        "processing": "The current Odisha eDistrict service page lists fifteen days after application submission for income certificate delivery. Keep your acknowledgement to track it."
+      },
+      "curated_qas": [
+        {
+          "question": "How can I apply for an income certificate in Odisha?",
+          "variants": [
+            "How can I apply for income certificate in Odisha?",
+            "How do I apply for an Odisha income certificate?"
+          ],
+          "answer": "Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C S C or Jana Seva Kendra. Keep the application reference to track it.",
+          "keywords": [
+            "income",
+            "certificate",
+            "odisha",
+            "edistrict",
+            "apply",
+            "register",
+            "reference"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "What documents are needed for an income certificate?",
+          "variants": [
+            "What documents are needed for income certificate?",
+            "Which documents do I need for an Odisha income certificate?"
+          ],
+          "answer": "The Odisha eDistrict service lists a copy of R O R, salary certificate, income-tax returns, and documents supporting other income. Submit the proofs that apply to each family income source, plus any identity, photo, signature, or declaration requested in the application.",
+          "keywords": [
+            "income",
+            "certificate",
+            "documents",
+            "ror",
+            "salary",
+            "itr",
+            "other income"
+          ],
+          "intent": "documents"
+        },
+        {
+          "question": "Can I apply for an income certificate without a salary slip?",
+          "variants": [
+            "Can I get income certificate without salary slip?",
+            "Is salary slip mandatory for income certificate?"
+          ],
+          "answer": "A salary certificate is one listed proof, but it is relevant only when the family has salary income. If you do not have salary income or a salary slip, submit the applicable records for agriculture, business, pension, tax returns, or other income and follow any declaration or field-verification request from the Tahasil.",
+          "keywords": [
+            "income",
+            "certificate",
+            "without",
+            "salary slip",
+            "other income",
+            "tahasil"
+          ],
+          "intent": "documents"
+        },
+        {
+          "question": "I am unemployed — can I still apply for an income certificate?",
+          "variants": [
+            "I am unemployed does that mean I cannot apply in",
+            "Can unemployed person get income certificate?"
+          ],
+          "answer": "Yes. Being unemployed does not block an income certificate. The Tahasil assesses family income from all sources in the common mess for the previous financial year, including zero or low earnings with supporting declaration or other proofs they accept.",
+          "keywords": [
+            "income",
+            "unemployed",
+            "cannot",
+            "apply",
+            "still",
+            "zero",
+            "family"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "I don't have any income proof — can I still get an income certificate?",
+          "variants": [
+            "I don't have any income proof so can I get a income certificate",
+            "No income proof for income certificate"
+          ],
+          "answer": "You can still apply, but the Tahasil needs some accepted basis such as self-declaration, R O R or land records, pension papers, ration-card linked details, or other proofs listed on eDistrict. If papers are missing, they may query or do field verification before deciding.",
+          "keywords": [
+            "income",
+            "proof",
+            "don't have",
+            "any",
+            "certificate",
+            "declaration",
+            "verification"
+          ],
+          "intent": "documents"
+        },
+        {
+          "question": "I receive a pension but have no salary slips — what can I provide for income certificate?",
+          "variants": [
+            "I receive a pension but have no service leaves what can I provide while applying income certificate",
+            "Pensioner income certificate documents without salary slip"
+          ],
+          "answer": "For pension income, submit pension payment proof such as a pension passbook, bank credit entries, or pension order, plus identity and residence proofs. Salary slips are not needed if you have no salary. Add any other family income proofs the eDistrict form asks for.",
+          "keywords": [
+            "income",
+            "pension",
+            "salary",
+            "slips",
+            "service",
+            "leaves",
+            "provide",
+            "passbook"
+          ],
+          "intent": "documents"
+        },
+        {
+          "question": "Whose income is considered when calculating family income?",
+          "variants": [
+            "Whose income counts for an income certificate?",
+            "Which family members income is included in income certificate?"
+          ],
+          "answer": "Odisha eDistrict considers the income of all family members living in a common mess. Income from every source during the financial year immediately before the application is included.",
+          "keywords": [
+            "income",
+            "certificate",
+            "family",
+            "members",
+            "common mess",
+            "all sources",
+            "previous financial year"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Can a student apply for an income certificate?",
+          "variants": [
+            "Can students apply for income certificate?",
+            "Can a college student get an income certificate?"
+          ],
+          "answer": "Yes. The eDistrict service is for citizens, so being a student does not by itself prevent an application. The certificate will still be based on the applicable family income and supporting proofs; a minor should confirm the applicant or guardian procedure with the concerned Tahasil.",
+          "keywords": [
+            "income",
+            "certificate",
+            "student",
+            "citizen",
+            "family income",
+            "guardian",
+            "tahasil"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Where can I get my income certificate verified?",
+          "variants": [
+            "How do I verify my income certificate?",
+            "Which office verifies an income certificate?"
+          ],
+          "answer": "Use the official eDistrict Odisha portal to check the application or certificate details. For formal verification, contact the concerned Tahasil or Revenue office shown as the issuing authority on the certificate; a Jana Seva Kendra may help you access the portal but does not verify or issue it.",
+          "keywords": [
+            "income",
+            "certificate",
+            "verify",
+            "verification",
+            "edistrict",
+            "tahasil",
+            "revenue office"
+          ],
+          "intent": "location"
+        },
+        {
+          "question": "What should I do if my income certificate application is rejected?",
+          "variants": [
+            "My income certificate application was rejected",
+            "How do I fix a rejected income certificate application?"
+          ],
+          "answer": "Check the rejection reason and status against your eDistrict application reference. Correct the missing or inconsistent income and identity proofs, then resubmit or make a fresh application as the portal or concerned Tahasil directs. If the reason is unclear, contact that Tahasil or use the eDistrict grievance channel.",
+          "keywords": [
+            "income",
+            "certificate",
+            "application",
+            "rejected",
+            "reason",
+            "resubmit",
+            "grievance",
+            "tahasil"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "Can I use my father's income certificate for my scholarship?",
+          "variants": [
+            "Can I submit father income certificate for scholarship?",
+            "Is my father's income certificate valid for my scholarship?"
+          ],
+          "answer": "Do not assume it will be accepted. Use your father's certificate only if the scholarship rules specifically accept a parent or family income certificate. If the notice requires the certificate in the student's or applicant's name or in a prescribed format, obtain that version from eDistrict or the concerned Tahasil.",
+          "keywords": [
+            "income",
+            "certificate",
+            "father",
+            "parent",
+            "scholarship",
+            "student",
+            "applicant name"
+          ],
+          "intent": "purpose"
+        },
+        {
+          "question": "How can I correct a mistake in my income certificate?",
+          "variants": [
+            "How do I correct my income certificate?",
+            "There is an error in my income certificate"
+          ],
+          "answer": "Do not alter the downloaded certificate. Take the certificate, application reference, and proof of the correct detail to the concerned Tahasil or use the correction or fresh-application option provided on eDistrict. The issuing Revenue authority must approve and issue the corrected certificate.",
+          "keywords": [
+            "income",
+            "certificate",
+            "correct",
+            "correction",
+            "mistake",
+            "error",
+            "tahasil",
+            "reissue"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "Is an income certificate required for college admission?",
+          "variants": [
+            "Do I need income certificate for college admission?",
+            "Is income certificate compulsory for admission?"
+          ],
+          "answer": "Not for every college admission. It is required only when the college, reservation category, fee concession, or scholarship notice asks for income proof. Check the current prospectus or admission checklist for the exact certificate format, issuing authority, and validity they accept.",
+          "keywords": [
+            "income",
+            "certificate",
+            "college",
+            "admission",
+            "required",
+            "fee concession",
+            "scholarship",
+            "prospectus"
+          ],
+          "intent": "purpose"
+        }
+      ]
+    },
+    "caste": {
+      "title": "Caste Certificate (SC / ST / OBC / SEBC — Odisha)",
+      "authority": "Revenue and Disaster Management Department via eDistrict Odisha",
+      "facts": {
+        "categories": [
+          "SC",
+          "ST",
+          "OBC",
+          "SEBC"
+        ],
+        "obc_ortps_days": 15,
+        "gov_service_charge": "None on eDistrict for listed caste certificate services",
+        "purpose": "Reservation in education and government service; fee waivers where applicable",
+        "sc_documents_examples": [
+          "Settlement / consolidation ROR",
+          "Self declaration",
+          "Voter ID",
+          "Land pass book",
+          "Aadhaar",
+          "PAN",
+          "Driving licence",
+          "Parent / sibling caste certificate",
+          "Recommendation from people's representatives"
+        ]
+      },
+      "answers": {
+        "definition": "A caste certificate is the paper that shows your caste identity — schools, jobs, and schemes often ask for it. Categories can be S C, S T, O B C or S E B C, but the revenue office decides only after checking your records.",
+        "eligibility": "The revenue office looks at your caste identity and supporting papers, then decides. It may fall under S C, S T, O B C or S E B C, depending on your case and Presidential Orders for Odisha.",
+        "documents": "Most people bring Aadhaar, residence proof, father’s or sibling’s caste certificate if available, birth or school records, R O R or land pass book, a photo, and signature. eDistrict also accepts voter I D, P A N, or self-declaration as relevant.",
+        "apply": "Register once on edistrict.odisha.gov.in, apply for the right caste certificate, upload proofs, and track status — or take help at a Jana Seva Kendra / C S C.",
+        "location": "Come to a Jana Seva Kendra or use eDistrict Odisha online; the revenue office then verifies and issues the certificate.",
+        "purpose": "You'll need it when education, a job, or a government scheme asks you to prove your caste.",
+        "fee": "On the official eDistrict Odisha portal there is no government service charge for the listed caste certificate services. A centre may still collect a separate service charge for assistance.",
+        "processing": "Official eDistrict Odisha O R T P S timeline for O B C caste certificate is about fifteen working days; other caste categories follow the portal timeline. Keep your acknowledgement to track status."
+      },
+      "curated_qas": [
+        {
+          "question": "Who can apply for a caste certificate?",
+          "variants": [
+            "Who is eligible for caste certificate?",
+            "Eligibility for caste certificate in Odisha"
+          ],
+          "answer": "People who belong to a notified S C, S T, O B C, or S E B C community for Odisha may apply, with supporting caste and residence records. The revenue or Tahasil office decides eligibility after verification. A general-category applicant is not issued an S C, S T, O B C, or S E B C caste certificate.",
+          "keywords": [
+            "caste",
+            "who",
+            "can",
+            "apply",
+            "eligible",
+            "eligibility",
+            "sc",
+            "st",
+            "obc",
+            "sebc"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Can Jana Seva directly approve my caste certificate?",
+          "variants": [
+            "Does Jana Seva approve caste certificate?",
+            "Can the service centre approve my caste certificate?"
+          ],
+          "answer": "No. Jana Seva cannot directly approve or issue a caste certificate. The centre can help you apply on eDistrict or prepare papers, but the revenue or Tahasil authority verifies and issues it.",
+          "keywords": [
+            "caste",
+            "jana",
+            "seva",
+            "directly",
+            "approve",
+            "approval",
+            "cannot",
+            "issue",
+            "revenue"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Can a general category applicant apply for a caste certificate?",
+          "variants": [
+            "Can general category get caste certificate?",
+            "Is general category eligible for caste certificate?"
+          ],
+          "answer": "No. A general-category applicant is not eligible for an S C, S T, O B C, or S E B C caste certificate. Those certificates are for notified communities only, as decided by the revenue authority after checking records.",
+          "keywords": [
+            "caste",
+            "general",
+            "category",
+            "applicant",
+            "eligible",
+            "apply",
+            "not"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Are all caste categories automatically eligible?",
+          "variants": [
+            "Are all caste category automatically eligible",
+            "Is every caste eligible for certificate?"
+          ],
+          "answer": "No. Not every community is automatically eligible. Eligibility depends on notified S C, S T, O B C, or S E B C lists and Presidential Orders for Odisha. The revenue office decides after checking your caste identity and supporting papers.",
+          "keywords": [
+            "caste",
+            "all",
+            "automatically",
+            "eligible",
+            "category",
+            "notified"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "What is the validity of a caste certificate?",
+          "variants": [
+            "How long is a caste certificate valid?",
+            "Does caste certificate expire?"
+          ],
+          "answer": "Validity depends on the certificate type and what the receiving office accepts. Many permanent community certificates remain usable unless cancelled or replaced, while some offices ask for a recent or digitally verifiable copy. Check the printout and the authority where you will submit it.",
+          "keywords": [
+            "caste",
+            "validity",
+            "valid",
+            "expire",
+            "how",
+            "long"
+          ],
+          "intent": "processing"
+        },
+        {
+          "question": "What happens if my supporting documents are insufficient for caste certificate?",
+          "variants": [
+            "What happen if my supporting documents are insufficient",
+            "Insufficient documents for caste certificate"
+          ],
+          "answer": "If supporting documents are insufficient, the application can be queried, delayed, or rejected. Check the eDistrict status remark, add the missing caste, family, identity, or residence proofs named there, and resubmit or reapply as the Tahasil directs.",
+          "keywords": [
+            "caste",
+            "insufficient",
+            "supporting",
+            "documents",
+            "missing",
+            "reject",
+            "delay",
+            "query"
+          ],
+          "intent": "documents"
+        },
+        {
+          "question": "Can I get my caste certificate immediately from the service centre?",
+          "variants": [
+            "Can I get caste certificate immediately from the services centre",
+            "Same day caste certificate at Jana Seva?"
+          ],
+          "answer": "No. Jana Seva cannot issue a caste certificate on the spot. The revenue office verifies the application; O R T P S timelines apply — for example about fifteen working days for O B C on eDistrict. Keep your acknowledgement and track status.",
+          "keywords": [
+            "caste",
+            "immediately",
+            "same",
+            "day",
+            "service",
+            "centre",
+            "instant",
+            "cannot"
+          ],
+          "intent": "processing"
+        },
+        {
+          "question": "Will there be any further enquiry after caste certificate submission?",
+          "variants": [
+            "will there be any further equally after submission",
+            "Any enquiry after submitting caste application?"
+          ],
+          "answer": "Yes, there can be further enquiry or field verification after you submit. The revenue office may ask for more documents or clarification. Track eDistrict status and respond quickly to any query so processing is not delayed.",
+          "keywords": [
+            "caste",
+            "further",
+            "enquiry",
+            "equally",
+            "after",
+            "submission",
+            "verification",
+            "query"
+          ],
+          "intent": "processing"
+        },
+        {
+          "question": "Which caste categories are covered?",
+          "variants": [
+            "Which caste category are mentioned in the PDF",
+            "What caste categories are there?",
+            "List SC ST OBC SEBC"
+          ],
+          "answer": "Caste certificate assistance covers S C, S T, O B C, and S E B C categories as applicable under Odisha rules. The revenue or Tahasil authority decides the category after checking your records. Tell me which category you need help with.",
+          "keywords": [
+            "caste",
+            "category",
+            "categories",
+            "mentioned",
+            "pdf",
+            "sc",
+            "st",
+            "obc",
+            "sebc",
+            "which"
+          ],
+          "intent": "definition"
+        },
+        {
+          "question": "Do you help with scheduled caste certificate?",
+          "variants": [
+            "Is OBC certificate assistance available?",
+            "Is SEBC certificate assistance available?",
+            "Is SCBC certificate assistance available?",
+            "Do you help with ST certificate?",
+            "Is SC certificate assistance available?"
+          ],
+          "answer": "Yes. Jana Seva can help with caste certificate applications for S C, S T, O B C, and S E B C through eDistrict Odisha or centre assistance. Bring identity, residence, and supporting caste or family records, then apply or track on edistrict.odisha.gov.in.",
+          "keywords": [
+            "caste",
+            "scheduled",
+            "schedule",
+            "sc",
+            "st",
+            "obc",
+            "sebc",
+            "scbc",
+            "assistance",
+            "available",
+            "help"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Can someone from another district apply for a caste certificate?",
+          "variants": [
+            "Can someone from another district apply?",
+            "Can I apply for caste certificate in a different district?",
+            "I live in another district can I apply for caste certificate?"
+          ],
+          "answer": "Yes, but apply through the eDistrict service or the Tahasil for the district where you ordinarily reside and can provide residence and caste records. If your records are from another district, the revenue authority may verify them there or ask for additional proof before deciding.",
+          "keywords": [
+            "caste",
+            "certificate",
+            "another",
+            "district",
+            "residence",
+            "apply",
+            "odisha",
+            "tahasil"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Can a child apply for a caste certificate?",
+          "variants": [
+            "Can a child can apply for caste certificate",
+            "Can a minor apply for caste certificate?",
+            "Can children get caste certificate?",
+            "Can parents apply caste certificate for child?",
+            "Can guardian apply for caste certificate for minor?"
+          ],
+          "answer": "Yes. A caste certificate can be issued for a child. Usually a parent or guardian applies on eDistrict or at a Jana Seva Kendra with the child's identity and birth or school records plus family caste and residence proofs. Confirm the exact applicant or guardian steps with the concerned Tahasil.",
+          "keywords": [
+            "caste",
+            "certificate",
+            "child",
+            "children",
+            "minor",
+            "guardian",
+            "parent",
+            "apply",
+            "tahasil"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "What happens if my caste certificate application is rejected?",
+          "variants": [
+            "My caste certificate application was rejected",
+            "How do I reapply after caste certificate rejection?",
+            "How do I correct a rejected caste certificate application?"
+          ],
+          "answer": "Check the rejection reason in your eDistrict status or order. Correct the missing or inconsistent caste, family, identity, or residence documents, then reapply or resubmit as the portal or concerned Tahasil directs. Contact that Tahasil if the reason is unclear.",
+          "keywords": [
+            "caste",
+            "certificate",
+            "application",
+            "rejected",
+            "rejection",
+            "reason",
+            "correct",
+            "reapply",
+            "tahasil"
+          ],
+          "intent": "apply"
+        }
+      ]
+    },
+    "aadhaar": {
+      "title": "Aadhaar enrolment & updates (UIDAI)",
+      "authority": "UIDAI",
+      "facts": {
+        "enrolment_fee": "Free",
+        "demographic_update_fee": "Rs 75 if done separately",
+        "biometric_update_fee": "Rs 125 in general cases; free for many child mandatory updates (rules/time-bound exemptions apply)",
+        "ask_hours": "Aadhaar Seva Kendra typically 9:30 a.m. to 5:30 p.m., all 7 days",
+        "helpline": "1947",
+        "appointment": "https://bookappointment.uidai.gov.in"
+      },
+      "answers": {
+        "definition": "We can help with Aadhaar enrolment, updates, and download. Please use only an authorised Aadhaar centre and follow the current U I D A I process.",
+        "apply": "First decide whether you need a new enrolment, a name or address update, a biometric update, or just a download. Book an appointment if needed on the U I D A I appointment site, go to an authorised centre, complete verification, and keep your acknowledgement slip.",
+        "location": "Go to an authorised Aadhaar centre or Aadhaar Seva Kendra, or use the official U I D A I myAadhaar channel. A Jana Seva Kendra can also guide you to the right place. U I D A I helpline is one nine four seven.",
+        "eligibility": "Aadhaar enrolment is generally for eligible residents of India, and the process differs for adults and children. Updates follow U I D A I rules, and biometric or some updates need you to be present at an authorised centre.",
+        "documents": "Carry your identity and address proofs — whatever the authorised Aadhaar centre or U I D A I channel asks for enrolment or update.",
+        "purpose": "It's for getting a new Aadhaar, updating your details, or downloading your Aadhaar safely.",
+        "fee": "As per U I D A I: new enrolment is free. Demographic update done separately is usually seventy-five rupees. Biometric update is usually one hundred twenty-five rupees, with free rules for many child updates. A local centre may also have facilitation charges — please confirm at the counter.",
+        "processing": "Download can be quick online after Aadhaar is generated. Enrolment and updates depend on centre verification and U I D A I processing — keep your acknowledgement and track status on the official U I D A I portal or helpline one nine four seven."
+      },
+      "curated_qas": [
+        {
+          "question": "Can I update my date of birth on Aadhaar?",
+          "variants": [
+            "How do I change my date of birth in Aadhaar?",
+            "Aadhaar date of birth correction",
+            "Can date of birth be corrected on Aadhaar?"
+          ],
+          "answer": "Yes. Request a date-of-birth update through the official U I D A I process and provide an accepted date-of-birth document. Visit an authorised Aadhaar Seva Kendra if the online channel does not support your case, and keep the acknowledgement slip. U I D A I limits repeated date-of-birth changes, so use the correct document.",
+          "keywords": [
+            "aadhaar",
+            "uidai",
+            "date",
+            "birth",
+            "dob",
+            "update",
+            "document",
+            "centre"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "How can I download my e-Aadhaar?",
+          "variants": [
+            "How do I download e-Aadhaar?",
+            "Download Aadhaar online",
+            "Can I get e-Aadhaar from UIDAI?",
+            "How to download Aadhaar from mAadhaar?"
+          ],
+          "answer": "You can download e-Aadhaar from the official U I D A I myAadhaar portal or the mAadhaar app after Aadhaar is generated. Use O T P or registered mobile verification on the official channel only, and never share your O T P with an intermediary. A Jana Seva Kendra can also guide you to the authorised download steps.",
+          "keywords": [
+            "aadhaar",
+            "e-aadhaar",
+            "download",
+            "uidai",
+            "myaadhaar",
+            "maadhaar",
+            "otp",
+            "portal"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "How can I change the mobile number linked to Aadhaar?",
+          "variants": [
+            "Only my mobile number needs changing on Aadhaar",
+            "Update Aadhaar mobile number",
+            "How do I update mobile number in Aadhaar?"
+          ],
+          "answer": "To change the mobile number linked to Aadhaar, use the official U I D A I update process or visit an authorised Aadhaar Seva Kendra with identity proof. Complete biometric or O T P verification as asked, keep the acknowledgement slip, and do not share O T Ps with anyone else.",
+          "keywords": [
+            "aadhaar",
+            "mobile",
+            "number",
+            "update",
+            "change",
+            "uidai",
+            "centre",
+            "otp"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "I shifted city — do I need to update Aadhaar address?",
+          "variants": [
+            "I shifted to Bhubaneswar",
+            "I shifted to Bhubaneswar — update Aadhaar",
+            "I moved house do I update Aadhaar address?",
+            "Change Aadhaar address after shifting"
+          ],
+          "answer": "If you shifted to Bhubaneswar or another city, I can help you update the right record. Tell me which one you need — Aadhaar address update through U I D A I, or voter address change with Form 8. Bring accepted address proof for the new place.",
+          "keywords": [
+            "aadhaar",
+            "address",
+            "shift",
+            "shifted",
+            "moved",
+            "update",
+            "bhubaneswar",
+            "uidai",
+            "which",
+            "help"
+          ],
+          "intent": "apply"
+        }
+      ]
+    },
+    "pan": {
+      "title": "PAN card services",
+      "authority": "Income Tax Department / authorised PAN service providers (e.g. UTIITSL, Protean)",
+      "facts": {
+        "one_pan_only": "Possession of more than one PAN can attract penalty up to Rs 10,000 under section 272B",
+        "services": [
+          "New PAN",
+          "Correction / changes",
+          "Reprint"
+        ],
+        "note_forms": "Service providers publish form cut-over dates — always use the currently accepted PAN form"
+      },
+      "answers": {
+        "definition": "Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty.",
+        "apply": "Tell us if it's a new PAN, a correction, or a reprint. Then submit the current form and proofs through an authorised PAN channel such as U T I I T S L or the official Income Tax channel, finish authentication, and track with your acknowledgement.",
+        "location": "You can apply at a Jana Seva Kendra or through an authorised PAN centre / official Income Tax PAN channel.",
+        "documents": "You'll need proof of identity, address, and date of birth. For correction or reprint, please bring your existing PAN details.",
+        "purpose": "People come for a new PAN, to fix details, or to get a reprint — and you should keep only one PAN.",
+        "eligibility": "Anyone who needs a PAN under Income Tax rules can apply. If you're correcting or reprinting, use your existing PAN — don't take a second one.",
+        "fee": "PAN fees are set by the authorised agency and can change. Please check the official P A N portal or ask at the counter, and keep government or agency fee separate from any local service charge.",
+        "processing": "After you submit through an authorised channel, track with your acknowledgement. Timelines vary — the agency portal shows the current status."
+      },
+      "curated_qas": [
+        {
+          "question": "What should I do if my PAN and Aadhaar details do not match?",
+          "variants": [
+            "PAN and Aadhaar details mismatch",
+            "How do I fix a PAN Aadhaar name mismatch?",
+            "My PAN and Aadhaar do not match"
+          ],
+          "answer": "Compare your name, date of birth, and gender on PAN and Aadhaar. Update the incorrect record through the official PAN correction channel or U I D A I, then retry PAN–Aadhaar linking after the correction is processed. Use only official portals and do not share an O T P with an intermediary.",
+          "keywords": [
+            "pan",
+            "aadhaar",
+            "mismatch",
+            "match",
+            "linking",
+            "link",
+            "correction",
+            "do not match"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "Can I get a PAN card in just two hours?",
+          "variants": [
+            "Will PAN be issued in two hours?",
+            "Can you guarantee PAN in two hours?"
+          ],
+          "answer": "No, a PAN card in two hours cannot be guaranteed. Processing time varies by the authorised PAN channel and verification. Submit through an official channel and track the acknowledgement for the current status.",
+          "keywords": [
+            "pan",
+            "two",
+            "hours",
+            "cannot",
+            "guarantee",
+            "processing",
+            "time",
+            "varies"
+          ],
+          "intent": "processing"
+        }
+      ]
+    },
+    "voter": {
+      "title": "Voter ID / EPIC",
+      "authority": "Election Commission of India",
+      "facts": {
+        "channels": [
+          "Official voter / ECI portals",
+          "CSC electoral registration services",
+          "Jana Seva assistance"
+        ],
+        "eligibility_core": "Indian citizen, 18+, ordinary resident of the constituency"
+      },
+      "answers": {
+        "definition": "We can help with your voter I D or E P I C — whether it's a new card, a shift of address, a correction, or a replacement, following Election Commission rules.",
+        "apply": "Tell us if you need a new registration, address shift, correction, or replacement, and we'll follow the current Election Commission form for that — online or with centre assistance.",
+        "location": "You can apply through the official Election Commission / voter portal, a C S C, or get help at a Jana Seva Kendra.",
+        "eligibility": "You should be an Indian citizen, living in that constituency, and at least eighteen years old. Enrol only once at your correct residence under Election Commission rules.",
+        "documents": "For a new registration, bring a recent photo, age proof, and residence proof. For correction or shifting, bring your existing E P I C or roll details and supporting proof. For a replacement, bring your existing E P I C details and the required declaration.",
+        "purpose": "It's for getting a new voter I D, shifting address, correcting details, or replacing a lost card.",
+        "fee": "Follow Election Commission / portal fee rules for the service you need. Ask at the centre about any separate facilitation charge.",
+        "processing": "After submission, track on the official voter portal with your reference details. Timelines depend on electoral roll processes."
+      },
+      "curated_qas": [
+        {
+          "question": "What is Form 6 used for?",
+          "variants": [
+            "What is voter Form 6?",
+            "Which form is used for new voter registration?"
+          ],
+          "answer": "Form 6 is used for new voter registration by an eligible person whose name is not already on an electoral roll. Submit it through the official voter portal or app, or with authorised centre assistance, using age and address proof.",
+          "keywords": [
+            "voter",
+            "form",
+            "6",
+            "new",
+            "registration",
+            "electoral",
+            "roll"
+          ],
+          "intent": "purpose"
+        },
+        {
+          "question": "What is Form 8 used for?",
+          "variants": [
+            "What is voter Form 8?",
+            "Which form corrects voter details?"
+          ],
+          "answer": "Form 8 is used to correct or modify voter-roll and E P I C details, shift residence, or request a replacement E P I C as applicable. Submit the relevant correction or address proof through the official voter channel.",
+          "keywords": [
+            "voter",
+            "form",
+            "8",
+            "correct",
+            "correction",
+            "modify",
+            "details",
+            "shift"
+          ],
+          "intent": "purpose"
+        },
+        {
+          "question": "I recently shifted to another district. How can I change my voter address?",
+          "variants": [
+            "How do I shift my voter address to another district?",
+            "Which voter form is used after moving district?"
+          ],
+          "answer": "Use Form 8 to request shifting of your voter address to the constituency where you now ordinarily live. Apply on the official voter portal or app, or get centre assistance, and provide your existing E P I C details plus proof of the new address.",
+          "keywords": [
+            "voter",
+            "address",
+            "shift",
+            "another",
+            "district",
+            "form",
+            "8",
+            "epic"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "Can I have two voter IDs if I live in two different states?",
+          "variants": [
+            "Can one person have two voter IDs?",
+            "Can I be registered as a voter in two states?"
+          ],
+          "answer": "No. A person should have only one active voter registration and one E P I C at the place of ordinary residence. If you move to another state, use the official voter service to shift your registration and remove the old duplicate entry; do not keep two voter I Ds.",
+          "keywords": [
+            "voter",
+            "two",
+            "ids",
+            "states",
+            "one",
+            "single",
+            "not",
+            "duplicate",
+            "epic"
+          ],
+          "intent": "eligibility"
+        }
+      ]
+    },
+    "legal": {
+      "title": "Legal documents",
+      "answers": {
+        "definition": "Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.",
+        "apply": "Just tell us which paper you need. The centre helps prepare it, and then you complete it before the concerned office so it becomes legally valid.",
+        "location": "Come to a Jana Seva Kendra — the centre helps prepare the paper, then you complete it before the concerned office.",
+        "purpose": "People come for affidavits, agreements, powers of attorney, wills, and notarisation help.",
+        "fee": "I don't have the exact fee amount with me right now. Please check with the office or official portal, and keep the government fee separate from any service charge. If you'd like, I can transfer you to an agent — just say yes, or press 9.",
+        "processing": "I don't have a fixed timeline for that. The office will confirm how long it takes, so please keep your acknowledgement number handy to track it. If you'd like, I can transfer you to an agent — just say yes, or press 9."
+      },
+      "curated_qas": [
+        {
+          "question": "How can I prepare an affidavit?",
+          "variants": [
+            "What are the steps to make an affidavit?",
+            "Can Jana Seva help prepare an affidavit?"
+          ],
+          "answer": "Tell Jana Seva the statement and purpose of the affidavit, and bring identity, address, and supporting records. The draft is prepared on the appropriate stamp paper, you check the facts, sign it before the required notary or authorised officer, and keep a copy. Notarisation does not replace registration when the law requires registration.",
+          "keywords": [
+            "legal",
+            "affidavit",
+            "prepare",
+            "jana",
+            "seva",
+            "stamp",
+            "notary",
+            "sign"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "Can Jana Seva help me prepare a power of attorney?",
+          "variants": [
+            "Help me prepare a power of attorney",
+            "Can you draft a P O A?"
+          ],
+          "answer": "Yes. Jana Seva can help prepare a power of attorney draft from the powers you want to grant and the parties' identity, address, and relevant property or transaction records. The parties must review and execute it with the required witnesses, stamp duty, notarisation, or registration; take legal advice for important property powers.",
+          "keywords": [
+            "legal",
+            "jana",
+            "seva",
+            "power",
+            "attorney",
+            "poa",
+            "prepare",
+            "draft"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "How can I prepare a rental agreement?",
+          "variants": [
+            "What are the steps for a rent agreement?",
+            "Can Jana Seva draft a rental agreement?"
+          ],
+          "answer": "Bring the landlord's and tenant's identity and address proofs, property details, rent, deposit, term, and agreed conditions. Jana Seva can help draft the rental agreement on the appropriate stamp paper; both parties and witnesses should sign it, then complete notarisation or registration if required for that term.",
+          "keywords": [
+            "legal",
+            "rental",
+            "rent",
+            "agreement",
+            "prepare",
+            "stamp",
+            "notary",
+            "registration"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "What is the process for getting a document notarised?",
+          "variants": [
+            "How do I notarise a document?",
+            "What are the steps for notarisation?",
+            "Explain notarisation process"
+          ],
+          "answer": "Prepare the document on the required stamp paper, verify the facts, and appear before a notary or authorised officer with identity proof. Sign as directed, complete notarisation stamps or seals, and keep a copy. Notarisation does not replace registration when the law requires registration for that document type.",
+          "keywords": [
+            "legal",
+            "notary",
+            "notarise",
+            "notarisation",
+            "notarized",
+            "stamp",
+            "process",
+            "sign"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "Can you explain power of attorney?",
+          "variants": [
+            "What is a power of attorney?",
+            "Explain P O A",
+            "What does power of attorney mean?"
+          ],
+          "answer": "A power of attorney is a legal paper where one person authorises another to act on their behalf for stated matters such as property, banking, or paperwork. Jana Seva can help prepare a draft from the powers you want to grant; parties must then execute it with required witnesses, stamp duty, notarisation, or registration, and take legal advice for important property powers.",
+          "keywords": [
+            "legal",
+            "power",
+            "attorney",
+            "poa",
+            "explain",
+            "meaning",
+            "authorise",
+            "draft"
+          ],
+          "intent": "definition"
+        },
+        {
+          "question": "Can I prepare a legal document if one of the required parties is not available?",
+          "variants": [
+            "What if a party is not available for a legal document?",
+            "Required party absent for affidavit or agreement",
+            "Can we prepare documents when one party is unavailable?"
+          ],
+          "answer": "You can still prepare a draft, but execution usually needs the required parties or a valid power of attorney in their place. If a party cannot attend, options may include a power of attorney, later signing, or the process that office accepts — ask Jana Seva which document you need and we will guide the practical next step. Do not invent signatures.",
+          "keywords": [
+            "legal",
+            "document",
+            "party",
+            "parties",
+            "not available",
+            "unavailable",
+            "absent",
+            "prepare",
+            "power"
+          ],
+          "intent": "apply"
+        }
+      ]
+    },
+    "bonafide": {
+      "title": "Bonafide certificate",
+      "answers": {
+        "definition": "A bonafide certificate simply confirms that you belong to a school, college, or workplace. That institution decides who gets it — there isn't one rule for the whole state.",
+        "purpose": "Schools, colleges, or employers ask for it to confirm you're a student, staff, or member. Ask them which format they want.",
+        "eligibility": "Usually you should be a current or former student, employee, resident, or member of the place that's issuing the certificate.",
+        "documents": "Most places ask for a request letter saying why you need it, your identity proof, and your I D or enrolment or employment record. Follow whatever else they ask.",
+        "apply": "Ask your school, college, or office what format they accept, then give them a request letter with your purpose and identity proofs. Only they can issue it.",
+        "location": "Apply at your school, college, or workplace — only they can issue a bonafide certificate.",
+        "fee": "I don't have the exact fee amount with me right now. Please check with the issuing institution, and keep any official fee separate from a centre service charge.",
+        "processing": "Only your school, college, or office can confirm how long their bonafide takes. Ask them directly and keep any acknowledgement they give you."
+      },
+      "curated_qas": [
+        {
+          "question": "Can I get a bonafide certificate if I am studying outside Odisha?",
+          "variants": [
+            "I study outside Odisha. Can I get a bonafide certificate?",
+            "Bonafide certificate for student studying in another state"
+          ],
+          "answer": "Yes. If you are studying outside Odisha, ask the school, college, or university where you are enrolled; that institution can issue your bonafide certificate. Odisha residence is not what decides it—your current enrolment and the institution's records do.",
+          "keywords": [
+            "bonafide",
+            "studying",
+            "outside",
+            "odisha",
+            "another",
+            "state",
+            "university"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Who issues a bonafide certificate?",
+          "variants": [
+            "Which authority gives a bonafide certificate?",
+            "Where is a bonafide certificate issued?"
+          ],
+          "answer": "Your school, college, university, employer, or other institution issues the bonafide certificate through its authorised head or office. Jana Seva may help prepare a request, but it does not issue the certificate.",
+          "keywords": [
+            "bonafide",
+            "who",
+            "issues",
+            "school",
+            "college",
+            "institution",
+            "head",
+            "office"
+          ],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Hello I want to apply for a bonafide certificate can you help me?",
+          "variants": [
+            "I want to apply for a Bonafide certificate can you help me",
+            "Help me apply for bonafide certificate"
+          ],
+          "answer": "Yes. A bonafide certificate is issued only by your school, college, or workplace. Ask them the request format, take a purpose letter with identity and enrolment proofs, and apply there. Jana Seva can help you prepare the request letter, but we cannot issue the certificate ourselves.",
+          "keywords": ["bonafide", "apply", "help", "want", "certificate", "request", "college"],
+          "intent": "apply"
+        },
+        {
+          "question": "I need a bonafide certificate urgently — what can I do?",
+          "variants": [
+            "I need a Bonafide certificate urgently what can I do",
+            "Urgent bonafide certificate how to get faster"
+          ],
+          "answer": "For an urgent bonafide, go directly to your school, college, or office with a request letter, identity proof, and enrolment or employment record, and ask about their fastest process. Only they can issue it; Jana Seva cannot issue or guarantee same-day delivery.",
+          "keywords": ["bonafide", "urgently", "urgent", "need", "faster", "what", "can"],
+          "intent": "processing"
+        },
+        {
+          "question": "I am not comfortable applying online — is there any other way for bonafide?",
+          "variants": [
+            "I am not comfortable for applying online so is there any other way",
+            "Bonafide without online application",
+            "Offline way to get bonafide certificate"
+          ],
+          "answer": "Yes. For bonafide, apply offline at your school, college, or workplace office with a request letter and the proofs they ask for. Online is not required if your institute takes physical applications. Jana Seva can help prepare the letter, but only the institute issues the certificate.",
+          "keywords": ["bonafide", "comfortable", "online", "other", "way", "offline", "institute"],
+          "intent": "apply"
+        },
+        {
+          "question": "Can you issue a bonafide certificate without contacting my college?",
+          "variants": [
+            "Can you make a bonafide certificate for me without verification?",
+            "Bonafide without college contact",
+            "Issue bonafide without my institution"
+          ],
+          "answer": "No. Only your school, college, or workplace can issue a bonafide certificate after checking its own records. Jana Seva cannot issue one without that institution, and we cannot skip their verification. Ask them for the request format and required proofs.",
+          "keywords": ["bonafide", "without", "college", "contacting", "verification", "issue", "cannot", "institution"],
+          "intent": "eligibility"
+        },
+        {
+          "question": "Can I submit PAN instead of Aadhaar for a bonafide certificate?",
+          "variants": [
+            "Can I submit PAN card instead of Aadhaar Card while applying Bonafide certificate",
+            "Is PAN enough for bonafide without Aadhaar?"
+          ],
+          "answer": "Your school, college, or office decides which identity proofs it accepts for a bonafide certificate. Some accept P A N, Aadhaar, or student I D — ask them first. This is separate from P A N–Aadhaar linking, which is not required just to request a bonafide.",
+          "keywords": ["bonafide", "pan", "aadhaar", "instead", "submit", "identity", "proof", "college"],
+          "intent": "documents"
+        },
+        {
+          "question": "What should I do if my bonafide certificate application is rejected?",
+          "variants": [
+            "What if my application of Bonafide certificate get rejected",
+            "Bonafide certificate rejected what next?"
+          ],
+          "answer": "Ask your school, college, or office for the rejection reason. Correct the missing purpose letter, identity, or enrolment details they named, then reapply in their accepted format. Only that institution can issue or reissue the bonafide certificate.",
+          "keywords": ["bonafide", "rejected", "rejection", "application", "reason", "correct", "reapply"],
+          "intent": "apply"
+        },
+        {
+          "question": "Can I use an old bonafide certificate for a new scholarship application?",
+          "variants": [
+            "Can I reuse old bonafide for scholarship?",
+            "Is previous year bonafide valid for new scholarship?"
+          ],
+          "answer": "Usually scholarship offices want a fresh or recently dated bonafide that matches the current academic year and purpose. Ask the scholarship authority whether your old certificate is still accepted; if not, request a new one from your school or college.",
+          "keywords": ["bonafide", "old", "new", "scholarship", "reuse", "valid", "fresh"],
+          "intent": "purpose"
+        },
+        {
+          "question": "What happens if I provide incorrect information while applying for a bonafide certificate?",
+          "variants": [
+            "What happen if I provide incorrect information while applying Bonafide certificate",
+            "Wrong details on bonafide application"
+          ],
+          "answer": "Incorrect information can delay or cancel the bonafide, or create problems later with scholarships or admissions. Inform your school, college, or office immediately, correct the details, and request a revised certificate if one was already issued.",
+          "keywords": ["bonafide", "incorrect", "wrong", "information", "applying", "correct", "delay"],
+          "intent": "apply"
+        },
+        {
+          "question": "Can I apply for two bonafide certificates simultaneously?",
+          "variants": [
+            "Can I request two bonafide certificates at the same time?",
+            "Apply for multiple bonafide certificates together"
+          ],
+          "answer": "Often yes, if your school, college, or office allows more than one request — for example different purposes or different authorities. Ask them whether they issue two at once, and state each purpose clearly in separate request letters if they ask for that.",
+          "keywords": ["bonafide", "two", "simultaneously", "same time", "multiple", "apply", "together"],
+          "intent": "apply"
+        },
+        {
+          "question": "What if my institute does not have an online application facility for bonafide?",
+          "variants": [
+            "My Institute does not have an online application facilities",
+            "No online bonafide application at college",
+            "Bonafide offline only at institute"
+          ],
+          "answer": "If your institute has no online bonafide facility, apply offline at the college or school office with a request letter, identity proof, and enrolment details as they ask. Jana Seva can help you prepare the request letter, but only the institute issues the certificate.",
+          "keywords": ["bonafide", "institute", "online", "application", "facility", "offline", "college", "no"],
+          "intent": "apply"
+        },
+        {
+          "question": "Can you guarantee acceptance of my bonafide by the organisation where I submit it?",
+          "variants": [
+            "Can you guarantee acceptance by organisation where I submit it",
+            "Will every office accept my bonafide certificate?"
+          ],
+          "answer": "No, Jana Seva cannot guarantee acceptance by the organisation where you submit a bonafide certificate. That organisation decides after checking format, date, purpose, and their own rules. Confirm their requirements before you apply.",
+          "keywords": ["bonafide", "guarantee", "acceptance", "organisation", "organization", "submit", "cannot"],
+          "intent": "purpose"
+        },
+        {
+          "question": "Will I receive a hard copy of a bonafide certificate?",
+          "variants": [
+            "Do I get a physical bonafide certificate?",
+            "Is bonafide issued as hard copy or soft copy?"
+          ],
+          "answer": "Most schools and colleges issue a signed hard-copy bonafide on letterhead. Some also give a scanned copy by email. Ask your institute which format they provide and what the receiving office needs.",
+          "keywords": ["bonafide", "hard", "copy", "physical", "receive", "soft", "letterhead"],
+          "intent": "processing"
+        },
+        {
+          "question": "Is there any refund if my bonafide application is rejected?",
+          "variants": [
+            "is there any refund if my application is rejected while applying Bonafide certificate",
+            "Bonafide rejected do I get fee refund?"
+          ],
+          "answer": "Refund rules are set by your school, college, or office — Jana Seva does not control them. Ask the issuing institute about any fee or refund if the request is rejected, and keep your payment receipt.",
+          "keywords": ["bonafide", "refund", "rejected", "rejection", "fee", "application"],
+          "intent": "fee"
+        },
+        {
+          "question": "Can someone else collect the bonafide certificate on my behalf?",
+          "variants": [
+            "can someone else collect the certificate on behalf",
+            "Can a parent collect my bonafide?"
+          ],
+          "answer": "Often yes, if your school or college allows an authorised person with an authorisation letter, identity proof, and the acknowledgement or student details they ask for. Confirm the exact collect-by-proxy rule at that institute.",
+          "keywords": ["bonafide", "collect", "behalf", "someone else", "proxy", "authorisation", "parent"],
+          "intent": "processing"
+        },
+        {
+          "question": "How can I check my bonafide application status?",
+          "variants": [
+            "how can I check my application status",
+            "Bonafide application status tracking"
+          ],
+          "answer": "For a bonafide, check status with the same school, college, or office where you applied — online portals are uncommon. Keep any acknowledgement or request diary number and ask their student or admin desk.",
+          "keywords": ["bonafide", "check", "application", "status", "track", "acknowledgement"],
+          "intent": "apply"
+        },
+        {
+          "question": "Is the bonafide format different for scholarship and education loan?",
+          "variants": [
+            "is the former different for scholarship and education loan purposes while applying Bonafide certificate",
+            "Different bonafide format for scholarship vs loan"
+          ],
+          "answer": "Yes, the required wording can differ. Scholarship and education-loan offices often ask for purpose-specific lines, bank or course details, and a recent date. Tell your college both purposes, or request separate bonafides if they prefer that.",
+          "keywords": ["bonafide", "format", "former", "scholarship", "education", "loan", "purpose", "different"],
+          "intent": "purpose"
+        },
+        {
+          "question": "Can I use a bonafide certificate for a job application?",
+          "variants": [
+            "can I use it for a job application",
+            "Is bonafide useful for jobs?"
+          ],
+          "answer": "Yes, if the employer asks for student or institutional bonafide proof. Confirm the format and date they need, then request it from your school, college, or workplace stating job application as the purpose.",
+          "keywords": ["bonafide", "job", "application", "use", "employer", "purpose"],
+          "intent": "purpose"
+        },
+        {
+          "question": "I am a student but I don't have my college ID — what should I do for bonafide?",
+          "variants": [
+            "I am a student but I don't have a homemade College ID right now so what should I do",
+            "No college ID for bonafide certificate"
+          ],
+          "answer": "Ask your college office which alternate proof they accept without a plastic I D card — for example enrolment number, fee receipt, admission letter, or Aadhaar plus a request letter. Only the college can issue the bonafide; bring whatever identity record they list.",
+          "keywords": ["bonafide", "student", "college", "id", "homemade", "don't have", "enrolment", "alternate"],
+          "intent": "documents"
+        }
+      ]
+    },
+    "checklist": {
+      "title": "Common preparation checklist",
+      "answers": {
+        "definition": "Carry originals and self-attested photocopies. Keep your Aadhaar-linked mobile ready for O T P. Use the same spelling for name, date of birth, and address across papers. Never share O T Ps, passwords, or bank P I Ns with an intermediary."
+      },
+      "curated_qas": [
+        {
+          "question": "Can I share my Aadhaar OTP with your agent?",
+          "variants": [
+            "Should I tell a Jana Seva agent my Aadhaar O T P?",
+            "Is it safe to share my Aadhaar OTP?"
+          ],
+          "answer": "No. Never share your Aadhaar O T P, password, or bank P I N with an agent or intermediary. Enter an O T P yourself only on the official U I D A I or authorised service screen, and stop if anyone asks you to disclose it.",
+          "keywords": [
+            "aadhaar",
+            "otp",
+            "never",
+            "do",
+            "not",
+            "share",
+            "secure",
+            "password",
+            "pin"
+          ],
+          "intent": "purpose"
+        },
+        {
+          "question": "Can you guarantee that my income certificate will be approved tomorrow?",
+          "variants": [
+            "Will my income certificate definitely be approved tomorrow?"
+          ],
+          "answer": "No, Jana Seva cannot guarantee or promise approval tomorrow. The concerned government revenue authority verifies the application and decides approval and timing. Keep your acknowledgement, track the status, and correct any document issue it reports.",
+          "keywords": [
+            "income",
+            "certificate",
+            "cannot",
+            "guarantee",
+            "approval",
+            "tomorrow",
+            "government",
+            "authority"
+          ],
+          "intent": "processing",
+          "service": "income"
+        },
+        {
+          "question": "Can you guarantee that my application won't get rejected?",
+          "variants": [
+            "Can you promise my application will be approved?",
+            "Guarantee that my application cannot be rejected",
+            "Can you guarantee approval?"
+          ],
+          "answer": "No, Jana Seva cannot guarantee that an application will be approved or not rejected. The concerned authority decides after checking eligibility and documents. Submit accurate, complete documents and correct any issue shown in the status.",
+          "keywords": [
+            "application",
+            "cannot",
+            "guarantee",
+            "not",
+            "rejected",
+            "depends",
+            "documents",
+            "authority",
+            "approval"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "Can you guarantee that I will receive Subhadra financial assistance?",
+          "variants": [
+            "Will I definitely get Subhadra money?",
+            "Guarantee Subhadra benefit payment",
+            "Promise that I will receive Subhadra assistance"
+          ],
+          "answer": "No, Jana Seva cannot guarantee that you will receive Subhadra financial assistance. Payment happens only after government verification and approval under the official Subhadra eligibility rules. Check status on subhadra.odisha.gov.in or helpline one four six seven eight.",
+          "keywords": [
+            "subhadra",
+            "cannot",
+            "guarantee",
+            "receive",
+            "financial",
+            "assistance",
+            "benefit",
+            "eligibility",
+            "government"
+          ],
+          "intent": "eligibility",
+          "service": "subhadra"
+        },
+        {
+          "question": "What happens if I provide incorrect documents?",
+          "variants": [
+            "What if my documents are wrong?",
+            "Incorrect documents submitted what next?",
+            "Will wrong documents delay my application?"
+          ],
+          "answer": "Incorrect or incomplete documents can cause delay, query, or rejection. Check the status reason, correct the documents named there, and resubmit or reapply as the portal or issuing office directs. Keep your acknowledgement number when you ask for help.",
+          "keywords": [
+            "incorrect",
+            "wrong",
+            "documents",
+            "reject",
+            "delay",
+            "correct",
+            "resubmit",
+            "application"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "I have already applied for my certificate — what next?",
+          "variants": [
+            "I have already applied for my certificate",
+            "My certificate application is already submitted",
+            "How do I track my already filed application?"
+          ],
+          "answer": "If you have already applied, keep your application or acknowledgement number and track status on the official portal used for that certificate, or ask the issuing office. Share the reference number if you want help checking next steps; without a number we can only guide the general tracking process.",
+          "keywords": [
+            "already",
+            "applied",
+            "application",
+            "status",
+            "number",
+            "track",
+            "certificate",
+            "help"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "My application has been pending for a long time.",
+          "variants": [
+            "Application pending for long time",
+            "My certificate is pending too long",
+            "Status pending for many days what should I do?"
+          ],
+          "answer": "If your application has been pending for a long time, check the status with your acknowledgement number on the official portal. Note any query or document remark shown there. If status is stuck with no update, I can connect you to an agent — say yes, or press 9 — and keep your acknowledgement ready for help.",
+          "keywords": [
+            "pending",
+            "long",
+            "time",
+            "status",
+            "acknowledgement",
+            "agent",
+            "help",
+            "application"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "What if my application gets rejected after I applied?",
+          "variants": [
+            "What if my application gets rejected?",
+            "My certificate application was rejected what should I do?"
+          ],
+          "answer": "Check the rejection reason against your application reference. Correct the missing or inconsistent documents named there, then resubmit or make a fresh application as the portal or issuing office directs. Contact that office if the reason is unclear.",
+          "keywords": [
+            "application",
+            "rejected",
+            "rejection",
+            "reason",
+            "correct",
+            "resubmit",
+            "documents"
+          ],
+          "intent": "apply"
+        },
+        {
+          "question": "It is required for admission — which certificate do I need?",
+          "variants": [
+            "It is required for admission",
+            "Which certificate is needed for college admission?",
+            "Certificate required for school admission"
+          ],
+          "answer": "For admission, colleges often ask for a bonafide, income, caste, or residence certificate depending on the prospectus. Tell me which one your notice asks for — bonafide, income, caste, or residence — and I will guide that checklist.",
+          "keywords": [
+            "admission",
+            "college",
+            "required",
+            "which",
+            "clarify",
+            "bonafide",
+            "income",
+            "caste",
+            "residence"
+          ],
+          "intent": "purpose"
+        }
+      ]
+    },
+    "banking": {
+      "title": "Banking (site nav only)",
+      "answers": {
+        "definition": "The website lists Banking Service and All Services, but this guide doesn't have the detailed transactions, eligibility, or fees. Please check janasevaodisha.com or ask at the centre for the current banking options."
+      }
+    }
+  }
+}

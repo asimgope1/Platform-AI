@@ -7,6 +7,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
+from services.knowledge import domain_packs
 from services.knowledge.document_intelligence import ExtractedPage, detect_document_language
 
 
@@ -87,7 +88,7 @@ def get_domain_schema(category: str) -> DomainSchema:
 for _schema in (
     DomainSchema(
         category="government",
-        keywords=("government", "scheme", "certificate", "yojana", "odisha", "subhadra", "caste", "income"),
+        keywords=("government", "scheme", "certificate", "yojana", "caste", "income"),
         field_rules=[
             ("eligibility", r"(eligib|who can apply|resident of|age\s+\d+|पात्र|ଯୋଗ୍ୟ)"),
             ("required_documents", r"(required document|documents required|aadhaar|ror|patta|दस्तावेज|ଡକ୍ୟୁମେଣ୍ଟ)"),
@@ -151,7 +152,8 @@ def classify_universal_document(
     best_cat: Optional[str] = None
     best_hits = 0
     for cat, schema in _DOMAIN_REGISTRY.items():
-        hits = sum(1 for kw in schema.keywords if kw in lower)
+        keywords = tuple(schema.keywords) + domain_packs.domain_schema_keywords(cat, all_packs=True)
+        hits = sum(1 for kw in keywords if kw in lower)
         if hits > best_hits:
             best_hits = hits
             best_cat = cat

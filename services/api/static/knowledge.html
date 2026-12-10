@@ -205,7 +205,13 @@
       fd.append('source', document.getElementById('doc-source').value);
       fd.append('verified', document.getElementById('doc-verified').checked);
       const r = await fetch('/api/v1/knowledge/documents/upload', { method: 'POST', headers: headers(), body: fd });
-      const d = await r.json();
+      let d;
+      try { d = await r.json(); } catch { d = {}; }
+      if (!r.ok || !d.job_id) {
+        const err = (d && (d.detail || (d.error && d.error.message))) || `Upload failed (${r.status})`;
+        document.getElementById('upload-status').textContent = `Upload failed: ${err}`;
+        return;
+      }
       document.getElementById('upload-status').textContent = `Queued job ${d.job_id} (${d.filename})`;
       loadDocuments();
     }

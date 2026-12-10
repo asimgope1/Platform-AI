@@ -147,4 +147,20 @@ class TestClosingTurnDetection:
             "Can you please confirm whether your issue is resolved now, or is there anything else I can assist with?",
         ) is False
 
+    def test_hard_farewell_auto_drop(self):
+        from telephony.ivr_session import is_closing_turn, is_hard_farewell
+
+        for phrase in ("ok bye", "okay bye", "bye", "goodbye", "hang up", "cut the call", "end the call"):
+            assert is_hard_farewell(phrase), phrase
+            assert is_closing_turn(
+                phrase,
+                "Okay, you can drop the call now. Have a wonderful day!",
+            ) is True
+
+        assert is_hard_farewell("ok") is False
+        assert is_closing_turn(
+            "thank you",
+            "You're welcome! Can I help you with any other queries?",
+        ) is False
+
 

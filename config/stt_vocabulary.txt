@@ -1,0 +1,4 @@
+# Domain vocabulary that biases Whisper towards words callers actually say.
+# One "topic: terms, terms" line per domain. Keep the total short: Whisper's prompt window is ~220 tokens,
+# and the loader truncates to STT_VOCAB_MAX_WORDS (default 70 words) so the base prompt is never pushed out.
+Farming: Kharif, Rabi, paddy, MSP, e-NAM, PM-KISAN, PMFBY crop insurance, Kisan Credit Card, soil health card, soil testing, subsidy on tractors, power tiller, drip irrigation, sprinkler, urea, DAP, fertilizer, pesticide, certified seed, KVK, Krishi Vigyan Kendra, pulses, oilseeds, lime, acidic soil, mandi.

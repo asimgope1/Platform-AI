@@ -1,0 +1,79 @@
+{
+  "generated": 20000,
+  "related": 17000,
+  "unrelated": 3000,
+  "elapsed_sec": 2.59,
+  "qps": 7736.8,
+  "mode": "fast_entity_pruned_curated",
+  "buckets": {
+    "related_ok": 17000,
+    "unrelated_ok": 3000
+  },
+  "related_ok_rate": 1.0,
+  "unrelated_ok_rate": 1.0,
+  "by_service": {
+    "subhadra": {
+      "related_ok": 1546
+    },
+    "caste": {
+      "related_ok": 1546
+    },
+    "income": {
+      "related_ok": 1546
+    },
+    "residence": {
+      "related_ok": 1546
+    },
+    "bonafide": {
+      "related_ok": 1546
+    },
+    "aadhaar": {
+      "related_ok": 1545
+    },
+    "pan": {
+      "related_ok": 1545
+    },
+    "voter": {
+      "related_ok": 1545
+    },
+    "legal": {
+      "related_ok": 1545
+    },
+    "pension": {
+      "related_ok": 1545
+    },
+    "complaint": {
+      "related_ok": 1545
+    },
+    "unrelated": {
+      "unrelated_ok": 3000
+    }
+  },
+  "by_intent": {
+    "definition": {
+      "related_ok": 17000
+    },
+    "off_topic": {
+      "unrelated_ok": 3000
+    }
+  },
+  "train_priorities": [
+    {
+      "area": "unrelated",
+      "fail_or_leak": 0,
+      "total": 3000,
+      "rate": 0.0,
+      "action": "Tighten off-topic gate; add negative examples so unrelated never maps to service cards"
+    }
+  ],
+  "intent_gaps": [],
+  "examples": {},
+  "how_to_train": [
+    "1. Edit data/jana_seva_spoken_catalog.json — add question + variants + intent + service + spoken answer",
+    "2. Merge without full DB retrain: PYTHONPATH=. .venv/bin/python -c \"from pathlib import Path; from services.knowledge.slm_mini_ivr_model import slm_mini_ivr; print(slm_mini_ivr.merge_curated_catalog(Path('data/jana_seva_spoken_catalog.json')))\"",
+    "3. Optional full retrain from guide chunks: PYTHONPATH=. .venv/bin/python scripts/train_jana_seva_smart.py",
+    "4. Re-run this eval with --limit 20000 to verify gap closure",
+    "5. For unrelated leaks: extend is_off_topic_question / answer_meta refusal; do not add fake catalog answers",
+    "6. Prefer WH paraphrases + STT mangling variants (scheme's, Aadhar, Suvadra) over raw PDF dumps"
+  ]
+}

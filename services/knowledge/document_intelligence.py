@@ -237,17 +237,6 @@ def detect_document_language(text: str) -> str:
     return "en"
 
 
-_SERVICE_PATTERNS = [
-    ("subhadra_scheme", "Subhadra Scheme", ("subhadra", "सुभद्रा", "ସୁଭଦ୍ରା")),
-    ("caste_certificate", "Caste Certificate", ("caste certificate", "जाति प्रमाण", "ଜାତି ପ୍ରମାଣପତ୍ର")),
-    ("income_certificate", "Income Certificate", ("income certificate", "आय प्रमाण", "ଆୟ ପ୍ରମାଣପତ୍ର")),
-    ("residence_certificate", "Residence Certificate", ("residence certificate", "domicile", "निवास प्रमाण", "ବାସସ୍ଥାନ")),
-    ("bonafide_certificate", "Bonafide Certificate", ("bonafide", "bona fide", "बोनाफाइड", "ବୋନାଫାଇଡ୍")),
-    ("aadhaar_services", "Aadhaar Card", ("aadhaar", "aadhar", "uidai", "आधार", "ଆଧାର")),
-    ("pan_card", "PAN Card", ("pan card", "form 49a", "nsdl", "पैन कार्ड", "ପ୍ୟାନ୍")),
-    ("voter_id", "Voter ID Card", ("voter id", "epic", "form 6", "वोटर", "ଭୋଟର")),
-    ("legal_documents", "Legal Documents", ("affidavit", "legal document", "notary", "stamp paper")),
-]
 
 
 def classify_document(pages: list[ExtractedPage], explicit_service_code: Optional[str] = None) -> ClassificationResult:
@@ -274,7 +263,9 @@ def classify_document(pages: list[ExtractedPage], explicit_service_code: Optiona
             requires_confirmation=False,
         )
 
-    for code, name, kws in _SERVICE_PATTERNS:
+    from services.knowledge import domain_packs
+
+    for code, name, kws in domain_packs.service_patterns(all_packs=True):
         hits = sum(1 for kw in kws if kw in lower)
         if hits >= 1:
             conf = min(0.95, 0.65 + 0.15 * hits)
@@ -306,13 +297,21 @@ _FACT_RULES = [
     ("required_documents", r"(required document|documents required|submit|aadhaar|ror|patta|दस्तावेज|ଡକ୍ୟୁମେଣ୍ଟ)"),
     ("fees", r"(fee|fees|charge|charges|rs\.?|₹|inr|free of cost|शुल्क|ଟଙ୍କା)"),
     ("processing_time", r"(processing time|within \d+ days|working days|delivery|समय|ଦିନ)"),
-    ("online_links", r"(https?://\S+|edistrict\.odisha\.gov\.in)"),
+    ("online_links", r"(https?://\S+|www\.\S+)"),
     ("application_process", r"(step\s*\d+|how to apply|apply online|procedure|आवेदन|ଆବେଦନ)"),
 ]
 
 
 def extract_structured_facts(filename: str, pages: list[ExtractedPage]) -> list[StructuredFact]:
     """Deterministically extract traceable structured fact candidates with page & section."""
+    from services.knowledge import domain_packs
+
+    link_rules = [("online_links", p) for p in domain_packs.fact_link_patterns(all_packs=True)]
+    fact_rules: list = []
+    for rule in _FACT_RULES:
+        fact_rules.append(rule)
+        if rule[0] == "online_links":
+            fact_rules.extend(link_rules)
     facts: list[StructuredFact] = []
     for page in pages:
         sentences = re.split(r"(?<=[.!?।])\s+|\n+", page.text)
@@ -320,7 +319,7 @@ def extract_structured_facts(filename: str, pages: list[ExtractedPage]) -> list[
             s = sent.strip()
             if len(s) < 10:
                 continue
-            for field_type, pattern in _FACT_RULES:
+            for field_type, pattern in fact_rules:
                 if re.search(pattern, s, re.I):
                     facts.append(
                         StructuredFact(

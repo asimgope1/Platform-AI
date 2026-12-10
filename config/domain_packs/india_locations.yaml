@@ -1,0 +1,565 @@
+# Domain pack: india_locations (data only; loaded by services/knowledge/domain_packs.py)
+id: india_locations
+description: Indian states and major cities (spoken English / Hindi / Odia) for address capture in complaints.
+always_active: true
+locations:
+  states:
+    odisha: Odisha
+    orissa: Odisha
+    ओडिशा: Odisha
+    उड़ीसा: Odisha
+    उड़ीसा: Odisha
+    ଓଡ଼ିଶା: Odisha
+    west bengal: West Bengal
+    bengal: West Bengal
+    wb: West Bengal
+    पश्चिम बंगाल: West Bengal
+    ପଶ୍ଚିମ ବଙ୍ଗ: West Bengal
+    bihar: Bihar
+    बिहार: Bihar
+    ବିହାର: Bihar
+    jharkhand: Jharkhand
+    झारखंड: Jharkhand
+    ଝାଡ଼ଖଣ୍ଡ: Jharkhand
+    maharashtra: Maharashtra
+    महाराष्ट्र: Maharashtra
+    ମହାରାଷ୍ଟ୍ର: Maharashtra
+    delhi: Delhi
+    new delhi: Delhi
+    nct of delhi: Delhi
+    दिल्ली: Delhi
+    नई दिल्ली: Delhi
+    ଦିଲ୍ଲୀ: Delhi
+    karnataka: Karnataka
+    कर्नाटक: Karnataka
+    କର୍ଣ୍ଣାଟକ: Karnataka
+    telangana: Telangana
+    तेलंगाना: Telangana
+    ତେଲେଙ୍ଗାନା: Telangana
+    andhra pradesh: Andhra Pradesh
+    andhra: Andhra Pradesh
+    आंध्र प्रदेश: Andhra Pradesh
+    ଆନ୍ଧ୍ର ପ୍ରଦେଶ: Andhra Pradesh
+    tamil nadu: Tamil Nadu
+    tamilnadu: Tamil Nadu
+    तमिलनाडु: Tamil Nadu
+    ତାମିଲନାଡୁ: Tamil Nadu
+    kerala: Kerala
+    केरल: Kerala
+    କେରଳ: Kerala
+    gujarat: Gujarat
+    गुजरात: Gujarat
+    ଗୁଜରାଟ: Gujarat
+    rajasthan: Rajasthan
+    राजस्थान: Rajasthan
+    ରାଜସ୍ଥାନ: Rajasthan
+    uttar pradesh: Uttar Pradesh
+    up: Uttar Pradesh
+    उत्तर प्रदेश: Uttar Pradesh
+    ଉତ୍ତର ପ୍ରଦେଶ: Uttar Pradesh
+    madhya pradesh: Madhya Pradesh
+    mp: Madhya Pradesh
+    मध्य प्रदेश: Madhya Pradesh
+    ମଧ୍ୟ ପ୍ରଦେଶ: Madhya Pradesh
+    chhattisgarh: Chhattisgarh
+    छत्तीसगढ़: Chhattisgarh
+    ଛତିଶଗଡ଼: Chhattisgarh
+    punjab: Punjab
+    पंजाब: Punjab
+    ପଞ୍ଜାବ: Punjab
+    haryana: Haryana
+    हरियाणा: Haryana
+    ହରିୟାଣା: Haryana
+    assam: Assam
+    असम: Assam
+    ଆସାମ: Assam
+    goa: Goa
+    गोवा: Goa
+    ଗୋଆ: Goa
+    uttarakhand: Uttarakhand
+    उत्तराखंड: Uttarakhand
+    ଉତ୍ତରାଖଣ୍ଡ: Uttarakhand
+    himachal pradesh: Himachal Pradesh
+    himachal: Himachal Pradesh
+    हिमाचल प्रदेश: Himachal Pradesh
+    ହିମାଚଳ ପ୍ରଦେଶ: Himachal Pradesh
+    jammu and kashmir: Jammu and Kashmir
+    jammu & kashmir: Jammu and Kashmir
+    j&k: Jammu and Kashmir
+    जम्मू और कश्मीर: Jammu and Kashmir
+    ଜମ୍ମୁ ଓ କାଶ୍ମୀର: Jammu and Kashmir
+  cities:
+    bhubaneswar:
+    - Bhubaneswar
+    - Odisha
+    bbsr:
+    - Bhubaneswar
+    - Odisha
+    भुवनेश्वर:
+    - Bhubaneswar
+    - Odisha
+    ଭୁବନେଶ୍ୱର:
+    - Bhubaneswar
+    - Odisha
+    cuttack:
+    - Cuttack
+    - Odisha
+    कटक:
+    - Cuttack
+    - Odisha
+    କଟକ:
+    - Cuttack
+    - Odisha
+    rourkela:
+    - Rourkela
+    - Odisha
+    राउरकेला:
+    - Rourkela
+    - Odisha
+    ରାଉରକେଲା:
+    - Rourkela
+    - Odisha
+    berhampur:
+    - Berhampur
+    - Odisha
+    brahmapur:
+    - Berhampur
+    - Odisha
+    बरहमपुर:
+    - Berhampur
+    - Odisha
+    ବ୍ରହ୍ମପୁର:
+    - Berhampur
+    - Odisha
+    sambalpur:
+    - Sambalpur
+    - Odisha
+    संबलपुर:
+    - Sambalpur
+    - Odisha
+    ସମ୍ବଲପୁର:
+    - Sambalpur
+    - Odisha
+    puri:
+    - Puri
+    - Odisha
+    पुरी:
+    - Puri
+    - Odisha
+    ପୁରୀ:
+    - Puri
+    - Odisha
+    balasore:
+    - Balasore
+    - Odisha
+    baleswar:
+    - Balasore
+    - Odisha
+    बालासोर:
+    - Balasore
+    - Odisha
+    ବାଲେଶ୍ୱର:
+    - Balasore
+    - Odisha
+    bhadrak:
+    - Bhadrak
+    - Odisha
+    भद्रक:
+    - Bhadrak
+    - Odisha
+    ଭଦ୍ରକ:
+    - Bhadrak
+    - Odisha
+    kendrapara:
+    - Kendrapara
+    - Odisha
+    केद्रपाड़ा:
+    - Kendrapara
+    - Odisha
+    କେନ୍ଦ୍ରାପଡ଼ା:
+    - Kendrapara
+    - Odisha
+    angul:
+    - Angul
+    - Odisha
+    अनुगुल:
+    - Angul
+    - Odisha
+    ଅନୁଗୋଳ:
+    - Angul
+    - Odisha
+    dhenkanal:
+    - Dhenkanal
+    - Odisha
+    धेनकनाल:
+    - Dhenkanal
+    - Odisha
+    ଢେଙ୍କାନାଳ:
+    - Dhenkanal
+    - Odisha
+    jharsuguda:
+    - Jharsuguda
+    - Odisha
+    झारसुगुड़ा:
+    - Jharsuguda
+    - Odisha
+    ଝାରସୁଗୁଡ଼ା:
+    - Jharsuguda
+    - Odisha
+    bargarh:
+    - Bargarh
+    - Odisha
+    बरगढ़:
+    - Bargarh
+    - Odisha
+    ବରଗଡ଼:
+    - Bargarh
+    - Odisha
+    jeypore:
+    - Jeypore
+    - Odisha
+    जयपुर ओडिशा:
+    - Jeypore
+    - Odisha
+    ଜୟପୁର:
+    - Jaipur
+    - Rajasthan
+    baripada:
+    - Baripada
+    - Odisha
+    बारीपदा:
+    - Baripada
+    - Odisha
+    ବାରିପଦା:
+    - Baripada
+    - Odisha
+    rayagada:
+    - Rayagada
+    - Odisha
+    रायगड़ा:
+    - Rayagada
+    - Odisha
+    ରାୟଗଡ଼ା:
+    - Rayagada
+    - Odisha
+    koraput:
+    - Koraput
+    - Odisha
+    कोरापुट:
+    - Koraput
+    - Odisha
+    କୋରାପୁଟ:
+    - Koraput
+    - Odisha
+    jagatsinghpur:
+    - Jagatsinghpur
+    - Odisha
+    जगतसिंहपुर:
+    - Jagatsinghpur
+    - Odisha
+    ଜଗତସିଂହପୁର:
+    - Jagatsinghpur
+    - Odisha
+    paradeep:
+    - Paradeep
+    - Odisha
+    paradip:
+    - Paradeep
+    - Odisha
+    पारादीप:
+    - Paradeep
+    - Odisha
+    ପାରାଦ୍ୱୀପ:
+    - Paradeep
+    - Odisha
+    khordha:
+    - Khordha
+    - Odisha
+    khurda:
+    - Khordha
+    - Odisha
+    खोर्धा:
+    - Khordha
+    - Odisha
+    ଖୋର୍ଦ୍ଧା:
+    - Khordha
+    - Odisha
+    mumbai:
+    - Mumbai
+    - Maharashtra
+    bombay:
+    - Mumbai
+    - Maharashtra
+    मुंबई:
+    - Mumbai
+    - Maharashtra
+    ମୁମ୍ବାଇ:
+    - Mumbai
+    - Maharashtra
+    pune:
+    - Pune
+    - Maharashtra
+    पुणे:
+    - Pune
+    - Maharashtra
+    ପୁଣେ:
+    - Pune
+    - Maharashtra
+    nagpur:
+    - Nagpur
+    - Maharashtra
+    नागपुर:
+    - Nagpur
+    - Maharashtra
+    ନାଗପୁର:
+    - Nagpur
+    - Maharashtra
+    kolkata:
+    - Kolkata
+    - West Bengal
+    calcutta:
+    - Kolkata
+    - West Bengal
+    कोलकाता:
+    - Kolkata
+    - West Bengal
+    କୋଲକାତା:
+    - Kolkata
+    - West Bengal
+    howrah:
+    - Howrah
+    - West Bengal
+    हावड़ा:
+    - Howrah
+    - West Bengal
+    ହାଓଡ଼ା:
+    - Howrah
+    - West Bengal
+    patna:
+    - Patna
+    - Bihar
+    पटना:
+    - Patna
+    - Bihar
+    ପାଟନା:
+    - Patna
+    - Bihar
+    gaya:
+    - Gaya
+    - Bihar
+    गया:
+    - Gaya
+    - Bihar
+    ଗୟା:
+    - Gaya
+    - Bihar
+    ranchi:
+    - Ranchi
+    - Jharkhand
+    रांची:
+    - Ranchi
+    - Jharkhand
+    ରାଞ୍ଚି:
+    - Ranchi
+    - Jharkhand
+    jamshedpur:
+    - Jamshedpur
+    - Jharkhand
+    tatanagar:
+    - Jamshedpur
+    - Jharkhand
+    जमशेदपुर:
+    - Jamshedpur
+    - Jharkhand
+    ଜାମସେଦପୁର:
+    - Jamshedpur
+    - Jharkhand
+    dhanbad:
+    - Dhanbad
+    - Jharkhand
+    धनबाद:
+    - Dhanbad
+    - Jharkhand
+    ଧନବାଦ:
+    - Dhanbad
+    - Jharkhand
+    delhi:
+    - New Delhi
+    - Delhi
+    new delhi:
+    - New Delhi
+    - Delhi
+    नई दिल्ली:
+    - New Delhi
+    - Delhi
+    दिल्ली:
+    - New Delhi
+    - Delhi
+    ଦିଲ୍ଲୀ:
+    - New Delhi
+    - Delhi
+    noida:
+    - Noida
+    - Uttar Pradesh
+    नोएडा:
+    - Noida
+    - Uttar Pradesh
+    ନୋଇଡା:
+    - Noida
+    - Uttar Pradesh
+    gurugram:
+    - Gurugram
+    - Haryana
+    gurgaon:
+    - Gurugram
+    - Haryana
+    गुरुग्राम:
+    - Gurugram
+    - Haryana
+    ଗୁରୁଗ୍ରାମ:
+    - Gurugram
+    - Haryana
+    lucknow:
+    - Lucknow
+    - Uttar Pradesh
+    लखनऊ:
+    - Lucknow
+    - Uttar Pradesh
+    ଲକ୍ଷ୍ନୌ:
+    - Lucknow
+    - Uttar Pradesh
+    kanpur:
+    - Kanpur
+    - Uttar Pradesh
+    कानपुर:
+    - Kanpur
+    - Uttar Pradesh
+    କାନପୁର:
+    - Kanpur
+    - Uttar Pradesh
+    varanasi:
+    - Varanasi
+    - Uttar Pradesh
+    kashi:
+    - Varanasi
+    - Uttar Pradesh
+    वाराणसी:
+    - Varanasi
+    - Uttar Pradesh
+    ବାରାଣସୀ:
+    - Varanasi
+    - Uttar Pradesh
+    jaipur:
+    - Jaipur
+    - Rajasthan
+    जयपुर:
+    - Jaipur
+    - Rajasthan
+    bengaluru:
+    - Bengaluru
+    - Karnataka
+    bangalore:
+    - Bengaluru
+    - Karnataka
+    बेंगलुरु:
+    - Bengaluru
+    - Karnataka
+    ବାଙ୍ଗାଲୋର:
+    - Bengaluru
+    - Karnataka
+    hyderabad:
+    - Hyderabad
+    - Telangana
+    हैदराबाद:
+    - Hyderabad
+    - Telangana
+    ହାଇଦ୍ରାବାଦ:
+    - Hyderabad
+    - Telangana
+    chennai:
+    - Chennai
+    - Tamil Nadu
+    madras:
+    - Chennai
+    - Tamil Nadu
+    चेन्नई:
+    - Chennai
+    - Tamil Nadu
+    ଚେନ୍ନାଇ:
+    - Chennai
+    - Tamil Nadu
+    kochi:
+    - Kochi
+    - Kerala
+    cochin:
+    - Kochi
+    - Kerala
+    कोच्चि:
+    - Kochi
+    - Kerala
+    କୋଚି:
+    - Kochi
+    - Kerala
+    ahmedabad:
+    - Ahmedabad
+    - Gujarat
+    अहमदाबाद:
+    - Ahmedabad
+    - Gujarat
+    ଅହମଦାବାଦ:
+    - Ahmedabad
+    - Gujarat
+    surat:
+    - Surat
+    - Gujarat
+    सूरत:
+    - Surat
+    - Gujarat
+    ସୁରଟ:
+    - Surat
+    - Gujarat
+    bhopal:
+    - Bhopal
+    - Madhya Pradesh
+    भोपाल:
+    - Bhopal
+    - Madhya Pradesh
+    ଭୋପାଲ:
+    - Bhopal
+    - Madhya Pradesh
+    indore:
+    - Indore
+    - Madhya Pradesh
+    इंदौर:
+    - Indore
+    - Madhya Pradesh
+    ଇନ୍ଦୋର:
+    - Indore
+    - Madhya Pradesh
+    raipur:
+    - Raipur
+    - Chhattisgarh
+    रायपुर:
+    - Raipur
+    - Chhattisgarh
+    ରାୟପୁର:
+    - Raipur
+    - Chhattisgarh
+    guwahati:
+    - Guwahati
+    - Assam
+    गुवाहाटी:
+    - Guwahati
+    - Assam
+    ଗୁଆହାଟୀ:
+    - Guwahati
+    - Assam
+    chandigarh:
+    - Chandigarh
+    - Punjab
+    चंडीगढ़:
+    - Chandigarh
+    - Punjab
+    ଚଣ୍ଡିଗଡ଼:
+    - Chandigarh
+    - Punjab

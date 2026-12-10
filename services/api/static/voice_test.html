@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jana Seva AI — Voice Conversation Tester</title>
+  <style>
+    :root { --bg: #0b1220; --card: #121c2e; --accent: #3b82f6; --green: #10b981; --red: #ef4444; --text: #e2e8f0; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); display: flex; justify-content: center; padding: 24px; }
+    .app { width: 100%; max-width: 720px; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.08); }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    button { border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600; cursor: pointer; font-size: 14px; transition: opacity .15s; }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: var(--text); }
+    .lang-bar { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; }
+    .lang-bar span { font-size: 13px; color: var(--muted); }
+    .chat { height: 360px; overflow-y: auto; background: rgba(0,0,0,0.25); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.05); }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .msg.ai { align-self: flex-start; background: #1e293b; color: var(--text); }
+    .meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .input-row { display: flex; gap: 8px; }
+    input { flex: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px; color: #fff; font-size: 14px; }
+    .status { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>Jana Seva AI — Voice Conversation Tester</h1>
+    <div class="sub">Test live microphone voice Q&amp;A, language selection, compound queries, and response latency.</div>
+
+    <div class="controls">
+      <button class="btn-green" id="startBtn" onclick="startCall()">Start Call</button>
+      <button class="btn-primary" id="micBtn" onclick="toggleMic()" disabled>Hold / Click to Speak</button>
+      <button class="btn-red" id="stopBtn" onclick="stopSpeaking()">Stop AI (Barge-in)</button>
+    </div>
+
+    <div class="lang-bar">
+      <span>Language:</span>
+      <button class="btn-ghost" onclick="selectLang('en', '1')">1 · English</button>
+      <button class="btn-ghost" onclick="selectLang('hi', '2')">2 · Hindi</button>
+      <button class="btn-ghost" onclick="selectLang('or', '3')">3 · Odia</button>
+    </div>
+
+    <div class="chat" id="chat"></div>
+
+    <div class="input-row">
+      <input id="textInput" placeholder="Or type a question and press Enter..." onkeydown="if(event.key==='Enter') sendText()" />
+      <button class="btn-primary" onclick="sendText()">Send</button>
+    </div>
+    <div class="status" id="status">Idle — click Start Call to begin.</div>
+  </div>
+
+  <script>
+    let lang = 'en';
+    let recognition = null;
+    let listening = false;
+    const sessionId = 'voice-test-' + Math.random().toString(36).slice(2, 10);
+    const chatEl = document.getElementById('chat');
+    const statusEl = document.getElementById('status');
+
+    function addMsg(role, text, meta = '') {
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.innerHTML = text + (meta ? `<div class="meta">${meta}</div>` : '');
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    let currentAudio = null;
+    async function speak(text) {
+      stopSpeaking();
+      try {
+        const res = await fetch('/api/v1/voice-test/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, language: lang })
+        });
+        if (!res.ok) throw new Error('TTS failed');
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        currentAudio = new Audio(url);
+        currentAudio.onended = () => { URL.revokeObjectURL(url); currentAudio = null; };
+        await currentAudio.play();
+      } catch (e) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang === 'hi' ? 'hi-IN' : (lang === 'or' ? 'or-IN' : 'en-IN');
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function stopSpeaking() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      window.speechSynthesis.cancel();
+      statusEl.textContent = 'AI playback stopped (barge-in).';
+    }
+
+    function startCall() {
+      chatEl.innerHTML = '';
+      document.getElementById('micBtn').disabled = false;
+      const welcome = 'Namaste! Welcome to Jana Seva Odisha Service Helpline. For English, press one. For Hindi, press two. For Odia, press three.';
+      addMsg('ai', welcome, 'WELCOME_AND_LANGUAGE');
+      speak(welcome);
+      statusEl.textContent = 'Call active — select language (1/2/3) or speak.';
+    }
+
+    function selectLang(code, digit) {
+      lang = code;
+      const msg = code === 'hi'
+        ? 'आपने हिंदी चुनी है। कृपया अपना प्रश्न पूछें।'
+        : code === 'or'
+        ? 'ଆପଣ ଓଡ଼ିଆ ଚୟନ କରିଛନ୍ତି। ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ।'
+        : 'You have selected English. I can help you with government schemes and certificates, register a complaint, or check your complaint status. Please tell me how I can help.';
+      addMsg('user', `Pressed ${digit}`);
+      addMsg('ai', msg, `LANGUAGE_CONFIRMATION (${code})`);
+      speak(msg);
+    }
+
+    async function sendQuery(text) {
+      if (!text.trim()) return;
+      stopSpeaking();
+      addMsg('user', text);
+      statusEl.textContent = 'Thinking...';
+      const t0 = performance.now();
+      try {
+        const res = await fetch('/api/v1/voice-test/turn', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, language: lang, session_id: sessionId })
+        });
+        const data = await res.json();
+        const ms = Math.round(performance.now() - t0);
+        if (!res.ok || data.error || !data.text) {
+          const errMsg = (data.error && data.error.message) || data.text || `HTTP ${res.status}`;
+          addMsg('ai', errMsg, `error | ${ms}ms`);
+          statusEl.textContent = `Error (${ms}ms)`;
+          return;
+        }
+        addMsg('ai', data.text, `source=${data.source} | grounded=${data.grounded} | ${ms}ms`);
+        speak(data.text);
+        statusEl.textContent = `Ready (${ms}ms)`;
+      } catch (e) {
+        statusEl.textContent = 'Error: ' + e.message;
+      }
+    }
+
+    function sendText() {
+      const inp = document.getElementById('textInput');
+      const val = inp.value;
+      inp.value = '';
+      sendQuery(val);
+    }
+
+    function toggleMic() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('SpeechRecognition is not supported in this browser. Use Chrome or type below.');
+        return;
+      }
+      if (listening && recognition) {
+        recognition.stop();
+        return;
+      }
+      stopSpeaking();
+      recognition = new SR();
+      recognition.lang = lang === 'hi' ? 'hi-IN' : (lang === 'or' ? 'or-IN' : 'en-IN');
+      recognition.interimResults = false;
+      recognition.onstart = () => {
+        listening = true;
+        document.getElementById('micBtn').textContent = 'Listening... (Click to stop)';
+        statusEl.textContent = 'Listening to microphone...';
+      };
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        sendQuery(transcript);
+      };
+      recognition.onerror = (e) => { statusEl.textContent = 'Mic error: ' + e.error; };
+      recognition.onend = () => {
+        listening = false;
+        document.getElementById('micBtn').textContent = 'Hold / Click to Speak';
+      };
+      recognition.start();
+    }
+  </script>
+</body>
+</html>

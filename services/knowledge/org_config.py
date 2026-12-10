@@ -26,7 +26,7 @@ def load_org_config() -> OrgDeploymentConfig:
         if x.strip()
     )
     return OrgDeploymentConfig(
-        organization_name=os.getenv("ORG_NAME", "Jana Seva Kendra"),
+        organization_name=os.getenv("ORG_NAME", "AI Helpline"),
         application_name=os.getenv("APP_NAME", "Universal AI Knowledge Platform"),
         default_language=os.getenv("DEFAULT_LANGUAGE", "en"),
         supported_languages=langs or ("en", "hi", "or"),

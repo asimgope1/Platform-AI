@@ -20,6 +20,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
 from platform_core.config.settings import settings
+from providers.chat.ollama_native import ollama_num_ctx
 from retrieval.embedding_service import EmbeddingService
 from storage.database import async_session, init_db
 from storage.models.document import Document, DocumentChunk
@@ -81,7 +82,7 @@ class GemmaKnowledgeTrainer:
             "think": False,
             "stream": False,
             "format": "json",
-            "options": {"temperature": 0.1, "num_predict": 800},
+            "options": {"temperature": 0.1, "num_predict": 800, "num_ctx": ollama_num_ctx()},
         }
 
         def _do_request() -> str:
@@ -111,9 +112,9 @@ class GemmaKnowledgeTrainer:
 
         # Fallback if LLM output fails
         return {
-            "category_slug": "general_citizen_service",
-            "category_name_en": "General Citizen Services",
-            "category_name_or": "ସାଧାରଣ ନାଗରିକ ସେବା",
+            "category_slug": "general",
+            "category_name_en": "General Information",
+            "category_name_or": "ସାଧାରଣ ସୂଚନା",
             "topic": fallback_title,
             "key_qa": [],
             "eligibility_facts": [],
@@ -143,8 +144,8 @@ class GemmaKnowledgeTrainer:
         meta = {
             "domain": "trained_knowledge",
             "category": category_slug,
-            "category_name_en": distilled.get("category_name_en", "Citizen Service"),
-            "category_name_or": distilled.get("category_name_or", "ନାଗରିକ ସେବା"),
+            "category_name_en": distilled.get("category_name_en", "General Information"),
+            "category_name_or": distilled.get("category_name_or", "ସାଧାରଣ ସୂଚନା"),
             "topic": topic,
             "title": doc_title,
             "key_qa": distilled.get("key_qa", []),

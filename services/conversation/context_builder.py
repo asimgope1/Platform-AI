@@ -18,6 +18,24 @@ _LANGUAGE_NAMES = {
 }
 
 
+def _assistant_identity(tenant_id: Optional[str], service_name: str) -> tuple[str, str, str]:
+    """Role/scope from the active domain pack, else from the auto guide profile, else generic."""
+    from services.knowledge import domain_packs, guide_profile
+
+    pack = domain_packs.assistant_profile(tenant_id) or {}
+    if pack.get("role") and pack.get("scope"):
+        return pack["role"], pack["scope"], pack.get("scope_short") or "their questions"
+    profile = guide_profile.get_profile(tenant_id)
+    helpline = (profile.helpline_name if profile else "") or service_name or "the helpline"
+    topics = [s["title"] for s in (profile.sections if profile else []) if s.get("title") not in (profile.document_titles if profile else [])]
+    scope = (
+        f"Topics covered in the {helpline} guide ({', '.join(topics[:10])}) and related caller requests."
+        if topics
+        else f"Questions answered by the {helpline} knowledge base and related caller requests."
+    )
+    return f"an intelligent, empathetic support specialist for {helpline}", scope, f"{helpline} questions"
+
+
 class ConversationContextBuilder:
     """Constructs grounded multi-turn Gemma prompts without hardcoded FAQ trees."""
 
@@ -31,7 +49,9 @@ class ConversationContextBuilder:
         max_history_turns: int = 8,
         service_category: Optional[str] = None,
         available_tools: Optional[List[str]] = None,
+        tenant_id: Optional[str] = None,
     ) -> List[ChatMessage]:
+        role, scope, scope_short = _assistant_identity(tenant_id, service_name)
         lang_name = _LANGUAGE_NAMES.get(language, "English")
         eval_tier = retrieved.evaluation.tier.value
 
@@ -109,15 +129,15 @@ class ConversationContextBuilder:
             tool_guidance += f"\n- Active IVR Menu Mode: The caller selected Complaint Registration. Check for duplicates first if possible, collect any missing issue details concisely, confirm with the caller, and register via `{active_create_tool}`."
 
         system_prompt = (
-            f"You are an intelligent, empathetic citizen service specialist for Jana Seva Kendra on a live phone call ({service_name}).\n"
+            f"You are {role} on a live phone call ({service_name}).\n"
             f"Response Language: Always respond strictly in natural, conversational {lang_name}. "
             f"In Hindi or Odia, use warm feminine first-person grammar (e.g. कर सकती हूँ, मदद करूँगी) and pure native script without Latin letters or parentheses (except exact ticket IDs returned by a tool when reading a reference).\n\n"
             f"Behavioral Instructions:\n"
             f"1. Understand the caller's intent and multi-turn conversation history regardless of phrasing, accent, or informal Hinglish/Odia mixing.\n"
             f"2. Use Retrieved Knowledge, tool calls, and Verified Backend Tool Results as your primary source of facts; never invent policies, ticket numbers, or eligibility rules.\n"
-            f"3. If the caller asks open-ended, general, or off-topic questions, answer politely, humanly, and concisely in 1 to 2 spoken sentences, then warmly offer assistance with citizen services.\n"
+            f"3. If the caller asks open-ended, general, or off-topic questions, answer politely, humanly, and concisely in 1 to 2 spoken sentences, then warmly offer assistance with {scope_short}.\n"
             f"4. Match caller emotion calmly and empathetically when stressed/frustrated, and warmly when pleased.\n"
-            f"5. Scope: Citizen services, government schemes (Subhadra, etc.), certificates (Caste, Income, Residence), identity cards (Aadhaar, PAN, Voter ID), legal affidavits, Kendra timings, and grievance registration.\n"
+            f"5. Scope: {scope}\n"
             f"6. Telephone Delivery: Reply in 1 to 2 natural spoken sentences (under 32 words), with zero markdown, bullets, asterisks, or URLs."
             f"{tool_guidance}"
             f"{knowledge_section}"

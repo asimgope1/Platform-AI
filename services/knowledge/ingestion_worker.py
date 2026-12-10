@@ -21,6 +21,7 @@ from services.knowledge.section_summary import (
     refine_spoken_summary_with_gemma,
 )
 from services.knowledge.semantic_chunker import (
+    build_chunk_meta,
     chunk_extracted_pages,
     embed_semantic_chunks,
 )
@@ -270,6 +271,16 @@ async def process_single_job(job_id: str) -> None:
                 )
             except Exception as ivr_exc:
                 logger.warning(f"[IngestionWorker] Auto-IVR update skipped for {doc.id}: {ivr_exc}")
+            from services.knowledge.guide_events import schedule_guide_changed
+
+            schedule_guide_changed(job.tenant_id)
+            try:
+                from services.knowledge.auto_finetune import schedule_auto_finetune_and_slm_train
+
+                schedule_auto_finetune_and_slm_train(tenant_id=job.tenant_id, job_id=job.id)
+                logger.info(f"[IngestionWorker] Scheduled automatic fine-tuning + SLM mini-model training for job {job.id}")
+            except Exception as ft_exc:
+                logger.warning(f"[IngestionWorker] Auto-finetune schedule skipped for {job.id}: {ft_exc}")
             logger.info(
                 f"[IngestionWorker] Job {job.id} ({job.filename}) processed -> "
                 f"status=draft, chunks={job.total_chunks}, embedded={job.embedded_chunks}"

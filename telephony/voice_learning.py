@@ -83,10 +83,115 @@ APOLOGY_PATTERNS = [
 ]
 
 
+_SERVICE_ONE_WORD = frozenset(
+    {
+        "pan",
+        "aadhaar",
+        "aadhar",
+        "subhadra",
+        "bonafide",
+        "caste",
+        "voter",
+        "income",
+        "residence",
+        "legal",
+    }
+)
+_DIALOGUE_ONE_WORD = frozenset(
+    {
+        "yes",
+        "no",
+        "yeah",
+        "yep",
+        "yup",
+        "nope",
+        "nah",
+        "ok",
+        "okay",
+        "bye",
+        "hello",
+        "hi",
+        "thanks",
+        "thank",
+        "haan",
+        "ha",
+        "ji",
+        "nahi",
+        "nahin",
+    }
+)
+_QUESTION_OR_INTENT = re.compile(
+    r"\b(?:"
+    r"what|who|how|where|when|why|which|can|could|do|does|did|is|are|am|"
+    r"need|want|tell|apply|eligible|eligibility|document|documents|sign|"
+    r"prepare|provide|help|status|check|register|issue|get|obtain"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_non_informative_transcript(text: str) -> bool:
+    """True for Whisper junk / filler that must not drive answers or learning."""
+    raw = (text or "").strip()
+    if not raw:
+        return True
+    words = re.findall(r"[a-zA-Z\u0900-\u097f\u0b00-\u0b7f]+", raw.lower())
+    if not words:
+        return True
+    if len(words) == 1:
+        return words[0] not in _SERVICE_ONE_WORD and words[0] not in _DIALOGUE_ONE_WORD
+    uniq = set(words)
+    if len(uniq) == 1:
+        return words[0] not in _SERVICE_ONE_WORD and words[0] not in _DIALOGUE_ONE_WORD
+    joined = " ".join(words)
+    # Meta filler that is not a service ask
+    if re.fullmatch(r"(?:a|an|the)?\s*big\s+question(?:\s+please)?", joined) or re.fullmatch(
+        r"question(?:\s+please)?", joined
+    ):
+        return True
+    # IVR global nav / farewell must reach the session (not die as "non-informative").
+    # Short phrases like "please repeat", "take me back", "go back" are often ≤6 words.
+    try:
+        from telephony.intent_router import detect_intent
+
+        nav = detect_intent(raw)
+        if nav.is_global_command:
+            return False
+    except Exception:
+        pass
+    if re.search(
+        r"\b(?:"
+        r"go\s+back|take\s+me\s+back|previous\s+menu|main\s+menu|repeat(?:\s+the)?\s+menu|"
+        r"repeat(?:\s+that)?|say\s+again|what\s+can\s+you\s+do|list\s+(?:the\s+)?(?:options|services)|"
+        r"bye|goodbye|thank\s+you|thanks|hang\s+up|that'?s\s+all|nothing\s+else|"
+        r"change\s+language|connect\s+(?:me\s+)?(?:to\s+)?(?:an?\s+)?agent"
+        r")\b",
+        joined,
+        re.I,
+    ):
+        return False
+    if _QUESTION_OR_INTENT.search(joined):
+        return False
+    try:
+        from services.knowledge.slm_mini_ivr_model import _service_entities
+
+        if _service_entities(joined):
+            return False
+    except Exception:
+        pass
+    # Short noun bags without service entity / intent ("Hosts, Regression, Al-Equide.")
+    if len(words) <= 6:
+        return True
+    return False
+
+
 def is_informative_interaction(user_text: str, reply_text: str) -> bool:
     """Return True if this interaction represents useful domain knowledge."""
     u = user_text.strip()
     r = reply_text.strip()
+
+    if is_non_informative_transcript(u):
+        return False
 
     # Must have substance
     if len(u.split()) < 2 or len(r.split()) < 3:
@@ -229,19 +334,13 @@ async def _maybe_sync_dump_snapshot(session: Any, tenant_id: str) -> None:
         logger.debug(f"[Voice Learning] Dump snapshot sync skipped: {exc}")
 
 
-def _normalize_phonetics(text: str) -> str:
+def _normalize_phonetics(text: str, tenant_id: Optional[str] = None) -> str:
     """Normalizes common telephone acoustic and Whisper mishearings before learning."""
     if not text:
         return ""
-    t = text
-    t = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha)\s*(?:scheme|team|stream|screen|scene)?\b', 'Subhadra Scheme', t)
-    t = re.sub(r'(?i)\bsubhadra\s+(?:team|stream|screen|scene)\b', 'Subhadra Scheme', t)
-    t = re.sub(r'(?i)\b(?:cur|car|cor|kas|kos|cas)[\w]*s?atificat\w*\b', 'caste certificate', t)
-    t = re.sub(r'(?i)\b(?:cost|cast|coast|cars)\s+certificates?\b', 'caste certificate', t)
-    t = re.sub(r'(?i)\bcertificat\w*\b', 'certificate', t)
-    t = re.sub(r'(?i)\bpan\s+cart\b', 'PAN card', t)
-    t = re.sub(r'(?i)\b(?:water|voter)\s+(?:id|cart|card)\b', 'voter ID card', t)
-    return t
+    from services.knowledge.retrieval_service import HybridRetrievalService
+
+    return HybridRetrievalService._normalize_acoustic_phonetics(text, tenant_id)
 
 
 async def learn_from_voice_turn(
@@ -279,7 +378,7 @@ async def learn_from_voice_turn(
         clean_user = mask_sensitive_text(user_text.strip())
         clean_reply = mask_sensitive_text(reply_text.strip())
         call_id = call_uuid or "unknown"
-        norm_user = _normalize_phonetics(clean_user)
+        norm_user = _normalize_phonetics(clean_user, tenant_id)
 
         # Compute query embedding once and reuse it directly for vector search (2x faster)
         emb_service = EmbeddingService(provider_id="semantic-default")

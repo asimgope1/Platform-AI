@@ -82,13 +82,6 @@ class DepartmentRouter:
     """Maps detected intents/topics to departments and assigns an available agent."""
 
     DEFAULT_INTENT_DEPARTMENT: Dict[str, str] = {
-        "subhadra": "welfare_schemes",
-        "caste_certificate": "revenue_certificates",
-        "income_certificate": "revenue_certificates",
-        "residence_certificate": "revenue_certificates",
-        "pan_card": "identity_services",
-        "aadhaar": "identity_services",
-        "voter_id": "identity_services",
         "complaint": "grievance_desk",
         "human_agent": "general",
     }
@@ -105,7 +98,10 @@ class DepartmentRouter:
         )
 
     def resolve_department(self, intent: str) -> str:
-        return self.DEFAULT_INTENT_DEPARTMENT.get((intent or "").lower(), "general")
+        from services.knowledge import domain_packs
+
+        mapping = {**self.DEFAULT_INTENT_DEPARTMENT, **domain_packs.intent_departments()}
+        return mapping.get((intent or "").lower(), "general")
 
     def route_call(self, call_uuid: str, intent: str) -> Dict[str, Optional[str]]:
         department = self.resolve_department(intent)

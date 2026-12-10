@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import Set, List
+from typing import Optional, Set, List
 from pydantic import BaseModel, Field
 
 
@@ -20,6 +20,7 @@ class ModelMetadata(BaseModel):
     underlying_model: str
     description: str = ""
     capabilities: Set[ModelCapability] = Field(default_factory=set)
+    context_tokens: Optional[int] = None
 
     def supports(self, capability: ModelCapability) -> bool:
         return capability in self.capabilities

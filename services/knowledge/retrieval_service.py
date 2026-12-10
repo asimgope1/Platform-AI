@@ -16,10 +16,13 @@ import os
 import re
 from dataclasses import dataclass, field
 from types import SimpleNamespace
-from typing import Any, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from retrieval.embedding_service import EmbeddingService
 from retrieval.search import SemanticSearchService
+from services.knowledge import domain_packs
+from services.knowledge.guide_profile import correct_with_vocabulary as guide_profile_corrections
+from services.knowledge.guide_profile import profile_query_anchors as guide_profile_anchors
 from services.evaluation.retrieval_evaluator import (
     RetrievalConfidenceTier,
     RetrievalEvaluation,
@@ -39,25 +42,12 @@ class RetrievedContext:
     scored_chunks: List[Tuple[Any, float]]
     evaluation: RetrievalEvaluation
     cache_hit: bool = False
+    evidence: Optional[Any] = None
+    topic_chunk_map: Dict[str, List[str]] = field(default_factory=dict)
 
 
-_CROSS_LINGUAL_ANCHORS = (
-    (("phone", "call", "contact", "helpline", "email", "mail", "address", "location", "kendrapara", "kalabuda", "website", "नंबर", "फ़ोन", "संपर्क", "ईमेल", "पता", "ଠିକଣା", "ଫୋନ", "ଯୋଗାଯୋଗ", "ଇମେଲ"), "jana seva kendra phone number address email website kalabuda kendrapara 1234567890 support@janasevaodisha.com"),
-    (("timing", "timings", "hours", "time", "open", "closing", "sunday", "working days", "समय", "खुलने", "खुला", "କେତେବେଳେ", "ଖୋଲେ", "ସମୟ"), "jana seva kendra operating hours timings monday to saturday 9:00 am to 6:00 pm sunday closed"),
-    (("government", "private", "official", "disclaimer", "authority", "approve", "independent", "सरकारी", "प्राइवेट", "ଅନୁମୋଦନ", "ସରକାରୀ"), "jana seva odisha independent service provider not government organisation private facilitation"),
-    (("tools", "pdf", "jpg", "photo", "resize", "word", "convert", "टूल", "फोटो", "ଫଟୋ"), "jpg to pdf word to pdf resize photos document utilities"),
-    (("सुभद्रा", "योजना", "महिला", "सहायता", "yojana", "scheme", "schemes", "50000", "50,000", "2.5", "250000", "18-60", "18 to 60", "income limit", "age limit", "benefit", "money", "installment", "dbt", "subadra", "subhadra team", "how much money", "money can be given", "given to women", "paisa", "tanka", "tell me about subhadra", "ସୁଭଦ୍ରା", "ଯୋଜନା", "ମହିଳା"), "subhadra yojana scheme women financial assistance 50000 beneficiary 18 to 60 years income 2.5 lakh dbt odisha resident"),
-    (("two pan", "second pan", "lost pan", "duplicate pan", "reprint pan", "दो पैन", "दूसरा पैन", "पैन खो गया", "ଦୁଇଟି ପ୍ୟାନ", "ହଜିଗଲା"), "second pan card illegal section 272b income tax penalty 10000 duplicate reprint lost pan"),
-    (("voter", "epic", "form 6", "form 8", "election card", "voter list", "electoral roll", "फॉर्म 6", "फॉर्म 8", "मतदाता", "ଭୋଟର", "ଫର୍ମ"), "voter id card form 6 new registration form 8 correction electoral roll eci"),
-    (("notary", "notarisation", "registration", "affidavit", "agreement", "power of attorney", "poa", "will", "नोटरी", "रजिस्ट्री", "सत्यपाଠ", "ଆଫିଡେଭିଟ୍", "ସତ୍ୟପାଠ"), "affidavit agreement power of attorney poa will notary notarisation registration distinction stamp paper legal"),
-    (("bonafide", "student", "college", "school", "institution", "employer", "बोनाफाइड", "छात्र", "କଲେଜ", "ସ୍କୁଲ", "ବୋନାଫାଇଡ୍"), "bonafide certificate school college university employer educational institution enrollment"),
-    (("जाति", "caste", "sc", "st", "obc", "sebc", "jati", "ror", "patta", "khaitan", "सामान्य", "general", "ଜାତି", "ଜମି ପଟ୍ଟା"), "caste certificate sc st obc sebc ror land record patta tahasil revenue inspector lineage general category"),
-    (("आय", "income", "salary", "slip", "aay", "itr", "revenue", "income certificate", "annual income", "ଆୟ", "ଦରମା"), "income certificate annual family income salary slip itr tahasildar revenue inspector self declaration"),
-    (("validity", "valid", "expire", "expiry", "वैधता", "ବୈଧତା", "ମିଆଦ"), "income certificate validity period 3 years three financial years tahasildar odisha"),
-    (("bank account", "account", "single holder", "seeded", "खाता", "ବ୍ୟାଙ୍କ ଖାତା"), "subhadra scheme bank account single-holder individual aadhaar seeded direct benefit transfer dbt passbook"),
-    (("fee", "fees", "charge", "free", "cost", "शुल्क", "ମାଗଣା"), "subhadra scheme application form free of cost zero fee no charge government"),
-    (("निवास", "residence", "domicile", "niwas", "basasthana", "बिजली बिल", "ବାସସ୍ଥାନ", "ବିଦ୍ୟୁତ"), "residence certificate domicile permanent resident odisha ror electricity bill tahasil enquiry"),
-    (("आधार", "aadhaar", "biometric", "iris", "fingerprint", "mobile link", "uidai", "बायोमेट्रिक", "ଆଧାର", "ବାୟୋମେଟ୍ରିକ"), "aadhaar card biometric update fingerprints iris in person visit authorized center uidai demographic mobile linking"),
+# Generic CRM anchors; guide-specific anchors come from the tenant's domain packs.
+_GENERIC_QUERY_ANCHORS = (
     (("शिकायत", "टिकट", "लोकपाल", "कम्प्लेन", "status", "track", "complaint", "shikayat", "ଅଭିଯୋଗ", "ଟିକେଟ୍", "ସ୍ଥିତି"), "customer complaint grievance ticket status tracking sla 24-48 hours resolution"),
     (("ऑर्डर", "डिलीवरी", "पार्सल", "ट्रैक", "डिस्पैच", "ଅର୍ଡର", "ଡେଲିଭରି"), "order id dispatch card shipment delivery tracking"),
 )
@@ -70,29 +60,55 @@ class HybridRetrievalService:
         self.embedding_provider_id = embedding_provider_id
 
     @staticmethod
-    def _normalize_acoustic_phonetics(text: str) -> str:
+    def _normalize_acoustic_phonetics(text: str, tenant_id: Optional[str] = None) -> str:
         """Normalizes common telephone acoustic and Whisper mishearings before search."""
         if not text:
             return ""
-        t = text
-        t = re.sub(r'(?i)\byou\s+can\s+apply\b', 'who can apply', t)
-        t = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha|svadraski|sub-?adraski|sub-?adurai)\s*(?:scheme|sikim|team|stream|screen|scene)?\b', 'Subhadra Scheme', t)
-        t = re.sub(r'(?i)\bsubhadra\s+(?:sikim|team|stream|screen|scene)\b', 'Subhadra Scheme', t)
-        t = re.sub(r'(?i)\b(?:cur|car|cor|kas|kos|cas)[\w]*s?atificat\w*\b', 'caste certificate', t)
-        t = re.sub(r'(?i)\b(?:cost|cast|coast|cars)\s+certificates?\b', 'caste certificate', t)
+        t = re.sub(r'(?i)\byou\s+can\s+apply\b', 'who can apply', text)
+        t = domain_packs.apply_phonetic_corrections(t, tenant_id)
+        t = guide_profile_corrections(t, tenant_id)
         t = re.sub(r'(?i)\bcertificat\w*\b', 'certificate', t)
-        t = re.sub(r'(?i)\bpan\s+cart\b', 'PAN card', t)
-        t = re.sub(r'(?i)\b(?:water|voter)\s+(?:id|cart|card)\b', 'voter ID card', t)
         return t
 
     @staticmethod
-    def _augment_cross_lingual_query(query: str) -> str:
+    def _expand_retrieval_anchors(query: str) -> str:
+        """Retrieval-only anchors: bare PAN + indicative/scope caveats."""
+        raw = (query or "").strip()
+        if not raw:
+            return raw
+        if raw.casefold() == "pan":
+            return "PAN Card services"
+        lower = raw.lower()
+        if any(
+            k in lower
+            for k in (
+                "indicative",
+                "only indicative",
+                "general guidance",
+                "not confirmed website",
+                "scope of this guide",
+                "how to use this guide",
+            )
+        ):
+            return f"{raw} scope and how to use this guide indicative general guidance"
+        return raw
+
+    @staticmethod
+    def _augment_cross_lingual_query(query: str, tenant_id: Optional[str] = None) -> str:
         """Append English semantic anchors for Indic (Hindi/Odia) & Hinglish queries to bridge English embeddings."""
         lower_q = (query or "").lower()
         extras: List[str] = []
-        for triggers, anchor in _CROSS_LINGUAL_ANCHORS:
-            if any(t in lower_q for t in triggers):
+        anchors = list(domain_packs.query_anchors(tenant_id)) + list(_GENERIC_QUERY_ANCHORS)
+        for triggers, anchor in anchors:
+            if anchor and any(t in lower_q for t in triggers):
                 extras.append(anchor)
+        q_words = set(re.findall(r"[a-z]{4,}", lower_q))
+        profile_hits = [
+            (sum(1 for t in triggers if t in q_words), anchor)
+            for triggers, anchor in guide_profile_anchors(tenant_id)
+            if anchor and any(t in q_words for t in triggers)
+        ]
+        extras.extend(anchor for _score, anchor in sorted(profile_hits, key=lambda h: -h[0])[:2])
         return f"{query} {' '.join(extras)}".strip() if extras else query
 
     @staticmethod
@@ -155,13 +171,34 @@ class HybridRetrievalService:
             org_query = any(k in q_lower for k in ("government", "affiliated", "connected", "official", "organisation", "organization"))
             org_evidence = any(k in c_lower for k in ("not a government", "not affiliated", "independent", "not directly connected", "authorised", "facilitation"))
             org_boost = 0.12 if (org_query and org_evidence) else 0.0
+            # Scope / indicative-guidance boost: keep overview caveats above dedicated service pages
+            # when the caller asks whether listed details are only indicative.
+            scope_query = any(
+                k in q_lower
+                for k in ("indicative", "general guidance", "how to use this guide", "scope and how to use")
+            )
+            scope_evidence = any(
+                k in c_lower or k in str(meta.get("section_title") or meta.get("section") or "").lower()
+                for k in ("indicative general guidance", "scope and how to use this guide", "important distinction")
+            )
+            scope_boost = 0.14 if (scope_query and scope_evidence) else 0.0
             # Boost chunks whose section_title directly matches query keywords
             sec_title = str(meta.get("section_title") or meta.get("section") or "").lower()
             q_tokens = {w for w in q_lower.split() if len(w) >= 3}
             t_tokens = {w for w in sec_title.split() if len(w) >= 3}
             title_boost = 0.10 if (q_tokens and t_tokens and q_tokens.intersection(t_tokens)) else 0.0
 
-            hybrid_score = (0.74 * float(sem_score)) + (0.26 * lex_score) + faq_boost + verified_boost + cat_boost + qa_boost + org_boost + title_boost
+            hybrid_score = (
+                (0.74 * float(sem_score))
+                + (0.26 * lex_score)
+                + faq_boost
+                + verified_boost
+                + cat_boost
+                + qa_boost
+                + org_boost
+                + scope_boost
+                + title_boost
+            )
             reranked.append((chunk, round(min(1.0, hybrid_score), 4)))
 
         reranked.sort(key=lambda item: item[1], reverse=True)
@@ -178,9 +215,9 @@ class HybridRetrievalService:
         use_cache: bool = True,
         session_factory: Optional[Any] = None,
     ) -> RetrievedContext:
-        clean_query = self._normalize_acoustic_phonetics((query or "").strip())
-        if "domicile" in clean_query.lower():
-            clean_query = f"{clean_query} residence certificate"
+        clean_query = self._normalize_acoustic_phonetics((query or "").strip(), tenant_id)
+        clean_query = domain_packs.apply_query_expansions(clean_query, tenant_id)
+        clean_query = self._expand_retrieval_anchors(clean_query)
         if not clean_query:
             eval_empty = evaluate_relevance([])
             return RetrievedContext(chunks=[], chunk_texts=[], scored_chunks=[], evaluation=eval_empty)
@@ -211,7 +248,7 @@ class HybridRetrievalService:
                 )
 
         scored_chunks: List[Tuple[Any, float]] = []
-        search_query = self._augment_cross_lingual_query(clean_query)
+        search_query = self._augment_cross_lingual_query(clean_query, tenant_id)
         db_factory = session_factory or async_session
         try:
             async with db_factory() as session:
@@ -246,6 +283,33 @@ class HybridRetrievalService:
                             raw_results_map[c_id] = (c, float(s))
 
                 combined_raw = list(raw_results_map.values())
+
+                # Compound coverage: independently retrieve for each detected service topic
+                # so an overview name-drop cannot satisfy a second topic.
+                try:
+                    from services.knowledge.compound_retrieval import topic_subqueries
+
+                    topic_pairs = [
+                        (t, sq)
+                        for t, sq in topic_subqueries(clean_query)
+                        if t != "all"
+                    ]
+                except Exception:
+                    topic_pairs = []
+                if len(topic_pairs) >= 2:
+                    for _topic, sub_q in topic_pairs:
+                        sub_aug = self._augment_cross_lingual_query(sub_q, tenant_id)
+                        sub_hits = await search_service.search(
+                            tenant_id=tenant_id,
+                            query=sub_aug,
+                            top_k=max(top_k, 6),
+                        )
+                        for c, s in sub_hits:
+                            c_id = getattr(c, "id", None) or str(getattr(c, "content", ""))[:64]
+                            if c_id not in raw_results_map or float(s) > raw_results_map[c_id][1]:
+                                raw_results_map[c_id] = (c, float(s))
+                    combined_raw = list(raw_results_map.values())
+
                 scored_chunks = self.hybrid_rerank(
                     query=clean_query,
                     raw_results=combined_raw,
@@ -263,11 +327,51 @@ class HybridRetrievalService:
         if use_cache and not is_live_crm_query and chunk_texts and eval_res.tier == RetrievalConfidenceTier.STRONG:
             cache_rag_chunks(tenant_id, clean_query, chunk_texts)
 
+        # Evidence decision for later answer-generation abstention (Task 21321+).
+        evidence = None
+        topic_chunk_map: Dict[str, List[str]] = {}
+        try:
+            from services.knowledge.evidence_acceptance import (
+                accept_evidence,
+                chunk_id_of,
+                detect_query_services,
+                query_requests_unsupported_fact,
+            )
+
+            unsupported = query_requests_unsupported_fact(clean_query)
+            guide_sufficient: Any = False if unsupported else True
+            # Ambiguous ultra-short queries without a service cue → insufficient.
+            services = detect_query_services(clean_query)
+            if not services and len(clean_query.split()) <= 4 and not unsupported:
+                guide_sufficient = False
+            evidence = accept_evidence(
+                clean_query,
+                scored_chunks,
+                guide_sufficient=guide_sufficient,
+            )
+            for svc in services:
+                topic_chunk_map[svc] = [
+                    cid
+                    for c, _s in scored_chunks
+                    for cid in [chunk_id_of(c)]
+                    if cid
+                    and svc
+                    in (
+                        str(getattr(c, "meta_json", "") or "")
+                        + " "
+                        + str(getattr(c, "content", "") or "")
+                    ).lower()
+                ]
+        except Exception as exc:
+            logger.debug(f"[HybridRetrieval] evidence acceptance skipped: {exc}")
+
         return RetrievedContext(
             chunks=chunk_objs,
             chunk_texts=chunk_texts,
             scored_chunks=scored_chunks,
             evaluation=eval_res,
             cache_hit=False,
+            evidence=evidence,
+            topic_chunk_map=topic_chunk_map,
         )
 

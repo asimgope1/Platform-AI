@@ -143,6 +143,8 @@ class DocumentRepository:
         include_episodes: bool = False,
     ) -> List[Tuple[DocumentChunk, float]]:
         # Native pgvector cosine distance on PostgreSQL
+        from services.conversation.guide_context import NON_GUIDE_SOURCE_TYPES
+
         bind = self.session.bind
         is_postgres = bind and "postgresql" in str(bind.url)
         is_768 = len(query_embedding) == 768
@@ -153,10 +155,14 @@ class DocumentRepository:
                 distance_expr = target_col.cosine_distance(query_embedding)
                 filters = [DocumentChunk.tenant_id == tenant_id, target_col != None]
                 if not include_episodes:
+                    # Primary isolation: exclude non-guide document source types.
+                    filters.append(Document.source_type.notin_(NON_GUIDE_SOURCE_TYPES))
+                    # Defense in depth: content-prefix filters for episode/candidate drafts.
                     filters.append(~DocumentChunk.content.startswith("Call Conversation Episode"))
                     filters.append(~DocumentChunk.content.startswith("[CANDIDATE - PENDING REVIEW]"))
                 stmt = (
                     select(DocumentChunk, (1.0 - distance_expr).label("score"))
+                    .join(Document, Document.id == DocumentChunk.document_id)
                     .where(*filters)
                     .order_by(distance_expr.asc())
                     .limit(top_k)
@@ -172,16 +178,23 @@ class DocumentRepository:
                 logger.warning(f"Native pgvector search failed ({e}), falling back to in-memory cosine search.")
 
         # In-memory cosine similarity fallback (for SQLite unit tests)
-        stmt = select(DocumentChunk).where(DocumentChunk.tenant_id == tenant_id)
+        stmt = (
+            select(DocumentChunk, Document.source_type)
+            .join(Document, Document.id == DocumentChunk.document_id)
+            .where(DocumentChunk.tenant_id == tenant_id)
+        )
         result = await self.session.execute(stmt)
-        all_chunks = list(result.scalars().all())
-        if not include_episodes:
-            all_chunks = [
-                c
-                for c in all_chunks
-                if not (c.content or "").startswith("Call Conversation Episode")
-                and not (c.content or "").startswith("[CANDIDATE - PENDING REVIEW]")
-            ]
+        rows = list(result.all())
+        all_chunks: List[DocumentChunk] = []
+        for chunk, source_type in rows:
+            if not include_episodes:
+                if source_type in NON_GUIDE_SOURCE_TYPES:
+                    continue
+                if (chunk.content or "").startswith("Call Conversation Episode"):
+                    continue
+                if (chunk.content or "").startswith("[CANDIDATE - PENDING REVIEW]"):
+                    continue
+            all_chunks.append(chunk)
 
         scored_chunks = []
         for chunk in all_chunks:

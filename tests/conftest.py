@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
 os.environ["ENVIRONMENT"] = "testing"
 os.environ["MASTER_API_KEY"] = "sk-master-test-key"
+os.environ.setdefault("IVR_GUIDE_BACKGROUND_LOAD", "false")
 
 from storage.database import Base, get_db_session
 from services.api.main import app

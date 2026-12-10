@@ -4,6 +4,12 @@ from storage.models.document import DocumentChunk
 from retrieval.embedding_service import EmbeddingService
 
 
+def _format_e5_query(query: str) -> str:
+    """Apply E5 ``query: `` prefix (kept local to avoid import cycles)."""
+    q = (query or "").strip()
+    return q if q.startswith("query: ") else f"query: {q}"
+
+
 class SemanticSearchService:
     """Executes similarity and hybrid searches across tenant document chunks."""
 
@@ -16,8 +22,12 @@ class SemanticSearchService:
         tenant_id: str,
         query: str,
         top_k: int = 4,
+        *,
+        apply_e5_prefix: bool = True,
     ) -> List[Tuple[DocumentChunk, float]]:
-        query_embedding = await self.embedding_service.embed_query(query)
+        # Guide corpus is embedded with E5 ``passage:`` prefixes; queries must use ``query:``.
+        q = _format_e5_query(query) if apply_e5_prefix else query
+        query_embedding = await self.embedding_service.embed_query(q)
         return await self.doc_repo.search_similar_chunks(tenant_id=tenant_id, query_embedding=query_embedding, top_k=top_k)
 
     async def hybrid_search(

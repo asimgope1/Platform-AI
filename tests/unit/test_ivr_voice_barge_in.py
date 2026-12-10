@@ -1,4 +1,5 @@
 import asyncio
+import time
 import numpy as np
 import pytest
 from unittest.mock import MagicMock, AsyncMock
@@ -149,17 +150,21 @@ class TestIVRVoiceBargeIn:
         session.voice_barge_in_enabled = True
         session.menu_machine.state = IVRState.AI_CONVERSATION
         session._is_playing = True
+        session._playback_started_ts = time.monotonic() - 1.0
+        session.conv_state.reply_seq = 1
+        session._active_playback_reply_seq = 1
         dummy_task = asyncio.create_task(asyncio.sleep(10))
         session._playback_task = dummy_task
 
-        # Softer caller speech (RMS ~530) triggers immediate ducking without instant cut on 1st frame
-        soft_frame = self._generate_pcm_frame(amplitude=750)
+        # Softer caller speech (duck-band RMS): above duck threshold, below hard barge-in cut.
+        # With env defaults duck≈950 / hard≈1400, amplitude 1600 ≈ RMS 1130.
+        soft_frame = self._generate_pcm_frame(amplitude=1600)
         await session.on_pcm_frame(soft_frame)
         assert session._is_ducking is True
         assert session._is_playing is True
 
-        # Send 3 more soft frames -> triggers full barge-in and starts listening
-        for _ in range(3):
+        # Additional soft frames → soft_trigger_frames path completes barge-in
+        for _ in range(5):
             await session.on_pcm_frame(soft_frame)
         await asyncio.sleep(0)
         assert session._is_playing is False
@@ -185,6 +190,8 @@ class TestIVRVoiceBargeIn:
             audio_service=mock_audio,
         )
         session._is_ducking = True
+        session.conv_state.reply_seq = 1
+        session._active_playback_reply_seq = 1
 
         # 5 frames of constant amplitude 10000
         frame = self._generate_pcm_frame(amplitude=10000, length=160)

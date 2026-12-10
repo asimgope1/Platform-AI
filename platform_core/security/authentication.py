@@ -1,6 +1,7 @@
 import secrets
 from typing import Optional
 from fastapi import Header, Depends
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from platform_core.config.settings import settings
 from platform_core.security.tenant_context import TenantContext
@@ -8,11 +9,13 @@ from platform_core.security.api_keys import hash_api_key
 from platform_core.errors.exceptions import AuthenticationError
 from platform_core.observability.logging import tenant_id_ctx
 from storage.database import get_db_session
+from storage.models.tenant import Tenant
 from storage.repositories.api_key_repo import ApiKeyRepository
 
 
 async def get_current_tenant(
     authorization: Optional[str] = Header(None),
+    x_tenant_id: Optional[str] = Header(None, alias="X-Tenant-ID"),
     session: AsyncSession = Depends(get_db_session),
 ) -> TenantContext:
     """Authenticates the incoming request using the Bearer API key."""
@@ -30,9 +33,19 @@ async def get_current_tenant(
         and raw_key
         and secrets.compare_digest(raw_key, configured_master_key)
     ):
+        tenant_id = "tenant-master"
+        tenant_name = "Master Administrator"
+        selected_tenant_id = (x_tenant_id or "").strip()
+        if selected_tenant_id:
+            selected_tenant = await session.scalar(
+                select(Tenant).where(Tenant.id == selected_tenant_id)
+            )
+            if selected_tenant is not None:
+                tenant_id = selected_tenant.id
+                tenant_name = selected_tenant.name
         ctx = TenantContext(
-            tenant_id="tenant-master",
-            tenant_name="Master Administrator",
+            tenant_id=tenant_id,
+            tenant_name=tenant_name,
             api_key_id="master-key",
             scopes={"*"},
             is_admin=True,

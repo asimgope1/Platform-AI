@@ -28,13 +28,7 @@ URDU_TO_DEVANAGARI = {
 
 # Phonetic normalization for Indian banking / IVR loanwords
 HINDI_LOANWORDS_MAP = [
-    (r'\b(?:video\s*kyc|vedio\s*kyc)\b', 'वीडियो केवाईसी'),
-    (r'\b(?:kyc)\b', 'केवाईसी'),
     (r'\b(?:documents?|docs?)\b', 'डॉक्यूमेंट्स'),
-    (r'\b(?:upi|u\s*p\s*i)\b', 'यूपीआई'),
-    (r'\b(?:pan\s*card)\b', 'पैन कार्ड'),
-    (r'\b(?:aadhaar\s*card|aadhar\s*card|adhar\s*card)\b', 'आधार कार्ड'),
-    (r'\b(?:aadhaar|aadhar|adhar)\b', 'आधार'),
     (r'\b(?:refund)\b', 'रिफंड'),
     (r'\b(?:account|acct)\b', 'खाता'),
     (r'\b(?:complaint)\b', 'शिकायत'),
@@ -50,26 +44,56 @@ HINDI_LOANWORDS_MAP = [
     (r'\b(?:status)\b', 'स्टेटस'),
 ]
 
+# Domain-neutral telephony fixes; product/scheme terms come from domain packs (stt.corrections)
+# and from the tenant's auto-generated guide profile vocabulary.
 UNIVERSAL_PHONETIC_NORMALIZATION = [
-    # UPI phonetic misrecognitions: "you be a", "you be i", "you pay", "u p i", "up i", "yupi"
-    (r'\b(?:you\s*be\s*[ai]|you\s*pay|u\s*p\s*i|up\s*i|yupi|u\s*b\s*i)\b', 'UPI'),
-    # Video KYC phonetic misrecognitions: "vedio kyc", "video k y c", "kay why see", "k y c"
-    (r'\b(?:vedio\s*kyc|video\s*k\s*y\s*c|kay\s*why\s*see|vdo\s*kyc)\b', 'Video KYC'),
-    (r'\b(?:k\s*y\s*c)\b', 'KYC'),
-    # PAN / Aadhaar card misrecognitions
-    (r'\b(?:pen\s*card|pan\s*car)\b', 'PAN card'),
     # Agent transfer phonetic misrecognitions
     (r'\b(?:the\s+negligent|an\s+negligent|a\s+negligent)\b', 'an agent'),
-    (r'\b(?:aadhar\s*card|adhar\s*card)\b', 'Aadhaar card'),
-    (r'\b(?:aadhar|adhar)\b', 'Aadhaar'),
-    # Common mishearings of Hindi "batao" / "bataiye" in Hinglish audio
-    (r'\bpayment\s+(?:better|butter|battle)\b', 'UPI payment refund status'),
-    (r'\bkyc\s+(?:better|butter)\b', 'KYC details'),
     # Common 8kHz telephony mishearing of "zero" as "video" when followed by digits or repeated
     (r'\bvideo\b(?=(?:[\s,]+video)*[\s,]+(?:and\s*)?\d)', 'zero'),
     # Order reference phonetic mishearings over 8 kHz PSTN (e.g. 'ORT2005', 'OIT2005' -> 'ORD-2005')
     (r'\b(?:ort|oit|ord)\s*-?\s*(\d{3,6})\b', r'ORD-\1'),
 ]
+
+
+def _apply_phonetic_corrections(text: str) -> str:
+    from services.knowledge import domain_packs
+
+    for pattern, replacement in domain_packs.stt_rules("corrections"):
+        text = pattern.sub(replacement, text)
+    for pattern, replacement in UNIVERSAL_PHONETIC_NORMALIZATION:
+        text = re.sub(pattern, replacement, text, flags=re.IGNORECASE)
+    return text
+
+
+def _apply_hindi_loanwords(text: str) -> str:
+    from services.knowledge import domain_packs
+
+    for pattern, replacement in domain_packs.stt_rules("hindi_loanwords"):
+        text = pattern.sub(replacement, text)
+    for pattern, replacement in HINDI_LOANWORDS_MAP:
+        text = re.sub(pattern, replacement, text, flags=re.IGNORECASE)
+    return text
+
+
+_BASE_PROMPTS = {
+    "or": "ଗ୍ରାହକ ସେବା କଲ୍: ଅଭିଯୋଗ ଟିକେଟ୍ ନମ୍ବର, ସିଏମ୍‌ପି ୦୦୦୧, ଶୂନ, ଏକ, ଦୁଇ, ତିନି, ଚାରି, ପାଞ୍ଚ, ଛଅ, ସାତ, ଆଠ, ନଅ, ରାଜ୍ୟ, ସହର, ଠିକଣା, ମୋବାଇଲ୍ ନମ୍ବର, ସମସ୍ୟା",
+    "hi": "ग्राहक सहायता कॉल: शिकायत टिकट नंबर, सीएमपी 0001, शून्य, एक, दो, तीन, चार, पांच, छह, सात, आठ, नौ, राज्य, शहर, पता, मुंबई, दिल्ली, महाराष्ट्र, मोबाइल नंबर, समस्या का विवरण",
+    "en": "Customer support call: complaint ticket number, CMP 0001, zero, one, two, three, four, five, six, seven, eight, nine, State, City, Address, Mumbai, Delhi, Maharashtra, phone number, issue description, registered complaint",
+}
+
+
+def build_stt_prompt(language: str) -> str:
+    """Generic call prompt + active domain-pack terms + guide-profile vocabulary (English prompt only)."""
+    from services.knowledge import domain_packs, guide_profile
+
+    terms = list(domain_packs.stt_prompt_terms(language))
+    if language == "en":
+        terms += guide_profile.stt_vocabulary()
+    terms = list(dict.fromkeys(t for t in terms if t))[:24]
+    end = "।" if language in ("hi", "or") else "."
+    base = _BASE_PROMPTS[language]
+    return f"{base}, {', '.join(terms)}{end}" if terms else f"{base}{end}"
 
 
 def _clean_hallucinations_and_loops(text: str) -> str:
@@ -260,16 +284,16 @@ class WhisperLocalSpeechToTextAdapter(BaseSpeechToTextAdapter):
         if language in ("or", "or-IN", "ory", "odia"):
             gen_kwargs["language"] = "hi"
             gen_kwargs["task"] = "transcribe"
-            prompt_text = "ଗ୍ରାହକ ସେବା କଲ୍: ଅଭିଯୋଗ ଟିକେଟ୍ ନମ୍ବର, ସିଏମ୍‌ପି ୦୦୦୧, ଶୂନ, ଏକ, ଦୁଇ, ତିନି, ଚାରି, ପାଞ୍ଚ, ଛଅ, ସାତ, ଆଠ, ନଅ, ରାଜ୍ୟ, ସହର, ଠିକଣା, ଭୁବନେଶ୍ୱର, କଟକ, ଓଡ଼ିଶା, ମୋବାଇଲ୍ ନମ୍ବର, ସମସ୍ୟା।"
+            prompt_text = build_stt_prompt("or")
         elif language in ("hi", "hindi", "hi-IN"):
             gen_kwargs["language"] = "hi"
             gen_kwargs["task"] = "transcribe"
             # Pure Devanagari domain prompt prevents whisper-base cross-script gibberish hallucinations
-            prompt_text = "ग्राहक सहायता कॉल: शिकायत टिकट नंबर, सीएमपी 0001, शून्य, एक, दो, तीन, चार, पांच, छह, सात, आठ, नौ, राज्य, शहर, पता, मुंबई, दिल्ली, भुवनेश्वर, महाराष्ट्र, ओडिशा, मोबाइल नंबर, समस्या का विवरण।"
+            prompt_text = build_stt_prompt("hi")
         elif language in ("en", "english", "en-IN", "en-US"):
             gen_kwargs["language"] = "en"
             gen_kwargs["task"] = "transcribe"
-            prompt_text = "Customer support call: complaint ticket number, CMP 0001, zero, one, two, three, four, five, six, seven, eight, nine, State, City, Address, Mumbai, Delhi, Bhubaneswar, Cuttack, Maharashtra, Odisha, phone number, Video KYC verification, physical PAN card, Aadhaar, UPI refund status, failed payment, issue description, registered complaint."
+            prompt_text = build_stt_prompt("en")
         elif language and language not in ("auto", "any", "multilingual", "all"):
             gen_kwargs["language"] = language
             gen_kwargs["task"] = "transcribe"
@@ -320,9 +344,7 @@ class WhisperLocalSpeechToTextAdapter(BaseSpeechToTextAdapter):
         chunks = result.get("chunks") or []
         transcribed_text = raw_text
 
-        # Apply universal phonetic normalization for banking terms
-        for pattern, replacement in UNIVERSAL_PHONETIC_NORMALIZATION:
-            transcribed_text = re.sub(pattern, replacement, transcribed_text, flags=re.IGNORECASE)
+        transcribed_text = _apply_phonetic_corrections(transcribed_text)
 
         # Convert any stray Urdu Perso-Arabic characters to clean Devanagari Hindi
         if language in ("hi", "hindi", "hi-IN"):
@@ -330,8 +352,7 @@ class WhisperLocalSpeechToTextAdapter(BaseSpeechToTextAdapter):
             if has_arabic:
                 chars = [URDU_TO_DEVANAGARI.get(ch, ch) for ch in transcribed_text]
                 transcribed_text = "".join(chars)
-            for pattern, replacement in HINDI_LOANWORDS_MAP:
-                transcribed_text = re.sub(pattern, replacement, transcribed_text, flags=re.IGNORECASE)
+            transcribed_text = _apply_hindi_loanwords(transcribed_text)
 
         # Clean repetitive loops and impossible-rate hallucinations
         cleaned_text = _clean_hallucinations_and_loops(transcribed_text)
@@ -362,11 +383,9 @@ class WhisperLocalSpeechToTextAdapter(BaseSpeechToTextAdapter):
                 en_res = pipe(raw_input, generate_kwargs=en_kwargs)
                 en_candidate = _clean_hallucinations_and_loops((en_res.get("text") or "").strip())
                 if en_candidate and not _is_improbable_hallucination(en_candidate, duration):
-                    for pattern, replacement in UNIVERSAL_PHONETIC_NORMALIZATION:
-                        en_candidate = re.sub(pattern, replacement, en_candidate, flags=re.IGNORECASE)
+                    en_candidate = _apply_phonetic_corrections(en_candidate)
                     if language in ("hi", "hindi", "hi-IN"):
-                        for pattern, replacement in HINDI_LOANWORDS_MAP:
-                            en_candidate = re.sub(pattern, replacement, en_candidate, flags=re.IGNORECASE)
+                        en_candidate = _apply_hindi_loanwords(en_candidate)
                     cleaned_text = en_candidate
                     hallucination_filtered = False
             except Exception as rescue_err:

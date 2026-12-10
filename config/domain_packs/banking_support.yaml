@@ -1,0 +1,49 @@
+# Domain pack: banking_support (data only; loaded by services/knowledge/domain_packs.py)
+id: banking_support
+description: 'Indian banking / payments support: UPI, KYC, PAN and Aadhaar speech fixes and Hindi loanwords.'
+match:
+  title_markers:
+  - bank
+  - banking
+  - upi
+  - kyc
+  - payment
+fail_open: true
+stt:
+  prompt_terms:
+    en:
+    - Video KYC verification
+    - physical PAN card
+    - Aadhaar
+    - UPI refund status
+    - failed payment
+  corrections:
+  - pattern: \b(?:you\s*be\s*[ai]|you\s*pay|u\s*p\s*i|up\s*i|yupi|u\s*b\s*i)\b
+    replacement: UPI
+  - pattern: \b(?:vedio\s*kyc|video\s*k\s*y\s*c|kay\s*why\s*see|vdo\s*kyc)\b
+    replacement: Video KYC
+  - pattern: \b(?:k\s*y\s*c)\b
+    replacement: KYC
+  - pattern: \b(?:pen\s*card|pan\s*car)\b
+    replacement: PAN card
+  - pattern: \b(?:aadhar\s*card|adhar\s*card)\b
+    replacement: Aadhaar card
+  - pattern: \b(?:aadhar|adhar)\b
+    replacement: Aadhaar
+  - pattern: \bpayment\s+(?:better|butter|battle)\b
+    replacement: UPI payment refund status
+  - pattern: \bkyc\s+(?:better|butter)\b
+    replacement: KYC details
+  hindi_loanwords:
+  - pattern: \b(?:video\s*kyc|vedio\s*kyc)\b
+    replacement: वीडियो केवाईसी
+  - pattern: \b(?:kyc)\b
+    replacement: केवाईसी
+  - pattern: \b(?:upi|u\s*p\s*i)\b
+    replacement: यूपीआई
+  - pattern: \b(?:pan\s*card)\b
+    replacement: पैन कार्ड
+  - pattern: \b(?:aadhaar\s*card|aadhar\s*card|adhar\s*card)\b
+    replacement: आधार कार्ड
+  - pattern: \b(?:aadhaar|aadhar|adhar)\b
+    replacement: आधार

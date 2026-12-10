@@ -72,7 +72,18 @@ class ConversationState:
     awaiting_complaint_slots: bool = False
     order_id_last4: Optional[str] = None
 
+    # Informational dialogue lifecycle (Task 21319)
+    dialogue_state: str = "IDLE"
+    turn_id: int = 0
+    reply_seq: int = 0
+    active_topic: Optional[str] = None
+    last_user_query: Optional[str] = None
+    pending_info: Optional[Dict[str, Any]] = None
+    pending_clarification: Optional[Dict[str, Any]] = None
+    compound_topics: Dict[str, str] = field(default_factory=dict)
+
     last_transcript: str = ""
+    original_transcript: str = ""
     last_masked_transcript: str = ""
     detected_amounts: List[str] = field(default_factory=list)
     memory: ConversationMemory = field(default_factory=lambda: ConversationMemory(maxlen=10))
@@ -85,6 +96,8 @@ class ConversationState:
     ) -> None:
         """Update all dimensions from a newly analyzed caller turn."""
         self.turn_number += 1
+        # Preserve raw STT separately from any normalized interpretation.
+        self.original_transcript = getattr(transcript, "raw_text", "") or self.original_transcript
         self.last_transcript = transcript.normalized_text
         self.last_masked_transcript = transcript.masked_text
         self.detected_amounts = list(transcript.detected_amounts)
@@ -177,7 +190,9 @@ class ConversationState:
 
     def to_intelligence_context(self, recommended_action: str = "continue") -> Dict[str, Any]:
         """Structured summary injected into Gemma and Mini-Brain prompts."""
-        return {
+        from services.conversation.dialogue_state import dialogue_context_from_state
+
+        ctx = {
             "intent": self.intent or self.service_category or "general_inquiry",
             "emotion": dict(self.emotion),
             "caller_certainty": self.caller_certainty_label,
@@ -194,6 +209,8 @@ class ConversationState:
             "order_id_last4": self.order_id_last4,
             "awaiting_order_id_digits": self.awaiting_order_id_digits,
         }
+        ctx.update(dialogue_context_from_state(self))
+        return ctx
 
     def to_dict(self) -> Dict[str, Any]:
         data = asdict(self)

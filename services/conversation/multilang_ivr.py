@@ -1,0 +1,320 @@
+"""IVR multilingual support: English, Hindi, Hinglish, Odia.
+
+- Detect caller's language from text (script + Hinglish cues)
+- Normalize HI/Hinglish/OR questions toward English retrieval keys
+- Localize curated English answers into Hindi / Odia speech
+"""
+from __future__ import annotations
+
+import re
+from typing import Dict, Optional, Tuple
+
+# Roman Hinglish / common Odia-English mixed cues
+_HINGLISH_CUES = re.compile(
+    r"(?i)\b("
+    r"kya|hai|hain|hoon|kaise|kaisa|kahan|kab|kitna|kitne|chahiye|batao|bataiye|bataiye|"
+    r"mujhe|meri|mera|aap|hum|karna|kare|karo|milega|milenge|lagta|sakte|sakta|"
+    r"yojana|yojna|ke\s+bare|bare\s+me|baare\s+mein|ke\s+liye|se\s+baat|agent\s+se|"
+    r"kya\s+hai|kaise\s+apply|kab\s+milega|kitna\s+fee|"
+    r"କଣ|କେମିତି|କେଉଁଠି|କେବେ|କେତେ|ଚାହିଁ|କୁହନ୍ତୁ"
+    r")\b"
+)
+
+_DEVANAGARI = re.compile(r"[\u0900-\u097f]")
+_ODIA = re.compile(r"[\u0b00-\u0b7f]")
+
+# Phrase → English retrieval-friendly rewrite (Hinglish / Hindi / Odia)
+_QUERY_REWRITES: Tuple[Tuple[re.Pattern[str], str], ...] = (
+    # Services / meta
+    (re.compile(r"(?i)\b(kaun\s+kaun\s+se\s+services|services\s+kya|kya\s+services|aap\s+kya\s+help)\b"), "What services do you provide?"),
+    (re.compile(r"(?i)\b(aap\s+kaun\s+ho|tum\s+kaun\s+ho|aapka\s+naam)\b"), "Who are you?"),
+    (re.compile(r"(?i)\b(jana\s*seva\s+kya\s+hai|jana\s*seva\s+government)\b"), "What is Jana Seva?"),
+    # Subhadra
+    (re.compile(r"(?i)\b(?:till|up\s+to|what|maximum|kitn[ei]).{0,30}\bage\b.{0,40}\bsubhadra\b|\bsubhadra\b.{0,40}\bage\b"), "What is the age limit for Subhadra?"),
+    (re.compile(r"(?i)\b(subhadra\s+(kya\s+hai|ke\s+bare)|subhadra\s+yojan[ae]?)\b"), "What is Subhadra Scheme?"),
+    (re.compile(r"(?i)\b(subhadra\s+(kaun|eligibility|eligible)|kaun\s+apply\s+kar\s+sake\s+subhadra)\b"), "Who can apply for Subhadra?"),
+    (re.compile(r"(?i)\b(subhadra\s+(documents?|papers|checklist)|subhadra\s+ke\s+liye\s+(kya|kaun\s+se)\s+document)\b"), "What documents are needed for Subhadra?"),
+    (re.compile(r"(?i)\b(subhadra\s+(kab|release|milega|payment)|subhadra\s+benefit\s+kab)\b"), "When is the Subhadra benefit released?"),
+    (re.compile(r"(?i)\b(subhadra\s+(kaise|apply|application)|subhadra\s+kaise\s+apply)\b"), "How do I apply for Subhadra?"),
+    (re.compile(r"सुभद्रा.{0,40}(के बारे|बारे में|बताइए|बताओ|क्या है|योजना)"), "What is Subhadra Scheme?"),
+    (re.compile(r"सुभद्रा.{0,40}(पात्रता|कौन|आवेदन)"), "Who can apply for Subhadra?"),
+    (re.compile(r"ସୁଭଦ୍ରା.{0,40}(ବିଷୟ|କଣ|କୁହ|ଯୋଜନା)"), "What is Subhadra Scheme?"),
+    # Income
+    (re.compile(r"(?i)\b(income\s+(certificate\s+)?kya\s+hai|income\s+cert(ificate)?\s+ke\s+bare)\b"), "What is income certificate?"),
+    (re.compile(r"(?i)\b(income\s+(certificate\s+)?(documents?|papers|checklist)|income\s+ke\s+liye\s+document)\b"), "What documents are needed for income certificate?"),
+    (re.compile(r"(?i)\b(income\s+(certificate\s+)?(kaun|eligibility|eligible)|kaun\s+(le|get|apply).*income)\b"), "Who can apply for income certificate?"),
+    (re.compile(r"(?i)\b(income\s+(certificate\s+)?(kaise|apply|milega)|income\s+kaise\s+banega)\b"), "How do I apply for income certificate?"),
+    # Caste
+    (re.compile(r"(?i)\b(caste\s+(certificate\s+)?kya\s+hai|jati\s+praman|जाति\s*प्रमाण)\b"), "What is a caste certificate?"),
+    (re.compile(r"(?i)\b(caste\s+(certificate\s+)?(documents?|papers|checklist)|caste\s+(certificate\s+)?ke\s+liye\s+(kya\s+|kaun\s+se\s+)?documents?)\b"), "What documents are needed for caste certificate?"),
+    (re.compile(r"(?i)\bcaste\s+certificate\s+ke\s+liye\s+document\b"), "What documents are needed for caste certificate?"),
+    (re.compile(r"(?i)\b(caste\s+(certificate\s+)?(kaise|apply)|caste\s+kaise\s+banega)\b"), "How do I apply for caste certificate?"),
+    # Bonafide
+    (re.compile(r"(?i)\b(bonafide|bona\s*fide|one\s+of\s+(?:our\s+)?five).{0,20}(kya\s+hai|ke\s+bare)\b"), "What is a bonafide certificate?"),
+    (re.compile(r"(?i)\b(bonafide|bona\s*fide).{0,20}(kyun|kyu|kis\s+liye|needed)\b"), "Why is a bonafide certificate needed?"),
+    (re.compile(r"(?i)\b(bonafide|bona\s*fide).{0,20}(documents?|papers|checklist)\b"), "What documents are needed for bonafide certificate?"),
+    # "chahiye" alone is desire/need, not purpose — avoid stealing compound PAN+bonafide asks
+
+    # Residence / Aadhaar / PAN / Voter
+    (re.compile(r"(?i)\b(residence|residential|nativity).{0,20}(kya\s+hai|ke\s+bare)\b"), "What is a residence certificate?"),
+    (re.compile(r"(?i)\b(residence|residential).{0,20}(documents?|papers|checklist|kaise)\b"), "What documents are needed for residence certificate?"),
+    (re.compile(r"(?i)\b(aadhaar|aadhar|adhaar).{0,20}(update|documents?|kaise|kya)\b"), "How do I update Aadhaar?"),
+    (re.compile(r"(?i)\b(pan\s*(card)?).{0,20}(kya\s+hai|ke\s+bare|kaise|documents?)\b"), "What is PAN card?"),
+    (re.compile(r"(?i)\b(voter|epic|election\s+card).{0,20}(kya|kaise|correction|update)\b"), "Tell me about voter ID or EPIC services."),
+    # Fee / time
+    (re.compile(r"(?i)\b(kitna\s+(fee|fees|charge|cost)|fee\s+kitna|fees\s+kitna|kharcha\s+kitna)\b"), "What is the exact fee?"),
+    (re.compile(r"(?i)\b(kitne\s+din|kab\s+tak|kitna\s+time|processing\s+time|kitne\s+din\s+me)\b"), "What is the processing time?"),
+    # Devanagari shortcuts
+    (re.compile(r"आय\s*प्रमाण|इनकम\s*सर्टिफिकेट"), "What is income certificate?"),
+    (re.compile(r"जाति\s*प्रमाण|कास्ट\s*सर्टिफिकेट"), "What is a caste certificate?"),
+    (re.compile(r"सुभद्रा"), "What is Subhadra Scheme?"),
+    (re.compile(r"आधार.{0,40}(दस्तावेज|डॉक्यूमेंट|अपडेट|सुधार)"), "How do I update Aadhaar?"),
+    (re.compile(r"आधार"), "What Aadhaar services do you provide?"),
+    (re.compile(r"पैन\s*कार्ड|पैन"), "What is PAN card?"),
+    (re.compile(r"निवास\s*प्रमाण|रेसिडेंस"), "What is a residence certificate?"),
+    (re.compile(r"बोनाफाइड"), "What is a bonafide certificate?"),
+    (re.compile(r"वोटर|मतदाता"), "Tell me about voter ID or EPIC services."),
+    # Odia script shortcuts
+    (re.compile(r"ଆୟ\s*ପ୍ରମାଣ|ଇନକମ"), "What is income certificate?"),
+    (re.compile(r"ଜାତି\s*ପ୍ରମାଣ"), "What is a caste certificate?"),
+    (re.compile(r"ସୁଭଦ୍ରା"), "What is Subhadra Scheme?"),
+    (re.compile(r"ଆଧାର.{0,40}(ଡକ୍ୟୁମେଣ୍ଟ|ଅପଡେଟ)"), "How do I update Aadhaar?"),
+    (re.compile(r"ଆଧାର"), "What Aadhaar services do you provide?"),
+    (re.compile(r"ପ୍ୟାନ|ପାନ"), "What is PAN card?"),
+    (re.compile(r"ବସତି|ରେସିଡେନ୍ସ"), "What is a residence certificate?"),
+)
+
+# Native hi/or helpline answers. English curated catalog is source of truth —
+# localize_spoken_answer must NOT overwrite English with these "en" strings.
+_ANSWER_I18N: Dict[str, Dict[str, str]] = {
+    "income_def": {
+        "en": "An income certificate is the official paper that shows how much you or your family earn. On eDistrict Odisha, income of all members living in a common mess from salary, business, agriculture, and other sources for the previous financial year is considered.",
+        "hi": "इनकम सर्टिफिकेट वो ऑफिशियल पेपर है जिसमें आप या आपके परिवार की आमदनी लिखी होती है। ई-डिस्ट्रिक्ट ओडिशा में पिछले वित्तीय वर्ष की परिवार की सारी आमदनी — सैलरी, व्यापार, खेती वगैरह — देखी जाती है।",
+        "or": "ଇନକମ ସାର୍ଟିଫିକେଟ ହେଉଛି ସେହି ସରକାରୀ କାଗଜ ଯେଉଁଥିରେ ଆପଣ କିମ୍ବା ଆପଣଙ୍କ ପରିବାରର ଆୟ ଲେଖାଥାଏ। ଇ-ଡିଷ୍ଟ୍ରିକ୍ଟ ଓଡ଼ିଶାରେ ପୂର୍ବ ଆର୍ଥିକ ବର୍ଷର ପରିବାରର ସମସ୍ତ ଆୟ — ଦରମା, ବ୍ୟବସାୟ, କୃଷି ଇତ୍ୟାଦି — ବିଚାର କରାଯାଏ।",
+    },
+    "caste_def": {
+        "en": "A caste certificate is the paper that shows your caste identity — schools, jobs, and schemes often ask for it. Categories can be S C, S T, O B C or S E B C, but the revenue office decides only after checking your records.",
+        "hi": "कास्ट सर्टिफिकेट वो कागज़ है जो आपकी जाति दिखाता है — स्कूल, नौकरी और योजनाओं में अक्सर मांगा जाता है। कैटेगरी एससी, एसटी, ओबीसी या एसईबीसी हो सकती है, लेकिन फैसला राजस्व ऑफिस आपके कागज़ देखने के बाद ही करता है।",
+        "or": "ଜାତି ପ୍ରମାଣପତ୍ର ଆପଣଙ୍କ ଜାତି ଦେଖାଏ — ସ୍କୁଲ୍, ଚାକିରି ଓ ଯୋଜନାରେ ପ୍ରାୟତଃ ମାଗାଯାଏ। ବର୍ଗ ଏସସି, ଏସଟି, ଓବିସି କିମ୍ବା ଏସଇବିସି ହୋଇପାରେ, କିନ୍ତୁ ରାଜସ୍ୱ ଅଫିସ୍ ଆପଣଙ୍କ ରେକର୍ଡ ଦେଖିବା ପରେ ନିଷ୍ପତ୍ତି ନିଏ।",
+    },
+    "subhadra_def": {
+        "en": "Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme.",
+        "hi": "जी — सुभद्रा ओडिशा की महिलाओं के लिए फ्लैगशिप आर्थिक सहायता योजना है। पात्र महिलाओं को पाँच साल में पचास हज़ार रुपये तक — साल में दस हज़ार — मिल सकते हैं, अगर हर साल नियम पूरे हों। ये गर्भावस्था या सिर्फ प्रेग्नेंट महिलाओं की योजना नहीं है।",
+        "or": "ହଁ — ସୁଭଦ୍ରା ଓଡ଼ିଶାର ମହିଳାଙ୍କ ଆର୍ଥିକ ସହାୟତା ପାଇଁ ଫ୍ଲାଗସିପ୍ ଯୋଜନା। ଯୋଗ୍ୟ ମହିଳା ପାଞ୍ଚ ବର୍ଷରେ ପଚାଶ ହଜାର ଟଙ୍କା ପର୍ଯ୍ୟନ୍ତ — ବର୍ଷକୁ ଦଶ ହଜାର — ପାଇପାରନ୍ତି, ଯଦି ପ୍ରତିବର୍ଷ ନିୟମ ପୂରଣ ହୁଏ। ଏହା ଗର୍ଭାବସ୍ଥା କିମ୍ବା କେବଳ ଗର୍ଭବତୀ ମହିଳାଙ୍କ ଯୋଜନା ନୁହେଁ।",
+    },
+    "subhadra_elig": {
+        "en": "In simple terms: you should be a woman resident of Odisha, age twenty-one or more and below sixty on the cut-off date, with Aadhaar date of birth used for age. You should be on an N F S A or S F S S ration card, or if not, family income should not be more than two lakh fifty thousand rupees a year. Rules and ineligibility lists can change, so please confirm on subhadra.odisha.gov.in or helpline one four six seven eight.",
+        "hi": "सीधे शब्दों में: आप ओडिशा की निवासी महिला हों, कट-ऑफ तारीख पर उम्र इक्कीस या उससे ज़्यादा और साठ से कम हो — उम्र आधार के जन्मदिन से गिनी जाती है। एनएफएसए या एसएफएसएस राशन कार्ड होना चाहिए, नहीं तो पारिवारिक आय ढाई लाख रुपये सालाना से ज़्यादा नहीं होनी चाहिए। नियम बदल सकते हैं, इसलिए subhadra.odisha.gov.in या हेल्पलाइन 14678 पर कन्फर्म करें।",
+        "or": "ସହଜରେ: ଆପଣ ଓଡ଼ିଶାର ବାସିନ୍ଦା ମହିଳା ହେବା ଉଚିତ, କଟ୍-ଅଫ୍ ତାରିଖରେ ବୟସ ଏକୋଇଶ ବା ଅଧିକ ଏବଂ ଷାଠିଏରୁ କମ୍ — ବୟସ ଆଧାରର ଜନ୍ମତାରିଖରୁ ଗଣାଯାଏ। ଏନଏଫଏସଏ କିମ୍ବା ଏସଏଫଏସଏସ ରେସନ୍ କାର୍ଡ ଥିବା ଉଚିତ; ନଥିଲେ ପାରିବାରିକ ଆୟ ବାର୍ଷିକ ଦୁଇ ଲକ୍ଷ ପଚାଶ ହଜାର ଟଙ୍କାରୁ ଅଧିକ ନୁହେଁ। ନିୟମ ବଦଳିପାରେ, ତେଣୁ subhadra.odisha.gov.in କିମ୍ବା ହେଲ୍ପଲାଇନ 14678ରେ ନିଶ୍ଚିତ କରନ୍ତୁ।",
+    },
+    "fee": {
+        "en": "I don't have the exact fee amount with me right now. Please check with the office or official portal, and keep the government fee separate from any service charge. If you'd like, I can transfer you to an agent — just say yes, or press 9.",
+        "hi": "सटीक फीस अभी मेरे पास नहीं है। ऑफिस या ऑफिशियल पोर्टल से पूछ लें, और सरकारी फीस को सर्विस चार्ज से अलग रखें। चाहें तो मैं एजेंट से जोड़ सकती हूँ — हाँ बोलिए, या 9 दबा दीजिए।",
+        "or": "ସଠିକ୍ ଫିସ୍ ଏବେ ମୋ ପାଖରେ ନାହିଁ। କାର୍ଯ୍ୟାଳୟ କିମ୍ବା ସରକାରୀ ପୋର୍ଟାଲରୁ ପଚାରନ୍ତୁ, ଏବଂ ସରକାରୀ ଫିସକୁ ସେବା ଚାର୍ଜଠାରୁ ଅଲଗା ରଖନ୍ତୁ। ଚାହିଁଲେ ମୁଁ ଏଜେଣ୍ଟଙ୍କ ସହ ଯୋଡ଼ିପାରିବି — ହଁ କୁହନ୍ତୁ, କିମ୍ବା 9 ଦବାନ୍ତୁ।",
+    },
+    "processing": {
+        "en": "I don't have a fixed timeline for that. The office will confirm how long it takes, so please keep your acknowledgement number handy to track it. If you'd like, I can transfer you to an agent — just say yes, or press 9.",
+        "hi": "इसका तय समय मेरे पास नहीं है। ऑफिस बताएगा कितना लगेगा, इसलिए acknowledgement नंबर संभाल कर रखें। चाहें तो मैं एजेंट से जोड़ सकती हूँ — हाँ बोलिए, या 9 दबा दीजिए।",
+        "or": "ଏହାର ନିର୍ଦ୍ଧାରିତ ସମୟ ମୋ ପାଖରେ ନାହିଁ। କାର୍ଯ୍ୟାଳୟ କେତେ ସମୟ ଲାଗିବ କହିବେ, ତେଣୁ acknowledgement ନମ୍ବର ରଖନ୍ତୁ। ଚାହିଁଲେ ମୁଁ ଏଜେଣ୍ଟଙ୍କ ସହ ଯୋଡ଼ିପାରିବି — ହଁ କୁହନ୍ତୁ, କିମ୍ବା 9 ଦବାନ୍ତୁ।",
+    },
+    "services": {
+        "en": "Of course — I can help you with Subhadra Scheme, legal documents, caste certificate, income certificate, Aadhaar, PAN, bonafide, residence certificate, and voter I D. Which one shall we talk about?",
+        "hi": "बिल्कुल — मैं सुभद्रा योजना, लीगल डॉक्यूमेंट, कास्ट सर्टिफिकेट, इनकम सर्टिफिकेट, आधार, पैन, बोनाफाइड, रेसिडेंस और वोटर आईडी में मदद कर सकती हूँ। किसके बारे में बात करें?",
+        "or": "ନିଶ୍ଚୟ — ମୁଁ ସୁଭଦ୍ରା ଯୋଜନା, ଲିଗାଲ ଡକ୍ୟୁମେଣ୍ଟ, ଜାତି ପ୍ରମାଣପତ୍ର, ଆୟ ପ୍ରମାଣପତ୍ର, ଆଧାର, ପ୍ୟାନ, ବୋନାଫାଇଡ, ବସତି ପ୍ରମାଣପତ୍ର ଓ ଭୋଟର ଆଇଡିରେ ସାହାଯ୍ୟ କରିପାରିବି। କେଉଁଟି ବିଷୟରେ କଥା ହେବ?",
+    },
+    "nocov": {
+        "en": "I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.",
+        "hi": "माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।",
+        "or": "କ୍ଷମା କରନ୍ତୁ, ଏହି ସୂଚନା ମୋ ପାଖରେ ନାହିଁ। ଚାହିଁଲେ ମୁଁ ଏଜେଣ୍ଟଙ୍କ ସହ ଯୋଡ଼ିପାରିବି ଯେଉଁମାନେ ସାହାଯ୍ୟ କରିପାରନ୍ତି — ହଁ କୁହନ୍ତୁ, କିମ୍ବା 9 ଦବାନ୍ତୁ।",
+    },
+    "caste_docs": {
+        "en": "Most people bring Aadhaar, residence proof, father’s caste certificate if they have it, birth certificate, a photo, and signature. Sometimes they also ask for family or school records.",
+        "hi": "ज़्यादातर लोग आधार, निवास प्रमाण, अगर हो तो पिता का जाति प्रमाणपत्र, जन्म प्रमाणपत्र, फोटो और साइन लाते हैं। कभी-कभी परिवार या स्कूल के कागज़ भी मांगते हैं।",
+        "or": "ଅଧିକାଂଶ ଲୋକ ଆଧାର, ବସତି ପ୍ରମାଣ, ଥିଲେ ପିତାଙ୍କ ଜାତି ପ୍ରମାଣପତ୍ର, ଜନ୍ମ ପ୍ରମାଣପତ୍ର, ଫଟୋ ଓ ହସ୍ତାକ୍ଷର ଆଣନ୍ତି। ବେଳେବେଳେ ପରିବାର ବା ସ୍କୁଲ୍ ରେକର୍ଡ ମଧ୍ୟ ମାଗନ୍ତି।",
+    },
+    "income_docs": {
+        "en": "Usually Aadhaar, residence certificate, income proof like a salary slip or I T R if you have it, plus a photo and signature. They may ask for an extra declaration too.",
+        "hi": "आमतौर पर आधार, रेसिडेंस सर्टिफिकेट, अगर हो तो सैलरी स्लिप या आईटीआर, फोटो और साइन। कभी-कभी एक और घोषणा भी मांग सकते हैं।",
+        "or": "ସାଧାରଣତଃ ଆଧାର, ବସତି ପ୍ରମାଣପତ୍ର, ଥିଲେ ଦରମା ସ୍ଲିପ୍ ବା ଆଇଟିଆର, ଫଟୋ ଓ ହସ୍ତାକ୍ଷର। ବେଳେବେଳେ ଅତିରିକ୍ତ ଘୋଷଣା ମଧ୍ୟ ମାଗିପାରନ୍ତି।",
+    },
+}
+
+_ANSWER_FINGERPRINTS: Tuple[Tuple[str, str], ...] = (
+    ("income certificate is an official", "income_def"),
+    ("income certificate is the official paper", "income_def"),
+    ("an income certificate is an official record", "income_def"),
+    ("an income certificate is the official paper that shows", "income_def"),
+    ("on edistrict odisha, income of all members", "income_def"),
+    ("a caste certificate is the paper that shows your caste", "caste_def"),
+    ("a caste certificate proves caste identity", "caste_def"),
+    ("caste certificate is proof", "caste_def"),
+    ("sure — subhadra is an odisha government", "subhadra_def"),
+    ("sure — subhadra is odisha's flagship", "subhadra_def"),
+    ("subhadra is odisha's flagship", "subhadra_def"),
+    ("subhadra is an odisha government", "subhadra_def"),
+    ("age twenty-one or more and below sixty", "subhadra_elig"),
+    ("not a maternity or pregnant-women", "subhadra_def"),
+    ("don't have the exact fee", "fee"),
+    ("does not specify exact application fees", "fee"),
+    ("does not specify the exact fee", "fee"),
+    ("don't have a fixed timeline", "processing"),
+    ("don't have a fixed processing time", "processing"),
+    ("does not promise a fixed processing time", "processing"),
+    ("does not specify an exact processing time", "processing"),
+    ("of course — i can help you with subhadra", "services"),
+    ("i can help you with subhadra", "services"),
+    ("i can help with subhadra", "services"),
+    ("don't have that information with me", "nocov"),
+    ("don't have knowledge about that question", "nocov"),
+    ("could not find a verified answer", "nocov"),
+    ("father’s caste certificate if they have it", "caste_docs"),
+    ("father's caste certificate if they have it", "caste_docs"),
+    ("father’s caste certificate if available", "caste_docs"),
+    ("father's caste certificate if available", "caste_docs"),
+    ("most people bring aadhaar, residence proof", "caste_docs"),
+    ("for caste certificate, you usually need", "caste_docs"),
+    ("usually aadhaar, residence proof, father’s caste", "caste_docs"),
+    ("usually aadhaar, residence proof, father's caste", "caste_docs"),
+    ("income-related proofs if available", "income_docs"),
+    ("for income certificate, you usually need", "income_docs"),
+    ("usually aadhaar, residence certificate, income proof", "income_docs"),
+)
+
+
+def detect_ivr_language(text: str, *, fallback: str = "en") -> str:
+    """Return en | hi | or. Hinglish (roman) maps to hi for TTS/reply language."""
+    t = text or ""
+    if _ODIA.search(t):
+        return "or"
+    if _DEVANAGARI.search(t):
+        return "hi"
+    if _HINGLISH_CUES.search(t):
+        # Roman Hinglish mixed with English → reply in Hindi-friendly voice path
+        return "hi"
+    fb = (fallback or "en").lower()
+    return fb if fb in ("en", "hi", "or") else "en"
+
+
+def normalize_multilang_query(text: str) -> Tuple[str, str]:
+    """Rewrite HI/Hinglish/OR asks into English retrieval questions when possible.
+
+    Returns (normalized_query, reason).
+    """
+    raw = " ".join((text or "").split()).strip()
+    if not raw:
+        return raw, ""
+    for pat, eng in _QUERY_REWRITES:
+        if pat.search(raw):
+            return eng, "multilang_query_rewrite"
+    return raw, ""
+
+
+def indian_english_polish(text: str) -> str:
+    """Soften stiff brochure English into natural Indian IVR speech (TTS-friendly)."""
+    s = " ".join((text or "").split()).strip()
+    if not s:
+        return s
+    # Drop “guide / website” brochure voice — speak like a native helpline agent
+    s = re.sub(r"(?i)\baccording\s+to\s+the\s+guide,?\s*", "", s)
+    s = re.sub(r"(?i)\bthe\s+guide\s+mentions\s+a\s+", "There is a ", s)
+    s = re.sub(r"(?i)\bthe\s+guide\s+mentions\s+", "", s)
+    s = re.sub(r"(?i)\bthe\s+guide\s+(lists|says|notes)\s+", "", s)
+    s = re.sub(r"(?i)\bthe\s+guide\s+does\s+not\s+(specify|promise|establish|list|provide)\b", "I don't have", s)
+    s = re.sub(r"(?i)\bfrom\s+our\s+guide\b", "", s)
+    s = re.sub(r"(?i)\bin\s+our\s+guide\b", "", s)
+    s = re.sub(r"(?i)\bplease\s+confirm\s+with\s+the\s+relevant\s+authority\b", "please check with the concerned office", s)
+    s = re.sub(r"(?i)\bcompetent\s+authority\b", "concerned office", s)
+    s = re.sub(r"(?i)\bverified\s+answer\b", "information", s)
+    s = re.sub(r"\s+([.,;:!?])", r"\1", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    # Capitalize sentence starts after stripping brochure leads
+    parts = re.split(r"(?<=[.!?])\s+", s)
+    fixed = []
+    for p in parts:
+        p = p.strip()
+        if p and p[0].islower():
+            p = p[0].upper() + p[1:]
+        fixed.append(p)
+    return " ".join(fixed).strip()
+
+
+def reply_matches_language(text: str, *, language: str = "en") -> bool:
+    """True when spoken text already uses the expected script for hi/or (or any for en)."""
+    lang = (language or "en").lower().split("-")[0]
+    s = text or ""
+    if not s.strip():
+        return False
+    if lang == "hi":
+        return bool(_DEVANAGARI.search(s))
+    if lang == "or":
+        return bool(_ODIA.search(s))
+    return True
+
+
+def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]:
+    """Return a native hi/or curated overview when the query clearly names a known topic."""
+    lang = (language or "en").lower().split("-")[0]
+    if lang not in ("hi", "or"):
+        return None
+    q = query or ""
+    qlow = q.lower()
+    key = None
+    if "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow:
+        key = "subhadra_def"
+    elif "जाति" in q or "ଜାତି" in q or "caste" in qlow:
+        key = "caste_def"
+    elif "आय" in q or "ଆୟ" in q or "income" in qlow:
+        key = "income_def"
+    elif re.search(r"(?i)\bservices?\b|क्या मदद|କଣ ସେବା|what can you", q):
+        key = "services"
+    if not key:
+        return None
+    return (_ANSWER_I18N.get(key) or {}).get(lang)
+
+
+def localize_spoken_answer(text: str, *, language: str = "en") -> str:
+    """Localize known curated answers into native hi/or, or polish Indian English.
+
+    English curated catalog / structured KB is authoritative — never replace EN
+    text with stale fingerprint "en" strings.
+    """
+    lang = (language or "en").lower()
+    if lang == "en":
+        return indian_english_polish(text)
+    low = (text or "").lower()
+    for needle, key in _ANSWER_FINGERPRINTS:
+        if needle in low:
+            localized = (_ANSWER_I18N.get(key) or {}).get(lang)
+            if localized:
+                offer_markers = (
+                    "if you want, i can transfer",
+                    "if you would like, say yes",
+                    "press 9",
+                    "हाँ बोल",
+                    "ହଁ କୁହ",
+                )
+                if any(m in low for m in offer_markers) and key not in ("nocov", "fee", "processing"):
+                    from services.knowledge.answer_grounding import agent_transfer_offer
+
+                    return f"{localized} {agent_transfer_offer(language=lang)}".strip()
+                return localized
+    if lang in ("hi", "or"):
+        # Soft fallback polish even when no fingerprint matched
+        return indian_english_polish(text)
+    return text
+
+
+def pick_curated_answer(entry: dict, *, language: str = "en") -> str:
+    """Prefer language-specific curated answer fields when present."""
+    lang = (language or "en").lower()
+    if lang == "hi":
+        for k in ("answer_hi", "answer_hinglish", "answer"):
+            v = str(entry.get(k) or "").strip()
+            if v:
+                return v
+    if lang == "or":
+        for k in ("answer_or", "answer_odia", "answer"):
+            v = str(entry.get(k) or "").strip()
+            if v:
+                return v
+    return str(entry.get("answer") or "").strip()

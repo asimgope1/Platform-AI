@@ -1,0 +1,736 @@
+# Domain pack: jana_seva_odisha (data only; loaded by services/knowledge/domain_packs.py)
+id: jana_seva_odisha
+description: 'Jana Seva Odisha citizen-services guide: scheme, certificate and ID-card rules, speech fixes and answer catalog.'
+match:
+  title_markers:
+  - jana seva
+  - janaseva
+  - jana_seva
+fail_open: true
+legacy_env_flag: IVR_LEGACY_CITIZEN_KNOWLEDGE
+phonetic_corrections:
+- pattern: (?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha|svadraski|sub-?adraski|sub-?adurai)\s*(?:scheme|sikim|team|stream|screen|scene)?\b
+  replacement: Subhadra Scheme
+- pattern: (?i)\bsubhadra\s+(?:sikim|team|stream|screen|scene)\b
+  replacement: Subhadra Scheme
+- pattern: (?i)\b(?:cur|car|cor|kas|kos|cas)[\w]*s?atificat\w*\b
+  replacement: caste certificate
+- pattern: (?i)\b(?:cost|cast|coast|cars)\s+certificates?\b
+  replacement: caste certificate
+- pattern: (?i)\bpan\s+cart\b
+  replacement: PAN card
+- pattern: (?i)\b(?:water|voter)\s+(?:id|cart|card)\b
+  replacement: voter ID card
+query_expansions:
+- contains: domicile
+  append: residence certificate
+query_anchors:
+- triggers:
+  - phone
+  - call
+  - contact
+  - helpline
+  - email
+  - mail
+  - address
+  - location
+  - kendrapara
+  - kalabuda
+  - website
+  - नंबर
+  - फ़ोन
+  - संपर्क
+  - ईमेल
+  - पता
+  - ଠିକଣା
+  - ଫୋନ
+  - ଯୋଗାଯୋଗ
+  - ଇମେଲ
+  expansion: jana seva kendra phone number address email website kalabuda kendrapara 1234567890 support@janasevaodisha.com
+- triggers:
+  - timing
+  - timings
+  - hours
+  - time
+  - open
+  - closing
+  - sunday
+  - working days
+  - समय
+  - खुलने
+  - खुला
+  - କେତେବେଳେ
+  - ଖୋଲେ
+  - ସମୟ
+  expansion: jana seva kendra operating hours timings monday to saturday 9:00 am to 6:00 pm sunday closed
+- triggers:
+  - government
+  - private
+  - official
+  - disclaimer
+  - authority
+  - approve
+  - independent
+  - सरकारी
+  - प्राइवेट
+  - ଅନୁମୋଦନ
+  - ସରକାରୀ
+  expansion: jana seva odisha independent service provider not government organisation private facilitation
+- triggers:
+  - tools
+  - pdf
+  - jpg
+  - photo
+  - resize
+  - word
+  - convert
+  - टूल
+  - फोटो
+  - ଫଟୋ
+  expansion: jpg to pdf word to pdf resize photos document utilities
+- triggers:
+  - सुभद्रा
+  - योजना
+  - महिला
+  - सहायता
+  - yojana
+  - scheme
+  - schemes
+  - '50000'
+  - 50,000
+  - '2.5'
+  - '250000'
+  - 21-below 60
+  - 21 to below 60
+  - income limit
+  - age limit
+  - benefit
+  - money
+  - installment
+  - dbt
+  - subadra
+  - subhadra team
+  - how much money
+  - money can be given
+  - given to women
+  - paisa
+  - tanka
+  - tell me about subhadra
+  - ସୁଭଦ୍ରା
+  - ଯୋଜନା
+  - ମହିଳା
+  expansion: subhadra yojana scheme women financial assistance 50000 beneficiary 21 to below 60 years aadhaar date of birth income 2.5 lakh dbt odisha resident
+- triggers:
+  - two pan
+  - second pan
+  - lost pan
+  - duplicate pan
+  - reprint pan
+  - दो पैन
+  - दूसरा पैन
+  - पैन खो गया
+  - ଦୁଇଟି ପ୍ୟାନ
+  - ହଜିଗଲା
+  expansion: second pan card illegal section 272b income tax penalty 10000 duplicate reprint lost pan
+- triggers:
+  - voter
+  - epic
+  - form 6
+  - form 8
+  - election card
+  - voter list
+  - electoral roll
+  - फॉर्म 6
+  - फॉर्म 8
+  - मतदाता
+  - ଭୋଟର
+  - ଫର୍ମ
+  expansion: voter id card form 6 new registration form 8 correction electoral roll eci
+- triggers:
+  - notary
+  - notarisation
+  - registration
+  - affidavit
+  - agreement
+  - power of attorney
+  - poa
+  - will
+  - नोटरी
+  - रजिस्ट्री
+  - सत्यपाଠ
+  - ଆଫିଡେଭିଟ୍
+  - ସତ୍ୟପାଠ
+  expansion: affidavit agreement power of attorney poa will notary notarisation registration distinction stamp paper legal
+- triggers:
+  - bonafide
+  - student
+  - college
+  - school
+  - institution
+  - employer
+  - बोनाफाइड
+  - छात्र
+  - କଲେଜ
+  - ସ୍କୁଲ
+  - ବୋନାଫାଇଡ୍
+  expansion: bonafide certificate school college university employer educational institution enrollment
+- triggers:
+  - जाति
+  - caste
+  - sc
+  - st
+  - obc
+  - sebc
+  - jati
+  - ror
+  - patta
+  - khaitan
+  - सामान्य
+  - general
+  - ଜାତି
+  - ଜମି ପଟ୍ଟା
+  expansion: caste certificate sc st obc sebc ror land record patta tahasil revenue inspector lineage general category
+- triggers:
+  - आय
+  - income
+  - salary
+  - slip
+  - aay
+  - itr
+  - revenue
+  - income certificate
+  - annual income
+  - ଆୟ
+  - ଦରମା
+  expansion: income certificate annual family income salary slip itr tahasildar revenue inspector self declaration
+- triggers:
+  - validity
+  - valid
+  - expire
+  - expiry
+  - वैधता
+  - ବୈଧତା
+  - ମିଆଦ
+  expansion: income certificate validity period 3 years three financial years tahasildar odisha
+- triggers:
+  - bank account
+  - account
+  - single holder
+  - seeded
+  - खाता
+  - ବ୍ୟାଙ୍କ ଖାତା
+  expansion: subhadra scheme bank account single-holder individual aadhaar seeded direct benefit transfer dbt passbook
+- triggers:
+  - fee
+  - fees
+  - charge
+  - free
+  - cost
+  - शुल्क
+  - ମାଗଣା
+  expansion: subhadra scheme application form free of cost zero fee no charge government
+- triggers:
+  - निवास
+  - residence
+  - domicile
+  - niwas
+  - basasthana
+  - बिजली बिल
+  - ବାସସ୍ଥାନ
+  - ବିଦ୍ୟୁତ
+  expansion: residence certificate domicile permanent resident odisha ror electricity bill tahasil enquiry
+- triggers:
+  - आधार
+  - aadhaar
+  - biometric
+  - iris
+  - fingerprint
+  - mobile link
+  - uidai
+  - बायोमेट्रिक
+  - ଆଧାର
+  - ବାୟୋମେଟ୍ରିକ
+  expansion: aadhaar card biometric update fingerprints iris in person visit authorized center uidai demographic mobile linking
+topic_terms:
+- aadhaar
+- aadhar
+- aadhhar
+- aay praman
+- adhaar
+- bona fide
+- bonafide
+- bonafied
+- caste
+- certificate
+- cost certificate
+- domicile
+- epic
+- epic card
+- income
+- income certificate
+- jati
+- niwas
+- pan card
+- pancard
+- residence
+- resident
+- residential
+- student certificate
+- subhadra
+- voter
+- voter id
+direct_answer_terms:
+- subhadra
+- residence
+- residential
+- resident
+- domicile
+- niwas
+- caste
+- cost certificate
+- jati
+- income certificate
+- aay praman
+- bonafide
+- bona fide
+- bonafied
+- student certificate
+- aadhaar
+- aadhhar
+- aadhar
+- adhaar
+- pan card
+- pancard
+- voter id
+- epic card
+compound_topics:
+- pattern: (?i)\bsubhadraya\s*,?\s*ujna\b
+  canonical: Subhadra Yojana
+  marker: subhadra
+  topic: Subhadra scheme
+- pattern: (?i)\b(?:suvadra|subadra|suvardha|subhadrak)\b
+  canonical: Subhadra
+  marker: subhadra
+  topic: Subhadra scheme
+  default_for_eligibility: true
+deterministic_answers:
+  service_catalog:
+    SUBHADRA:
+      service_name: Subhadra Scheme
+      officially_verified: true
+      sections:
+        description:
+        - Subhadra Scheme provides financial assistance to eligible women residents of Odisha.
+        eligibility:
+        - Eligible women residents of Odisha aged 21 to 60 with annual family income up to Rs 2,50,000.
+        benefits:
+        - Eligible beneficiaries receive financial assistance up to Rs 50,000 over five years, subject to government approval.
+        required_documents:
+        - Aadhaar card, bank passbook, income certificate, residence proof, and passport photo.
+        application_process:
+        - Apply through a Jana Seva Kendra, Mo Seba Kendra, or the official Subhadra portal.
+        important_notes:
+        - Receiving Rs 50,000 is not guaranteed; final approval rests with the Odisha Government.
+        issuing_authority:
+        - Government of Odisha.
+    LEGAL_DOCUMENTS:
+      service_name: Legal Documents
+      officially_verified: true
+      sections:
+        description:
+        - Jana Seva assists in drafting affidavits, agreements, power of attorney, and wills.
+        required_documents:
+        - Identity proof, address proof, and relevant supporting property or personal records.
+        application_process:
+        - Visit a Jana Seva Kendra with all parties where required for drafting and notarisation.
+        important_notes:
+        - Notarisation does not replace compulsory legal registration, and Jana Seva does not provide legal advice.
+    CASTE_CERTIFICATE:
+      service_name: Caste Certificate
+      officially_verified: true
+      sections:
+        description:
+        - A Caste Certificate proves SC, ST, OBC, or SEBC category status for education, employment, and welfare benefits.
+        eligibility:
+        - Residents of Odisha belonging to notified SC, ST, OBC, or SEBC categories.
+        required_documents:
+        - RoR land record, father's or family caste certificate copy, Aadhaar or Voter ID, and photo.
+        application_process:
+        - Apply at a Jana Seva Kendra or online via edistrict.odisha.gov.in.
+        issuing_authority:
+        - Revenue Department / Tahasildar verifies and approves the certificate; Jana Seva cannot guarantee approval.
+    INCOME_CERTIFICATE:
+      service_name: Income Certificate
+      officially_verified: true
+      sections:
+        description:
+        - An Income Certificate certifies annual family income for scholarships, fee waivers, and welfare schemes.
+        eligibility:
+        - Residents of Odisha needing official income verification.
+        required_documents:
+        - Salary slip or ITR, agricultural or land revenue records, Aadhaar card, and self-declaration.
+        application_process:
+        - Apply at a Jana Seva Kendra or online via edistrict.odisha.gov.in.
+        issuing_authority:
+        - Revenue Department / Tahasildar verifies income details and issues the certificate.
+    AADHAAR:
+      service_name: Aadhaar Card Services
+      officially_verified: false
+      sections:
+        description:
+        - Guidance for Aadhaar enrolment, demographic updates, biometric updates, and e-Aadhaar download.
+        required_documents:
+        - Indicative documents include valid proof of identity and proof of address; check UIDAI for official lists.
+        application_process:
+        - Visit an authorised Aadhaar Seva Kendra; physical presence is required for biometric updates.
+        important_notes:
+        - Jana Seva is not an authorised Aadhaar enrolment centre for biometric capture.
+    PAN_CARD:
+      service_name: PAN Card Services
+      officially_verified: false
+      sections:
+        description:
+        - Guidance for new PAN card applications, corrections, reprint, and e-PAN.
+        required_documents:
+        - Indicative documents include Aadhaar card, identity proof, address proof, and date-of-birth proof.
+        application_process:
+        - Apply via Form 49A through an authorised PAN service provider or official NSDL/UTIITSL channel.
+        important_notes:
+        - Do not apply for a second PAN if you already hold one; for a lost PAN, use official reprint/correction channels.
+    BONAFIDE:
+      service_name: Bonafide Certificate
+      officially_verified: false
+      sections:
+        description:
+        - A Bonafide Certificate confirms a student's current enrolment at an educational institution.
+        eligibility:
+        - Currently enrolled students.
+        required_documents:
+        - Indicative documents include institution ID card, fee receipt, and application letter.
+        issuing_authority:
+        - Issued directly by the school, college, or university—not by Jana Seva.
+    RESIDENCE_CERTIFICATE:
+      service_name: Residence / Domicile Certificate
+      officially_verified: false
+      sections:
+        description:
+        - A Residence or Domicile Certificate certifies permanent or local residence in Odisha.
+        eligibility:
+        - Residents of Odisha.
+        required_documents:
+        - Indicative documents include Aadhaar card, Voter ID, electricity bill, or RoR land record.
+        application_process:
+        - Apply at a Jana Seva Kendra or online via edistrict.odisha.gov.in; local verification may apply.
+        issuing_authority:
+        - Approved by the Tahasildar / Revenue authority.
+    VOTER_ID:
+      service_name: Voter ID / EPIC Services
+      officially_verified: false
+      sections:
+        description:
+        - Guidance for new voter registration, detail correction, address shifting, and EPIC replacement.
+        eligibility:
+        - Indian citizens aged 18 years and above.
+        required_documents:
+        - Indicative documents include age proof, address proof, and passport photograph.
+        application_process:
+        - Apply using Form 6 via the Voter Helpline app, NVSP portal, or Jana Seva Kendra.
+        issuing_authority:
+        - Election Commission of India / Electoral Registration Officer.
+    BANKING:
+      service_name: Banking Services
+      officially_verified: false
+      sections:
+        description:
+        - The available guide only references basic banking assistance and does not document specific transaction limits or account services.
+        important_notes:
+        - Please contact your bank branch directly for specific banking services, balances, or transaction limits.
+    DOCUMENT_UTILITIES:
+      service_name: Document Utilities
+      officially_verified: true
+      sections:
+        description:
+        - Jana Seva Kendra provides document formatting utilities such as JPG to PDF, Word to PDF, and photo resizing for online forms.
+    CITIZEN_PREPARATION:
+      service_name: Citizen Preparation & Safety
+      officially_verified: true
+      sections:
+        description:
+        - Keep original documents ready, save your application number and receipt, and never share OTPs, passwords, or bank PINs with anyone.
+        important_notes:
+        - Jana Seva is an independent facilitation centre, not a government organisation, and never asks for your bank PIN or OTP.
+  entity_keywords:
+    SUBHADRA:
+    - subhadra
+    - 50,000
+    - '50000'
+    LEGAL_DOCUMENTS:
+    - legal
+    - affidavit
+    - power of attorney
+    - poa
+    - will
+    - notaris
+    - agreement
+    CASTE_CERTIFICATE:
+    - caste
+    - sc/st
+    - obc
+    - sebc
+    INCOME_CERTIFICATE:
+    - income certificate
+    - income proof
+    - salary slip
+    - agricultural income
+    AADHAAR:
+    - aadhaar
+    - aadhar
+    - biometric
+    - uidai
+    PAN_CARD:
+    - 'pan '
+    - pan card
+    - form 49a
+    - e-pan
+    - epan
+    BONAFIDE:
+    - bonafide
+    - student
+    RESIDENCE_CERTIFICATE:
+    - residence
+    - domicile
+    VOTER_ID:
+    - voter
+    - epic
+    - form 6
+    BANKING:
+    - bank
+    - banking
+    - account
+    - transaction
+    DOCUMENT_UTILITIES:
+    - document utilities
+    - jpg to pdf
+    - word to pdf
+    - resize
+    - photo
+    CITIZEN_PREPARATION:
+    - citizen preparation
+    - safety
+    - otp
+    - pin
+    - password
+    - government organisation
+    - connected to the odisha government
+  intent_keywords:
+    FEES:
+    - fee
+    - fees
+    - cost
+    - charge
+    - price
+    - how much
+    PROCESSING_TIME:
+    - how long
+    - days
+    - time
+    - duration
+    - when will i get
+    ELIGIBILITY:
+    - eligible
+    - eligibility
+    - who can apply
+    - age
+    - income limit
+    BENEFITS:
+    - benefit
+    - how much financial
+    - 50,000
+    - amount
+    DOCUMENTS:
+    - document
+    - documents
+    - proof
+    - required
+    - checklist
+    ONLINE_PROCESS:
+    - online
+    - portal
+    - website
+    OFFLINE_PROCESS:
+    - where can i apply
+    - where to apply
+    - centre
+    - center
+    - kendra
+    APPLICATION:
+    - how do i apply
+    - how can i apply
+    - apply
+    - procedure
+    - form
+    CORRECTION:
+    - correct
+    - correction
+    - update
+    - change
+    DUPLICATE:
+    - lost
+    - lose
+    - duplicate
+    - reprint
+    - second
+    STATUS:
+    - status
+    - track
+    - check
+    AUTHORITY:
+    - who approves
+    - who verifies
+    - who issues
+    - authority
+    - government
+    REJECTION:
+    - rejected
+    - guarantee
+    - guaranteed
+  special_answers:
+  - all:
+    - second pan
+    answer: You should not apply for a second PAN if you already hold one. Use official PAN correction or reprint channels.
+  - all:
+    - another pan
+    - already have
+    answer: You should not apply for a second PAN if you already hold one. Use official PAN correction or reprint channels.
+  - all:
+    - notaris
+    - registration
+    answer: Notarisation does not replace compulsory legal registration where registration is required by law.
+  - any:
+    - government organisation
+    - connected to the odisha government
+    all:
+    - jana seva
+    answer: Jana Seva is an independent facilitation centre, not a government organisation, and does not guarantee government approval.
+service_patterns:
+- code: subhadra_scheme
+  name: Subhadra Scheme
+  keywords:
+  - subhadra
+  - सुभद्रा
+  - ସୁଭଦ୍ରା
+- code: caste_certificate
+  name: Caste Certificate
+  keywords:
+  - caste certificate
+  - जाति प्रमाण
+  - ଜାତି ପ୍ରମାଣପତ୍ର
+- code: income_certificate
+  name: Income Certificate
+  keywords:
+  - income certificate
+  - आय प्रमाण
+  - ଆୟ ପ୍ରମାଣପତ୍ର
+- code: residence_certificate
+  name: Residence Certificate
+  keywords:
+  - residence certificate
+  - domicile
+  - निवास प्रमाण
+  - ବାସସ୍ଥାନ
+- code: bonafide_certificate
+  name: Bonafide Certificate
+  keywords:
+  - bonafide
+  - bona fide
+  - बोनाफाइड
+  - ବୋନାଫାଇଡ୍
+- code: aadhaar_services
+  name: Aadhaar Card
+  keywords:
+  - aadhaar
+  - aadhar
+  - uidai
+  - आधार
+  - ଆଧାର
+- code: pan_card
+  name: PAN Card
+  keywords:
+  - pan card
+  - form 49a
+  - nsdl
+  - पैन कार्ड
+  - ପ୍ୟାନ୍
+- code: voter_id
+  name: Voter ID Card
+  keywords:
+  - voter id
+  - epic
+  - form 6
+  - वोटर
+  - ଭୋଟର
+- code: legal_documents
+  name: Legal Documents
+  keywords:
+  - affidavit
+  - legal document
+  - notary
+  - stamp paper
+fact_link_patterns:
+- edistrict\.odisha\.gov\.in
+domain_schema:
+  category: government
+  keywords:
+  - odisha
+  - subhadra
+intent_departments:
+  subhadra: welfare_schemes
+  caste_certificate: revenue_certificates
+  income_certificate: revenue_certificates
+  residence_certificate: revenue_certificates
+  pan_card: identity_services
+  aadhaar: identity_services
+  voter_id: identity_services
+stt:
+  prompt_terms:
+    en:
+    - Bhubaneswar
+    - Cuttack
+    - Odisha
+    - Subhadra Scheme
+    - caste certificate
+    - income certificate
+    - residence certificate
+    - PAN card
+    - Aadhaar
+    - voter ID
+    hi:
+    - भुवनेश्वर
+    - ओडिशा
+    - सुभद्रा योजना
+    - जाति प्रमाण पत्र
+    - आधार
+    - पैन कार्ड
+    or:
+    - ଭୁବନେଶ୍ୱର
+    - କଟକ
+    - ଓଡ଼ିଶା
+    - ସୁଭଦ୍ରା ଯୋଜନା
+  corrections:
+  - pattern: \b(?:pen\s*card|pan\s*car)\b
+    replacement: PAN card
+  - pattern: \b(?:aadhar\s*card|adhar\s*card)\b
+    replacement: Aadhaar card
+  - pattern: \b(?:aadhar|adhar)\b
+    replacement: Aadhaar
+  hindi_loanwords:
+  - pattern: \b(?:pan\s*card)\b
+    replacement: पैन कार्ड
+  - pattern: \b(?:aadhaar\s*card|aadhar\s*card|adhar\s*card)\b
+    replacement: आधार कार्ड
+  - pattern: \b(?:aadhaar|aadhar|adhar)\b
+    replacement: आधार
+assistant:
+  role: an intelligent, empathetic citizen service specialist for Jana Seva Kendra
+  scope: Citizen services, government schemes (Subhadra, etc.), certificates (Caste, Income, Residence), identity cards (Aadhaar, PAN, Voter ID), legal affidavits, Kendra timings, and grievance registration.
+  scope_short: citizen services

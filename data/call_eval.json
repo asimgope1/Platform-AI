@@ -1,0 +1,1062 @@
+[
+ {
+  "call": "f42f66f3",
+  "n_questions": 1,
+  "mean_score": 5.0,
+  "rows": [
+   {
+    "call": "f42f66f3",
+    "q": "I manage my crop in this winter season.",
+    "a": "I'm sorry, I couldn't find that in our guide. Could you ask it in a different way, or press 9 to speak with a representative?",
+    "score": 5,
+    "issues": [
+     "The assistant's response is vague and doesn't address the caller's question. It simply repeats the same phrase as the guide excerpt. The response lacks a clear attempt to understand the caller's query and offer relevant information. The response also fails to mention the specific season or the type of crop the caller is managing. ",
+     "The response lacks a clear attempt to understand the caller's query and offer relevant information. The response also fails to mention the specific season or the type of crop the caller is managing."
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "0b841695",
+  "n_questions": 2,
+  "mean_score": 2.5,
+  "rows": [
+   {
+    "call": "0b841695",
+    "q": "Tell me about the crops icon.",
+    "a": "Under Subhadra Scheme, eligible women residents of Odisha aged 18 to 60 with family income below 2.5 Lakhs receive financial assistance up to 50,000 rupees. Required documents are Aadhaar card, income",
+    "score": 0,
+    "issues": [
+     "The assistant's answer is completely off-topic and irrelevant to the caller's question. It provides information about the Subhadra Scheme, which is unrelated to the crops icon. The answer fails to address the caller's request for information about the crops icon. ",
+     "The answer is a factual statement about the Subhadra Scheme, which is not relevant to the caller's question. The answer fails to address the caller's request for information about the crops icon. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "0b841695",
+    "q": "The",
+    "a": "Understood. Just to confirm, would you like me to proceed with this request for you?",
+    "score": 5,
+    "issues": [
+     "The response is too vague. It doesn't address the user's question. It also doesn't provide any information about the request. ",
+     "The response is too conversational. It should be more informative and direct. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "1483291a",
+  "n_questions": 6,
+  "mean_score": 2.67,
+  "rows": [
+   {
+    "call": "1483291a",
+    "q": "Crop crops are grown in the Kharief season.",
+    "a": "I'm sorry, I couldn't find that in our guide. Could you ask it in a different way, or press 9 to speak with a representative?",
+    "score": 2,
+    "issues": [
+     "The assistant repeats the question and does not provide a helpful answer.",
+     "The assistant does not provide a clear answer to the question. It repeats the question and does not provide a helpful answer."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "1483291a",
+    "q": "Tell me about crops.",
+    "a": "Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) or Summer (Mar–June) crops, including paddy, pulses, oilseeds, vegetables and horticulture.",
+    "score": 2,
+    "issues": [
+     "gemma_failed_fallback"
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "1483291a",
+    "q": "Can I grow paddy after paddy?",
+    "a": "Previous crop and fallow: avoid same-family crop repeatedly (e.g., paddy after paddy) — rotate with pulses/oilseeds.",
+    "score": 8,
+    "issues": [
+     "The answer is a bit vague. It could be improved by providing more context about why rotating crops is important. For example, it could mention pest and disease control or soil health improvement."
+    ],
+    "verdict": "pass"
+   },
+   {
+    "call": "1483291a",
+    "q": "Rabi Kisan.",
+    "a": "I'm sorry, I couldn't find that in our guide. Could you ask it in a different way, or press 9 to speak with a representative?",
+    "score": 2,
+    "issues": [
+     "The assistant repeats the question and does not provide a helpful response. The answer is a generic response that does not address the caller's specific request. The assistant should provide a more detailed and informative response. The response is vague and does not provide any specific information about Rabi Kisan. The response should include information about the Rabi season, its duration, and the crops that are typically grown during this season. The response should also mention the benefits of Rabi Kisan. The response should be more specific and helpful. The response should include information about the Rabi season, its duration, and the crops that are typically grown during this season. The response should also mention the benefits of Rabi Kisan. The response should be more specific and helpful."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "1483291a",
+    "q": "When is the Rabi season?",
+    "a": "I understand this has been frustrating. Would you like me to transfer you to a live customer care agent?",
+    "score": 0,
+    "issues": [
+     "The assistant's response is irrelevant to the question and does not provide an answer. It is a generic response that does not address the user's query. ",
+     "The response is not helpful and does not provide any information about the Rabi season. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "1483291a",
+    "q": "I want to register and complaint.",
+    "a": "Aadhaar linked to bank account, land record (Pattadar / ROR), voter ID / ration card if asked, and passport photo.",
+    "score": 2,
+    "issues": [
+     "The assistant's answer is completely off-topic and irrelevant to the caller's request. It provides information about Aadhaar, bank accounts, land records, voter IDs, and passport photos, which are unrelated to registering a complaint. The assistant should focus on the caller's request for help with a complaint. ",
+     "The assistant's answer is vague and does not provide a clear response to the caller's request. It does not address the specific issue of water supply cut-down. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "24ff4106",
+  "n_questions": 1,
+  "mean_score": 2.0,
+  "rows": [
+   {
+    "call": "24ff4106",
+    "q": "What is subsidy is there on tractors?",
+    "a": "You can apply for a Caste Certificate (SC/ST/OBC/SEBC) at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in. Required documents: RoR land record, family caste certificate copy, voter",
+    "score": 2,
+    "issues": [
+     "The answer is off-topic and irrelevant to the question. It discusses Caste Certificates and their application, which is unrelated to the question about tractor subsidies. ",
+     "The answer provides information about Caste Certificates, which is not relevant to the question about tractor subsidies. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "d7cf4220",
+  "n_questions": 1,
+  "mean_score": 5.0,
+  "rows": [
+   {
+    "call": "d7cf4220",
+    "q": "Subcity is there on tractors.",
+    "a": "I'm sorry, I couldn't find that in our guide. Could you ask it in a different way, or press 9 to speak with a representative?",
+    "score": 5,
+    "issues": [
+     "The assistant's response is vague and doesn't address the caller's question. It simply repeats the question without offering any further assistance."
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "57688476",
+  "n_questions": 1,
+  "mean_score": 7.0,
+  "rows": [
+   {
+    "call": "57688476",
+    "q": "What is subsidy is there on tractor.",
+    "a": "Install, geo-tag, submit bill and physical verification papers; subsidy (as per current rate, e.g., 40–50% for eligible categories) is paid to your bank after verification.",
+    "score": 7,
+    "issues": [
+     "The answer is vague about the process of getting the subsidy. It mentions 'install, geo-tag, submit bill and physical verification papers' but doesn't explain the process of getting the subsidy. It also mentions 'current rate' which is not specific. The answer should be more detailed about the subsidy process. ",
+     "The answer is vague about the subsidy. It mentions 'subsidy (as per current rate, e.g., 40–50% for eligible categories)' but doesn't explain how to get the subsidy. It should be more specific about the subsidy process. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "65fb3831",
+  "n_questions": 3,
+  "mean_score": 4.67,
+  "rows": [
+   {
+    "call": "65fb3831",
+    "q": "Tell me about the subsidy of Tata Tata.",
+    "a": "I'm sorry, I couldn't find that in our guide. Could you ask it in a different way, or press 9 to speak with a representative?",
+    "score": 0,
+    "issues": [
+     "The assistant's response is a generic canned response that does not address the caller's question. It fails to provide any information about the subsidy. ",
+     "The assistant does not attempt to answer the question or provide any relevant information from the guide. ",
+     "The assistant's response is a generic canned response that does not address the caller's question. It fails to provide any information about the subsidy. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "65fb3831",
+    "q": "What subsidy is there on tractor?",
+    "a": "Install, geo-tag, submit bill and physical verification papers; subsidy (as per current rate, e.g., 40–50% for eligible categories) is paid to your bank after verification.",
+    "score": 7,
+    "issues": [
+     "The answer is vague about the process of getting the subsidy. It mentions 'install, geo-tag, submit bill and physical verification papers' but doesn't explain the process of getting the subsidy. It also mentions 'current rate' which is not specific. The answer should be more detailed about the subsidy process. ",
+     "The answer is vague about the subsidy. It mentions 'subsidy (as per current rate, e.g., 40–50% for eligible categories)' but doesn't explain how to get the subsidy. It should be more specific about the subsidy process. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "65fb3831",
+    "q": "Can you connect me to an agent?",
+    "a": "Connecting you with an available representative right away. Please hold the line.",
+    "score": 7,
+    "issues": [
+     "The assistant's response is a bit vague. It could be improved by providing a more specific reason for the hold. For example, 'I'm connecting you to an agent now. Please hold while I find the right representative for your query.'"
+    ],
+    "verdict": "pass"
+   }
+  ]
+ },
+ {
+  "call": "9d0854b1",
+  "n_questions": 1,
+  "mean_score": 2.0,
+  "rows": [
+   {
+    "call": "9d0854b1",
+    "q": "Thank you.",
+    "a": "You're welcome! Can I help you with any other queries?",
+    "score": 2,
+    "issues": [
+     "The assistant's response is too conversational and doesn't directly address the user's thank you.",
+     "It also doesn't offer any assistance or follow-up questions to the user's query."
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "c21843a5",
+  "n_questions": 3,
+  "mean_score": 7.33,
+  "rows": [
+   {
+    "call": "c21843a5",
+    "q": "Tell me the status of my complaint, 0034.",
+    "a": "The status of complaint ticket 34 is In Progress.",
+    "score": 8,
+    "issues": [
+     "The assistant answer is mostly correct, but it lacks context about the complaint's nature and the caller's request. It also doesn't mention the caller's specific request for the status of complaint 0034. ",
+     "The answer could be improved by mentioning the complaint's category and the caller's request for the status of the complaint. ",
+     "The answer could be improved by mentioning the caller's request for the status of the complaint. "
+    ],
+    "verdict": "pass"
+   },
+   {
+    "call": "c21843a5",
+    "q": "Okay, tell me about the Rabi crop.",
+    "a": "Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) or Summer (Mar–June) crops, including paddy, pulses, oilseeds, vegetables and horticulture.",
+    "score": 7,
+    "issues": [
+     "The answer is vague and doesn't provide specific information about the Rabi crop. It lacks details about the crop's characteristics, planting season, and other relevant information.",
+     "The answer is too general and doesn't address the specific question about the Rabi crop. It should provide a more detailed response.",
+     "The answer repeats the question and doesn't offer a clear answer."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "c21843a5",
+    "q": "Okay, could you please connect to an agent?",
+    "a": "Connecting you with an available representative right away. Please hold the line.",
+    "score": 7,
+    "issues": [
+     "The answer is a bit vague. It could be improved by providing a more specific reason for the hold.",
+     "The answer could be more helpful by mentioning the type of agent available. For example, 'You will be connected to a representative specializing in crop-soil issues.'"
+    ],
+    "verdict": "pass"
+   }
+  ]
+ },
+ {
+  "call": "b3f08c71",
+  "n_questions": 2,
+  "mean_score": 5.5,
+  "rows": [
+   {
+    "call": "b3f08c71",
+    "q": "I want to register and complaint.",
+    "a": "Certainly! Please describe the issue or problem you are experiencing.",
+    "score": 6,
+    "issues": [
+     "The assistant's response is vague and doesn't address the caller's specific request for a complaint registration. It simply asks for a description of the issue, which is not helpful for a caller seeking to register a complaint.",
+     "The assistant's response is too general and doesn't acknowledge the caller's specific request for a complaint registration. It should be more specific and direct in its response."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "b3f08c71",
+    "q": "From last three days, the water supply is cut down. I want to support from the team.",
+    "a": "I'm sorry, I couldn't find that in our guide. Could you ask it in a different way, or press 9 to speak with a representative?",
+    "score": 5,
+    "issues": [
+     "The assistant's response is vague and doesn't address the caller's specific request. It simply repeats the question without offering any helpful information or guidance. The response also lacks a clear call to action. ",
+     "The assistant's response doesn't mention the complaint ticket number or the caller's location. ",
+     "The assistant's response doesn't mention the caller's support request. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "a32d5fa6",
+  "n_questions": 1,
+  "mean_score": 6.0,
+  "rows": [
+   {
+    "call": "a32d5fa6",
+    "q": "Tell me about the subsidy of tractors.",
+    "a": "To learn about tractor subsidies, please submit your proforma invoice and other required documents.",
+    "score": 6,
+    "issues": [
+     "The answer is vague and lacks detail. It doesn't explain the process of applying for a subsidy or the required documents. It also doesn't mention the specific subsidy scheme or the process of applying for it. ",
+     "The answer is too general and doesn't provide specific information about the tractor subsidies. It should mention the specific subsidy scheme and the process of applying for it. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "4b3b352b",
+  "n_questions": 4,
+  "mean_score": 5.0,
+  "rows": [
+   {
+    "call": "4b3b352b",
+    "q": "What subsidies for the tractors?",
+    "a": "Farmers applying for tractor/tiller/harvester/thresher subsidy, or who plan to buy a machine jointly / through an FPO.",
+    "score": 6,
+    "issues": [
+     "The answer is vague and lacks specific information about the subsidies. It mentions the types of machines but doesn't detail the subsidies themselves. It also doesn't mention the process of applying for the subsidies. ",
+     "The answer is too short and lacks detail. It should mention the specific subsidies available for tractors, tillers, harvesters, and threshers. ",
+     "The answer is vague and lacks specific information about the subsidies. It mentions the types of machines but doesn't detail the subsidies themselves. It also doesn't mention the process of applying for the subsidies. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "4b3b352b",
+    "q": "I want to register and complaint.",
+    "a": "Certainly! Please describe the issue or problem you are experiencing.",
+    "score": 6,
+    "issues": [
+     "The assistant's response is vague and doesn't address the caller's specific request for a complaint registration. It simply asks for a description of the issue, which is not helpful for a caller seeking to register a complaint.",
+     "The assistant's response is too general and doesn't acknowledge the caller's specific request for a complaint registration. It should be more specific and direct.",
+     "The assistant's response doesn't mention the caller's specific request for a complaint registration. It should be more specific and direct."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "4b3b352b",
+    "q": "From last three days, the water connection is cut and the supply is almost dead. Please help me with your supp",
+    "a": "Your complaint has been successfully registered under ticket number 36 (reference CMP 0036). Our support team will investigate the issue and update you shortly. Is there anything else I can help you w",
+    "score": 8,
+    "issues": [
+     "The assistant answer repeats the caller's issue and doesn't offer any additional information or context. The answer is a bit vague and could be more specific about the next steps. ",
+     "The answer doesn't mention the specific complaint ticket number or the date of the complaint. ",
+     "The answer doesn't mention the caller's location or the reason for the water supply cut. "
+    ],
+    "verdict": "pass"
+   },
+   {
+    "call": "4b3b352b",
+    "q": "I want to know about the crops.",
+    "a": "I'm glad your issue is resolved! On a scale of 1 to 5, how satisfied are you with today's support?",
+    "score": 0,
+    "issues": [
+     "The answer is completely off-topic and irrelevant to the user's query. It asks for satisfaction rating instead of providing information about crops. ",
+     "The answer does not address the user's question about crops. It provides a completely unrelated response about customer support satisfaction. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "6dc96565",
+  "n_questions": 1,
+  "mean_score": 7.0,
+  "rows": [
+   {
+    "call": "6dc96565",
+    "q": "Can you please connect me to an agent?",
+    "a": "Connecting you with an available representative right away. Please hold the line.",
+    "score": 7,
+    "issues": [
+     "The assistant's response is a bit vague. It could be improved by providing a more specific reason for the hold.",
+     "The response could be more helpful by mentioning the type of agent available (e.g., crop specialist, customer support)"
+    ],
+    "verdict": "pass"
+   }
+  ]
+ },
+ {
+  "call": "013555ff",
+  "n_questions": 3,
+  "mean_score": 5.33,
+  "rows": [
+   {
+    "call": "013555ff",
+    "q": "So, how I can grow my crop in my Baron land?",
+    "a": "Prepare land 2–3 weeks before sowing: deep plough, levelling, bund repair, and FYM/compost spread.",
+    "score": 7,
+    "issues": [
+     "The answer is a bit vague. It mentions the preparation steps but doesn't provide any context about the specific crops or the Baron land. It also lacks information about the Kharif season and the crop rotation.",
+     "The answer is too short and lacks details about the Baron land and the specific steps involved in growing crops there."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "013555ff",
+    "q": "What is the capital of India?",
+    "a": "I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration.",
+    "score": 2,
+    "issues": [
+     "The assistant's response is off-topic and irrelevant to the caller's question. It mentions various government schemes and documents, which are not related to the question about the capital of India. The response is vague and does not provide a clear answer. ",
+     "The response is a repetition of the caller's question. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "013555ff",
+    "q": "Okay, transfer the call to an agent.",
+    "a": "Connecting you with an available representative right away. Please hold the line.",
+    "score": 7,
+    "issues": [
+     "The assistant's response is a bit vague. It doesn't explain why the caller is being transferred or what the next steps are.  It also doesn't mention the Rabi season. ",
+     "The assistant's response is a bit vague. It doesn't explain why the caller is being transferred or what the next steps are.  It also doesn't mention the Rabi season."
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "abd1280d",
+  "n_questions": 2,
+  "mean_score": 8.5,
+  "rows": [
+   {
+    "call": "abd1280d",
+    "q": "So, when is the Kharij season? What are the Rabi crops? When does the summer season start?",
+    "a": "Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) or Summer (Mar–June) crops, including paddy, pulses, oilseeds, vegetables and horticulture.",
+    "score": 7,
+    "issues": [
+     "The answer is vague and lacks specific information about the Kharij season. It also repeats the question without providing a clear answer.",
+     "The answer is incomplete and does not mention the Rabi crops. It also does not mention the start of the summer season. ",
+     "The answer is too general and does not provide specific details about the crops and their growing seasons. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "abd1280d",
+    "q": "Yes, I wanted to know how do I test seed germination at home?",
+    "a": "Buy 2–3 weeks before sowing from an authorised outlet; test germination at home (100 seeds in wet cloth — count sprouted in 7 days).",
+    "score": 10,
+    "issues": [
+     "gemma_failed_fallback"
+    ],
+    "verdict": "pass"
+   }
+  ]
+ },
+ {
+  "call": "c3cfc8fd",
+  "n_questions": 1,
+  "mean_score": 0.0,
+  "rows": [
+   {
+    "call": "c3cfc8fd",
+    "q": "The",
+    "a": "I'm sorry, I didn't catch that. Could you please repeat your question?",
+    "score": 0,
+    "issues": [
+     "The question is missing"
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "f4a8b592",
+  "n_questions": 1,
+  "mean_score": 2.0,
+  "rows": [
+   {
+    "call": "f4a8b592",
+    "q": "Thank you.",
+    "a": "You're welcome! Can I help you with any other queries?",
+    "score": 2,
+    "issues": [
+     "The assistant's response is too conversational and doesn't directly address the user's thank you.",
+     "It also doesn't offer any assistance or follow-up questions to the user's query."
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "ac885586",
+  "n_questions": 9,
+  "mean_score": 5.0,
+  "rows": [
+   {
+    "call": "ac885586",
+    "q": "When is Kharip season and what are the Khari crops?",
+    "a": "Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) or Summer (Mar–June) crops, including paddy, pulses, oilseeds, vegetables and horticulture. Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) ",
+    "score": 6,
+    "issues": [
+     "The assistant repeats the question and answer verbatim. It also fails to provide a clear and concise answer to the question. The answer is vague and does not provide a clear start and end date for the Kharif season. ",
+     "The answer is vague and does not provide a clear start and end date for the Kharif season."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "ac885586",
+    "q": "When is Kharief season and what is the capital of India?",
+    "a": "Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) or Summer (Mar–June) crops, including paddy, pulses, oilseeds, vegetables and horticulture. The capital of India is New Delhi.",
+    "score": 7,
+    "issues": [
+     "The assistant answer repeats the question and is vague. It also states the capital of India without context. The answer should be more focused on the Kharief season and the crops that are grown during that season. The answer should also be more concise and direct. ",
+     "The answer should be more concise and direct. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "ac885586",
+    "q": "What is the weather outside?",
+    "a": "I'm sorry, I don't have information about the weather.",
+    "score": 3,
+    "issues": [
+     "The assistant's response is vague and doesn't provide any helpful information. It simply states that it doesn't have information about the weather.  It should provide a more helpful response, such as 'I'm sorry, I don't have access to real-time information like the current weather.  To get the weather information, you can check a local weather website or app.'"
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "ac885586",
+    "q": "Okay, where is my temporary pass?",
+    "a": "Your temporary pass has not been issued yet.",
+    "score": 7,
+    "issues": [
+     "The assistant answer is vague. It doesn't explain the reason for the temporary pass not being issued yet. ",
+     "The answer is too short. It should provide more context or information about the temporary pass. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "ac885586",
+    "q": "Thank you for watching.",
+    "a": "You're welcome! Can I help you with any other queries?",
+    "score": 5,
+    "issues": [
+     "The assistant repeats the question and does not answer the question about the Kharif season. The answer is vague and does not provide a clear answer. The assistant should provide a clear and concise answer to the caller's question. The assistant should also provide a clear and concise answer to the caller's question about the capital of India. The assistant should not repeat the question. The assistant should provide a clear and concise answer to the caller's question about the capital of India. The assistant should not repeat the question. The assistant should provide a clear and concise answer to the caller's question about the capital of India."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "ac885586",
+    "q": "What is the complaint status of 0019?",
+    "a": "The status of complaint ticket 19 is New.",
+    "score": 8,
+    "issues": [
+     "The answer is a bit vague. It could be more specific about the complaint status. For example, it could mention the date or the reason for the complaint. ",
+     "The answer could be more concise. It could be shortened to just 'Complaint status: New'"
+    ],
+    "verdict": "pass"
+   },
+   {
+    "call": "ac885586",
+    "q": "I want to register a new complaint.",
+    "a": "Certainly! Please describe the issue or problem you are experiencing.",
+    "score": 5,
+    "issues": [
+     "The assistant answer is vague and does not follow the question's prompt. It does not guide the user on how to register a complaint. The answer is too general and does not provide any specific instructions. The answer should be more specific and actionable. ",
+     "The answer does not mention the complaint status or the issue category. It should mention the complaint status and the issue category to provide a more complete answer. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "ac885586",
+    "q": "The playground is not clean yet. As on Sunday we are planning to play cricket, we send the staff from the offi",
+    "a": "Your complaint has been successfully registered under ticket number 37 (reference CMP 0037). Our support team will investigate the issue and update you shortly. Is there anything else I can help you w",
+    "score": 2,
+    "issues": [
+     "The assistant's answer is off-topic and irrelevant to the user's question. It mentions a ticket number and a support team, which is not related to the question about the playground's cleanliness. The answer also repeats the question and is vague. ",
+     "The answer does not address the user's question about the playground's cleanliness. It instead provides information about a ticket number and a support team. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "ac885586",
+    "q": "Thank you.",
+    "a": "You're welcome! Have a wonderful day!",
+    "score": 2,
+    "issues": [
+     "The assistant's response is too informal and doesn't address the user's question. It's also not relevant to the guide excerpt. ",
+     "The response is too general and doesn't provide any helpful information. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "3f76e53b",
+  "n_questions": 2,
+  "mean_score": 4.0,
+  "rows": [
+   {
+    "call": "3f76e53b",
+    "q": "When does the summer season start? Can I grow paddy after paddy?",
+    "a": "Summer: Months Mar-Jun; Typical crops Summer paddy (irrigated), green gram, vegetables. Previous crop and fallow: avoid same-family crop repeatedly (e.g., paddy after paddy) — rotate with pulses/oilse",
+    "score": 8,
+    "issues": [
+     "The assistant repeats the question and answer in the response. ",
+     "The assistant repeats the question and answer in the response. "
+    ],
+    "verdict": "pass"
+   },
+   {
+    "call": "3f76e53b",
+    "q": "Okay, thank you.",
+    "a": "You're welcome! Can I help you with any other queries?",
+    "score": 0,
+    "issues": [
+     "The assistant's response is not relevant to the user's query. It does not answer the question and is not helpful. It also does not provide any information about the farming guide. ",
+     "The response is too general and does not provide any specific assistance. It does not acknowledge the user's request for help. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "23e8d2b4",
+  "n_questions": 4,
+  "mean_score": 5.25,
+  "rows": [
+   {
+    "call": "23e8d2b4",
+    "q": "What are the Kharis season? When does the summer season start? When crops grow in summer?",
+    "a": "Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) or Summer (Mar–June) crops, including paddy, pulses, oilseeds, vegetables and horticulture. Summer: Months Mar-Jun; Typical crops Summer paddy (ir",
+    "score": 7,
+    "issues": [
+     "The answer repeats the question and is vague. It also doesn't mention the exact start date of the summer season. ",
+     "The answer is too general and doesn't provide specific information about the crops that grow in summer. ",
+     "The answer doesn't mention the exact start date of the summer season. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "23e8d2b4",
+    "q": "How much is PM- Kisan and who is eligible?",
+    "a": "PM-KISAN pays rupees 6,000 per year in three instalments of rupees 2,000 directly to the bank account of landholding farmer families. Horticulture, vegetable and orchard growers — drip/sprinkler subsi",
+    "score": 8,
+    "issues": [
+     "Assistant answer repeats the question in the last sentence. It also mentions drip/sprinkler subsidy eligibility under PMKSY/MIDH which is not directly related to the question. ",
+     "The answer is a bit vague in the last sentence. It would be better to be more specific about the eligibility criteria for PM-KISAN. "
+    ],
+    "verdict": "pass"
+   },
+   {
+    "call": "23e8d2b4",
+    "q": "How do I grow my crop in my barren land?",
+    "a": "Prepare land 2–3 weeks before sowing: deep plough, levelling, bund repair, and FYM/compost spread.",
+    "score": 6,
+    "issues": [
+     "The answer is vague and lacks detail. It doesn't address the question of growing crops in barren land. It also doesn't mention any specific techniques for improving barren land. ",
+     "The answer is too short and lacks depth. It doesn't provide any actionable advice or guidance on how to prepare barren land for planting. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "23e8d2b4",
+    "q": "Okay, thank you.",
+    "a": "You're welcome! Can I help you with any other queries?",
+    "score": 0,
+    "issues": [
+     "The assistant's response is not relevant to the user's query. It does not answer the question and is not helpful. It also does not provide any information about the farming guide. ",
+     "The response is too general and does not acknowledge the user's request. It does not provide any information about the farming guide. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "f612de2a",
+  "n_questions": 1,
+  "mean_score": 8.0,
+  "rows": [
+   {
+    "call": "f612de2a",
+    "q": "When does the Kharief season start in Odisha? What are the Rabi crops? When does summer season start? Which cr",
+    "a": "Kharief season starts in Odisha's western districts in November. Rabi crops include pulses, mustard, and wheat.",
+    "score": 8,
+    "issues": [
+     "The answer is mostly correct, but it lacks detail on the timing of the Kharief season and the specific crops that are suitable for the different districts in Odisha. It also lacks information on the summer season and the crops that can be grown in that season. ",
+     "The answer is vague and lacks specific details about the crops that can be grown in the Kharief, Rabi, and Summer seasons in different districts of Odisha. ",
+     "The answer is too short and lacks details about the timing of the Kharief season and the specific crops that are suitable for the different districts in Odisha. "
+    ],
+    "verdict": "pass"
+   }
+  ]
+ },
+ {
+  "call": "eb3e5554",
+  "n_questions": 1,
+  "mean_score": 9.0,
+  "rows": [
+   {
+    "call": "eb3e5554",
+    "q": "Which crops can I grow this season in my district? Can I grow paddy after paddy? Where do I get my soil tested",
+    "a": "Decide season and shortlist 2 crops (one main, one contingency if rains delay/fail) with KVK/AO. Previous crop and fallow: avoid same-family crop repeatedly (e.g., paddy after paddy) — rotate with pul",
+    "score": 9,
+    "issues": [],
+    "verdict": "pass"
+   }
+  ]
+ },
+ {
+  "call": "e7b53c3c",
+  "n_questions": 1,
+  "mean_score": 8.0,
+  "rows": [
+   {
+    "call": "e7b53c3c",
+    "q": "How do I control best in my paddy field? What is IPM? How do i apply for PM-kisan?",
+    "a": "Irrigate at critical stages first; avoid waterlogging — paddy is the exception, most pulses/oilseeds/vegetables rot in standing water. Integrated Pest Management (IPM) — scouting, neem and bio-pestici",
+    "score": 8,
+    "issues": [
+     "The answer repeats the question in the last sentence.",
+     "The answer mentions 'insuran' instead of 'insurance'"
+    ],
+    "verdict": "pass"
+   }
+  ]
+ },
+ {
+  "call": "f5786ae2",
+  "n_questions": 5,
+  "mean_score": 7.0,
+  "rows": [
+   {
+    "call": "f5786ae2",
+    "q": "When does Khariff start in Odisha? What crop suit each season? Can I grow paddy after paddy? Which crops from ",
+    "a": "Odisha's coastal and western districts have different soil and rainfall profiles — use district-specific advice, not a statewide average. Decide season and shortlist 2 crops (one main, one contingency",
+    "score": 8,
+    "issues": [
+     "The answer is mostly correct, but it could be more specific about the timing of Khariff in Odisha. It also doesn't mention the specific crops that are suitable for each season. ",
+     "The answer could be more concise and direct. "
+    ],
+    "verdict": "pass"
+   },
+   {
+    "call": "f5786ae2",
+    "q": "What is the soil health cards? Where do I get my soil tested? What if my soil is acidic?",
+    "a": "Bring Aadhaar / land record / Pattadar record if the lab requests it for Soil Health Card linkage. Free soil testing is offered through the Agriculture Department, KVKs and Krishi Vigyan / ITD labs on",
+    "score": 7,
+    "issues": [
+     "The answer repeats the question about free soil testing and doesn't mention the specific locations where it's offered. The answer also mentions the need for Aadhaar/land record for linkage, which is not mentioned in the guide excerpt. The answer also mentions lime application for acidic soils, which is a detail from the guide excerpt. ",
+     "The answer is vague and doesn't provide a clear answer to the question. It mentions the need for Aadhaar/land record for linkage, which is not mentioned in the guide excerpt. The answer also mentions the need for lime application for acidic soils, which is a detail from the guide excerpt. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "f5786ae2",
+    "q": "Which paddy variety for my plot, how much seed per acre, went to saw seeds in Rabi.",
+    "a": "All sowing farmers — paddy, maize, pulses (arhar, urad, mung), oilseeds (groundnut, mustard, sesamum), vegetables and seed-production plots. Record variety, lot, sowing date and seed rate per acre in ",
+    "score": 7,
+    "issues": [
+     "The answer is vague about the seed rate per acre. It should be more specific. The answer also repeats the question by asking for the variety, lot, sowing date, and seed rate per acre. ",
+     "The answer is vague about the seed rate per acre. It should be more specific. The answer also repeats the question by asking for the variety, lot, sowing date, and seed rate per acre."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "f5786ae2",
+    "q": "How much fertilizer do I need, fertilizer subsidy, how to apply at sowing?",
+    "a": "Urea (46% N), DAP / SSP (P source), MOP (K source) or complex fertilizer as per card — buy before peak season, store dry. Apply via Common Service Centre / Agriculture Office / bank / official portal ",
+    "score": 7,
+    "issues": [
+     "The assistant answer is vague about the fertilizer application process. It mentions the fertilizer type but doesn't explain how to apply it at sowing. It also mentions the need for a land and bank details but doesn't explain how to do that. ",
+     "The answer is too general and doesn't mention the specific fertilizer application method for sowing. ",
+     "The answer mentions the need for a land and bank details but doesn't explain how to do that. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "f5786ae2",
+    "q": "Okay, I am too much frustrated. Can you connect me to an agent?",
+    "a": "Connecting you with an available representative right away. Please hold the line.",
+    "score": 6,
+    "issues": [
+     "The assistant's response is too abrupt and doesn't address the caller's frustration. It also fails to provide any information about the Kharif season or crop suitability. The response is vague and doesn't offer any helpful information. ",
+     "The assistant's response is too abrupt and doesn't address the caller's frustration. It also fails to provide any information about the Kharif season or crop suitability. The response is vague and doesn't offer any helpful information. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "99d326e5",
+  "n_questions": 10,
+  "mean_score": 5.7,
+  "rows": [
+   {
+    "call": "99d326e5",
+    "q": "I want to know about PM- Kisan Jejana and how can I apply for it?",
+    "a": "Track PM-KISAN instalment / claim status on the portal with your ID; keep the payment advice and SMS as records. Apply via Common Service Centre / Agriculture Office / bank / official portal — submit ",
+    "score": 8,
+    "issues": [
+     "The answer is a bit repetitive and could be more concise."
+    ],
+    "verdict": "pass"
+   },
+   {
+    "call": "99d326e5",
+    "q": "Tell me about the fertilizer needed for my rice crop?",
+    "a": "Farmers applying chemical fertilizer, FYM/compost, neem cake, green manure or bio-fertilizers (PSB, Azotobacter, Rhizobium) to any crop.",
+    "score": 6,
+    "issues": [
+     "The answer is vague about the amount of fertilizer needed. It only mentions the types of fertilizers available without providing any guidance on the amount.",
+     "The answer is cut off and doesn't provide a complete response. It only mentions the types of fertilizers available without providing any guidance on the amount."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "99d326e5",
+    "q": "What should be the amount?",
+    "a": "You'll need to use our investment calculator to determine the amount you should invest each month.",
+    "score": 6,
+    "issues": [
+     "The assistant answer is vague. It doesn't specify what the investment calculator is for or how to use it. It also doesn't provide any information about the amount.",
+     "The answer is off-topic. It mentions investment calculator but doesn't connect it to the question about the amount. ",
+     "The answer is incomplete. It doesn't explain how to use the calculator or what to do with the result."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "99d326e5",
+    "q": "Okay, tell me about the current price of different fertilizers that I can use.",
+    "a": "Fertilizer prices vary.  For details, visit the Soil Health Card & Soil Testing section.",
+    "score": 6,
+    "issues": [
+     "The answer is vague and doesn't provide specific details about fertilizer prices. It also mentions the Soil Health Card & Soil Testing section, which is relevant but doesn't directly answer the question. ",
+     "The answer is too short and doesn't provide a complete response."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "99d326e5",
+    "q": "It is important to take a place in the city.",
+    "a": "[general_citizen_service] Fertilizers & Nutrient Management",
+    "score": 6,
+    "issues": [
+     "The assistant answer is off-topic and doesn't directly address the question. It mentions fertilizer management but doesn't provide information about the importance of taking a place in the city.",
+     "The answer is vague and doesn't provide a clear answer to the question. It mentions soil health and fertilizer management but doesn't explain the importance of taking a place in the city."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "99d326e5",
+    "q": "I want to know about organic farming. Tell me what you have.",
+    "a": "Organic and natural-farming groups who need balanced nutrients without prohibited chemicals.",
+    "score": 6,
+    "issues": [
+     "The answer is vague and lacks detail. It doesn't mention the specific aspects of organic farming covered in the guide. It also uses the term 'natural-farming' which is not a standard term in the context of organic farming. ",
+     "The answer is too general and doesn't provide any specific information about organic farming. It doesn't mention the guide's content about organic farming. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "99d326e5",
+    "q": "Could you tell me more about organic farming? What farming do you have?",
+    "a": "Organic Farming & Certification. Natural / organic farming (chemical-free, Jeevamrit, Beejamrit, mulch), group certification (PGS/NPOP) and marketing as organic. No specific rate, agency or premium is",
+    "score": 7,
+    "issues": [
+     "The answer is vague about the specific rate, agency, or premium for organic farming. It should mention the rates and agencies for organic farming certification. ",
+     "The answer is too brief. It should mention the steps involved in organic farming certification. ",
+     "The answer is too vague about the certification process. It should mention the steps involved in organic farming certification. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "99d326e5",
+    "q": "Currently, I am cultivating peas in my pond.",
+    "a": "Odisha uses canal/tank irrigation for some blocks and rainfed farming in others.  Which irrigation method is best for your peas?",
+    "score": 6,
+    "issues": [
+     "The answer is off-topic and irrelevant to the question. It mentions irrigation methods for a different crop (peas) and doesn't address the question about fertilizer amount for peas. The answer should focus on the fertilizer amount for peas. ",
+     "The answer is vague and doesn't provide a clear answer. It mentions canal/tank irrigation for some blocks and rainfed farming in others, but doesn't specify which method is best for peas. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "99d326e5",
+    "q": "You can choose on your own and tell me what should I choose, what is the best option for me.",
+    "a": "Choose the channel: MSP procurement centre (fixed price, queue, quality specs) vs mandi/e-NAM (competitive bidding, price varies daily). The complaint status for ticket CMP/0033/26-27 is 'New'. To cho",
+    "score": 6,
+    "issues": [
+     "The assistant answer is off-topic and irrelevant to the user's question. It focuses on MSP procurement channels and complaint status, which are not related to the user's request for advice on the best crop choice. The answer also mentions soil type and season, which are relevant to the user's question but not the best option for the user's request. ",
+     "The answer is vague and does not provide a clear recommendation for the best crop choice. It mentions season and soil type but does not offer specific advice on which crop is best for the user's location. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "99d326e5",
+    "q": "I am not happy about your service, can I talk to an agent?",
+    "a": "Connecting you with an available representative right away. Please hold the line.",
+    "score": 0,
+    "issues": [
+     "The assistant's response is not relevant to the user's query. It is a generic IVR response and does not address the user's request for a human agent. The response is also not in line with the provided guide excerpt. The user is asking for a human agent, not a general IVR response. ",
+     "The response is not in line with the provided guide excerpt. The user is asking for a human agent, not a general IVR response. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "42955961",
+  "n_questions": 2,
+  "mean_score": 6.0,
+  "rows": [
+   {
+    "call": "42955961",
+    "q": "I want to know about my complaint status, 022.",
+    "a": "The status of complaint ticket 22 is New.",
+    "score": 7,
+    "issues": [
+     "The answer is vague. It does not provide any details about the complaint status. It only states the status as 'New'."
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "42955961",
+    "q": "Customer support calls,",
+    "a": "Certainly! Please tell me your complaint ticket number (for example 1 or 0001), or your registered phone number.",
+    "score": 5,
+    "issues": [
+     "The assistant's response is vague and doesn't directly address the customer's query about 'customer support calls' which is a separate topic from the complaint status. The response is also too general and doesn't provide any specific information about the caller's situation. ",
+     "The response doesn't mention the caller's complaint ticket number or phone number. It should ask for the complaint ticket number or phone number to help the caller. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "76461b96",
+  "n_questions": 2,
+  "mean_score": 5.0,
+  "rows": [
+   {
+    "call": "76461b96",
+    "q": "Can you tell me like what is the season for Khariff?",
+    "a": "Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) or Summer (Mar–June) crops, including paddy, pulses, oilseeds, vegetables and horticulture.",
+    "score": 10,
+    "issues": [],
+    "verdict": "pass"
+   },
+   {
+    "call": "76461b96",
+    "q": "So, those are the main, the sub-tumiladians, sub-miladians.",
+    "a": "I'm sorry, I couldn't find that in our knowledge base. Could you ask it in a different way, or press 9 to speak with a representative?",
+    "score": 0,
+    "issues": [
+     "The assistant's response is a generic canned response that does not address the caller's question. It fails to provide any information about the season for Khariff. The response is also off-topic and irrelevant to the caller's question. The assistant should provide a relevant answer to the caller's question. ",
+     "The assistant's response is a generic canned response that does not address the caller's question. It fails to provide any information about the season for Khariff. The response is also off-topic and irrelevant to the caller's question. The assistant should provide a relevant answer to the caller's question. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "9838a323",
+  "n_questions": 2,
+  "mean_score": 7.0,
+  "rows": [
+   {
+    "call": "9838a323",
+    "q": "What is the season of Khariff?",
+    "a": "Any farmer deciding Kharif (June–Oct), Rabi (Nov–Mar) or Summer (Mar–June) crops, including paddy, pulses, oilseeds, vegetables and horticulture.",
+    "score": 10,
+    "issues": [],
+    "verdict": "pass"
+   },
+   {
+    "call": "9838a323",
+    "q": "The full attempt to double put.",
+    "a": "For information on fertilizers and nutrient management, please visit the general citizen service page.",
+    "score": 4,
+    "issues": [
+     "The answer is vague and doesn't address the caller's question. It simply directs the caller to a general service page without providing any information about the 'full attempt to double put'."
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "d6224695",
+  "n_questions": 3,
+  "mean_score": 5.0,
+  "rows": [
+   {
+    "call": "d6224695",
+    "q": "What all parameters, soil",
+    "a": "The Soil Health Card (Swasthya Mitti Card) records 12 parameters: pH, EC, organic carbon, N-P-K, sulphur, zinc, iron, copper, manganese, and boron.",
+    "score": 8,
+    "issues": [
+     "The assistant repeats the caller's question and provides a vague response. The response is also too short and could be more helpful. ",
+     "The assistant's response is too focused on the PM-KISAN payment and crop insurance details. This is off-topic and irrelevant to the caller's question. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "d6224695",
+    "q": "And this is my question, I like your query, just answered it properly or not.",
+    "a": "I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration.",
+    "score": 2,
+    "issues": [
+     "The assistant's answer repeats the question and is vague. It does not address the caller's specific query about soil parameters. The answer also includes irrelevant information about other services and certificates. ",
+     "The answer is too vague and does not provide a clear response to the caller's question. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "d6224695",
+    "q": "I don't need your further help, you can hand them.",
+    "a": "You're all set! Your PM-KISAN payment and crop insurance details are ready.",
+    "score": 5,
+    "issues": [
+     "The assistant's response is off-topic and irrelevant to the caller's request. It repeats the caller's statement and does not address the question. The response should focus on the caller's request for information about the soil parameters. ",
+     "The response is vague and does not provide a clear answer to the caller's question. It should provide a specific answer to the caller's question about the soil parameters. "
+    ],
+    "verdict": "fail"
+   }
+  ]
+ },
+ {
+  "call": "ccafc7cb",
+  "n_questions": 2,
+  "mean_score": 6.0,
+  "rows": [
+   {
+    "call": "ccafc7cb",
+    "q": "What is the typical fuel setup?",
+    "a": "Maintain a log-book: hours run, fuel, repair, hire income — it is asked for in audit and for refinancing.",
+    "score": 5,
+    "issues": [
+     "The answer is too short and vague. It does not provide any information about the typical fuel setup for farming. It only mentions a log-book.",
+     "The answer is off-topic and does not address the question. It mentions a log-book, which is not related to the typical fuel setup. "
+    ],
+    "verdict": "fail"
+   },
+   {
+    "call": "ccafc7cb",
+    "q": "Typical field steps for seeds and varieties selection.",
+    "a": "To select seeds, choose a released variety suited to your district and season.",
+    "score": 7,
+    "issues": [
+     "The answer is vague and lacks detail. It doesn't mention the typical field steps like buying seeds, treating seeds, sowing depth, spacing, etc.",
+     "The answer is too short and doesn't provide enough information. It only mentions choosing a released variety. It should elaborate on the steps involved in the selection process."
+    ],
+    "verdict": "fail"
+   }
+  ]
+ }
+]

@@ -314,8 +314,15 @@ class MockTextToSpeechAdapter(BaseTextToSpeechAdapter):
             except Exception:
                 pass
 
-        has_indian_context = has_hindi or has_odia or any(w in clean_text.lower() for w in ("namaste", "dabayein", "dabantu", "paayein", "odia", "hindi"))
+        has_indian_context = has_hindi or has_odia or any(w in clean_text.lower() for w in ("dabayein", "dabantu", "paayein"))
         spoken_text = self._odia_to_phonetic(clean_text) if has_odia else clean_text
+        try:
+            from telephony.speech_normalizer import normalize_for_speech
+
+            tts_lang = "or" if has_odia else ("hi" if has_hindi else "en")
+            spoken_text = normalize_for_speech(spoken_text, language=tts_lang)
+        except Exception:
+            pass
         neural_voice = "hi-IN-SwaraNeural" if has_indian_context else "en-IN-NeerjaNeural"
 
         # Secondary: Ultra-realistic neural speech modulated by caller emotion
@@ -326,13 +333,31 @@ class MockTextToSpeechAdapter(BaseTextToSpeechAdapter):
                 timeout=tts_timeout
             )
             if edge_audio:
+                logger.info(f"[TTS] Edge-TTS synthesized {len(edge_audio)}B using voice='{neural_voice}'")
                 if len(_TTS_CACHE) < 250:
                     _TTS_CACHE[cache_key] = edge_audio
                 return edge_audio
         except Exception as e:
             logger.warning(f"[TTS] Edge-TTS notice for '{neural_voice}': {e}")
 
-        # Secondary Fallback: native macOS system voice for respective Indian languages
+        # Fallback retry: one more Edge-TTS attempt (network blips happen).
+        try:
+            edge_retry = await asyncio.wait_for(
+                self._synthesize_edge_tts(spoken_text, neural_voice, rate=speech_rate, pitch=speech_pitch),
+                timeout=tts_timeout,
+            )
+            if edge_retry:
+                logger.info(f"[TTS] Edge-TTS retry synthesized {len(edge_retry)}B using voice='{neural_voice}'")
+                if len(_TTS_CACHE) < 250:
+                    _TTS_CACHE[cache_key] = edge_retry
+                return edge_retry
+        except Exception as e:
+            logger.warning(f"[TTS] Edge-TTS retry notice for '{neural_voice}': {e}")
+
+        # Secondary Fallback: native macOS system voice for respective Indian languages.
+        # NOTE: fallback audio is intentionally NOT cached — caching it under the
+        # text key would serve the wrong (robotic/American) voice forever after
+        # a one-off outage. Only Edge/VITS audio is cacheable.
         if has_tamil:
             say_voice = "Vani"
         elif has_telugu:
@@ -345,12 +370,7 @@ class MockTextToSpeechAdapter(BaseTextToSpeechAdapter):
             say_voice = "Tara"
 
         say_audio = await asyncio.to_thread(self._synthesize_say_sync, spoken_text, say_voice)
-        if not say_audio:
-            # Fallback to Samantha
-            say_audio = await asyncio.to_thread(self._synthesize_say_sync, spoken_text, "Samantha")
         if say_audio:
-            if len(_TTS_CACHE) < 250:
-                _TTS_CACHE[cache_key] = say_audio
             return say_audio
 
         # Tertiary Fallback: Generate audible RIFF WAVE PCM tone

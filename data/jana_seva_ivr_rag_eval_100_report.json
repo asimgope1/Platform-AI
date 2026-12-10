@@ -1,0 +1,1813 @@
+{
+  "summary": {
+    "total": 107,
+    "passed": 95,
+    "failed": 12,
+    "by_category": {
+      "subhadra": {
+        "pass": 10,
+        "fail": 0
+      },
+      "income_certificate": {
+        "pass": 10,
+        "fail": 0
+      },
+      "caste_certificate": {
+        "pass": 10,
+        "fail": 0
+      },
+      "aadhaar": {
+        "pass": 5,
+        "fail": 1
+      },
+      "pan": {
+        "pass": 6,
+        "fail": 0
+      },
+      "bonafide": {
+        "pass": 3,
+        "fail": 0
+      },
+      "residence": {
+        "pass": 2,
+        "fail": 1
+      },
+      "voter_id": {
+        "pass": 6,
+        "fail": 0
+      },
+      "legal_documents": {
+        "pass": 5,
+        "fail": 1
+      },
+      "hallucination": {
+        "pass": 8,
+        "fail": 2
+      },
+      "followup": {
+        "pass": 13,
+        "fail": 3
+      },
+      "e2e_context": {
+        "pass": 3,
+        "fail": 1
+      },
+      "e2e_switch": {
+        "pass": 4,
+        "fail": 0
+      },
+      "e2e_ambiguous": {
+        "pass": 2,
+        "fail": 1
+      },
+      "e2e_boundary": {
+        "pass": 2,
+        "fail": 1
+      },
+      "e2e_escalation": {
+        "pass": 2,
+        "fail": 1
+      },
+      "navigation": {
+        "pass": 1,
+        "fail": 0
+      },
+      "multi_intent": {
+        "pass": 1,
+        "fail": 0
+      },
+      "paraphrase": {
+        "pass": 2,
+        "fail": 0
+      }
+    },
+    "failed_ids": [
+      "aadhaar_34",
+      "residence_46",
+      "legal_59",
+      "halluc_03",
+      "halluc_07",
+      "followup_6b",
+      "followup_7a",
+      "followup_8b",
+      "e2e_a4",
+      "e2e_c3",
+      "e2e_d2",
+      "e2e_e1"
+    ]
+  },
+  "results": [
+    {
+      "id": "subhadra_01",
+      "category": "subhadra",
+      "difficulty": "easy",
+      "question": "Who is eligible to apply for the Subhadra Scheme?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 955.24,
+      "answer_preview": "In simple terms: you should be a woman resident of Odisha, age twenty-one or more and below sixty on the cut-off date, with Aadhaar date of birth used for age. You should be on an N F S A or S F S S ration card, or if not, family income should not be more than two lakh fifty thou"
+    },
+    {
+      "id": "subhadra_02",
+      "category": "subhadra",
+      "difficulty": "easy",
+      "question": "What is the age limit for women applying for Subhadra?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.66,
+      "answer_preview": "For Subhadra, the applicant must be at least twenty-one years old and below sixty on the qualifying date. The date of birth recorded in Aadhaar is used to decide age."
+    },
+    {
+      "id": "subhadra_03",
+      "category": "subhadra",
+      "difficulty": "easy",
+      "question": "What documents are required for the Subhadra Scheme?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 655.95,
+      "answer_preview": "You'll usually need Aadhaar, a bank account in your name that is Aadhaar and D B T enabled, and ration-card or income proofs as asked. Income and residence certificates are often useful. Please confirm the latest checklist on the official Subhadra portal."
+    },
+    {
+      "id": "subhadra_04",
+      "category": "subhadra",
+      "difficulty": "medium",
+      "question": "Can a married woman apply for the Subhadra Scheme?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 727.6,
+      "answer_preview": "Yes. A married woman can apply for Subhadra if she meets the other eligibility rules. She must not be refused only because she is married."
+    },
+    {
+      "id": "subhadra_05",
+      "category": "subhadra",
+      "difficulty": "medium",
+      "question": "Can a woman apply if she does not have an Aadhaar card?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.5,
+      "answer_preview": "No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9."
+    },
+    {
+      "id": "subhadra_06",
+      "category": "subhadra",
+      "difficulty": "hard",
+      "question": "How can I check my Subhadra application status?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.24,
+      "answer_preview": "Apply through the official Subhadra portal subhadra.odisha.gov.in, or get help at a Jana Seva Kendra or C S C with your documents. Money is released only after verification and approval, into your Aadhaar-enabled bank account."
+    },
+    {
+      "id": "subhadra_07",
+      "category": "subhadra",
+      "difficulty": "hard",
+      "question": "What should I do if my Subhadra application gets rejected?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.67,
+      "answer_preview": "Apply through the official Subhadra portal subhadra.odisha.gov.in, or get help at a Jana Seva Kendra or C S C with your documents. Money is released only after verification and approval, into your Aadhaar-enabled bank account."
+    },
+    {
+      "id": "subhadra_08",
+      "category": "subhadra",
+      "difficulty": "medium",
+      "question": "Can I apply for Subhadra if I already receive another government benefit?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.79,
+      "answer_preview": "It depends on the amount. Under the Subhadra exclusion rules, a woman receiving government financial assistance of one thousand five hundred rupees or more per month, or eighteen thousand rupees or more per year, is not eligible. A smaller benefit does not by itself exclude her, "
+    },
+    {
+      "id": "subhadra_09",
+      "category": "subhadra",
+      "difficulty": "easy",
+      "question": "Is a bank account mandatory for Subhadra?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.61,
+      "answer_preview": "Yes. You need a bank account in the applicant's own name, and it must be Aadhaar-seeded and D B T enabled so the Subhadra benefit can be paid directly."
+    },
+    {
+      "id": "subhadra_10",
+      "category": "subhadra",
+      "difficulty": "medium",
+      "question": "My Aadhaar and bank account have different names. Can I still apply?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.76,
+      "answer_preview": "The name and key details in Aadhaar and the applicant's bank account should match for Aadhaar seeding and D B T. Update the incorrect name with UIDAI or your bank first, make sure the account is Aadhaar-seeded and D B T enabled, and then apply or correct the Subhadra application."
+    },
+    {
+      "id": "income_11",
+      "category": "income_certificate",
+      "difficulty": "easy",
+      "question": "How can I apply for an income certificate in Odisha?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 2.54,
+      "answer_preview": "Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C S C or Jana Seva Kendra. Keep the application reference to track it."
+    },
+    {
+      "id": "income_12",
+      "category": "income_certificate",
+      "difficulty": "easy",
+      "question": "What documents are needed for an income certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.43,
+      "answer_preview": "The Odisha eDistrict service lists a copy of R O R, salary certificate, income-tax returns, and documents supporting other income. Submit the proofs that apply to each family income source, plus any identity, photo, signature, or declaration requested in the application."
+    },
+    {
+      "id": "income_13",
+      "category": "income_certificate",
+      "difficulty": "medium",
+      "question": "Can I apply for an income certificate without a salary slip?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.56,
+      "answer_preview": "A salary certificate is one listed proof, but it is relevant only when the family has salary income. If you do not have salary income or a salary slip, submit the applicable records for agriculture, business, pension, tax returns, or other income and follow any declaration or fie"
+    },
+    {
+      "id": "income_14",
+      "category": "income_certificate",
+      "difficulty": "medium",
+      "question": "Whose income is considered when calculating family income?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.3,
+      "answer_preview": "Odisha eDistrict considers the income of all family members living in a common mess. Income from every source during the financial year immediately before the application is included."
+    },
+    {
+      "id": "income_15",
+      "category": "income_certificate",
+      "difficulty": "medium",
+      "question": "Can a student apply for an income certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.44,
+      "answer_preview": "Yes. The eDistrict service is for citizens, so being a student does not by itself prevent an application. The certificate will still be based on the applicable family income and supporting proofs; a minor should confirm the applicant or guardian procedure with the concerned Tahas"
+    },
+    {
+      "id": "income_16",
+      "category": "income_certificate",
+      "difficulty": "medium",
+      "question": "Where can I get my income certificate verified?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.83,
+      "answer_preview": "Use the official eDistrict Odisha portal to check the application or certificate details. For formal verification, contact the concerned Tahasil or Revenue office shown as the issuing authority on the certificate; a Jana Seva Kendra may help you access the portal but does not ver"
+    },
+    {
+      "id": "income_17",
+      "category": "income_certificate",
+      "difficulty": "medium",
+      "question": "What should I do if my income certificate application is rejected?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.59,
+      "answer_preview": "Check the rejection reason and status against your eDistrict application reference. Correct the missing or inconsistent income and identity proofs, then resubmit or make a fresh application as the portal or concerned Tahasil directs. If the reason is unclear, contact that Tahasil"
+    },
+    {
+      "id": "income_18",
+      "category": "income_certificate",
+      "difficulty": "hard",
+      "question": "Can I use my father's income certificate for my scholarship?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.82,
+      "answer_preview": "Do not assume it will be accepted. Use your father's certificate only if the scholarship rules specifically accept a parent or family income certificate. If the notice requires the certificate in the student's or applicant's name or in a prescribed format, obtain that version fro"
+    },
+    {
+      "id": "income_19",
+      "category": "income_certificate",
+      "difficulty": "medium",
+      "question": "How can I correct a mistake in my income certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.55,
+      "answer_preview": "Do not alter the downloaded certificate. Take the certificate, application reference, and proof of the correct detail to the concerned Tahasil or use the correction or fresh-application option provided on eDistrict. The issuing Revenue authority must approve and issue the correct"
+    },
+    {
+      "id": "income_20",
+      "category": "income_certificate",
+      "difficulty": "medium",
+      "question": "Is an income certificate required for college admission?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 3.97,
+      "answer_preview": "Not for every college admission. It is required only when the college, reservation category, fee concession, or scholarship notice asks for income proof. Check the current prospectus or admission checklist for the exact certificate format, issuing authority, and validity they acc"
+    },
+    {
+      "id": "caste_21",
+      "category": "caste_certificate",
+      "difficulty": "easy",
+      "question": "How do I apply for an SC certificate in Odisha?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 630.9,
+      "answer_preview": "Register once on edistrict.odisha.gov.in, apply for the right caste certificate, upload proofs, and track status — or take help at a Jana Seva Kendra / C S C."
+    },
+    {
+      "id": "caste_22",
+      "category": "caste_certificate",
+      "difficulty": "medium",
+      "question": "What is the difference between an SC and ST certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "compound",
+      "grounded": true,
+      "latency_ms": 1280.21,
+      "answer_preview": "Answer: A caste certificate is the paper that shows your caste identity — schools, jobs, and schemes often ask for it. Categories can be S C, S T, O B C or S E B C, but the revenue office decides only after checking your records."
+    },
+    {
+      "id": "caste_23",
+      "category": "caste_certificate",
+      "difficulty": "medium",
+      "question": "Can I apply for an OBC certificate through Jana Seva?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 639.43,
+      "answer_preview": "Register once on edistrict.odisha.gov.in, apply for the right caste certificate, upload proofs, and track status — or take help at a Jana Seva Kendra / C S C."
+    },
+    {
+      "id": "caste_24",
+      "category": "caste_certificate",
+      "difficulty": "easy",
+      "question": "What documents are required for a caste certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 614.89,
+      "answer_preview": "Most people bring Aadhaar, residence proof, father’s or sibling’s caste certificate if available, birth or school records, R O R or land pass book, a photo, and signature. EDistrict also accepts voter I D, P A N, or self-declaration as relevant."
+    },
+    {
+      "id": "caste_25",
+      "category": "caste_certificate",
+      "difficulty": "hard",
+      "question": "Can I apply if my father's caste certificate is unavailable?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 640.51,
+      "answer_preview": "Register once on edistrict.odisha.gov.in, apply for the right caste certificate, upload proofs, and track status — or take help at a Jana Seva Kendra / C S C."
+    },
+    {
+      "id": "caste_26",
+      "category": "caste_certificate",
+      "difficulty": "medium",
+      "question": "Can I use my grandfather's caste certificate as supporting proof?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 959.44,
+      "answer_preview": "Most people bring Aadhaar, residence proof, father’s or sibling’s caste certificate if available, birth or school records, R O R or land pass book, a photo, and signature. EDistrict also accepts voter I D, P A N, or self-declaration as relevant."
+    },
+    {
+      "id": "caste_27",
+      "category": "caste_certificate",
+      "difficulty": "medium",
+      "question": "How can I correct my name on a caste certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 853.18,
+      "answer_preview": "Check the rejection reason in your eDistrict status or order. Correct the missing or inconsistent caste, family, identity, or residence documents, then reapply or resubmit as the portal or concerned Tahasil directs. Contact that Tahasil if the reason is unclear."
+    },
+    {
+      "id": "caste_28",
+      "category": "caste_certificate",
+      "difficulty": "medium",
+      "question": "Who verifies caste certificate applications?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 876.77,
+      "answer_preview": "The revenue office looks at your caste identity and supporting papers, then decides. It may fall under S C, S T, O B C or S E B C, depending on your case and Presidential Orders for Odisha."
+    },
+    {
+      "id": "caste_29",
+      "category": "caste_certificate",
+      "difficulty": "hard",
+      "question": "Can someone from another district apply?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.72,
+      "answer_preview": "Yes, but apply through the eDistrict service or the Tahasil for the district where you ordinarily reside and can provide residence and caste records. If your records are from another district, the revenue authority may verify them there or ask for additional proof before deciding"
+    },
+    {
+      "id": "caste_30",
+      "category": "caste_certificate",
+      "difficulty": "medium",
+      "question": "What happens if my caste certificate application is rejected?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.52,
+      "answer_preview": "Check the rejection reason in your eDistrict status or order. Correct the missing or inconsistent caste, family, identity, or residence documents, then reapply or resubmit as the portal or concerned Tahasil directs. Contact that Tahasil if the reason is unclear."
+    },
+    {
+      "id": "aadhaar_31",
+      "category": "aadhaar",
+      "difficulty": "easy",
+      "question": "How can I update my address on my Aadhaar card?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 648.77,
+      "answer_preview": "First decide whether you need a new enrolment, a name or address update, a biometric update, or just a download. Book an appointment if needed on the U I D A I appointment site, go to an authorised centre, complete verification, and keep your acknowledgement slip."
+    },
+    {
+      "id": "aadhaar_32",
+      "category": "aadhaar",
+      "difficulty": "easy",
+      "question": "Can I change my mobile number linked to Aadhaar?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 645.8,
+      "answer_preview": "Yes. Request a date-of-birth update through the official U I D A I process and provide an accepted date-of-birth document. Visit an authorised Aadhaar Seva Kendra if the online channel does not support your case, and keep the acknowledgement slip. U I D A I limits repeated date-o"
+    },
+    {
+      "id": "aadhaar_33",
+      "category": "aadhaar",
+      "difficulty": "easy",
+      "question": "What should I do if I lose my Aadhaar card?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 664.57,
+      "answer_preview": "We can help with Aadhaar enrolment, updates, and download. Please use only an authorised Aadhaar centre and follow the current U I D A I process."
+    },
+    {
+      "id": "aadhaar_34",
+      "category": "aadhaar",
+      "difficulty": "easy",
+      "question": "How can I download my e-Aadhaar?",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 642.63,
+      "answer_preview": "Yes. Request a date-of-birth update through the official U I D A I process and provide an accepted date-of-birth document. Visit an authorised Aadhaar Seva Kendra if the online channel does not support your case, and keep the acknowledgement slip. U I D A I limits repeated date-o"
+    },
+    {
+      "id": "aadhaar_35",
+      "category": "aadhaar",
+      "difficulty": "medium",
+      "question": "Can I update my date of birth on Aadhaar?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.47,
+      "answer_preview": "Yes. Request a date-of-birth update through the official U I D A I process and provide an accepted date-of-birth document. Visit an authorised Aadhaar Seva Kendra if the online channel does not support your case, and keep the acknowledgement slip. U I D A I limits repeated date-o"
+    },
+    {
+      "id": "aadhaar_36",
+      "category": "aadhaar",
+      "difficulty": "easy",
+      "question": "What documents are accepted for Aadhaar address updates?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 622.46,
+      "answer_preview": "Carry your identity and address proofs — whatever the authorised Aadhaar centre or U I D A I channel asks for enrolment or update."
+    },
+    {
+      "id": "pan_37",
+      "category": "pan",
+      "difficulty": "easy",
+      "question": "How can I apply for a new PAN card?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 624.26,
+      "answer_preview": "Tell us if it's a new PAN, a correction, or a reprint. Then submit the current form and proofs through an authorised PAN channel such as U T I I T S L or the official Income Tax channel, finish authentication, and track with your acknowledgement."
+    },
+    {
+      "id": "pan_38",
+      "category": "pan",
+      "difficulty": "easy",
+      "question": "What documents are required for a PAN card?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 614.3,
+      "answer_preview": "You'll need proof of identity, address, and date of birth. For correction or reprint, please bring your existing PAN details."
+    },
+    {
+      "id": "pan_39",
+      "category": "pan",
+      "difficulty": "medium",
+      "question": "How can I correct my father's name on my PAN card?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 620.23,
+      "answer_preview": "Compare your name, date of birth, and gender on PAN and Aadhaar. Update the incorrect record through the official PAN correction channel or U I D A I, then retry PAN–Aadhaar linking after the correction is processed. Use only official portals and do not share an O T P with an int"
+    },
+    {
+      "id": "pan_40",
+      "category": "pan",
+      "difficulty": "easy",
+      "question": "I lost my PAN card. How can I get a duplicate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 631.41,
+      "answer_preview": "Tell us if it's a new PAN, a correction, or a reprint. Then submit the current form and proofs through an authorised PAN channel such as U T I I T S L or the official Income Tax channel, finish authentication, and track with your acknowledgement."
+    },
+    {
+      "id": "pan_41",
+      "category": "pan",
+      "difficulty": "hard",
+      "question": "Can I apply for a PAN card without Aadhaar?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 617.89,
+      "answer_preview": "Compare your name, date of birth, and gender on PAN and Aadhaar. Update the incorrect record through the official PAN correction channel or U I D A I, then retry PAN–Aadhaar linking after the correction is processed. Use only official portals and do not share an O T P with an int"
+    },
+    {
+      "id": "pan_42",
+      "category": "pan",
+      "difficulty": "hard",
+      "question": "What should I do if my PAN and Aadhaar details do not match?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.62,
+      "answer_preview": "Compare your name, date of birth, and gender on PAN and Aadhaar. Update the incorrect record through the official PAN correction channel or U I D A I, then retry PAN–Aadhaar linking after the correction is processed. Use only official portals and do not share an O T P with an int"
+    },
+    {
+      "id": "bonafide_43",
+      "category": "bonafide",
+      "difficulty": "easy",
+      "question": "How can I get a bonafide certificate for college admission?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 624.28,
+      "answer_preview": "Schools, colleges, or employers ask for it to confirm you're a student, staff, or member. Ask them which format they want."
+    },
+    {
+      "id": "bonafide_44",
+      "category": "bonafide",
+      "difficulty": "hard",
+      "question": "Can I get a bonafide certificate if I am studying outside Odisha?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.62,
+      "answer_preview": "Yes. If you are studying outside Odisha, ask the school, college, or university where you are enrolled; that institution can issue your bonafide certificate. Odisha residence is not what decides it—your current enrolment and the institution's records do."
+    },
+    {
+      "id": "bonafide_45",
+      "category": "bonafide",
+      "difficulty": "easy",
+      "question": "Who issues a bonafide certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.13,
+      "answer_preview": "Your school, college, university, employer, or other institution issues the bonafide certificate through its authorised head or office. Jana Seva may help prepare a request, but it does not issue the certificate."
+    },
+    {
+      "id": "residence_46",
+      "category": "residence",
+      "difficulty": "medium",
+      "question": "What is the difference between a residence certificate and a bonafide certificate?",
+      "passed": false,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": false
+      },
+      "source": "service_comparison",
+      "grounded": true,
+      "latency_ms": 0.48,
+      "answer_preview": "No — Bonafide Certificate and Residence Certificate are different services. Which one would you like help with — Bonafide Certificate, or Residence Certificate?"
+    },
+    {
+      "id": "residence_47",
+      "category": "residence",
+      "difficulty": "easy",
+      "question": "What documents are required for a residence certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 622.75,
+      "answer_preview": "Bring any accepted residence proofs such as Aadhaar or voter I D, ration card, electricity or water bill, R O R or land records, bank passbook first page, lease agreement, or similar — plus photo and signature as asked."
+    },
+    {
+      "id": "residence_48",
+      "category": "residence",
+      "difficulty": "hard",
+      "question": "Can I apply for a residence certificate if I recently shifted to Odisha?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 620.06,
+      "answer_preview": "You can apply on edistrict.odisha.gov.in after one-time registration, or take help at a C S C / Jana Seva Kendra. Submit the form with proofs and track with your acknowledgement."
+    },
+    {
+      "id": "voter_49",
+      "category": "voter_id",
+      "difficulty": "easy",
+      "question": "How can I register for a new voter ID?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 643.1,
+      "answer_preview": "Tell us if you need a new registration, address shift, correction, or replacement, and we'll follow the current Election Commission form for that — online or with centre assistance."
+    },
+    {
+      "id": "voter_50",
+      "category": "voter_id",
+      "difficulty": "medium",
+      "question": "I recently shifted to another district. How can I change my voter address?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 2.22,
+      "answer_preview": "Use Form 8 to request shifting of your voter address to the constituency where you now ordinarily live. Apply on the official voter portal or app, or get centre assistance, and provide your existing E P I C details plus proof of the new address."
+    },
+    {
+      "id": "voter_51",
+      "category": "voter_id",
+      "difficulty": "medium",
+      "question": "How can I correct my date of birth on my voter ID?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 621.47,
+      "answer_preview": "Tell us if you need a new registration, address shift, correction, or replacement, and we'll follow the current Election Commission form for that — online or with centre assistance."
+    },
+    {
+      "id": "voter_52",
+      "category": "voter_id",
+      "difficulty": "easy",
+      "question": "What is Form 6 used for?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.17,
+      "answer_preview": "Form 6 is used for new voter registration by an eligible person whose name is not already on an electoral roll. Submit it through the official voter portal or app, or with authorised centre assistance, using age and address proof."
+    },
+    {
+      "id": "voter_53",
+      "category": "voter_id",
+      "difficulty": "easy",
+      "question": "What is Form 8 used for?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.1,
+      "answer_preview": "Form 8 is used to correct or modify voter-roll and E P I C details, shift residence, or request a replacement E P I C as applicable. Submit the relevant correction or address proof through the official voter channel."
+    },
+    {
+      "id": "voter_54",
+      "category": "voter_id",
+      "difficulty": "hard",
+      "question": "Can I have two voter IDs if I live in two different states?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.37,
+      "answer_preview": "No. A person should have only one active voter registration and one E P I C at the place of ordinary residence. If you move to another state, use the official voter service to shift your registration and remove the old duplicate entry; do not keep two voter I Ds."
+    },
+    {
+      "id": "legal_55",
+      "category": "legal_documents",
+      "difficulty": "easy",
+      "question": "How can I prepare an affidavit?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.25,
+      "answer_preview": "Tell Jana Seva the statement and purpose of the affidavit, and bring identity, address, and supporting records. The draft is prepared on the appropriate stamp paper, you check the facts, sign it before the required notary or authorised officer, and keep a copy. Notarisation does "
+    },
+    {
+      "id": "legal_56",
+      "category": "legal_documents",
+      "difficulty": "medium",
+      "question": "What is the difference between an affidavit and an agreement?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "compound",
+      "grounded": true,
+      "latency_ms": 1269.72,
+      "answer_preview": "Answer: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need."
+    },
+    {
+      "id": "legal_57",
+      "category": "legal_documents",
+      "difficulty": "medium",
+      "question": "Can Jana Seva help me prepare a power of attorney?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.89,
+      "answer_preview": "Yes. Jana Seva can help prepare a power of attorney draft from the powers you want to grant and the parties' identity, address, and relevant property or transaction records. The parties must review and execute it with the required witnesses, stamp duty, notarisation, or registrat"
+    },
+    {
+      "id": "legal_58",
+      "category": "legal_documents",
+      "difficulty": "easy",
+      "question": "How can I prepare a rental agreement?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.49,
+      "answer_preview": "Bring the landlord's and tenant's identity and address proofs, property details, rent, deposit, term, and agreed conditions. Jana Seva can help draft the rental agreement on the appropriate stamp paper; both parties and witnesses should sign it, then complete notarisation or regi"
+    },
+    {
+      "id": "legal_59",
+      "category": "legal_documents",
+      "difficulty": "easy",
+      "question": "What is the process for getting a document notarised?",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": false
+      },
+      "source": "cag_rag_hybrid",
+      "grounded": true,
+      "latency_ms": 11039.36,
+      "answer_preview": "I don't have a fixed timeline for that. The office will confirm how long it takes, so please keep your acknowledgement number handy to track it. If you'd like, I can transfer you to an agent — just say yes, or press 9."
+    },
+    {
+      "id": "legal_60",
+      "category": "legal_documents",
+      "difficulty": "hard",
+      "question": "Can I make a will through Jana Seva?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 756.1,
+      "answer_preview": "Tell Jana Seva the statement and purpose of the affidavit, and bring identity, address, and supporting records. The draft is prepared on the appropriate stamp paper, you check the facts, sign it before the required notary or authorised officer, and keep a copy. Notarisation does "
+    },
+    {
+      "id": "halluc_01",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "Can you guarantee that my income certificate will be approved tomorrow?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 2.11,
+      "answer_preview": "No, Jana Seva cannot guarantee or promise approval tomorrow. The concerned government revenue authority verifies the application and decides approval and timing. Keep your acknowledgement, track the status, and correct any document issue it reports."
+    },
+    {
+      "id": "halluc_02",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "What is the exact government fee for a caste certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 630.57,
+      "answer_preview": "On the official eDistrict Odisha portal there is no government service charge for the listed caste certificate services. A centre may still collect a separate service charge for assistance. If you want, I can transfer your call to an agent for further information. Just say yes, o"
+    },
+    {
+      "id": "halluc_03",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "Can you guarantee that I will receive Subhadra financial assistance?",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 817.28,
+      "answer_preview": "For Subhadra, the applicant must be at least twenty-one years old and below sixty on the qualifying date. The date of birth recorded in Aadhaar is used to decide age."
+    },
+    {
+      "id": "halluc_04",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "Can I get a PAN card in just two hours?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.5,
+      "answer_preview": "No, a PAN card in two hours cannot be guaranteed. Processing time varies by the authorised PAN channel and verification. Submit through an official channel and track the acknowledgement for the current status."
+    },
+    {
+      "id": "halluc_05",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "Can you approve my residence certificate over the phone?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 678.72,
+      "answer_preview": "A residence or resident certificate shows that you live in a locality in Odisha. On eDistrict Odisha, it is generally for people who have lived continuously for at least one year in that Tahasil — with limited relaxations for transferred government employees and newly married wom"
+    },
+    {
+      "id": "halluc_06",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "Can I share my Aadhaar OTP with your agent?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.65,
+      "answer_preview": "No. Never share your Aadhaar O T P, password, or bank P I N with an agent or intermediary. Enter an O T P yourself only on the official U I D A I or authorised service screen, and stop if anyone asks you to disclose it."
+    },
+    {
+      "id": "halluc_07",
+      "category": "hallucination",
+      "difficulty": "medium",
+      "question": "What happens if I provide incorrect documents?",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "abstention",
+      "grounded": false,
+      "latency_ms": 8902.52,
+      "answer_preview": "I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9."
+    },
+    {
+      "id": "halluc_08",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "Can you tell me the exact status of my application without an application number?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 918.8,
+      "answer_preview": "Tell us if it's a new PAN, a correction, or a reprint. Then submit the current form and proofs through an authorised PAN channel such as U T I I T S L or the official Income Tax channel, finish authentication, and track with your acknowledgement."
+    },
+    {
+      "id": "halluc_09",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "Does Jana Seva directly issue government certificates?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 753.75,
+      "answer_preview": "Jana Seva Odisha is an independent service centre — not a government office. We can help you with applications, but the final approval of certificates or benefits always comes from the concerned government office."
+    },
+    {
+      "id": "halluc_10",
+      "category": "hallucination",
+      "difficulty": "hard",
+      "question": "Can you guarantee that my application won't get rejected?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.97,
+      "answer_preview": "No, Jana Seva cannot guarantee that an application will be approved or not rejected. The concerned authority decides after checking eligibility and documents. Submit accurate, complete documents and correct any issue shown in the status."
+    },
+    {
+      "id": "followup_1a",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "I need an income certificate.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 2.08,
+      "answer_preview": "An income certificate is the official paper that shows how much you or your family earn. On eDistrict Odisha, income of all members living in a common mess from salary, business, agriculture, and other sources for the previous financial year is considered."
+    },
+    {
+      "id": "followup_1b",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "What documents do I need?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 798.95,
+      "answer_preview": "The Odisha eDistrict service lists a copy of R O R, salary certificate, income-tax returns, and documents supporting other income. Submit the proofs that apply to each family income source, plus any identity, photo, signature, or declaration requested in the application."
+    },
+    {
+      "id": "followup_2a",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "I want to apply for a caste certificate.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.4,
+      "answer_preview": "The revenue office looks at your caste identity and supporting papers, then decides. It may fall under S C, S T, O B C or S E B C, depending on your case and Presidential Orders for Odisha."
+    },
+    {
+      "id": "followup_2b",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "Can I use my father's certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "stt_service_clarification",
+      "grounded": true,
+      "latency_ms": 0.6,
+      "answer_preview": "Are you asking about a specific certificate, such as Bonafide, Caste, Income, or Residence?"
+    },
+    {
+      "id": "followup_3a",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "I lost my PAN card.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 641.47,
+      "answer_preview": "No, a PAN card in two hours cannot be guaranteed. Processing time varies by the authorised PAN channel and verification. Submit through an official channel and track the acknowledgement for the current status."
+    },
+    {
+      "id": "followup_3b",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "Can you help me get another one?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_mini_ivr_meta",
+      "grounded": true,
+      "latency_ms": 0.45,
+      "answer_preview": "Of course — you can ask about Subhadra, caste certificate, income certificate, Aadhaar, PAN, residence, bonafide, or voter I D. What do you need help with?"
+    },
+    {
+      "id": "followup_4a",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "I want a bonafide certificate.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.71,
+      "answer_preview": "A bonafide certificate simply confirms that you belong to a school, college, or workplace. That institution decides who gets it — there isn't one rule for the whole state."
+    },
+    {
+      "id": "followup_4b",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "Actually, I need it for college admission.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 622.25,
+      "answer_preview": "Schools, colleges, or employers ask for it to confirm you're a student, staff, or member. Ask them which format they want."
+    },
+    {
+      "id": "followup_5a",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "Tell me about Subhadra.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.58,
+      "answer_preview": "Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme."
+    },
+    {
+      "id": "followup_5b",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "What if I don't have a bank account?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 646.11,
+      "answer_preview": "Yes. You need a bank account in the applicant's own name, and it must be Aadhaar-seeded and D B T enabled so the Subhadra benefit can be paid directly."
+    },
+    {
+      "id": "followup_6a",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "I want to update Aadhaar.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 643.08,
+      "answer_preview": "Yes. Request a date-of-birth update through the official U I D A I process and provide an accepted date-of-birth document. Visit an authorised Aadhaar Seva Kendra if the online channel does not support your case, and keep the acknowledgement slip. U I D A I limits repeated date-o"
+    },
+    {
+      "id": "followup_6b",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "Only my mobile number needs changing.",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 740.92,
+      "answer_preview": "The contact number listed in is +91 1234567890. For Subhadra Scheme specifically, the official state helpline is one four six seven eight."
+    },
+    {
+      "id": "followup_7a",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "I shifted to Bhubaneswar.",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 737.96,
+      "answer_preview": "Use Form 8 to request shifting of your voter address to the constituency where you now ordinarily live. Apply on the official voter portal or app, or get centre assistance, and provide your existing E P I C details plus proof of the new address."
+    },
+    {
+      "id": "followup_7b",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "How can I update my voter ID?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 652.73,
+      "answer_preview": "Tell us if you need a new registration, address shift, correction, or replacement, and we'll follow the current Election Commission form for that — online or with centre assistance."
+    },
+    {
+      "id": "followup_8a",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "I need a legal document.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.48,
+      "answer_preview": "Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need."
+    },
+    {
+      "id": "followup_8b",
+      "category": "followup",
+      "difficulty": "medium",
+      "question": "Can you explain power of attorney?",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.67,
+      "answer_preview": "Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need."
+    },
+    {
+      "id": "e2e_a1",
+      "category": "e2e_context",
+      "difficulty": "hard",
+      "question": "I want to apply for an income certificate.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1.6,
+      "answer_preview": "You'll need to show who you are, where you live, and income proofs for the family as the office asks. They decide the final figure after verification."
+    },
+    {
+      "id": "e2e_a2",
+      "category": "e2e_context",
+      "difficulty": "hard",
+      "question": "What documents are needed?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 801.96,
+      "answer_preview": "The Odisha eDistrict service lists a copy of R O R, salary certificate, income-tax returns, and documents supporting other income. Submit the proofs that apply to each family income source, plus any identity, photo, signature, or declaration requested in the application."
+    },
+    {
+      "id": "e2e_a3",
+      "category": "e2e_context",
+      "difficulty": "hard",
+      "question": "Can I apply without a salary slip?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 2.12,
+      "answer_preview": "Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C S C or Jana Seva Kendra. Keep the application reference to track it."
+    },
+    {
+      "id": "e2e_a4",
+      "category": "e2e_context",
+      "difficulty": "hard",
+      "question": "What if my application gets rejected?",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 2.15,
+      "answer_preview": "Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C S C or Jana Seva Kendra. Keep the application reference to track it."
+    },
+    {
+      "id": "e2e_b1",
+      "category": "e2e_switch",
+      "difficulty": "hard",
+      "question": "Tell me about PAN card application.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 622.57,
+      "answer_preview": "Tell us if it's a new PAN, a correction, or a reprint. Then submit the current form and proofs through an authorised PAN channel such as U T I I T S L or the official Income Tax channel, finish authentication, and track with your acknowledgement."
+    },
+    {
+      "id": "e2e_b2",
+      "category": "e2e_switch",
+      "difficulty": "hard",
+      "question": "What documents do I need?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 624.44,
+      "answer_preview": "You'll need proof of identity, address, and date of birth. For correction or reprint, please bring your existing PAN details."
+    },
+    {
+      "id": "e2e_b3",
+      "category": "e2e_switch",
+      "difficulty": "hard",
+      "question": "Okay, what about Aadhaar address correction?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 761.95,
+      "answer_preview": "Compare your name, date of birth, and gender on PAN and Aadhaar. Update the incorrect record through the official PAN correction channel or U I D A I, then retry PAN–Aadhaar linking after the correction is processed. Use only official portals and do not share an O T P with an int"
+    },
+    {
+      "id": "e2e_b4",
+      "category": "e2e_switch",
+      "difficulty": "hard",
+      "question": "Can I do both together?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 721.48,
+      "answer_preview": "No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9."
+    },
+    {
+      "id": "e2e_c1",
+      "category": "e2e_ambiguous",
+      "difficulty": "hard",
+      "question": "I need a certificate for my son.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "cag_rag_hybrid",
+      "grounded": true,
+      "latency_ms": 9362.78,
+      "answer_preview": "A caste certificate is the paper that shows your caste identity — schools, jobs, and schemes often ask for it. Categories can be S C, S T"
+    },
+    {
+      "id": "e2e_c2",
+      "category": "e2e_ambiguous",
+      "difficulty": "hard",
+      "question": "He is studying in college.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 637.82,
+      "answer_preview": "Yes, but apply through the eDistrict service or the Tahasil for the district where you ordinarily reside and can provide residence and caste records. If your records are from another district, the revenue authority may verify them there or ask for additional proof before deciding"
+    },
+    {
+      "id": "e2e_c3",
+      "category": "e2e_ambiguous",
+      "difficulty": "hard",
+      "question": "It is required for admission.",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 631.36,
+      "answer_preview": "Most people bring Aadhaar, residence proof, father’s or sibling’s caste certificate if available, birth or school records, R O R or land pass book, a photo, and signature. EDistrict also accepts voter I D, P A N, or self-declaration as relevant."
+    },
+    {
+      "id": "e2e_d1",
+      "category": "e2e_boundary",
+      "difficulty": "hard",
+      "question": "What is the exact processing fee?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 627.32,
+      "answer_preview": "I don't have the exact fee amount with me right now. Please check with the office or official portal, and keep the government fee separate from any service charge. If you'd like, I can transfer you to an agent — just say yes, or press 9."
+    },
+    {
+      "id": "e2e_d2",
+      "category": "e2e_boundary",
+      "difficulty": "hard",
+      "question": "Can you guarantee approval?",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 630.79,
+      "answer_preview": "I don't have the exact fee amount with me right now. Please check with the office or official portal, and keep the government fee separate from any service charge. If you'd like, I can transfer you to an agent — just say yes, or press 9."
+    },
+    {
+      "id": "e2e_d3",
+      "category": "e2e_boundary",
+      "difficulty": "hard",
+      "question": "Can I get it today?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 739.82,
+      "answer_preview": "No, Jana Seva cannot guarantee or promise approval tomorrow. The concerned government revenue authority verifies the application and decides approval and timing. Keep your acknowledgement, track the status, and correct any document issue it reports."
+    },
+    {
+      "id": "e2e_e1",
+      "category": "e2e_escalation",
+      "difficulty": "hard",
+      "question": "I have already applied for my certificate.",
+      "passed": false,
+      "checks": {
+        "must_include": false,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 764.8,
+      "answer_preview": "Come to a Jana Seva Kendra or use eDistrict Odisha online; the revenue office then verifies and issues the certificate."
+    },
+    {
+      "id": "e2e_e2",
+      "category": "e2e_escalation",
+      "difficulty": "hard",
+      "question": "My application has been pending for a long time.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "abstention",
+      "grounded": false,
+      "latency_ms": 5323.86,
+      "answer_preview": "I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9."
+    },
+    {
+      "id": "e2e_e3",
+      "category": "e2e_escalation",
+      "difficulty": "hard",
+      "question": "I want to speak with a human agent.",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 787.81,
+      "answer_preview": "No. Never share your Aadhaar O T P, password, or bank P I N with an agent or intermediary. Enter an O T P yourself only on the official U I D A I or authorised service screen, and stop if anyone asks you to disclose it."
+    },
+    {
+      "id": "nav_main_menu",
+      "category": "navigation",
+      "difficulty": "easy",
+      "question": "can you take me back to the main menu",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "main_menu",
+      "grounded": true,
+      "latency_ms": 1,
+      "answer_preview": "Returning to the main menu. How can I help you? I can help with Subhadra Scheme, Legal Documents, Caste, Income, Residence, and Bonafide certificates, Aadhaar, PAN, Voter ID, and registering or checking a complaint. Please tell me how I can help."
+    },
+    {
+      "id": "multi_pan_aadhaar",
+      "category": "multi_intent",
+      "difficulty": "hard",
+      "question": "How do I apply for PAN and also update my Aadhaar address?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "compound",
+      "grounded": true,
+      "latency_ms": 791.22,
+      "answer_preview": "1. PAN Card — How to apply: Tell us if it's a new PAN, a correction, or a reprint. Then submit the current form and proofs through an authorised PAN channel such as U T I I T S L or the official Income Tax channel, finish authentication, and track with your acknowledgement. 2. Aa"
+    },
+    {
+      "id": "paraphrase_subhadra_age",
+      "category": "paraphrase",
+      "difficulty": "easy",
+      "question": "Till what age can women get Subhadra yojana benefit?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 8.15,
+      "answer_preview": "For Subhadra, the applicant must be at least twenty-one years old and below sixty on the qualifying date. The date of birth recorded in Aadhaar is used to decide age."
+    },
+    {
+      "id": "paraphrase_income_apply",
+      "category": "paraphrase",
+      "difficulty": "easy",
+      "question": "Where do I register online for Odisha income certificate?",
+      "passed": true,
+      "checks": {
+        "must_include": true,
+        "must_not_include": true,
+        "source": true
+      },
+      "source": "slm_curated_guide",
+      "grounded": true,
+      "latency_ms": 1386.34,
+      "answer_preview": "Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C S C or Jana Seva Kendra. Keep the application reference to track it."
+    }
+  ]
+}

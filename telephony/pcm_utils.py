@@ -328,47 +328,80 @@ def _silence_pcm(duration_ms: int = 500) -> bytes:
     return b"\x00\x00" * n_samples
 
 
-_PROCESSING_PULSE_PCM_CACHE: bytes | None = None
+_PROCESSING_PULSE_PCM_CACHE: dict[float, bytes] = {}
 
 
 def generate_processing_pulse_pcm(peak_amplitude: float = 2600.0) -> bytes:
     """
-    Generate a gentle, telephony-safe ascending dual-tone waiting/processing chime
-    (C5 -> E5, ~195 ms, 8 kHz s16le mono) to reassure callers while STT/AI/TTS runs.
+    Soft soothing waiting melody (~1.8s, 8 kHz s16le mono) for hold while STT/AI/TTS runs.
+    Gentle C-major pentatonic arpeggio with a light pad — telephony-safe, not a harsh beep.
     """
-    global _PROCESSING_PULSE_PCM_CACHE
-    if _PROCESSING_PULSE_PCM_CACHE is not None and peak_amplitude == 2600.0:
-        return _PROCESSING_PULSE_PCM_CACHE
+    key = round(float(peak_amplitude), 1)
+    cached = _PROCESSING_PULSE_PCM_CACHE.get(key)
+    if cached is not None:
+        return cached
 
-    def _soft_tone(freq_hz: float, duration_ms: int, fade_in_ms: int = 15, fade_out_ms: int = 25) -> np.ndarray:
-        n_samples = int(PBX_SAMPLE_RATE * duration_ms / 1000)
+    def _soft_tone(
+        freq_hz: float,
+        duration_ms: int,
+        *,
+        amp_scale: float = 1.0,
+        fade_in_ms: int = 40,
+        fade_out_ms: int = 60,
+    ) -> np.ndarray:
+        n_samples = max(1, int(PBX_SAMPLE_RATE * duration_ms / 1000))
         t = np.arange(n_samples, dtype=np.float32) / float(PBX_SAMPLE_RATE)
+        # Soft fundamental + quiet octave harmonic (bell-ish, not buzzy)
         wave_arr = (
-            0.85 * np.sin(2.0 * math.pi * freq_hz * t)
-            + 0.15 * np.sin(2.0 * math.pi * (freq_hz * 2.0) * t)
+            0.78 * np.sin(2.0 * math.pi * freq_hz * t)
+            + 0.16 * np.sin(2.0 * math.pi * (freq_hz * 2.0) * t)
+            + 0.06 * np.sin(2.0 * math.pi * (freq_hz * 3.0) * t)
         ).astype(np.float32)
-
-        fi = min(int(PBX_SAMPLE_RATE * fade_in_ms / 1000), n_samples // 3)
-        fo = min(int(PBX_SAMPLE_RATE * fade_out_ms / 1000), n_samples // 2)
+        fi = min(int(PBX_SAMPLE_RATE * fade_in_ms / 1000), max(1, n_samples // 3))
+        fo = min(int(PBX_SAMPLE_RATE * fade_out_ms / 1000), max(1, n_samples // 2))
         if fi > 0:
             wave_arr[:fi] *= 0.5 * (1.0 - np.cos(np.pi * np.arange(fi, dtype=np.float32) / fi))
         if fo > 0:
             wave_arr[-fo:] *= 0.5 * (1.0 + np.cos(np.pi * np.arange(fo, dtype=np.float32) / fo))
-        return wave_arr * float(peak_amplitude)
+        return wave_arr * float(peak_amplitude) * float(amp_scale)
 
-    tone1 = _soft_tone(523.25, duration_ms=75, fade_in_ms=15, fade_out_ms=20)
-    gap = np.zeros(int(PBX_SAMPLE_RATE * 25 / 1000), dtype=np.float32)
-    tone2 = _soft_tone(659.25, duration_ms=95, fade_in_ms=15, fade_out_ms=30)
+    def _gap(ms: int) -> np.ndarray:
+        return np.zeros(max(0, int(PBX_SAMPLE_RATE * ms / 1000)), dtype=np.float32)
 
-    combined = np.concatenate([tone1, gap, tone2])
+    # Soothing ascending then settling phrase (C4–A4 pentatonic)
+    phrase = [
+        _soft_tone(261.63, 220, amp_scale=0.85, fade_in_ms=50, fade_out_ms=70),  # C4
+        _gap(30),
+        _soft_tone(329.63, 220, amp_scale=0.90, fade_in_ms=40, fade_out_ms=70),  # E4
+        _gap(30),
+        _soft_tone(392.00, 260, amp_scale=0.95, fade_in_ms=40, fade_out_ms=80),  # G4
+        _gap(40),
+        _soft_tone(440.00, 280, amp_scale=1.00, fade_in_ms=35, fade_out_ms=90),  # A4
+        _gap(50),
+        _soft_tone(392.00, 240, amp_scale=0.80, fade_in_ms=40, fade_out_ms=90),  # G4
+        _gap(30),
+        _soft_tone(329.63, 300, amp_scale=0.70, fade_in_ms=45, fade_out_ms=110),  # E4 settle
+    ]
+    combined = np.concatenate(phrase)
+    # Very light low pad under the phrase for warmth
+    t_all = np.arange(len(combined), dtype=np.float32) / float(PBX_SAMPLE_RATE)
+    pad = (
+        0.18 * np.sin(2.0 * math.pi * 130.81 * t_all)  # C3
+        + 0.10 * np.sin(2.0 * math.pi * 196.00 * t_all)  # G3
+    ).astype(np.float32)
+    pad_env = np.ones_like(pad)
+    edge = min(len(pad) // 5, int(PBX_SAMPLE_RATE * 0.25))
+    if edge > 0:
+        pad_env[:edge] = 0.5 * (1.0 - np.cos(np.pi * np.arange(edge, dtype=np.float32) / edge))
+        pad_env[-edge:] = 0.5 * (1.0 + np.cos(np.pi * np.arange(edge, dtype=np.float32) / edge))
+    combined = combined + pad * pad_env * float(peak_amplitude)
+    peak = float(np.max(np.abs(combined))) if combined.size else 0.0
+    if peak > float(peak_amplitude) > 0:
+        combined = combined * (float(peak_amplitude) / peak)
     combined = np.clip(combined, -32767.0, 32767.0).astype("<i2")
     pcm = combined.tobytes()
-
-    if peak_amplitude == 2600.0:
-        _PROCESSING_PULSE_PCM_CACHE = pcm
+    _PROCESSING_PULSE_PCM_CACHE[key] = pcm
     return pcm
-
-
 # ──────────────────────────────────────────────────────────────────────────────
 # Chunker
 # ──────────────────────────────────────────────────────────────────────────────

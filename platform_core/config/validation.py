@@ -7,6 +7,7 @@ class ModelAliasConfig(BaseModel):
     model: str
     description: Optional[str] = ""
     capabilities: List[str] = Field(default_factory=list)
+    context_tokens: Optional[int] = None
 
 
 class ProviderConfig(BaseModel):
@@ -20,6 +21,7 @@ class ProviderConfig(BaseModel):
     reasoning_effort: Optional[str] = None
     device: Optional[str] = None
     trust_remote_code: Optional[bool] = False
+    num_ctx: Optional[int] = None
 
 
 class EmbeddingsConfig(BaseModel):

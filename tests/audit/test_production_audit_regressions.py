@@ -649,9 +649,9 @@ async def test_waiting_processing_sound_plays_on_slow_turn_and_stops_cleanly():
     from telephony import ivr_session as ivr_mod
     from telephony.pcm_utils import generate_processing_pulse_pcm
 
-    # 1. Verify gentle dual-tone waiting PCM amplitude and format
+    # 1. Verify soothing waiting melody PCM amplitude and format (~1.8s phrase)
     pulse = generate_processing_pulse_pcm()
-    assert len(pulse) >= 2400
+    assert len(pulse) >= 8000  # longer soft arpeggio, not a short beep
     samples = np.frombuffer(pulse, dtype="<i2")
     assert 500 < int(np.max(np.abs(samples))) <= 2600
 

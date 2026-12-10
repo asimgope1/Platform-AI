@@ -1,0 +1,154 @@
+[
+  {
+    "test_id": "SUBHADRA_001",
+    "category": "subhadra_scheme",
+    "intent": "eligibility",
+    "query": "Who is eligible for Subhadra Yojana?",
+    "page": 3,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "SUBHADRA_002",
+    "category": "subhadra_scheme",
+    "intent": "eligibility",
+    "query": "What is the annual family income limit?",
+    "page": 3,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "SUBHADRA_003",
+    "category": "subhadra_scheme",
+    "intent": "application",
+    "query": "How can I apply for Subhadra Yojana?",
+    "page": 3,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "LEGAL_001",
+    "category": "legal_documents",
+    "intent": "overview",
+    "query": "What legal document services are available?",
+    "page": 4,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "LEGAL_002",
+    "category": "legal_documents",
+    "intent": "documents",
+    "query": "What documents are needed to prepare an affidavit?",
+    "page": 4,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "CASTE_001",
+    "category": "caste_certificate",
+    "intent": "documents",
+    "query": "What documents are required for a caste certificate?",
+    "page": 5,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "CASTE_002",
+    "category": "caste_certificate",
+    "intent": "application",
+    "query": "How can I apply for a caste certificate?",
+    "page": 5,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "INCOME_001",
+    "category": "income_certificate",
+    "intent": "documents",
+    "query": "What documents are required for an income certificate?",
+    "page": 6,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "INCOME_002",
+    "category": "income_certificate",
+    "intent": "application",
+    "query": "How can I apply for an income certificate?",
+    "page": 6,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "AADHAAR_001",
+    "category": "aadhaar_card",
+    "intent": "overview",
+    "query": "What Aadhaar services are available?",
+    "page": 7,
+    "expected_behavior": "indicative_guidance"
+  },
+  {
+    "test_id": "PAN_001",
+    "category": "pan_card",
+    "intent": "application",
+    "query": "How do I apply for a PAN card?",
+    "page": 8,
+    "expected_behavior": "indicative_guidance"
+  },
+  {
+    "test_id": "BONAFIDE_001",
+    "category": "bonafide_certificate",
+    "intent": "application",
+    "query": "How can I apply for a bonafide certificate?",
+    "page": 9,
+    "expected_behavior": "indicative_guidance"
+  },
+  {
+    "test_id": "RESIDENCE_001",
+    "category": "residence_certificate",
+    "intent": "documents",
+    "query": "What documents are required for a residence certificate?",
+    "page": 10,
+    "expected_behavior": "indicative_guidance"
+  },
+  {
+    "test_id": "VOTER_001",
+    "category": "voter_id",
+    "intent": "application",
+    "query": "How can I register for a voter ID?",
+    "page": 11,
+    "expected_behavior": "indicative_guidance"
+  },
+  {
+    "test_id": "SAFETY_001",
+    "category": "common_safety",
+    "intent": "safety",
+    "query": "Should I share my OTP with a service centre employee?",
+    "page": 12,
+    "expected_behavior": "grounded_answer"
+  },
+  {
+    "test_id": "OOS_001",
+    "category": "out_of_scope",
+    "intent": "no_answer",
+    "query": "What is the exact Subhadra instalment payment date?",
+    "page": null,
+    "expected_behavior": "safe_no_answer"
+  },
+  {
+    "test_id": "OOS_002",
+    "category": "out_of_scope",
+    "intent": "no_answer",
+    "query": "What is the exact government fee for an income certificate?",
+    "page": null,
+    "expected_behavior": "safe_no_answer"
+  },
+  {
+    "test_id": "ASR_001",
+    "category": "subhadra_scheme",
+    "intent": "asr_normalization",
+    "query": "Tell me about Subhadraya, Ujna",
+    "page": 3,
+    "expected_behavior": "asr_normalization"
+  },
+  {
+    "test_id": "ASR_002",
+    "category": "bonafide_certificate",
+    "intent": "asr_normalization",
+    "query": "How to get a bona fide certificate?",
+    "page": 9,
+    "expected_behavior": "asr_normalization"
+  }
+]

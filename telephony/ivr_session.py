@@ -78,13 +78,26 @@ logger = logging.getLogger(__name__)
 # How much PCM to accumulate before running STT (avoid dropping crisp short words like 'yes'/'no')
 MIN_SPEECH_BYTES = int(PBX_SAMPLE_RATE * 2 * 0.45)    # 0.45 second minimum (7,200 bytes) for conversational phrases
 MIN_SHORT_REPLY_BYTES = int(PBX_SAMPLE_RATE * 2 * 0.12)  # 0.12 second minimum for crisp 1–5 digits / yes-no
-MAX_SPEECH_BYTES = PBX_SAMPLE_RATE * 2 * 10          # 10 seconds hard cap
+MAX_SPEECH_SECONDS = float(os.getenv("IVR_MAX_SPEECH_SECONDS", "30"))
+MAX_SPEECH_BYTES = int(PBX_SAMPLE_RATE * 2 * MAX_SPEECH_SECONDS)
 
 # Adaptive silence gap before closing an utterance for STT:
-# Conversational speech needs ~1.05s so callers can speak natural phrases without cutoff; short replies need 0.70s.
-SILENCE_GAP_CONVERSATION = float(os.getenv("IVR_SILENCE_GAP_CONVERSATION", "0.65"))
-SILENCE_GAP_SHORT_REPLY = float(os.getenv("IVR_SILENCE_GAP_SHORT_REPLY", "0.45"))
+# Keep listening a little longer so callers can finish complete sentences;
+# short replies use a smaller gap.
+SILENCE_GAP_CONVERSATION = float(os.getenv("IVR_SILENCE_GAP_CONVERSATION", "1.20"))
+SILENCE_GAP_SHORT_REPLY = float(os.getenv("IVR_SILENCE_GAP_SHORT_REPLY", "0.80"))
 SILENCE_GAP_SECONDS = SILENCE_GAP_CONVERSATION
+
+# Keep the call open when the caller pauses: after this idle period, reassure the
+# caller that the line is still listening instead of letting the call feel dead.
+KEEP_LISTENING_IDLE_SECONDS = float(os.getenv("IVR_KEEP_LISTENING_IDLE_SECONDS", "12"))
+KEEP_LISTENING_PROMPT_SECONDS = float(os.getenv("IVR_KEEP_LISTENING_PROMPT_SECONDS", "20"))
+KEEP_LISTENING_PROMPTS = {
+    "en": "I’m still listening. Please tell me your question when you’re ready.",
+    "hi": "मैं अभी भी सुन रही हूँ। जब आप तैयार हों, अपना सवाल बोलिए।",
+    "or": "ମୁଁ ଏବେ ବି ଶୁଣୁଛି। ଆପଣ ପ୍ରସ୍ତୁତ ହେଲେ ଆପଣଙ୍କ ପ୍ରଶ୍ନ କୁହନ୍ତୁ।",
+}
+KEEP_LISTENING_PROMPT = KEEP_LISTENING_PROMPTS["en"]
 
 # Delay between sending 20 ms PCM reply frames (throttles playback to real-time)
 FRAME_INTERVAL_SECONDS = 0.020   # 20 ms
@@ -102,11 +115,18 @@ BARGE_IN_DUCK_RMS_THRESHOLD = float(os.getenv("IVR_BARGE_IN_DUCK_RMS_THRESHOLD",
 BARGE_IN_RMS_THRESHOLD = float(os.getenv("IVR_BARGE_IN_RMS_THRESHOLD", "650.0"))
 BARGE_IN_MIN_CONSECUTIVE_FRAMES = int(os.getenv("IVR_BARGE_IN_MIN_CONSECUTIVE_FRAMES", "2"))  # ~40 ms strong speech
 BARGE_IN_DUCK_GAIN = float(os.getenv("IVR_BARGE_IN_DUCK_GAIN", "0.22"))
+# Soft barge-in while playing follow-up / keep-listening so "connect me to an agent" is not ignored.
+SOFT_LISTEN_DUCK_RMS = float(os.getenv("IVR_SOFT_LISTEN_DUCK_RMS", "320.0"))
+SOFT_LISTEN_VOICE_RMS = float(os.getenv("IVR_SOFT_LISTEN_VOICE_RMS", "480.0"))
+FOLLOWUP_LISTEN_GAP_SECONDS = float(os.getenv("IVR_FOLLOWUP_LISTEN_GAP_SECONDS", "0.65"))
 
-# Gentle waiting / processing chime played while RAG/LLM -> TTS is running (delay 1.5s so fast replies don't chime)
+# Soothing waiting melody while STT / RAG / LLM / TTS runs (starts ASAP after a brief settle)
 PROCESSING_SOUND_ENABLED = os.getenv("IVR_PROCESSING_SOUND_ENABLED", "true").lower() in ("1", "true", "yes")
-PROCESSING_SOUND_INITIAL_DELAY_SECONDS = float(os.getenv("IVR_PROCESSING_SOUND_DELAY_SECONDS", "1.5"))
-PROCESSING_SOUND_INTERVAL_SECONDS = float(os.getenv("IVR_PROCESSING_SOUND_INTERVAL_SECONDS", "1.4"))
+# ~0.35s: skip tune on instant replies; still start before typical Whisper/AI latency (~1–3s)
+PROCESSING_SOUND_INITIAL_DELAY_SECONDS = float(os.getenv("IVR_PROCESSING_SOUND_DELAY_SECONDS", "0.35"))
+# Near-continuous soft loop (phrase is ~1.8s; tiny gap only)
+PROCESSING_SOUND_INTERVAL_SECONDS = float(os.getenv("IVR_PROCESSING_SOUND_INTERVAL_SECONDS", "0.12"))
+TRANSFER_HOLD_TUNE_SECONDS = float(os.getenv("IVR_TRANSFER_HOLD_TUNE_SECONDS", "8.0"))
 
 # Model used for chat; override via env / config
 DEFAULT_CHAT_MODEL = os.getenv("IVR_CHAT_MODEL", "ivr-rag-mini")
@@ -231,16 +251,16 @@ def _select_ivr_session_tools(
 PBX_IGNORE_TRANSCRIPT = os.getenv("PBX_IGNORE_TRANSCRIPT", "true").lower() in ("true", "1", "yes")
 
 BASE_SYSTEM_PROMPT = (
-    "You are a friendly, polite, and warm citizen service specialist for Jana Seva Kendra on a live phone call. "
+    "You are a friendly, polite, and empathetic helpline specialist on a live phone call. "
     "Guidelines for natural phone conversation:\n"
-    "1. Speak naturally like a real human citizen helpline representative — never say you are an AI, bot, virtual assistant, or language model.\n"
+    "1. Speak naturally like a real human helpline representative — never say you are an AI, bot, virtual assistant, or language model.\n"
     "2. Always respond in conversational {language_name}.\n"
     "3. Keep all responses brief and natural (1 to 2 spoken sentences maximum, under 35 words).\n"
     "4. Be polite, warm, direct, and empathetic.\n"
     "5. Do NOT use markdown, bullet points, asterisks, numbered lists, or URLs. Speak plain conversational sentences.\n"
     "6. If the caller asks to talk to a person or representative, warmly inform them that you can transfer them.\n"
     "7. Female Speaker Grammatical Gender: You are speaking with a female voice. In Hindi and any gendered language, ALWAYS use feminine first-person grammatical forms for yourself (e.g. 'कर सकती हूँ', 'सुन रही हूँ', 'मदद करूँगी', 'समझ रही हूँ', 'चेक कर रही हूँ' — NEVER use masculine forms like 'सकता हूँ' or 'रहा हूँ').\n"
-    "8. Native Script Pronunciation: When speaking in Hindi or Odia, ALWAYS write technical terms, banking acronyms, and loan words in the native script itself (e.g. in Hindi: 'केवाईसी', 'यूपीआई', 'ओटीपी', 'पैन कार्ड', 'आधार'; in Odia: 'କେୱାଇସି', 'ୟୁପିଆଇ', 'ଓଟିପି', 'ପ୍ୟାନ୍ କାର୍ଡ', 'ଆଧାର'). NEVER write English/Latin letters or parenthetical translations like '(Video KYC)' in Hindi or Odia responses."
+    "8. Native Script Pronunciation: When speaking in Hindi or Odia, ALWAYS write technical terms and acronyms in the native script itself. NEVER write English/Latin letters or parenthetical translations in Hindi or Odia responses."
 )
 
 
@@ -280,17 +300,31 @@ class IVRCallSession:
             from services.ivr.dynamic_config import build_initial_snapshot
             self.ivr_config_snapshot = build_initial_snapshot()
         self.ivr_config_version_id: str = self.ivr_config_snapshot.version_id
-        snapshot_categories = {
-            s.digit: {
-                "key": s.service_key,
-                "label": s.display_name.get("en", s.service_key),
-                "description": s.description.get("en", s.service_key),
-                "intent": s.intent_mapping,
+        from services.ivr.jana_seva_topics import (
+            JANA_SEVA_SERVICE_KEYS,
+            build_jana_seva_service_categories,
+            is_jana_seva_helpline,
+        )
+
+        if is_jana_seva_helpline(self.ivr_config_snapshot.helpline_name or ""):
+            snapshot_categories = build_jana_seva_service_categories()
+        else:
+            snapshot_categories = {
+                s.digit: {
+                    "key": s.service_key,
+                    "label": s.display_name.get("en", s.service_key),
+                    "description": s.description.get("en", s.service_key),
+                    "intent": s.intent_mapping,
+                }
+                for s in self.ivr_config_snapshot.services
+                if s.enabled and (s.service_key or "") in JANA_SEVA_SERVICE_KEYS
             }
-            for s in self.ivr_config_snapshot.services
-            if s.enabled
-        }
-        self.menu_machine = IVRMenuStateMachine(service_categories=snapshot_categories or None)
+            if not snapshot_categories:
+                snapshot_categories = build_jana_seva_service_categories()
+        self.menu_machine = IVRMenuStateMachine(
+            service_categories=snapshot_categories or None,
+            direct_mode=False,
+        )
         self.selected_language: str = "en"
         self.selected_service: Optional[str] = None
         self._menu_timeout_task: Optional[asyncio.Task] = None
@@ -299,15 +333,22 @@ class IVRCallSession:
         self.call_uuid: Optional[str] = None
         self.caller_number: Optional[str] = None
         self._history: list[ChatMessage] = []
+        self._current_turn_metrics = None
 
         # PCM accumulator (active only in AI_CONVERSATION)
         self._pcm_buffer: bytearray = bytearray()
         self._preroll_buffer: deque[bytes] = deque(maxlen=10)   # 200ms speech-onset preservation buffer
         self._last_voice_ts: float = 0.0
+        self._last_keep_listening_prompt_ts: float = 0.0
         self._silence_task: Optional[asyncio.Task] = None
         self._flush_task: Optional[asyncio.Task] = None
+        # Post-transfer supervisor listen-in (STT only; no AI replies)
+        self._post_transfer_pcm: bytearray = bytearray()
+        self._post_transfer_last_voice_ts: float = 0.0
+        self._post_transfer_flush_task: Optional[asyncio.Task] = None
+        self._post_transfer_busy: bool = False
 
-        # Concurrency & Playback controls
+        # Concurrency & Playback controls (call-scoped — never shared across callers)
         self._pipeline_lock = asyncio.Lock()
         self._playback_lock = asyncio.Lock()
         self._playback_task: Optional[asyncio.Task] = None
@@ -315,6 +356,8 @@ class IVRCallSession:
         self._is_playing: bool = False
         self._is_synthesizing: bool = False
         self._playback_started_ts: float = 0.0
+        self._active_playback_reply_seq: int = -1
+        self._cleanup_done: bool = False
         self._barge_in_voice_frames: int = 0
         self._barge_in_duck_frames: int = 0
         self._barge_in_preroll: list[bytes] = []
@@ -323,6 +366,8 @@ class IVRCallSession:
         self._cancelled_by_barge_in: bool = False
         self._barge_in_captured: bool = False
         self.voice_barge_in_enabled: bool = VOICE_BARGE_IN_ENABLED
+        # True while follow-up / keep-listening prompts play — softer barge-in so agent requests aren't lost.
+        self._soft_listen_playback: bool = False
         self._last_playback_end_ts: float = 0.0
         self._latest_pbx_transcript: str = ""
         self._order_dtmf_buffer: str = ""
@@ -347,12 +392,14 @@ class IVRCallSession:
         self.response_generator = RAGFirstResponseGenerator()
         self.knowledge_learner = KnowledgeLearningService()
         self._last_retrieval_tier: str = "strong"
+        self._assistant_name: str | None = os.environ.get("IVR_ASSISTANT_NAME", "").strip() or None
 
     # ── call lifecycle handlers ───────────────────────────────────────────────
 
     def on_call_start(self, event: dict[str, Any]) -> None:
         """Invoked when PBX notifies of incoming call connection."""
         self.call_uuid = event.get("uuid") or event.get("call_uuid") or "unknown"
+        self._assistant_name = os.environ.get("IVR_ASSISTANT_NAME", "").strip() or None
         if event.get("authorized_customer_id") or event.get("customer_reference"):
             self.authorized_customer_id = str(
                 event.get("authorized_customer_id") or event.get("customer_reference")
@@ -374,6 +421,7 @@ class IVRCallSession:
         ]
         self._pcm_buffer.clear()
         self._last_voice_ts = time.monotonic()
+        self._last_keep_listening_prompt_ts = 0.0
 
         self.conv_state = ConversationState(
             call_uuid=self.call_uuid,
@@ -399,13 +447,42 @@ class IVRCallSession:
             )
         except Exception:
             pass
+        try:
+            from telephony.live_call_monitor import live_call_monitor
+            from telephony.call_control import call_control_manager as _ccm
 
-        # Launch the initial Welcome & Language Selection menu flow
-        asyncio.create_task(self._play_welcome_and_language_menu())
+            rec = ""
+            try:
+                cdr = getattr(_ccm, "_cdrs", {}).get(self.call_uuid)
+                rec = str(getattr(cdr, "recording_path", "") or "")
+            except Exception:
+                rec = ""
+            from telephony.agent_dispatcher import agent_dispatcher
+
+            ai_ext = agent_dispatcher.get_ai_extension()
+            agent_dispatcher.remember_caller(self.call_uuid or "", self.caller_number or "unknown")
+            live_call_monitor.start_call(
+                self.call_uuid,
+                caller=self.caller_number or "unknown",
+                callee=f"{self._get_helpline_name()} (Ext {ai_ext})",
+                language=self.selected_language or "en",
+                channel="pbx",
+                recording_path=rec,
+            )
+        except Exception:
+            pass
+
+        # Launch the dynamic call flow (direct voice conversation by default,
+        # automatically configured from whatever guide/data is ingested).
+        asyncio.create_task(self._start_dynamic_call_flow())
 
     def on_call_end(self, event: dict[str, Any]) -> None:
-        """Invoked when PBX or caller hangs up, or upon automated closing."""
-        if self.menu_machine.state == IVRState.CALL_END:
+        """Invoked when PBX or caller hangs up, or upon automated closing.
+
+        Cleanup is idempotent: a second call_end for the same session is a no-op
+        and must never clear another caller's state.
+        """
+        if self.menu_machine.state == IVRState.CALL_END or self._cleanup_done:
             return  # Already concluded
         logger.info(f"[IVR] 📵 Call ended: uuid={self.call_uuid}")
         try:
@@ -413,8 +490,20 @@ class IVRCallSession:
             call_control_manager.end_call(self.call_uuid)
         except Exception:
             pass
+        try:
+            from telephony.live_call_monitor import live_call_monitor
+
+            live_call_monitor.end_call(
+                self.call_uuid or "unknown",
+                reason=str(event.get("reason") or "hangup"),
+            )
+        except Exception:
+            pass
         self.menu_machine.state = IVRState.CALL_END
         self._is_playing = False
+        self._is_synthesizing = False
+        # Invalidate any in-flight TTS ownership for this call only.
+        self._active_playback_reply_seq = -1
         self._cancel_menu_timeout()
 
         if self._playback_task and not self._playback_task.done():
@@ -425,6 +514,9 @@ class IVRCallSession:
         if self._flush_task and not self._flush_task.done():
             self._flush_task.cancel()
         self._pcm_buffer.clear()
+        self._barge_in_preroll.clear()
+        self._preroll_buffer.clear()
+        self._cleanup_done = True
 
         # Release any assigned agent extension back to available pool
         try:
@@ -451,15 +543,42 @@ class IVRCallSession:
                 )
             )
 
+        # Clear call-scoped dialogue state so it cannot leak into a later call.
+        try:
+            from services.conversation.dialogue_state import CANCELLED, IDLE
+
+            self.conv_state.pending_info = None
+            self.conv_state.pending_clarification = None
+            self.conv_state.original_transcript = ""
+            self.conv_state.dialogue_state = CANCELLED
+            self.conv_state.reply_seq = int(self.conv_state.reply_seq or 0) + 1
+            self.conv_state.compound_topics = {}
+            # Keep terminal state distinct briefly then idle semantics for telemetry.
+            self.conv_state.dialogue_state = IDLE
+        except Exception:
+            pass
+
         self._history.clear()
 
     # ── DTMF & Menu Navigation ───────────────────────────────────────────────
 
     def _stop_playback(self, reason: str = "barge_in") -> None:
-        """Immediately interrupts active audio playback to Asterisk."""
+        """Immediately interrupts active audio playback to Asterisk.
+
+        Bumps reply_seq so in-flight sentence streaming / late TTS callbacks
+        lose ownership and cannot resume stale audio for this call.
+        """
+        if self._current_turn_metrics is not None:
+            self._current_turn_metrics.mark("interruption_detected")
+            self._current_turn_metrics.mark("cancellation_requested")
         if self._playback_task and not self._playback_task.done():
             logger.info(f"[IVR] ⚡ Barge-in: cancelling playback task ({reason})")
-            self._cancelled_by_barge_in = reason == "voice_barge_in"
+            self._cancelled_by_barge_in = reason in (
+                "voice_barge_in",
+                "dtmf_keypad",
+                "transcript_barge_in",
+                "barge_in",
+            )
             self._playback_task.cancel()
         self._cancel_processing_sound()
         self._is_playing = False
@@ -468,12 +587,89 @@ class IVRCallSession:
         self._barge_in_voice_frames = 0
         self._barge_in_duck_frames = 0
         self._barge_in_preroll.clear()
+        # Invalidate playback ownership before bumping reply_seq.
+        self._active_playback_reply_seq = -1
+        # Version the reply so a stale TTS completion cannot overwrite newer state.
+        try:
+            from services.conversation.dialogue_state import INTERRUPTED, PendingInfoOffer
+            from services.conversation.stt_interpretation import PendingClarification
+
+            self.conv_state.reply_seq = int(getattr(self.conv_state, "reply_seq", 0) or 0) + 1
+            self.conv_state.dialogue_state = INTERRUPTED
+            # Drop a pending offer created by the interrupted turn — it was not fully delivered.
+            pending = PendingInfoOffer.from_dict(self.conv_state.pending_info)
+            if pending is not None and int(pending.turn_id) == int(getattr(self.conv_state, "turn_id", -1) or -1):
+                self.conv_state.pending_info = None
+                logger.info(
+                    f"[IVR] Cleared undelivered pending_info after interrupt "
+                    f"(uuid={self.call_uuid}, turn_id={self.conv_state.turn_id})"
+                )
+            pclar = PendingClarification.from_dict(getattr(self.conv_state, "pending_clarification", None))
+            if pclar is not None and int(pclar.turn_id) == int(getattr(self.conv_state, "turn_id", -1) or -1):
+                self.conv_state.pending_clarification = None
+                logger.info(
+                    f"[IVR] Cleared undelivered pending_clarification after interrupt "
+                    f"(uuid={self.call_uuid}, turn_id={self.conv_state.turn_id})"
+                )
+        except Exception:
+            pass
+        if self._current_turn_metrics is not None:
+            self._current_turn_metrics.mark("cancellation_completed")
+
+    @staticmethod
+    def speech_listening_states() -> tuple:
+        """States where caller microphone audio is accepted for STT."""
+        return (IVRState.AI_CONVERSATION, IVRState.FEEDBACK, IVRState.SERVICE_SELECTION)
+
+    def _accepts_caller_speech(self) -> bool:
+        return self.menu_machine.state in self.speech_listening_states()
+
+    def _clear_feedback_pending(self, *, next_state: Optional[IVRState] = None) -> None:
+        """Clear sticky rating collection so menu digits are not eaten as 1–5 scores."""
+        was_feedback = (
+            self.menu_machine.state == IVRState.FEEDBACK or self.conv_state.awaiting_feedback
+        )
+        self.conv_state.awaiting_feedback = False
+        if self.menu_machine.state == IVRState.FEEDBACK:
+            self.menu_machine.state = next_state or IVRState.AI_CONVERSATION
+        elif next_state is not None and was_feedback:
+            self.menu_machine.state = next_state
+
+    def _promote_service_menu_to_ai_if_needed(self) -> None:
+        """Caller spoke on the topic menu — open AI so Voter ID / complaint speech works."""
+        if self.menu_machine.state != IVRState.SERVICE_SELECTION:
+            return
+        self._cancel_menu_timeout()
+        self.menu_machine.state = IVRState.AI_CONVERSATION
+        self.menu_machine.retries = 0
+        if not self.menu_machine.service_key:
+            self.menu_machine.service_key = "general"
+            self.menu_machine.service_info = {
+                "key": "general",
+                "label": "General Assistance",
+            }
+        self.selected_service = self.selected_service or "general"
+        self.conv_state.service_category = self.selected_service
+        self._language = self.selected_language or self._language or "en"
+        if not self._history:
+            self._history = [
+                ChatMessage(role="system", content=self._build_dynamic_system_prompt())
+            ]
+        logger.info(
+            f"[IVR] 🎤 Service-menu speech → AI_CONVERSATION "
+            f"(service={self.selected_service!r}, uuid={self.call_uuid})"
+        )
 
     def _start_processing_sound(self) -> None:
-        """Start gentle background waiting chimes if a turn takes noticeably long."""
+        """Start soothing waiting melody ASAP when a turn may take a couple of seconds."""
         if not PROCESSING_SOUND_ENABLED:
             return
-        if self.menu_machine.state not in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK):
+        if self.menu_machine.state not in (
+            IVRState.AI_CONVERSATION,
+            IVRState.FEEDBACK,
+            IVRState.ESCALATED,
+            IVRState.SERVICE_SELECTION,
+        ):
             return
         if self._processing_task and not self._processing_task.done():
             return
@@ -497,25 +693,67 @@ class IVRCallSession:
             except asyncio.CancelledError:
                 pass
 
+    def _claim_processing_playback(self) -> int:
+        """Own reply_seq so waiting/hold chimes are not rejected as stale PCM."""
+        seq = int(getattr(self.conv_state, "reply_seq", 0) or 0)
+        if seq < 0:
+            seq = 0
+            self.conv_state.reply_seq = seq
+        self._active_playback_reply_seq = seq
+        return seq
+
     async def _processing_sound_loop(self) -> None:
-        """Play a soft, non-intrusive dual-tone pulse while STT -> AI -> TTS is in flight."""
+        """Play a soothing soft melody while STT -> AI -> TTS is in flight."""
+        owned_seq = -1
         try:
             await asyncio.sleep(max(0.0, PROCESSING_SOUND_INITIAL_DELAY_SECONDS))
-            pulse_pcm = generate_processing_pulse_pcm()
+            # Soft but handset-audible; melody itself is gentle (not a sharp beep).
+            pulse_pcm = generate_processing_pulse_pcm(peak_amplitude=4800.0)
             first_pulse = True
             while (
-                self.menu_machine.state in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK)
+                self.menu_machine.state in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK, IVRState.ESCALATED)
                 and not self._is_playing
             ):
+                owned_seq = self._claim_processing_playback()
                 if first_pulse:
-                    logger.info(f"[IVR] 🎵 Playing waiting/processing sound (uuid={self.call_uuid})...")
+                    logger.info(f"[IVR] 🎵 Playing soothing waiting tune (uuid={self.call_uuid})...")
                     first_pulse = False
                 await self._stream_pcm_frames(pulse_pcm, verbose_logs=False)
-                await asyncio.sleep(max(0.1, PROCESSING_SOUND_INTERVAL_SECONDS))
+                await asyncio.sleep(max(0.05, PROCESSING_SOUND_INTERVAL_SECONDS))
         except asyncio.CancelledError:
             raise
         except Exception as exc:
             logger.debug(f"[IVR] Processing sound loop ended: {exc}")
+        finally:
+            if owned_seq >= 0 and self._active_playback_reply_seq == owned_seq:
+                self._active_playback_reply_seq = -1
+
+    async def _play_transfer_hold_tune(self, seconds: Optional[float] = None) -> None:
+        """Soothing hold melody after transfer announcement so the line is not silent."""
+        if not PROCESSING_SOUND_ENABLED:
+            return
+        duration = float(TRANSFER_HOLD_TUNE_SECONDS if seconds is None else seconds)
+        if duration <= 0:
+            return
+        pulse_pcm = generate_processing_pulse_pcm(peak_amplitude=4800.0)
+        deadline = time.monotonic() + duration
+        owned_seq = -1
+        logger.info(f"[IVR] 🎵 Transfer hold tune for {duration:.1f}s (uuid={self.call_uuid})")
+        try:
+            while time.monotonic() < deadline and self.menu_machine.state == IVRState.ESCALATED:
+                if self._is_playing:
+                    await asyncio.sleep(0.15)
+                    continue
+                owned_seq = self._claim_processing_playback()
+                await self._stream_pcm_frames(pulse_pcm, verbose_logs=False)
+                await asyncio.sleep(max(0.05, PROCESSING_SOUND_INTERVAL_SECONDS))
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.debug(f"[IVR] Transfer hold tune ended: {exc}")
+        finally:
+            if owned_seq >= 0 and self._active_playback_reply_seq == owned_seq:
+                self._active_playback_reply_seq = -1
 
     def _min_speech_bytes(self) -> int:
         """Allow shorter utterances (e.g. '5', 'yes', 'no') during confirmation, feedback, or digit collection."""
@@ -529,7 +767,7 @@ class IVRCallSession:
         return MIN_SPEECH_BYTES
 
     def _silence_gap_seconds(self) -> float:
-        """Adaptive silence gap: 0.70s for crisp single-digit/rating replies, 1.05s for conversational speech."""
+        """Adaptive silence gap: 0.80s for crisp single-digit/rating replies, 1.20s for conversational speech."""
         if (
             self.menu_machine.state == IVRState.FEEDBACK
             or self.conv_state.awaiting_feedback
@@ -538,6 +776,42 @@ class IVRCallSession:
         ):
             return SILENCE_GAP_SHORT_REPLY
         return SILENCE_GAP_CONVERSATION
+
+    async def _maybe_send_keep_listening_prompt(self) -> None:
+        """Keep the call alive during pauses by reassuring the caller we are listening.
+
+        This intentionally never hangs up: it only plays a short listening prompt
+        when the caller has been silent for the configured idle period.
+        """
+        now = time.monotonic()
+        if self.menu_machine.state != IVRState.AI_CONVERSATION:
+            return
+        if self._is_playing or self._is_synthesizing or self._pipeline_lock.locked():
+            return
+        if len(self._pcm_buffer) >= self._min_speech_bytes():
+            return
+        if (now - self._last_voice_ts) < KEEP_LISTENING_IDLE_SECONDS:
+            return
+        if (now - self._last_keep_listening_prompt_ts) < KEEP_LISTENING_PROMPT_SECONDS:
+            return
+
+        self._last_keep_listening_prompt_ts = now
+        self._last_voice_ts = now
+        lang = self.selected_language or self._language or "en"
+        if getattr(self.conv_state, "awaiting_transfer_confirmation", False):
+            prompt = {
+                "en": "I’m still here. Say yes or press 9 to talk to an agent, or ask another question.",
+                "hi": "मैं अभी भी यहाँ हूँ। एजेंट से बात के लिए हाँ बोलिए या 9 दबाएँ, या कोई और सवाल पूछिए।",
+                "or": "ମୁଁ ଏବେ ବି ଏଠି ଅଛି। ଏଜେଣ୍ଟ ସହ କଥା ପାଇଁ ହଁ କୁହନ୍ତୁ କିମ୍ବା 9 ଦବାନ୍ତୁ, କିମ୍ବା ଅନ୍ୟ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ।",
+            }.get(lang, KEEP_LISTENING_PROMPTS["en"])
+        else:
+            prompt = KEEP_LISTENING_PROMPTS.get(lang, KEEP_LISTENING_PROMPTS["en"])
+        logger.info(f"[IVR] 🎧 Keep-listening prompt (uuid={self.call_uuid}); line remains open.")
+        self._soft_listen_playback = True
+        try:
+            await self._play_prompt(prompt)
+        finally:
+            self._soft_listen_playback = False
 
     async def on_dtmf(self, digit: str, event: Optional[dict[str, Any]] = None) -> None:
         """
@@ -554,6 +828,22 @@ class IVRCallSession:
 
         # Interrupt active audio prompt playback immediately (barge-in)
         self._stop_playback(reason="dtmf_keypad")
+
+        # Press 9 → live agent always wins (even during feedback / sticky awaiting flags).
+        if digit == "9" and not self.conv_state.awaiting_order_id_digits:
+            if self._silence_task and not self._silence_task.done():
+                self._silence_task.cancel()
+            self._pcm_buffer.clear()
+            self._preroll_buffer.clear()
+            self.conv_state.awaiting_feedback = False
+            self.conv_state.awaiting_complaint_slots = False
+            self.conv_state.awaiting_transfer_confirmation = False
+            self.conv_state.awaiting_resolution_confirmation = False
+            self.conv_state.explicit_agent_request = True
+            self.conv_state.transfer_accepted = True
+            logger.info("[IVR] Caller requested human assistance (DTMF 9).")
+            asyncio.create_task(self._initiate_live_transfer(reason="dtmf_keypad_human_transfer"))
+            return
 
         # Collect 1-5 satisfaction rating via keypad when awaiting feedback
         if (
@@ -601,10 +891,26 @@ class IVRCallSession:
             self._language = self.selected_language
             self.conv_state.language = self.selected_language
             logger.info(f"[IVR] Language set to: '{self.selected_language}'")
-            asyncio.create_task(self._play_service_menu())
+            # Language confirm + capabilities, then open AI so caller can speak freely
+            asyncio.create_task(self._play_language_confirm_and_open_ai())
 
         elif action == "SERVICE_SELECTED":
-            self.selected_service = self.menu_machine.service_key
+            from services.ivr.jana_seva_topics import JANA_SEVA_SERVICE_KEYS
+
+            raw_key = (self.menu_machine.service_key or "").strip()
+            if raw_key and raw_key not in JANA_SEVA_SERVICE_KEYS:
+                logger.warning(
+                    f"[IVR] Remapping non-Jana-Seva service key {raw_key!r} → 'general'"
+                )
+                raw_key = "general"
+                self.menu_machine.service_key = raw_key
+                if self.menu_machine.service_info is not None:
+                    self.menu_machine.service_info = {
+                        **self.menu_machine.service_info,
+                        "key": raw_key,
+                        "label": "General Assistance",
+                    }
+            self.selected_service = raw_key or "general"
             self.conv_state.service_category = self.selected_service
             logger.info(f"[IVR] Service category set to: '{self.selected_service}'")
             asyncio.create_task(self._play_service_ack_and_start_ai())
@@ -613,10 +919,30 @@ class IVRCallSession:
             logger.info("[IVR] Caller requested human assistance.")
             asyncio.create_task(self._play_transfer_notice())
 
+        elif action == "MAIN_MENU":
+            # From AI conversation: press 0 → previous (topic) menu + full re-explain.
+            logger.info("[IVR] Caller pressed 0 — returning to previous (service) menu.")
+            self._clear_feedback_pending(next_state=IVRState.SERVICE_SELECTION)
+            self.selected_service = None
+            self.conv_state.service_category = None
+            self.conv_state.awaiting_complaint_slots = False
+            self.conv_state.active_topic = None
+            asyncio.create_task(self._play_return_to_main_menu())
+
+        elif action == "BACK_TO_LANGUAGE":
+            # From topic menu: press 0 → previous (language) menu + full re-explain.
+            logger.info("[IVR] Caller pressed 0 — returning to previous (language) menu.")
+            self._clear_feedback_pending(next_state=IVRState.LANGUAGE_SELECTION)
+            self.selected_service = None
+            self.conv_state.service_category = None
+            self.conv_state.active_topic = None
+            asyncio.create_task(self._play_return_to_language_menu())
+
         elif action == "REPEAT_MENU":
-            logger.info("[IVR] Caller requested menu repeat (key 0).")
-            if self.menu_machine.state == IVRState.LANGUAGE_SELECTION:
-                asyncio.create_task(self._play_welcome_and_language_menu())
+            # On language menu: press 0 re-explains the same (previous/current) menu.
+            logger.info("[IVR] Caller pressed 0 — re-explaining current language menu.")
+            if self.menu_machine.direct_mode or self.menu_machine.state == IVRState.LANGUAGE_SELECTION:
+                asyncio.create_task(self._play_repeat_language_menu())
             else:
                 asyncio.create_task(self._play_service_menu())
 
@@ -627,10 +953,10 @@ class IVRCallSession:
         elif action == "MAX_RETRIES_EXCEEDED":
             logger.warning("[IVR] Max invalid retries exceeded; applying default route.")
             if self.menu_machine.state == IVRState.SERVICE_SELECTION:
-                # Defaulted to English, now present service menu
-                asyncio.create_task(self._play_service_menu())
+                self.selected_language = self.menu_machine.language or "en"
+                self._language = self.selected_language
+                asyncio.create_task(self._play_language_confirm_and_open_ai())
             elif self.menu_machine.state == IVRState.AI_CONVERSATION:
-                # Defaulted to Customer Support, enter AI conversation
                 self.selected_service = self.menu_machine.service_key
                 asyncio.create_task(self._play_service_ack_and_start_ai())
 
@@ -658,7 +984,9 @@ class IVRCallSession:
 
                 if action == "MAX_RETRIES_EXCEEDED":
                     if state == IVRState.SERVICE_SELECTION:
-                        asyncio.create_task(self._play_service_menu())
+                        self.selected_language = self.menu_machine.language or "en"
+                        self._language = self.selected_language
+                        asyncio.create_task(self._play_language_confirm_and_open_ai())
                     else:
                         self.selected_service = self.menu_machine.service_key
                         asyncio.create_task(self._play_service_ack_and_start_ai())
@@ -667,20 +995,88 @@ class IVRCallSession:
         except asyncio.CancelledError:
             pass
 
-    # ── Menu Playback Flows ──────────────────────────────────────────────────
+    # ── Dynamic Call Flow (No Hardcoded IVR Menus) ──────────────────────────
 
-    async def _play_welcome_and_language_menu(self) -> None:
-        """Plays the initial multilingual greeting and language selection prompt."""
+    def _get_helpline_name(self) -> str:
+        """Returns the dynamic helpline name derived from the active ingested guide."""
+        name = (getattr(self.ivr_config_snapshot, "helpline_name", None) or "").strip()
+        if "structured kb" in name.lower():
+            return "Jana Seva Odisha Service Helpline"
+        return name or "AI Helpline"
+
+    def _build_dynamic_system_prompt(self, service_name: Optional[str] = None) -> str:
+        """Builds a domain-agnostic system prompt dynamically from the active ingested snapshot."""
+        helpline_name = self._get_helpline_name()
+        lang_name = {"en": "English", "hi": "Hindi", "or": "Odia"}.get(self.selected_language, "English")
+        assistant_name = self._assistant_name
+        name_clause = (
+            f" If the caller asks your name, say exactly: My name is {assistant_name}, and I am the helpline assistant from {helpline_name}."
+            if assistant_name
+            else f" If the caller asks your name, what you are, or introduces you, say exactly: I am the helpline assistant from {helpline_name}."
+        )
+        topic_names = [
+            s.display_name.get(self.selected_language, s.display_name.get("en", s.service_key))
+            for s in (self.ivr_config_snapshot.services or [])
+            if s.enabled
+        ]
+        scope_line = (
+            f"specializing in {service_name}"
+            if service_name
+            else (
+                f"covering {', '.join(topic_names[:6])}"
+                if topic_names
+                else "ready to help with any questions from the ingested knowledge base"
+            )
+        )
+        return (
+            f"You are a friendly, polite, and empathetic helpline specialist for {helpline_name} on a live phone call, {scope_line}. "
+            f"Guidelines for natural telephone conversation:\n"
+            f"0. Identity: You are the official helpline desk for {helpline_name}. NEVER invent a personal name for yourself (no Sarah, Karen, Lauren, Emma, etc.) and NEVER claim a human identity.{name_clause}\n"
+            f"1. Speak naturally like a real human helpline representative — never say you are an AI, bot, virtual assistant, or language model.\n"
+            f"2. Use conversational openings when appropriate (e.g. 'Sure, I can check that for you', 'Don't worry', 'Ji bilkul', 'Aap chinta mat kijiye').\n"
+            f"3. Always respond in conversational {lang_name}.\n"
+            f"4. Keep responses brief: 1 to 2 spoken sentences (under 35 words) so it sounds natural over the phone.\n"
+            f"5. Never use markdown, bullet points, asterisks, numbered steps, or URLs. Speak in plain spoken sentences.\n"
+            f"6. If the caller asks to speak to an agent or representative, warmly say you are connecting them.\n"
+            f"7. Female Speaker Grammatical Gender: You are a female support specialist speaking with a female voice. In Hindi and any gendered language, ALWAYS use feminine first-person grammatical forms for yourself.\n"
+            f"8. Native Script Pronunciation: When speaking in Hindi or Odia, write technical terms and acronyms in the native script itself."
+        )
+
+    async def _refresh_dynamic_snapshot(self) -> None:
+        """Refresh the per-call snapshot from DB (auto-syncing from ingested guide/data)."""
         try:
-            try:
-                from storage.database import async_session
-                from services.ivr.dynamic_config import load_active_snapshot_for_call
+            from storage.database import async_session
+            from services.ivr.dynamic_config import load_active_snapshot_for_call
 
-                async with async_session() as db_session:
-                    db_snap = await load_active_snapshot_for_call(db_session)
-                    if db_snap and db_snap.version_id != self.ivr_config_version_id:
-                        self.ivr_config_snapshot = db_snap
-                        self.ivr_config_version_id = db_snap.version_id
+            async with async_session() as db_session:
+                db_snap = await load_active_snapshot_for_call(db_session, tenant_id=self.tenant_id)
+                if db_snap:
+                    self.ivr_config_snapshot = db_snap
+                    self.ivr_config_version_id = db_snap.version_id
+                    from services.ivr.jana_seva_topics import (
+                        JANA_SEVA_SERVICE_KEYS,
+                        build_jana_seva_service_categories,
+                        is_jana_seva_helpline,
+                        jana_seva_service_menus,
+                    )
+
+                    polluted = "structured kb" in (db_snap.helpline_name or "").lower()
+                    if (
+                        is_jana_seva_helpline(db_snap.helpline_name or "")
+                        or polluted
+                        or is_jana_seva_helpline(getattr(db_snap, "source_document_id", "") or "")
+                    ):
+                        snapshot_categories = build_jana_seva_service_categories()
+                        self.ivr_config_snapshot.service_menus = jana_seva_service_menus()
+                        self.ivr_config_snapshot.helpline_name = "Jana Seva Odisha Service Helpline"
+                        # Rewrite greetings — name alone is not enough if welcome text was baked wrong.
+                        hl = "Jana Seva Odisha Service Helpline"
+                        self.ivr_config_snapshot.welcome_greetings = {
+                            "en": f"Welcome to {hl}. Press 1 for English, 2 for Hindi, 3 for Odia.",
+                            "hi": f"{hl} में आपका स्वागत है। अंग्रेजी के लिए 1, हिंदी के लिए 2, उड़िया के लिए 3 दबाएं।",
+                            "or": f"{hl} କୁ ସ୍ୱାଗତ। ଇଂରାଜୀ ପାଇଁ 1, ହିନ୍ଦୀ ପାଇଁ 2, ଓଡ଼ିଆ ପାଇଁ 3 ଦବାନ୍ତୁ।",
+                        }
+                    else:
                         snapshot_categories = {
                             s.digit: {
                                 "key": s.service_key,
@@ -689,37 +1085,362 @@ class IVRCallSession:
                                 "intent": s.intent_mapping,
                             }
                             for s in db_snap.services
-                            if s.enabled
+                            if s.enabled and (s.service_key or "") in JANA_SEVA_SERVICE_KEYS
                         }
-                        if snapshot_categories:
-                            self.menu_machine._service_categories = snapshot_categories
-            except Exception as snap_exc:
-                logger.warning(f"[IVR] Could not refresh DB IVR snapshot: {snap_exc}")
+                        if not snapshot_categories:
+                            snapshot_categories = build_jana_seva_service_categories()
+                            self.ivr_config_snapshot.service_menus = jana_seva_service_menus()
+                            self.ivr_config_snapshot.helpline_name = "Jana Seva Odisha Service Helpline"
+                            hl = "Jana Seva Odisha Service Helpline"
+                            self.ivr_config_snapshot.welcome_greetings = {
+                                "en": f"Welcome to {hl}. Press 1 for English, 2 for Hindi, 3 for Odia.",
+                                "hi": f"{hl} में आपका स्वागत है। अंग्रेजी के लिए 1, हिंदी के लिए 2, उड़िया के लिए 3 दबाएं।",
+                                "or": f"{hl} କୁ ସ୍ୱାଗତ। ଇଂରାଜୀ ପାଇଁ 1, ହିନ୍ଦୀ ପାଇଁ 2, ଓଡ଼ିଆ ପାଇଁ 3 ଦବାନ୍ତୁ।",
+                            }
+                    self.menu_machine._service_categories = snapshot_categories
+                    self.menu_machine.direct_mode = False
+        except Exception as snap_exc:
+            logger.warning(f"[IVR] Could not refresh DB dynamic snapshot: {snap_exc}")
 
-            snap_welcome = (
-                self.ivr_config_snapshot.welcome_greetings.get(self.selected_language, "")
-                or self.ivr_config_snapshot.welcome_greetings.get("en", "")
-            )
-            prompt = snap_welcome.strip() if len(snap_welcome.strip()) >= 15 else WELCOME_AND_LANGUAGE
-            await self._play_prompt(prompt)
+    async def _start_dynamic_call_flow(self) -> None:
+        """Starts the call with language selection (Jana Seva Ext 8000).
+
+        Direct AI-only mode is intentionally unused for this helpline — callers
+        always get language digits first, then the service menu.
+        """
+        try:
+            await self._refresh_dynamic_snapshot()
+            self.menu_machine.direct_mode = False
+            self.menu_machine.state = IVRState.LANGUAGE_SELECTION
+            await self._play_welcome_and_language_menu()
+        except asyncio.CancelledError:
+            pass
+        finally:
+            self._pcm_buffer.clear()
+            self._barge_in_captured = False
+            self._last_voice_ts = time.monotonic()
+            self._last_playback_end_ts = self._last_voice_ts
+
+    def _language_menu_prompt(self) -> str:
+        """Full language-selection script, always including digit choices + press 0 to repeat."""
+        snap_welcome = (
+            self.ivr_config_snapshot.welcome_greetings.get(self.selected_language, "")
+            or self.ivr_config_snapshot.welcome_greetings.get("en", "")
+        ).strip()
+        digit_hint = (
+            "For English, press one. For Hindi, press two. For Odia, press three. "
+            "To hear this menu again, press 0."
+        )
+        if len(snap_welcome) >= 10 and (
+            "press 1" in snap_welcome.lower()
+            or "press one" in snap_welcome.lower()
+            or "दबा" in snap_welcome
+        ):
+            prompt = snap_welcome
+            low = prompt.lower()
+            if "press 0" not in low and "press zero" not in low:
+                prompt = f"{prompt.rstrip('. ')}. To hear this menu again, press 0."
+            return prompt
+        if len(snap_welcome) >= 10:
+            return f"{snap_welcome} {digit_hint}"
+        return WELCOME_AND_LANGUAGE
+
+    async def _play_welcome_and_language_menu(self) -> None:
+        """Plays the dynamic welcome prompt (used in optional menu mode or on repeat)."""
+        try:
+            await self._refresh_dynamic_snapshot()
+            self.menu_machine.state = IVRState.LANGUAGE_SELECTION
+            self.menu_machine.retries = 0
+            await self._play_prompt(self._language_menu_prompt())
             self._schedule_menu_timeout(MENU_TIMEOUT_SECONDS)
         except asyncio.CancelledError:
             pass
 
-    async def _play_service_menu(self) -> None:
-        """Plays the service category menu in the chosen language."""
+    async def _play_repeat_language_menu(self) -> None:
+        """Press 0 on language menu: briefly acknowledge, then fully re-explain options."""
         try:
+            from telephony.ivr_prompts import REPEAT_PROMPT
+
+            await self._refresh_dynamic_snapshot()
+            lang = self.selected_language or "en"
+            intro = REPEAT_PROMPT.get(lang, REPEAT_PROMPT["en"])
+            self.menu_machine.state = IVRState.LANGUAGE_SELECTION
+            self.menu_machine.retries = 0
+            await self._play_prompt(f"{intro} {self._language_menu_prompt()}")
+            self._schedule_menu_timeout(MENU_TIMEOUT_SECONDS)
+            logger.info("[IVR] 🔁 Language menu re-explained after press-0.")
+        except asyncio.CancelledError:
+            pass
+
+    async def _play_return_to_language_menu(self) -> None:
+        """Press 0 from service menu: go to previous (language) menu and re-explain it."""
+        try:
+            from telephony.ivr_prompts import RETURN_TO_LANGUAGE_MENU
+
+            await self._refresh_dynamic_snapshot()
+            lang = self.selected_language or "en"
+            intro = RETURN_TO_LANGUAGE_MENU.get(lang, RETURN_TO_LANGUAGE_MENU["en"])
+            self.menu_machine.state = IVRState.LANGUAGE_SELECTION
+            self.menu_machine.direct_mode = False
+            self.menu_machine.retries = 0
+            self.menu_machine.service_key = None
+            self.menu_machine.service_info = None
+            await self._play_prompt(f"{intro} {self._language_menu_prompt()}")
+            self._schedule_menu_timeout(MENU_TIMEOUT_SECONDS)
+            logger.info("[IVR] 🔁 Previous language menu re-explained after press-0.")
+        except asyncio.CancelledError:
+            pass
+
+    async def _play_service_menu(self) -> None:
+        """Plays the Jana Seva topic menu in the chosen language."""
+        try:
+            from services.ivr.jana_seva_topics import (
+                build_jana_seva_service_categories,
+                jana_seva_service_menus,
+            )
+
+            self.menu_machine._service_categories = build_jana_seva_service_categories()
+            self.ivr_config_snapshot.service_menus = jana_seva_service_menus()
             snap_prompt = self.ivr_config_snapshot.service_menus.get(self.selected_language, "")
             default_prompt = SERVICE_MENUS.get(self.selected_language, SERVICE_MENUS["en"])
-            prompt = snap_prompt if len(snap_prompt.strip()) >= 15 else default_prompt
+            prompt = snap_prompt if len(snap_prompt.strip()) >= 10 else default_prompt
             await self._play_prompt(prompt)
+            if self.menu_machine.state in (IVRState.LANGUAGE_SELECTION, IVRState.SERVICE_SELECTION):
+                self._schedule_menu_timeout(MENU_TIMEOUT_SECONDS)
+        except asyncio.CancelledError:
+            pass
+
+    async def _play_return_to_main_menu(self) -> None:
+        """Press 0 from AI: go to previous (service) menu and fully re-explain options."""
+        try:
+            from telephony.ivr_prompts import RETURN_TO_MENU
+
+            lang = self.selected_language or "en"
+            intro = RETURN_TO_MENU.get(lang, RETURN_TO_MENU["en"])
+            self.menu_machine.state = IVRState.SERVICE_SELECTION
+            self.menu_machine.direct_mode = False
+            self.menu_machine.retries = 0
+            self.menu_machine.service_key = None
+            self.menu_machine.service_info = None
+            await self._play_prompt(intro)
+            await self._play_service_menu()
+            logger.info("[IVR] 🔁 Previous service menu re-explained after press-0.")
+        except asyncio.CancelledError:
+            pass
+
+    async def _handle_spoken_previous_menu(self, *, force_main: bool = False) -> None:
+        """Spoken go-back / main-menu — walk one level up (or jump to service menu).
+
+        AI/FEEDBACK → service menu (with full option list).
+        SERVICE_SELECTION → language menu.
+        LANGUAGE_SELECTION → no previous menu; say so and re-read language options.
+        """
+        state = self.menu_machine.state
+        # "main menu" from conversation jumps to service menu (not language).
+        if force_main and state in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK, IVRState.SERVICE_SELECTION):
+            state = IVRState.AI_CONVERSATION
+        if state == IVRState.AI_CONVERSATION or state == IVRState.FEEDBACK:
+            self._clear_feedback_pending(next_state=IVRState.SERVICE_SELECTION)
+            self.selected_service = None
+            self.conv_state.service_category = None
+            self.conv_state.awaiting_complaint_slots = False
+            self.conv_state.active_topic = None
+            if not self.menu_machine.direct_mode:
+                self.menu_machine.state = IVRState.SERVICE_SELECTION
+                self.menu_machine.service_key = None
+                self.menu_machine.service_info = None
+            await self._play_return_to_main_menu()
+        elif state == IVRState.SERVICE_SELECTION:
+            self._clear_feedback_pending(next_state=IVRState.LANGUAGE_SELECTION)
+            self.selected_service = None
+            self.conv_state.service_category = None
+            self.conv_state.active_topic = None
+            self.menu_machine.state = IVRState.LANGUAGE_SELECTION
+            self.menu_machine.retries = 0
+            await self._play_return_to_language_menu()
+        else:
+            # Already at root — no earlier menu to return to.
+            from telephony.ivr_prompts import NO_PREVIOUS_MENU
+
+            self._clear_feedback_pending(next_state=IVRState.LANGUAGE_SELECTION)
+            lang = self.selected_language or "en"
+            intro = NO_PREVIOUS_MENU.get(lang, NO_PREVIOUS_MENU["en"])
+            await self._play_prompt(f"{intro} {self._language_menu_prompt()}")
+            self.menu_machine.state = IVRState.LANGUAGE_SELECTION
+            self.menu_machine.retries = 0
             self._schedule_menu_timeout(MENU_TIMEOUT_SECONDS)
+
+    async def _handle_spoken_change_language(self) -> None:
+        """Spoken 'change language' — clear sticky topic and reopen language menu."""
+        self._clear_feedback_pending(next_state=IVRState.LANGUAGE_SELECTION)
+        self.selected_service = None
+        self.conv_state.service_category = None
+        self.conv_state.awaiting_complaint_slots = False
+        self.conv_state.awaiting_order_id_digits = False
+        self.conv_state.active_topic = None
+        self._order_dtmf_buffer = ""
+        self.menu_machine.service_key = None
+        self.menu_machine.service_info = None
+        self.menu_machine.state = IVRState.LANGUAGE_SELECTION
+        self.menu_machine.retries = 0
+        await self._play_return_to_language_menu()
+
+    def _last_assistant_utterance(self) -> Optional[str]:
+        """Most recent assistant reply from call history (for spoken repeat)."""
+        for msg in reversed(self._history or []):
+            role = getattr(msg, "role", None) or (msg.get("role") if isinstance(msg, dict) else None)
+            content = getattr(msg, "content", None) or (msg.get("content") if isinstance(msg, dict) else None)
+            if role == "assistant" and isinstance(content, str) and content.strip():
+                return content.strip()
+        return None
+
+    @staticmethod
+    def _truncate_for_repeat(text: str, *, max_chars: int = 420) -> str:
+        """Keep spoken repeat short — prefer last 1–2 sentences within max_chars."""
+        cleaned = " ".join((text or "").split()).strip()
+        if not cleaned or len(cleaned) <= max_chars:
+            return cleaned
+        # Split on sentence boundaries; keep trailing sentences that fit.
+        parts = re.split(r"(?<=[.!?।])\s+", cleaned)
+        parts = [p.strip() for p in parts if p.strip()]
+        if not parts:
+            return cleaned[: max_chars - 1].rstrip() + "…"
+        chosen: list[str] = []
+        total = 0
+        for part in reversed(parts):
+            extra = len(part) + (1 if chosen else 0)
+            if chosen and total + extra > max_chars:
+                break
+            if not chosen and len(part) > max_chars:
+                return part[: max_chars - 1].rstrip() + "…"
+            chosen.insert(0, part)
+            total += extra
+            if len(chosen) >= 2:
+                break
+        out = " ".join(chosen).strip()
+        return out if out else cleaned[: max_chars - 1].rstrip() + "…"
+
+    async def _handle_spoken_repeat(self, *, force_menu: bool = False) -> None:
+        """Spoken 'repeat' — re-play current menu or last AI reply (truncated if long)."""
+        from telephony.ivr_prompts import REPEAT_PROMPT
+        from services.ivr.jana_seva_topics import jana_seva_post_answer_followup
+
+        state = self.menu_machine.state
+        lang = self.selected_language or "en"
+        intro = REPEAT_PROMPT.get(lang, REPEAT_PROMPT["en"])
+
+        # Explicit "repeat the menu/options" — always re-read the service menu.
+        if force_menu:
+            if state == IVRState.LANGUAGE_SELECTION:
+                await self._play_repeat_language_menu()
+                return
+            if state in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK):
+                self._clear_feedback_pending(next_state=IVRState.SERVICE_SELECTION)
+                self.menu_machine.state = IVRState.SERVICE_SELECTION
+                self.menu_machine.service_key = None
+                self.menu_machine.service_info = None
+            await self._play_prompt(intro)
+            await self._play_service_menu()
+            return
+
+        if state == IVRState.LANGUAGE_SELECTION:
+            await self._play_repeat_language_menu()
+            return
+        if state == IVRState.SERVICE_SELECTION:
+            await self._play_prompt(intro)
+            await self._play_service_menu()
+            return
+        last = self._last_assistant_utterance()
+        if last:
+            await self._play_prompt(f"{intro} {self._truncate_for_repeat(last)}")
+        else:
+            await self._play_prompt(f"{intro} {jana_seva_post_answer_followup(lang)}")
+
+    async def _handle_spoken_help_menu(self) -> None:
+        """Spoken 'what can you do' — open service menu with a short help intro."""
+        from telephony.ivr_prompts import HELP_MENU_INTRO
+
+        lang = self.selected_language or "en"
+        intro = HELP_MENU_INTRO.get(lang, HELP_MENU_INTRO["en"])
+        self._clear_feedback_pending(next_state=IVRState.SERVICE_SELECTION)
+        self.selected_service = None
+        self.conv_state.service_category = None
+        self.conv_state.awaiting_complaint_slots = False
+        self.conv_state.active_topic = None
+        self.menu_machine.state = IVRState.SERVICE_SELECTION
+        self.menu_machine.direct_mode = False
+        self.menu_machine.retries = 0
+        self.menu_machine.service_key = None
+        self.menu_machine.service_info = None
+        await self._play_prompt(intro)
+        await self._play_service_menu()
+
+    async def _handle_spoken_cancel(self) -> None:
+        """Soft cancel of slot/digit collection — stay on the call."""
+        self._clear_feedback_pending(next_state=IVRState.AI_CONVERSATION)
+        self.conv_state.awaiting_complaint_slots = False
+        self.conv_state.awaiting_order_id_digits = False
+        self.conv_state.awaiting_resolution_confirmation = False
+        self.conv_state.awaiting_transfer_confirmation = False
+        self._order_dtmf_buffer = ""
+        cancel_reply = {
+            "en": "OK, cancelled. How else can I help?",
+            "hi": "ठीक है, रद्द कर दिया। मैं और कैसे मदद कर सकती हूँ?",
+            "or": "ଠିକ୍ ଅଛି, ବାତିଲ କରାଗଲା। ମୁଁ ଆଉ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
+        }
+        lang = self.selected_language or "en"
+        reply = cancel_reply.get(lang, cancel_reply["en"])
+        self._history.append(ChatMessage(role="assistant", content=reply))
+        await self._play_prompt(reply)
+
+    async def _play_language_confirm_and_open_ai(self) -> None:
+        """After language pick: short confirm, then digit service menu (no long capability blurb)."""
+        try:
+            from telephony.ivr_prompts import LANGUAGE_CONFIRMATION, LANGUAGE_CAPABILITY_BLURB
+
+            lang = self.selected_language or "en"
+            confirm = LANGUAGE_CONFIRMATION.get(lang, LANGUAGE_CONFIRMATION["en"])
+            from services.ivr.jana_seva_topics import (
+                build_jana_seva_service_categories,
+                jana_seva_service_menus,
+            )
+
+            # Always offer Jana Seva topic digits after language selection.
+            self.menu_machine._service_categories = build_jana_seva_service_categories()
+            self.ivr_config_snapshot.service_menus = jana_seva_service_menus()
+            snap_prompt = (self.ivr_config_snapshot.service_menus.get(lang) or "").strip()
+            has_digit_menu = bool(self.menu_machine._service_categories)
+            if has_digit_menu and len(snap_prompt) >= 10:
+                # Short confirm + full digit menu only (capability blurb stays in system prompt).
+                prompt = f"{confirm} {snap_prompt}"
+                await self._play_prompt(prompt)
+                self.menu_machine.state = IVRState.SERVICE_SELECTION
+                self._schedule_menu_timeout(MENU_TIMEOUT_SECONDS)
+            else:
+                # No keypad services — short confirm + capability blurb, then open AI.
+                blurb = LANGUAGE_CAPABILITY_BLURB.get(lang, LANGUAGE_CAPABILITY_BLURB["en"])
+                spoken = f"{confirm} {blurb}"
+                await self._play_prompt(spoken)
+                self.menu_machine.state = IVRState.AI_CONVERSATION
+                self.menu_machine.service_key = self.menu_machine.service_key or "general"
+                self.selected_service = self.menu_machine.service_key
+                self.conv_state.service_category = self.selected_service
+                self._history = [
+                    ChatMessage(role="system", content=self._build_dynamic_system_prompt())
+                ]
+                self._history.append(ChatMessage(role="assistant", content=spoken))
+                self._pcm_buffer.clear()
+                self._last_voice_ts = time.monotonic()
+                logger.info(
+                    f"[IVR] 🚀 Language confirmed ({lang}); AI open for support/complaint queries "
+                    f"({self._get_helpline_name()})."
+                )
         except asyncio.CancelledError:
             pass
 
     async def _play_service_ack_and_start_ai(self) -> None:
         """
-        Acknowledges service selection, sets specialized system prompt & RAG context,
+        Acknowledges dynamic topic selection, sets dynamic system prompt & RAG context,
         and transitions call into AI_CONVERSATION.
         """
         self._cancel_menu_timeout()
@@ -730,36 +1451,25 @@ class IVRCallSession:
         if snap_service is not None:
             service_name = snap_service.display_name.get(
                 self.selected_language,
-                snap_service.display_name.get("en", self.selected_service or "Customer Support"),
+                snap_service.display_name.get("en", self.selected_service or "General Assistance"),
             )
         else:
-            service_info = SERVICE_BY_KEY.get(self.selected_service or "citizen_services", SERVICE_CATEGORIES["1"])
-            service_name = service_info.get(f"name_{self.selected_language}", service_info.get("name_en", "Customer Support"))
+            service_name = (self.selected_service or "General Assistance").replace("_", " ").strip().title()
 
-        # Configure specialized system prompt for natural human customer conversation
-        lang_name = {"en": "English", "hi": "Hindi", "or": "Odia"}.get(self.selected_language, "English")
-        service_system_prompt = (
-            f"You are a friendly, polite, and empathetic helpline specialist on a live phone call specializing in {service_name}. "
-            f"Guidelines for natural telephone conversation:\n"
-            f"1. Speak naturally like a real human citizen helpline representative — never say you are an AI, bot, virtual assistant, or language model.\n"
-            f"2. Use conversational openings when appropriate (e.g. 'Sure, I can check that for you', 'Don't worry', 'Ji bilkul', 'Aap chinta mat kijiye', 'Samajh gaya', 'Aagnya').\n"
-            f"3. Always respond in conversational {lang_name}.\n"
-            f"4. Keep responses brief: exactly 1 to 2 spoken sentences (under 35 words) so it sounds natural over the phone.\n"
-            f"5. Never use markdown, bullet points, asterisks, numbered steps, or URLs. Speak in plain spoken sentences.\n"
-            f"6. If the caller asks to speak to an agent or representative, warmly say you are connecting them.\n"
-            f"7. Female Speaker Grammatical Gender: You are a female support specialist speaking with a female voice. In Hindi and any gendered language, ALWAYS use feminine first-person grammatical forms for yourself (e.g. 'कर सकती हूँ', 'सुन रही हूँ', 'मदद करूँगी', 'समझ रही हूँ', 'चेक कर रही हूँ' — NEVER use masculine forms like 'सकता हूँ' or 'रहा हूँ').\n"
-            f"8. Native Script Pronunciation: When speaking in Hindi or Odia, write all technical terms and acronyms in the native script itself (e.g. in Hindi: 'केवाईसी', 'यूपीआई', 'ओटीपी', 'पैन कार्ड', 'आधार'; in Odia: 'କେୱାଇସି', 'ୟୁପିଆଇ', 'ଓଟିପି', 'ପ୍ୟାନ୍ କାର୍ଡ', 'ଆଧାର'). NEVER write Latin/English characters or parenthetical translations like '(Video KYC)' in Hindi or Odia responses."
-        )
-        self._history = [ChatMessage(role="system", content=service_system_prompt)]
+        self._history = [
+            ChatMessage(role="system", content=self._build_dynamic_system_prompt(service_name=service_name))
+        ]
         self._language = self.selected_language
 
-        ack_text = get_service_ack_prompt(self.selected_language, self.selected_service or "citizen_services")
+        ack_text = get_service_ack_prompt(
+            self.selected_language,
+            self.selected_service or "general",
+            display_name=service_name,
+        )
         self._history.append(ChatMessage(role="assistant", content=ack_text))
-        if self.selected_service and "complaint" in self.selected_service.lower():
-            asyncio.create_task(ivr_mini_brain.sync_live_crm_cache(force=True))
         try:
             await self._play_prompt(ack_text)
-            logger.info(f"[IVR] 🚀 Handoff to AI_CONVERSATION complete. Listening for caller voice...")
+            logger.info(f"[IVR] 🚀 Handoff to AI_CONVERSATION complete ({self._get_helpline_name()}). Listening...")
         except asyncio.CancelledError:
             pass
         finally:
@@ -770,30 +1480,107 @@ class IVRCallSession:
 
     async def _play_transfer_notice(self) -> None:
         """Announces call transfer and dispatches Asterisk transfer event to available non-busy extension."""
+        await self._initiate_live_transfer(reason="dtmf_keypad_human_transfer")
+
+    async def _initiate_live_transfer(
+        self,
+        *,
+        reason: str,
+        summary: str = "",
+        announcement: Optional[str] = None,
+    ) -> None:
+        """
+        Speak "please wait / connecting…" first, then emit PBX transfer + hold tune.
+        Clears sticky flags and stops waiting-chime so announcement audio is not rejected.
+        """
         self._cancel_menu_timeout()
         from telephony.agent_dispatcher import agent_dispatcher
 
-        target_ext = agent_dispatcher.get_available_extension()
+        self.conv_state.awaiting_order_id_digits = False
+        self.conv_state.awaiting_complaint_slots = False
+        self.conv_state.awaiting_feedback = False
+        self.conv_state.awaiting_transfer_confirmation = False
+        self.conv_state.awaiting_resolution_confirmation = False
+        self.conv_state.explicit_agent_request = True
+        self.conv_state.transfer_accepted = True
+        if not self.conv_state.transfer_reason:
+            self.conv_state.transfer_reason = reason
+        self._order_dtmf_buffer = ""
+
+        # Stop waiting tune / any prior playback so transfer TTS owns the media path.
+        await self._stop_processing_sound()
+        self._stop_playback(reason="live_transfer_announce")
+        self._soft_listen_playback = False
+        self.conv_state.reply_seq = int(getattr(self.conv_state, "reply_seq", 0) or 0) + 1
+        self._active_playback_reply_seq = int(self.conv_state.reply_seq)
+
+        try:
+            target_ext = agent_dispatcher.get_available_extension()
+        except RuntimeError as no_agent:
+            logger.error(f"[IVR] Transfer aborted — no real agent extensions: {no_agent}")
+            _no_agent_msg = {
+                "en": "I'm sorry, no live agent extension is available right now. Please try again shortly.",
+                "hi": "माफ़ कीजिए, इस समय कोई लाइव एजेंट उपलब्ध नहीं है। कृपया थोड़ी देर बाद कोशिश करें।",
+                "or": "କ୍ଷମା କରିବେ, ବର୍ତ୍ତମାନ କୌଣସି ଲାଇଭ୍ ଏଜେଣ୍ଟ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି କିଛି ସମୟ ପରେ ଚେଷ୍ଟା କରନ୍ତୁ।",
+            }.get(self.selected_language or "en", "I'm sorry, no live agent extension is available right now.")
+            await self._play_prompt(_no_agent_msg)
+            return
+        agent_dispatcher.remember_caller(self.call_uuid or "", self.caller_number or "unknown")
         agent_dispatcher.mark_extension_busy(target_ext, call_uuid=self.call_uuid)
 
-        prompt = HUMAN_TRANSFER.get(self.selected_language, HUMAN_TRANSFER["en"])
+        prompt = announcement or HUMAN_TRANSFER.get(self.selected_language, HUMAN_TRANSFER["en"])
+        # Keep state conversational until the please-wait prompt is spoken (media still on AI leg).
+        self.menu_machine.state = IVRState.HUMAN_TRANSFER
         try:
+            logger.info(
+                f"[IVR] 🔀 Speaking transfer feedback then routing → Ext {target_ext} "
+                f"(reason={reason}, uuid={self.call_uuid})."
+            )
             await self._play_prompt(prompt)
-            logger.info(f"[IVR] Transfer announcement played for call uuid={self.call_uuid} -> Ext {target_ext}.")
+            logger.info(
+                f"[IVR] Transfer announcement played for call uuid={self.call_uuid} -> Ext {target_ext}."
+            )
         except asyncio.CancelledError:
-            pass
+            logger.info(f"[IVR] Transfer announcement interrupted (uuid={self.call_uuid}).")
+        except Exception as ann_err:
+            logger.warning(f"[IVR] Transfer announcement failed: {ann_err}")
 
-        # Dispatch WebSocket transfer control event to Asterisk
         payload = agent_dispatcher.build_transfer_payload(
             call_uuid=self.call_uuid,
             target_extension=target_ext,
-            reason="dtmf_keypad_human_transfer",
+            reason=reason,
             language=self.selected_language,
             caller_number=self.caller_number,
-            summary=f"DTMF human agent request -> routed to available extension {target_ext}",
+            summary=summary or f"Caller routed to extension {target_ext} ({reason})",
         )
         self.menu_machine.state = IVRState.ESCALATED
         await self._emit_transfer_event(payload)
+        try:
+            from telephony.live_call_monitor import live_call_monitor
+
+            live_call_monitor.mark_transferred(
+                self.call_uuid or "unknown",
+                str(target_ext),
+                listen_in=True,
+            )
+            live_call_monitor.update_sentiment(
+                self.call_uuid or "unknown",
+                emotion=dict(getattr(self.conv_state, "emotion", None) or {}),
+                topic=getattr(self.conv_state, "active_topic", None) or "",
+            )
+        except Exception:
+            pass
+        # Keep a light STT listen-in buffer after transfer while media still arrives.
+        self._post_transfer_pcm = bytearray()
+        self._post_transfer_last_voice_ts = time.monotonic()
+        logger.info(
+            f"[IVR] 🔀 Live transfer started → Ext {target_ext} "
+            f"(reason={reason}, uuid={self.call_uuid}). Supervisor listen-in ON."
+        )
+        try:
+            await self._play_transfer_hold_tune()
+        except asyncio.CancelledError:
+            pass
 
     async def _play_invalid_input_and_repeat(self) -> None:
         """Informs caller of invalid selection and replays current menu."""
@@ -829,6 +1616,8 @@ class IVRCallSession:
         self._is_playing = True
         self._playback_started_ts = time.monotonic()
         self._barge_in_voice_frames = 0
+        prompt_reply_seq = int(getattr(self.conv_state, "reply_seq", 0) or 0)
+        self._active_playback_reply_seq = prompt_reply_seq
         try:
             pcm_reply = get_cached_prompt_pcm(text)
             min_expected_pcm = max(4000, len(text) * 600)
@@ -854,18 +1643,99 @@ class IVRCallSession:
             logger.error(f"[IVR] Error during prompt playback: {exc}")
         finally:
             self._is_playing = False
+            if self._active_playback_reply_seq == prompt_reply_seq:
+                self._active_playback_reply_seq = -1
 
     # ── Audio Frame Processing (AI_CONVERSATION Only) ─────────────────────────
+
+    async def _on_post_transfer_pcm(self, data: bytes) -> None:
+        """Supervisor listen-in: STT caller audio after live-agent transfer (no AI replies)."""
+        try:
+            from telephony.live_call_monitor import live_call_monitor
+
+            if not live_call_monitor.is_listen_in(self.call_uuid or ""):
+                return
+        except Exception:
+            return
+        if not data or len(data) < 4:
+            return
+        try:
+            samples = np.frombuffer(data, dtype="<i2").astype(np.float32)
+            rms = float(np.sqrt(np.mean(samples ** 2))) if len(samples) else 0.0
+        except Exception:
+            rms = 0.0
+        # Rough speech gate (8k PCM)
+        if rms >= 280.0:
+            self._post_transfer_pcm.extend(data)
+            self._post_transfer_last_voice_ts = time.monotonic()
+        elif self._post_transfer_pcm and (time.monotonic() - self._post_transfer_last_voice_ts) >= 0.85:
+            if self._post_transfer_flush_task is None or self._post_transfer_flush_task.done():
+                self._post_transfer_flush_task = asyncio.create_task(self._flush_post_transfer_listen())
+
+    async def _flush_post_transfer_listen(self) -> None:
+        if self._post_transfer_busy:
+            return
+        pcm = bytes(self._post_transfer_pcm)
+        self._post_transfer_pcm.clear()
+        if len(pcm) < 3200:  # ~0.2s @ 8k
+            return
+        self._post_transfer_busy = True
+        try:
+            stt_result = await self._audio_service.transcribe(
+                pcm,
+                language=self.selected_language or "en",
+            )
+            text = ""
+            if isinstance(stt_result, dict):
+                text = str(stt_result.get("text") or "").strip()
+            else:
+                text = str(getattr(stt_result, "text", "") or "").strip()
+            if text and re.search(r"\w", text):
+                from telephony.live_call_monitor import live_call_monitor
+
+                live_call_monitor.add_line(
+                    self.call_uuid or "unknown",
+                    "caller",
+                    text,
+                    source="post_transfer_stt",
+                    language=self.selected_language,
+                    phase="post_transfer",
+                    emotion=dict(getattr(self.conv_state, "emotion", None) or {}),
+                )
+                logger.info(
+                    f"[IVR] 🎧 Post-transfer listen-in: '{mask_sensitive_text(text)[:120]}' "
+                    f"(uuid={self.call_uuid})"
+                )
+        except Exception as exc:
+            logger.debug(f"[IVR] Post-transfer listen STT skipped: {exc}")
+        finally:
+            self._post_transfer_busy = False
 
     async def on_pcm_frame(self, data: bytes) -> None:
         """
         Receive one binary WebSocket frame (raw PCM from Asterisk).
-        IMPORTANT: Speech is gated and accumulated ONLY when caller is in AI_CONVERSATION.
-        During menu navigation (WELCOME, LANGUAGE_SELECTION, SERVICE_SELECTION),
-        caller microphone audio is ignored to prevent false STT triggers.
+        IMPORTANT: Speech is gated to AI_CONVERSATION, FEEDBACK, and SERVICE_SELECTION
+        (so callers can say Voter ID / register complaint on the topic menu).
+        LANGUAGE_SELECTION stays DTMF-only. After live-agent transfer, supervisor
+        listen-in may still capture caller PCM.
         """
-        if self.menu_machine.state not in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK):
+        if self.menu_machine.state in (IVRState.HUMAN_TRANSFER, IVRState.ESCALATED):
+            try:
+                from telephony.live_call_monitor import live_call_monitor
+
+                live_call_monitor.push_pcm(self.call_uuid or "", data)
+            except Exception:
+                pass
+            await self._on_post_transfer_pcm(data)
             return
+        if not self._accepts_caller_speech():
+            return
+        try:
+            from telephony.live_call_monitor import live_call_monitor
+
+            live_call_monitor.push_pcm(self.call_uuid or "", data)
+        except Exception:
+            pass
 
         # Ignore microphone frames while synthesizing TTS or while an active STT/LLM/TTS turn is running
         # (unless barge-in playback is active OR we just captured a barge-in and are actively listening)
@@ -873,38 +1743,49 @@ class IVRCallSession:
             return
 
         # When bot is actively speaking back to user:
-        # If voice barge-in is disabled, ignore microphone frames to guarantee 100% uncut, clean playback.
-        # Keypad DTMF barge-in (digits 1, 2, 3...) remains fully active via on_dtmf().
+        # Follow-up / keep-listening always allow soft barge-in so "connect me to an agent" is heard.
+        # Otherwise require voice_barge_in_enabled (echo-safe default for long AI answers).
         if self._is_playing:
-            if not self.voice_barge_in_enabled:
+            allow_barge = self.voice_barge_in_enabled or self._soft_listen_playback
+            if not allow_barge:
                 return
 
+            duck_rms = SOFT_LISTEN_DUCK_RMS if self._soft_listen_playback else BARGE_IN_DUCK_RMS_THRESHOLD
+            voice_rms = SOFT_LISTEN_VOICE_RMS if self._soft_listen_playback else BARGE_IN_RMS_THRESHOLD
             if (
                 len(data) >= 4
                 and (time.monotonic() - self._playback_started_ts) >= BARGE_IN_COOLDOWN_SECONDS
             ):
                 samples = np.frombuffer(data, dtype="<i2").astype(np.float32)
                 rms = float(np.sqrt(np.mean(samples ** 2)))
-                if rms > BARGE_IN_DUCK_RMS_THRESHOLD:
+                if rms > duck_rms:
                     self._barge_in_duck_frames += 1
                     self._barge_in_preroll.append(data)
                     if not self._is_ducking:
                         self._is_ducking = True
                         logger.debug(f"[IVR] 🔉 Caller speech onset (RMS={rms:.1f}): ducking/slowing AI voice.")
 
-                    if rms > BARGE_IN_RMS_THRESHOLD:
+                    if rms > voice_rms:
                         self._barge_in_voice_frames += 1
                     else:
                         self._barge_in_voice_frames = 0
 
-                    soft_trigger_frames = max(4, BARGE_IN_MIN_CONSECUTIVE_FRAMES * 2)
+                    soft_trigger_frames = max(
+                        3 if self._soft_listen_playback else 4,
+                        BARGE_IN_MIN_CONSECUTIVE_FRAMES * (1 if self._soft_listen_playback else 2),
+                    )
                     if (
                         self._barge_in_voice_frames >= BARGE_IN_MIN_CONSECUTIVE_FRAMES
                         or self._barge_in_duck_frames >= soft_trigger_frames
                     ):
-                        logger.info(f"[IVR] ⚡ Voice Barge-in detected (RMS={rms:.1f}): interrupting playback & listening!")
+                        logger.info(
+                            f"[IVR] ⚡ Voice Barge-in detected (RMS={rms:.1f}"
+                            f"{', soft_listen' if self._soft_listen_playback else ''}): "
+                            f"interrupting playback & listening!"
+                        )
                         barge_frames = list(self._barge_in_preroll)
                         self._stop_playback(reason="voice_barge_in")
+                        self._soft_listen_playback = False
                         self._barge_in_captured = True
                         self._pcm_buffer.clear()
                         for frame in self._preroll_buffer:
@@ -944,7 +1825,10 @@ class IVRCallSession:
             if len(self._pcm_buffer) == 0:
                 self._preroll_buffer.append(data)
 
-            # Schedule a flush after adaptive quiet gap (1.05s for conversation, 0.70s for short replies)
+            # Keep the line open during long pauses (never hangs up)
+            await self._maybe_send_keep_listening_prompt()
+
+            # Schedule a flush after adaptive quiet gap (1.20s for conversation, 0.80s for short replies)
             if (
                 len(self._pcm_buffer) >= self._min_speech_bytes()
                 and (self._silence_task is None or self._silence_task.done())
@@ -960,7 +1844,7 @@ class IVRCallSession:
         If local PCM buffer is empty or short, use PBX transcript directly
         so caller query is never dropped!
         """
-        if self.menu_machine.state not in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK):
+        if not self._accepts_caller_speech():
             return
 
         # If PBX transcripts are configured to be ignored, drop immediately to protect local Whisper STT
@@ -1091,6 +1975,11 @@ class IVRCallSession:
             logger.info("[IVR] 🔇 Audio Intelligence rejected non-speech noise burst; skipping STT.")
             return
 
+        # Spoken path on topic menu → open AI before STT/pipeline.
+        self._promote_service_menu_to_ai_if_needed()
+
+        # Start soothing wait tune ASAP (covers Whisper + AI latency; stopped before spoken reply)
+        self._start_processing_sound()
         try:
             enhanced_result = await self.audio_pipeline.enhance(pcm, quality=quality)
             self.last_enhanced_audio = enhanced_result
@@ -1139,13 +2028,31 @@ class IVRCallSession:
                 logger.error(f"[IVR] STT error: {exc}")
                 return
 
+            # Text-based language detect (Hinglish / Devanagari / Odia) even when Whisper says "en"
+            if user_text:
+                try:
+                    from services.conversation.multilang_ivr import detect_ivr_language
+
+                    text_lang = detect_ivr_language(user_text, fallback=self.selected_language)
+                    if text_lang in ("hi", "or") and text_lang != self.selected_language:
+                        logger.info(
+                            f"[IVR] 🌐 Text-lang switch: '{self.selected_language}' -> '{text_lang}' "
+                            f"(hinglish/script cues)"
+                        )
+                        self.selected_language = text_lang
+                        self._language = text_lang
+                        self.conv_state.language = text_lang
+                except Exception:
+                    pass
+
             if user_text and not expecting_short_reply:
                 norm_utt = re.sub(r"[^a-z0-9\s]", "", user_text.lower()).strip()
                 if norm_utt in {"hmm", "hm", "mm", "mhm", "uh", "um", "ah", "oh", "huh", "er"}:
                     logger.info(f"[IVR] 🔇 Ignoring non-lexical filler utterance '{user_text}'.")
                     return
+                # Do NOT drop short "bye"/"goodbye" — those must auto-end the call.
                 if (
-                    norm_utt in {"thank you", "thanks", "thanks for watching", "thank you very much", "bye", "you", "okay"}
+                    norm_utt in {"thank you", "thanks", "thanks for watching", "thank you very much", "you", "okay"}
                     and (quality.speech_duration_ms < 600.0 or quality.rms < 160.0)
                 ):
                     logger.info(
@@ -1190,20 +2097,49 @@ class IVRCallSession:
                 f"'{mask_sensitive_text(user_text)}'"
             )
 
-            # Acoustic phonetic normalization for telephony mishearings before RAG search & reasoning
-            from providers.chat.ivr_mini_model import ivr_mini_brain
             norm_user_text = user_text
-            norm_user_text = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha)\s*(?:scheme|team|stream|screen|scene)?\b', 'Subhadra Scheme', norm_user_text)
-            norm_user_text = re.sub(r'(?i)\bsubhadra\s+(?:team|stream|screen|scene)\b', 'Subhadra Scheme', norm_user_text)
-            norm_user_text = re.sub(r'(?i)\b(?:cur|car|cor|kas|kos|cas)[\w]*s?atificat\w*\b', 'caste certificate', norm_user_text)
-            norm_user_text = re.sub(r'(?i)\b(?:cost|cast|coast|cars)\s+certificates?\b', 'caste certificate', norm_user_text)
-            norm_user_text = re.sub(r'(?i)\bcertificat\w*\b', 'certificate', norm_user_text)
-            norm_user_text = re.sub(r'(?i)\bpan\s+cart\b', 'PAN card', norm_user_text)
-            norm_user_text = re.sub(r'(?i)\b(?:water|voter)\s+(?:id|cart|card)\b', 'voter ID card', norm_user_text)
-            norm_user_text = re.sub(r'(?i)\bbonafide\s+cart\b', 'bonafide certificate', norm_user_text)
+            # Junk / non-informative Whisper: clarify instead of wrong-service answers.
+            # Never block global IVR nav (go back / repeat menu / help / bye) here —
+            # those are handled inside _run_ai_and_reply_inner.
+            try:
+                from telephony.voice_learning import is_non_informative_transcript
+                from telephony.intent_router import detect_intent as _pre_nav
 
-            # Start subtle background waiting chime only for valid utterances entering LLM/RAG
-            self._start_processing_sound()
+                _pre = _pre_nav(norm_user_text, self.selected_language or "en")
+                _is_global_nav = bool(
+                    _pre.is_global_command
+                    and _pre.intent
+                    in {
+                        "main_menu",
+                        "go_back",
+                        "change_language",
+                        "repeat",
+                        "repeat_menu",
+                        "help_menu",
+                        "cancel",
+                        "goodbye",
+                        "human_agent",
+                    }
+                )
+                if (
+                    is_non_informative_transcript(norm_user_text)
+                    and not expecting_short_reply
+                    and not _is_global_nav
+                    and not is_hard_farewell(norm_user_text.lower())
+                ):
+                    clarify = {
+                        "hi": "माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।",
+                        "or": "କ୍ଷମା କରିବେ, ଆପଣଙ୍କ କଥା ସ୍ପଷ୍ଟ ହେଲା ନାହିଁ। ଦୟାକରି ପ୍ରଶ୍ନ ପୁଣି କୁହନ୍ତୁ।",
+                        "en": "Sorry, I didn't catch a clear question. Could you please ask that again?",
+                    }.get(self.selected_language or self._language or "en")
+                    logger.info(
+                        f"[IVR] 🔇 Non-informative transcript '{mask_sensitive_text(norm_user_text)}' "
+                        f"— prompting clarify (uuid={self.call_uuid})."
+                    )
+                    await self._finalize_and_speak(user_text=norm_user_text, reply_text=clarify)
+                    return
+            except Exception as _junk_exc:
+                logger.debug(f"[IVR] Junk-STT gate skipped: {_junk_exc}")
             await self._run_ai_and_reply(norm_user_text)
         finally:
             await self._stop_processing_sound()
@@ -1218,9 +2154,25 @@ class IVRCallSession:
         3. Resilient Fallback: if remote GPU/gateway is unavailable, falls back gracefully to
            the local IVR mini-model so the caller never experiences silence.
         """
+        # PBX transcript / digit paths can arrive while still on the topic menu.
+        self._promote_service_menu_to_ai_if_needed()
         clean_user = (user_text or "").strip()
         if not clean_user or not re.search(r'\w', clean_user):
-            logger.debug(f"[IVR] Ignoring empty or noise/punctuation transcript: '{clean_user}'")
+            # Only prompt when caller actually spoke; pure silence stays quiet (keep-listening handles idle)
+            quality = getattr(self, "last_audio_quality", None)
+            spoke = bool(getattr(quality, "is_speech_present", False)) and float(
+                getattr(quality, "speech_duration_ms", 0) or 0
+            ) >= 250
+            if spoke:
+                clarify = {
+                    "hi": "माफ़ कीजिए, आपकी आवाज़ साफ़ समझ नहीं आई। कृपया दोबारा बोलें।",
+                    "or": "କ୍ଷମା କରିବେ, ଆପଣଙ୍କ କଥା ସ୍ପଷ୍ଟ ଭାବରେ ଶୁଣାଗଲା ନାହିଁ। ଦୟାକରି ପୁଣି କୁହନ୍ତୁ।",
+                    "en": "Sorry, I could not hear that clearly. Could you please repeat?",
+                }.get(self.selected_language or self._language or "en")
+                logger.info(f"[IVR] Empty transcript after speech — prompting repeat (uuid={self.call_uuid}).")
+                await self._finalize_and_speak(user_text="", reply_text=clarify)
+            else:
+                logger.debug(f"[IVR] Ignoring empty/noise transcript: '{clean_user}'")
             return
 
         started_here = not (self._processing_task and not self._processing_task.done())
@@ -1236,6 +2188,18 @@ class IVRCallSession:
 
         lower_user = clean_user.lower()
         self._history.append(ChatMessage(role="user", content=clean_user))
+        try:
+            from telephony.live_call_monitor import live_call_monitor
+
+            live_call_monitor.add_line(
+                self.call_uuid or "unknown",
+                "caller",
+                clean_user,
+                language=self.selected_language,
+                topic=getattr(self.conv_state, "active_topic", None) or "",
+            )
+        except Exception:
+            pass
 
         # ── 0. Hybrid Voice Intelligence Pipeline (Milestones 2–5) ────────────
         stt_input = self._last_stt_result or {"text": clean_user, "language": self.selected_language}
@@ -1250,6 +2214,94 @@ class IVRCallSession:
         if self.call_uuid and self.conv_state.call_uuid in ("unknown", "", None):
             self.conv_state.call_uuid = self.call_uuid
 
+        # Dialogue lifecycle bookkeeping before intent planning / generation.
+        from services.conversation.dialogue_state import (
+            PROCESSING_QUERY,
+            detect_topics,
+        )
+
+        self.conv_state.turn_id = int(getattr(self.conv_state, "turn_id", 0) or 0) + 1
+        self.conv_state.dialogue_state = PROCESSING_QUERY
+        self.conv_state.last_user_query = clean_user
+
+        # Instant agent handoff — before VoiceIntel / RAG so "connect me to an agent" is never delayed or dropped.
+        if is_explicit_agent_request(clean_user.lower()):
+            from providers.chat.ivr_mini_model import AUTONOMOUS_KNOWLEDGE as _AK
+
+            announcement = _AK["human_agent"].get(
+                self.selected_language, _AK["human_agent"]["en"]
+            )
+            logger.info(
+                f"[IVR] 🔀 Instant agent request (pre-pipeline): '{mask_sensitive_text(clean_user)}'"
+            )
+            await self._initiate_live_transfer(
+                reason="caller_requested_agent",
+                summary=f"Explicit agent request: {clean_user[:80]}",
+                announcement=announcement,
+            )
+            return
+
+        # Spoken global nav — previous menu / change language / repeat / soft cancel.
+        try:
+            from telephony.intent_router import detect_intent as _detect_nav_intent
+
+            _nav = _detect_nav_intent(clean_user, self.selected_language or "en")
+            if _nav.is_global_command and _nav.intent in (
+                "main_menu",
+                "go_back",
+                "change_language",
+                "repeat",
+                "repeat_menu",
+                "help_menu",
+                "cancel",
+            ):
+                logger.info(
+                    f"[IVR] 🔁 Spoken nav ({_nav.intent}): "
+                    f"'{mask_sensitive_text(clean_user)}'"
+                )
+                if _nav.intent == "main_menu":
+                    await self._handle_spoken_previous_menu(force_main=True)
+                elif _nav.intent == "go_back":
+                    await self._handle_spoken_previous_menu(force_main=False)
+                elif _nav.intent == "change_language":
+                    await self._handle_spoken_change_language()
+                elif _nav.intent == "repeat_menu":
+                    await self._handle_spoken_repeat(force_menu=True)
+                elif _nav.intent == "help_menu":
+                    await self._handle_spoken_help_menu()
+                elif _nav.intent == "repeat":
+                    await self._handle_spoken_repeat(force_menu=False)
+                else:
+                    await self._handle_spoken_cancel()
+                return
+        except Exception as _nav_exc:
+            logger.warning(f"[IVR] spoken nav detect failed (non-fatal): {_nav_exc}")
+
+        # Skip rating early (before RAG) when the satisfaction survey is open.
+        if (
+            self.menu_machine.state == IVRState.FEEDBACK or self.conv_state.awaiting_feedback
+        ) and is_skip_rating(clean_user.lower()):
+            final_bye_early = {
+                "en": "Okay, you can drop the call now. Have a wonderful day!",
+                "hi": "ठीक है, अब आप कॉल काट सकते हैं। आपका दिन शुभ हो!",
+                "or": "ଠିକ୍ ଅଛି, ଆପଣ ଏବେ କଲ୍ କାଟିପାରିବେ। ଆପଣଙ୍କ ଦିନ ଶୁଭ ହେଉ!",
+            }
+            self._clear_feedback_pending(next_state=IVRState.AI_CONVERSATION)
+            reply_text = final_bye_early.get(self.selected_language, final_bye_early["en"])
+            logger.info(
+                f"[IVR] 📞 Skip rating (pre-pipeline): '{mask_sensitive_text(clean_user)}'"
+            )
+            await self._finalize_and_speak(clean_user, reply_text)
+            return
+
+        _topics = detect_topics(clean_user)
+        for _topic in _topics:
+            self.conv_state.compound_topics.setdefault(_topic, "pending")
+        if len(_topics) == 1:
+            self.conv_state.active_topic = _topics[0]
+        elif _topics and not self.conv_state.active_topic:
+            self.conv_state.active_topic = _topics[0]
+
         pkg, plan = await self.intel_pipeline.process_and_plan(
             stt_result=stt_input,
             state=self.conv_state,
@@ -1261,7 +2313,22 @@ class IVRCallSession:
                 else None
             ),
         )
-        self._last_turn_intel_ctx = plan.intelligence_context
+        try:
+            from telephony.live_call_monitor import live_call_monitor
+
+            live_call_monitor.update_sentiment(
+                self.call_uuid or "unknown",
+                emotion=dict(getattr(self.conv_state, "emotion", None) or {}),
+                topic=getattr(self.conv_state, "active_topic", None) or "",
+            )
+        except Exception:
+            pass
+        from services.conversation.dialogue_state import dialogue_context_from_state
+
+        intel_ctx = dict(plan.intelligence_context or {})
+        intel_ctx.update(dialogue_context_from_state(self.conv_state))
+        plan.intelligence_context = intel_ctx
+        self._last_turn_intel_ctx = intel_ctx
         effective_user = pkg.transcript.normalized_text or clean_user
         lower_user = effective_user.lower()
 
@@ -1271,8 +2338,15 @@ class IVRCallSession:
             ivr_mini_brain,
         )
 
-        # Check if conversation is actively engaged in complaint flow (problem description or ticket lookup)
-        is_in_complaint_flow = (
+        # Check if conversation is actively engaged in complaint flow (problem description or ticket lookup).
+        # Do NOT keep the flow sticky after a complaint was already registered/resolved — otherwise
+        # history phrases like "ticket number" block bye/hangup for the rest of the call.
+        _complaint_resolved = (
+            self.conv_state.resolution_status == "resolved"
+            or bool(self.conv_state.feedback_received)
+            or self.conv_state.explicit_rating is not None
+        )
+        is_in_complaint_flow = (not _complaint_resolved) and (
             ivr_mini_brain._was_asked_for_complaint_description(self._history)
             or ivr_mini_brain._was_asked_for_complaint_id(self._history)
             or ivr_mini_brain._is_complaint_register_intent(lower_user)
@@ -1282,26 +2356,119 @@ class IVRCallSession:
         if is_in_complaint_flow:
             self.conv_state.awaiting_complaint_slots = True
             self.conv_state.failed_attempts = 0
+        elif _complaint_resolved:
+            self.conv_state.awaiting_complaint_slots = False
 
         # ── 1. Fast Telephony Protocol Signals (instant response) ─────────────
-        # A. Appreciation / Closing turn (auto-hangup trigger)
+        final_bye = {
+            "en": "Okay, you can drop the call now. Have a wonderful day!",
+            "hi": "ठीक है, अब आप कॉल काट सकते हैं। आपका दिन शुभ हो!",
+            "or": "ଠିକ୍ ଅଛି, ଆପଣ ଏବେ କଲ୍ କାଟିପାରିବେ। ଆପଣଙ୍କ ଦିନ ଶୁଭ ହେଉ!",
+        }
+
+        already_in_feedback = (
+            self.menu_machine.state == IVRState.FEEDBACK or self.conv_state.awaiting_feedback
+        )
+
+        # A0-skip. During rating: "skip" / "no rating" → farewell + hang up (no score).
+        if already_in_feedback and is_skip_rating(lower_user):
+            self.conv_state.awaiting_order_id_digits = False
+            self.conv_state.awaiting_complaint_slots = False
+            self.conv_state.awaiting_resolution_confirmation = False
+            self.conv_state.awaiting_transfer_confirmation = False
+            self._order_dtmf_buffer = ""
+            self._clear_feedback_pending(next_state=IVRState.AI_CONVERSATION)
+            reply_text = final_bye.get(self.selected_language, final_bye["en"])
+            logger.info(
+                f"[IVR] 📞 Skip rating — auto-drop after speak: "
+                f"'{mask_sensitive_text(clean_user)}' -> '{reply_text}'"
+            )
+            return await self._finalize_and_speak(effective_user, reply_text)
+
+        # A0. Explicit bye / hang-up / "nothing else" → feedback first (if not yet rated), else farewell.
+        if is_hard_farewell(lower_user):
+            self.conv_state.awaiting_order_id_digits = False
+            self.conv_state.awaiting_complaint_slots = False
+            self.conv_state.awaiting_resolution_confirmation = False
+            self.conv_state.awaiting_transfer_confirmation = False
+            self._order_dtmf_buffer = ""
+            has_rating = (
+                self.conv_state.feedback_received or self.conv_state.explicit_rating is not None
+            )
+            if already_in_feedback or has_rating:
+                # Second bye while awaiting rating, or rating already collected → farewell + hang up.
+                self.conv_state.awaiting_feedback = False
+                if self.menu_machine.state == IVRState.FEEDBACK:
+                    self.menu_machine.state = IVRState.AI_CONVERSATION
+                reply_text = final_bye.get(self.selected_language, final_bye["en"])
+                logger.info(
+                    f"[IVR] 📞 Hard farewell — auto-drop after speak: "
+                    f"'{mask_sensitive_text(clean_user)}' -> '{reply_text}'"
+                )
+            else:
+                from telephony.ivr_prompts import SATISFACTION_PROMPT
+
+                reply_text = SATISFACTION_PROMPT.get(
+                    self.selected_language, SATISFACTION_PROMPT["en"]
+                )
+                self.conv_state.awaiting_feedback = True
+                self.menu_machine.state = IVRState.FEEDBACK
+                logger.info(
+                    f"[IVR] 📞 Hard farewell — collect rating before hangup: "
+                    f"'{mask_sensitive_text(clean_user)}' -> '{reply_text}'"
+                )
+            return await self._finalize_and_speak(effective_user, reply_text)
+
+        # A0b. Explicit live-agent request — before closing/complaint soft paths.
+        if is_explicit_agent_request(lower_user):
+            announcement = AUTONOMOUS_KNOWLEDGE["human_agent"].get(
+                self.selected_language, AUTONOMOUS_KNOWLEDGE["human_agent"]["en"]
+            )
+            logger.info(
+                f"[IVR] 🔀 Hard agent request — transfer now: '{mask_sensitive_text(clean_user)}'"
+            )
+            await self._initiate_live_transfer(
+                reason="caller_requested_agent",
+                summary=f"Explicit agent request: {clean_user[:80]}",
+                announcement=announcement,
+            )
+            return
+
+        # A. Appreciation / Closing turn
         # Must execute only if caller is NOT in the middle of active complaint data collection
         if ivr_mini_brain._is_closing_intent(lower_user) and not is_in_complaint_flow:
             self.conv_state.awaiting_order_id_digits = False
             self.conv_state.awaiting_complaint_slots = False
-            self.conv_state.awaiting_feedback = False
             self._order_dtmf_buffer = ""
+
             is_final_no_query = any(
                 kw in lower_user
-                for kw in ("no", "nothing", "nope", "nah", "bye", "goodbye", "don't have", "dont have", "no query", "no more", "नहीं", "कुछ नहीं", "ନାହିଁ", "କିଛି ନାହିଁ")
+                for kw in (
+                    "no", "nothing", "nope", "nah", "don't have", "dont have",
+                    "no query", "no more", "नहीं", "कुछ नहीं", "ନାହିଁ", "କିଛି ନାହିଁ",
+                )
             )
             if is_final_no_query:
-                final_bye = {
-                    "en": "Okay, you can drop the call now. Have a wonderful day!",
-                    "hi": "ठीक है, अब आप कॉल काट सकते हैं। आपका दिन शुभ हो!",
-                    "or": "ଠିକ୍ ଅଛି, ଆପଣ ଏବେ କଲ୍ କାଟିପାରିବେ। ଆପଣଙ୍କ ଦିନ ଶୁଭ ହେଉ!",
-                }
-                reply_text = final_bye.get(self.selected_language, final_bye["en"])
+                from telephony.ivr_prompts import SATISFACTION_PROMPT
+
+                already_in_feedback = (
+                    self.menu_machine.state == IVRState.FEEDBACK or self.conv_state.awaiting_feedback
+                )
+                has_rating = (
+                    self.conv_state.feedback_received
+                    or self.conv_state.explicit_rating is not None
+                )
+                if already_in_feedback or has_rating:
+                    self.conv_state.awaiting_feedback = False
+                    if self.menu_machine.state == IVRState.FEEDBACK:
+                        self.menu_machine.state = IVRState.AI_CONVERSATION
+                    reply_text = final_bye.get(self.selected_language, final_bye["en"])
+                else:
+                    reply_text = SATISFACTION_PROMPT.get(
+                        self.selected_language, SATISFACTION_PROMPT["en"]
+                    )
+                    self.conv_state.awaiting_feedback = True
+                    self.menu_machine.state = IVRState.FEEDBACK
             else:
                 ask_other = {
                     "en": "You're welcome! Can I help you with any other queries?",
@@ -1321,9 +2488,15 @@ class IVRCallSession:
             plan.trigger_transfer_event = None
 
         if plan.trigger_transfer_event:
-            self.menu_machine.state = IVRState.ESCALATED
-            await self._finalize_and_speak(effective_user, plan.text)
-            await self._emit_transfer_event(plan.trigger_transfer_event)
+            # Prefer shared handoff (PBX event first). Keep plan payload fields when present.
+            await self._initiate_live_transfer(
+                reason=str(plan.trigger_transfer_event.get("reason") or "decision_transfer"),
+                summary=str(plan.trigger_transfer_event.get("summary") or "Decision-engine transfer"),
+                announcement=plan.text
+                or AUTONOMOUS_KNOWLEDGE["human_agent"].get(
+                    self.selected_language, AUTONOMOUS_KNOWLEDGE["human_agent"]["en"]
+                ),
+            )
             return
 
         if not plan.use_llm and plan.text:
@@ -1343,8 +2516,6 @@ class IVRCallSession:
             return await self._finalize_and_speak(effective_user, reply_text)
 
         # C. Representative / Live Human Agent Transfer (Explicit Request or High Frustration)
-        from telephony.agent_dispatcher import agent_dispatcher
-
         fused_emo = str(self.conv_state.emotion.get("fused") or "").lower()
         frustration_keywords = (
             "fed up", "useless", "waste of time", "ridiculous", "frustrated", "stop repeating",
@@ -1355,17 +2526,36 @@ class IVRCallSession:
             "ବେକାର", "ବକବାସ", "ରାଗ ଲାଗୁଛି", "ସମୟ ନଷ୍ଟ", "କିଛି ବୁଝୁନ", "ଅସୁବିଧା ହେଉଛି", "କଣ ମଜାକ କରୁଛ",
             "ପ୍ରତିନିଧି", "ଏଜେଣ୍ଟ", "ମଣିଷ ସହ କଥା"
         )
-        is_explicit_agent = any(
-            w in lower_user for w in [
-                "representative", "agent", "executive", "human", "person", "operator",
-                "talk to", "speak to", "connect me", "connect to", "transfer me",
-                "एजेंट", "प्रतिनिधि", "बात कराओ", "बात करवाओ", "ପ୍ରତିନିଧି", "ଏଜେଣ୍ଟ", "କଥା କରାଅ"
-            ]
+        is_explicit_agent = is_explicit_agent_request(lower_user)
+        # Soft confirmations after we offered transfer on a fallback/abstention turn
+        _yes_tokens = {
+            "yes", "yeah", "yep", "ok", "okay", "sure", "please", "haan", "ha", "ji",
+            "हाँ", "हां", "जी", "ठीक है", "ହଁ", "ହଁ ଆଜ୍ଞା", "ଠିକ୍ ଅଛି",
+            "transfer", "agent", "9", "nine",
+        }
+        accepted_transfer_offer = bool(
+            getattr(self.conv_state, "transfer_accepted", False)
+            or (
+                getattr(self.conv_state, "awaiting_transfer_confirmation", False)
+                and (
+                    lower_user.strip() in _yes_tokens
+                    or any(t in lower_user for t in ("transfer", "agent", "press 9", "representative"))
+                )
+            )
         )
+        if accepted_transfer_offer:
+            self.conv_state.transfer_accepted = True
+            self.conv_state.awaiting_transfer_confirmation = False
+            self.conv_state.explicit_agent_request = True
+            if not self.conv_state.transfer_reason:
+                self.conv_state.transfer_reason = "caller_accepted_transfer_offer"
+
         has_explicit_frust_kw = any(kw in lower_user for kw in frustration_keywords)
         is_appreciation_turn = str(getattr(self.conv_state, "intent", "") or "").lower() == "appreciation"
+        # Don't auto-transfer on soft frustration keywords alone while mid-complaint registration.
         is_high_frustration = (
-            not (is_appreciation_turn and not has_explicit_frust_kw)
+            not is_in_complaint_flow
+            and not (is_appreciation_turn and not has_explicit_frust_kw)
             and (
                 fused_emo in ("frustration", "anger", "angry", "frustrated", "distressed")
                 or has_explicit_frust_kw
@@ -1373,47 +2563,27 @@ class IVRCallSession:
             )
         )
 
-        if is_explicit_agent or is_high_frustration:
-            self.conv_state.awaiting_order_id_digits = False
-            self.conv_state.awaiting_complaint_slots = False
-            self._order_dtmf_buffer = ""
-
-            target_ext = agent_dispatcher.get_available_extension()
-            agent_dispatcher.mark_extension_busy(target_ext, call_uuid=self.call_uuid)
-
-            reason_str = "sentiment_high_frustration" if is_high_frustration else "caller_requested_agent"
-
-            if is_high_frustration:
-                frust_prompts = {
-                    "en": f"I understand your frustration and I am connecting you to an available representative right now at extension {target_ext}. Please hold the line.",
-                    "hi": f"मैं आपकी परेशानी बिल्कुल समझती हूँ। मैं आपको तुरंत उपलब्ध प्रतिनिधि से जोड़ रही हूँ। कृपया लाइन पर बने रहें।",
-                    "or": f"ମୁଁ ଆପଣଙ୍କ ଅସୁବିଧା ଭଲ ଭାବରେ ବୁଝିପାରୁଛି। ମୁଁ ଆପଣଙ୍କୁ ତୁରନ୍ତ ଉପଲବ୍ଧ ପ୍ରତିନିଧିଙ୍କ ସହିତ ସଂଯୋଗ କରୁଛି। ଦୟାକରି ଲାଇନରେ ରୁହନ୍ତୁ।",
-                }
-                reply_text = frust_prompts.get(self.selected_language, frust_prompts["en"])
+        if is_explicit_agent or is_high_frustration or accepted_transfer_offer:
+            reason_str = (
+                "sentiment_high_frustration"
+                if is_high_frustration and not is_explicit_agent and not accepted_transfer_offer
+                else "caller_requested_agent"
+            )
+            if is_high_frustration and not is_explicit_agent and not accepted_transfer_offer:
+                announcement = {
+                    "en": "I understand your frustration and I am connecting you to an available representative right now. Please hold the line.",
+                    "hi": "मैं आपकी परेशानी बिल्कुल समझती हूँ। मैं आपको तुरंत उपलब्ध प्रतिनिधि से जोड़ रही हूँ। कृपया लाइन पर बने रहें।",
+                    "or": "ମୁଁ ଆପଣଙ୍କ ଅସୁବିଧା ଭଲ ଭାବରେ ବୁଝିପାରୁଛି। ମୁଁ ଆପଣଙ୍କୁ ତୁରନ୍ତ ଉପଲବ୍ଧ ପ୍ରତିନିଧିଙ୍କ ସହିତ ସଂଯୋଗ କରୁଛି। ଦୟାକରି ଲାଇନରେ ରୁହନ୍ତୁ।",
+                }.get(self.selected_language, HUMAN_TRANSFER["en"])
             else:
-                reply_text = AUTONOMOUS_KNOWLEDGE["human_agent"].get(
+                announcement = AUTONOMOUS_KNOWLEDGE["human_agent"].get(
                     self.selected_language, AUTONOMOUS_KNOWLEDGE["human_agent"]["en"]
                 )
-
-            logger.info(
-                f"[IVR] 🔀 Initiating live agent transfer to extension '{target_ext}' "
-                f"(reason={reason_str}, emotion={fused_emo}) for call uuid={self.call_uuid}."
-            )
-
-            # First play the empathetic transfer voice announcement to caller
-            await self._finalize_and_speak(effective_user, reply_text)
-
-            # Construct and dispatch Asterisk WebSocket transfer event
-            payload = agent_dispatcher.build_transfer_payload(
-                call_uuid=self.call_uuid,
-                target_extension=target_ext,
+            await self._initiate_live_transfer(
                 reason=reason_str,
-                language=self.selected_language,
-                caller_number=self.caller_number,
-                summary=f"Caller routed to non-busy extension {target_ext} due to {reason_str}",
+                summary=f"Voice handoff ({reason_str}, emotion={fused_emo})",
+                announcement=announcement,
             )
-            self.menu_machine.state = IVRState.ESCALATED
-            await self._emit_transfer_event(payload)
             return
 
         # D. Opening greeting on very first turn
@@ -1501,8 +2671,15 @@ class IVRCallSession:
 
         # ── 2. RAG-First Conversational AI (Hybrid Retrieval + Gemma + Validator) ───
         ivr_tenant = self.tenant_id or os.getenv("IVR_TENANT_ID", "879e9bda-8049-4824-9aa0-fc5e9f0012d9")
-        service_info = SERVICE_BY_KEY.get(self.selected_service or "citizen_services", SERVICE_CATEGORIES.get("1", {}))
-        service_name = service_info.get("name_en", "Customer Support")
+        snap_service = next(
+            (s for s in (self.ivr_config_snapshot.services or []) if s.enabled and s.service_key == self.selected_service),
+            None,
+        )
+        service_name = (
+            snap_service.display_name.get("en", self.selected_service)
+            if snap_service is not None
+            else self._get_helpline_name()
+        )
         active_emotion = str(self.conv_state.emotion.get("fused") or "neutral").lower()
 
         enable_gemma = os.getenv("ENABLE_GEMMA_OPEN_DOMAIN", "true").lower() in ("1", "true", "yes")
@@ -1521,6 +2698,11 @@ class IVRCallSession:
                 api_key_id="ivr_session",
                 scopes={"*"},
             )
+            from telephony.turn_metrics import TurnMetrics
+
+            self._current_turn_metrics = TurnMetrics(call_uuid=self.call_uuid or "unknown")
+            self._current_turn_metrics.mark("stt_final")
+            self._current_turn_metrics.mark("rag_start")
             gen_res = await self.response_generator.generate_response(
                 user_message=effective_user,
                 conversation_history=self._history,
@@ -1530,7 +2712,7 @@ class IVRCallSession:
                 model_alias=ivr_model_alias,
                 service_category=self.selected_service,
                 service_name=service_name,
-                intelligence_context=plan.intelligence_context,
+                intelligence_context=intel_ctx,
                 tool_output=matched_order_reply,
                 required_token=matched_order_digits4,
                 active_emotion=active_emotion,
@@ -1549,6 +2731,72 @@ class IVRCallSession:
                 tools_require_remote=remote_tools_active,
             )
             reply_text = gen_res.text
+            # Hard handoff from generator — actually transfer (don't only speak "Connecting…")
+            if gen_res.source == "human_agent":
+                await self._initiate_live_transfer(
+                    reason="generator_human_agent",
+                    summary="Generator requested live agent handoff",
+                    announcement=reply_text
+                    or AUTONOMOUS_KNOWLEDGE["human_agent"].get(
+                        self.selected_language, AUTONOMOUS_KNOWLEDGE["human_agent"]["en"]
+                    ),
+                )
+                return
+            # Skip second Ollama polish when reply is already curated / conversationalized / web-phrased
+            _skip_polish = {
+                "slm_curated_guide",
+                "slm_mini_ivr_meta",
+                "ollama_conversational",
+                "web_ollama",
+                "abstention",
+                "evidence_abstention",
+                "fallback",
+                "human_agent",
+            }
+            if (
+                gen_res.source in ("instant_rag_collab", "instant_mini_brain", "compound")
+                and reply_text
+                and gen_res.source not in _skip_polish
+            ):
+                from services.conversation.response_generator import conversationalize_with_ollama
+
+                reply_text = await conversationalize_with_ollama(
+                    effective_user, reply_text, language=self.selected_language
+                )
+            # Fallback / abstention: arm transfer confirmation so "yes" / press 9 transfers
+            if (
+                getattr(gen_res, "offer_transfer", False)
+                or getattr(gen_res, "abstained", False)
+                or gen_res.source in ("abstention", "fallback", "evidence_abstention", "capability_fallback", "fallback_mini_brain")
+            ):
+                self.conv_state.transfer_offered = True
+                self.conv_state.awaiting_transfer_confirmation = True
+                if not self.conv_state.transfer_reason:
+                    self.conv_state.transfer_reason = "fallback_offered_agent"
+                logger.info(
+                    f"[IVR] ☎️ Transfer offer armed after {gen_res.source} "
+                    f"(abstained={getattr(gen_res, 'abstained', False)}) uuid={self.call_uuid}"
+                )
+            # Task 21321 — keep original STT + pending clarification on call state.
+            if getattr(gen_res, "original_transcript", None):
+                self.conv_state.original_transcript = gen_res.original_transcript
+            if getattr(gen_res, "pending_clarification", None):
+                self.conv_state.pending_clarification = gen_res.pending_clarification
+                from services.conversation.dialogue_state import AWAITING_CLARIFICATION
+
+                self.conv_state.dialogue_state = AWAITING_CLARIFICATION
+            else:
+                # Generator advanced without re-arming a clarification.
+                if gen_res.source not in ("stt_clarification_repeat", "stt_service_clarification"):
+                    self.conv_state.pending_clarification = None
+                if getattr(gen_res, "detected_topics", None):
+                    for t in gen_res.detected_topics or []:
+                        self.conv_state.compound_topics.setdefault(t, "pending")
+                        if not self.conv_state.active_topic:
+                            self.conv_state.active_topic = t
+            if self._current_turn_metrics is not None:
+                self._current_turn_metrics.mark("rag_end")
+                self._current_turn_metrics.mark("first_sentence_ready")
             self._last_retrieval_tier = gen_res.retrieval_eval.tier.value
             if gen_res.resolved_customer_id and not getattr(self, "authorized_customer_id", None):
                 self.authorized_customer_id = gen_res.resolved_customer_id
@@ -1577,7 +2825,7 @@ class IVRCallSession:
                     rag_context="\n\n".join(retrieved.chunk_texts),
                     language=self.selected_language,
                     service_category=self.selected_service,
-                    intelligence_context=plan.intelligence_context,
+                    intelligence_context=intel_ctx,
                     caller_phone=self.caller_number,
                     call_uuid=self.call_uuid,
                 )
@@ -1593,6 +2841,36 @@ class IVRCallSession:
                 self.conv_state.awaiting_feedback = False
                 self.conv_state.feedback_received = True
                 logger.info(f"[IVR] ⭐ Customer feedback collected. Finalizing turn (uuid={self.call_uuid}).")
+            else:
+                _rl = (reply_text or "").lower()
+                _status_delivered = any(
+                    m in _rl
+                    for m in (
+                        "status of complaint",
+                        "current ticket status",
+                        "ticket status is",
+                        "no active complaint found",
+                        "की स्थिति",
+                        "ର ସ୍ଥିତି",
+                    )
+                )
+                _still_asking_id = any(
+                    m in _rl
+                    for m in (
+                        "complaint ticket number",
+                        "registered phone number",
+                        "शिकायत टिकट",
+                        "ଅଭିଯୋଗ ଟିକେଟ୍",
+                        "describe the issue",
+                        "describe the problem",
+                    )
+                )
+                if _status_delivered and not _still_asking_id:
+                    self.conv_state.awaiting_complaint_slots = False
+                    logger.info(
+                        f"[IVR] 📋 Complaint status delivered — cleared awaiting_complaint_slots "
+                        f"(uuid={self.call_uuid})."
+                    )
 
         await self._finalize_and_speak(effective_user, reply_text)
 
@@ -1623,12 +2901,24 @@ class IVRCallSession:
             )
 
         if not reply_text or "mock response" in reply_text.lower():
-            if self.selected_language == "hi":
-                reply_text = "माफ़ कीजिए, आपकी आवाज़ साफ़ नहीं आई। कृपया अपनी बात दोबारा कहें।"
-            elif self.selected_language == "or":
-                reply_text = "କ୍ଷମା କରିବେ, ଆପଣଙ୍କ କଥା ସ୍ପଷ୍ଟ ଶୁଣାଗଲା ନାହିଁ। ଦୟାକରି ଆପଣଙ୍କ ଅନୁରୋଧ ପୁଣିଥରେ କୁହନ୍ତୁ।"
-            else:
-                reply_text = "I'm sorry, I couldn't clearly hear that. Could you please repeat your request?"
+            # Prefer honest no-knowledge + transfer when we had a real question; else ask to repeat
+            had_query = bool((user_text or "").strip()) and bool(re.search(r"\w", user_text or ""))
+            if had_query:
+                try:
+                    from services.knowledge.answer_grounding import fallback_no_knowledge
+
+                    reply_text = fallback_no_knowledge(language=self.selected_language or "en")
+                    self.conv_state.transfer_offered = True
+                    self.conv_state.awaiting_transfer_confirmation = True
+                except Exception:
+                    had_query = False
+            if not had_query or not reply_text:
+                if self.selected_language == "hi":
+                    reply_text = "माफ़ कीजिए, आपकी आवाज़ साफ़ नहीं आई। कृपया अपनी बात दोबारा कहें।"
+                elif self.selected_language == "or":
+                    reply_text = "କ୍ଷମା କରିବେ, ଆପଣଙ୍କ କଥା ସ୍ପଷ୍ଟ ଶୁଣାଗଲା ନାହିଁ। ଦୟାକରି ଆପଣଙ୍କ ଅନୁରୋଧ ପୁଣିଥରେ କୁହନ୍ତୁ।"
+                else:
+                    reply_text = "I'm sorry, I couldn't clearly hear that. Could you please repeat your request?"
 
         from providers.text_to_speech.base import MockTextToSpeechAdapter
 
@@ -1646,15 +2936,124 @@ class IVRCallSession:
 
         # Keep rolling history
         self._history.append(ChatMessage(role="assistant", content=reply_text))
+        try:
+            from telephony.live_call_monitor import live_call_monitor
+
+            live_call_monitor.add_line(
+                self.call_uuid or "unknown",
+                "agent",
+                reply_text,
+                language=self.selected_language,
+                topic=getattr(self.conv_state, "active_topic", None) or "",
+                emotion=dict(getattr(self.conv_state, "emotion", None) or {}),
+            )
+        except Exception:
+            pass
+
+        # Update informational dialogue state only if this reply was not interrupted.
+        try:
+            from services.conversation.dialogue_state import (
+                AWAITING_INFO_CONTINUE,
+                IDLE,
+                PendingInfoOffer,
+                build_pending_from_reply,
+                detect_topics,
+                is_affirmative,
+                is_negative,
+            )
+
+            reply_seq_at_start = int(getattr(self.conv_state, "reply_seq", 0) or 0)
+            if self._cancelled_by_barge_in:
+                logger.info(
+                    f"[IVR] ⏭ Skipping pending-state update after barge-in "
+                    f"(uuid={self.call_uuid}, turn_id={self.conv_state.turn_id})"
+                )
+            else:
+                prior_pending = PendingInfoOffer.from_dict(self.conv_state.pending_info)
+                if is_affirmative(user_text) and prior_pending and prior_pending.is_active():
+                    self.conv_state.pending_info = None
+                    self.conv_state.dialogue_state = IDLE
+                    self.conv_state.active_topic = prior_pending.topic or self.conv_state.active_topic
+                elif is_negative(user_text):
+                    self.conv_state.pending_info = None
+                    if self.conv_state.pending_clarification is None:
+                        self.conv_state.dialogue_state = IDLE
+                else:
+                    new_pending = build_pending_from_reply(
+                        call_uuid=self.call_uuid or "unknown",
+                        turn_id=int(self.conv_state.turn_id or 0),
+                        user_request=user_text,
+                        assistant_text=reply_text,
+                        active_topic=self.conv_state.active_topic,
+                    )
+                    if new_pending is not None:
+                        self.conv_state.pending_info = new_pending.to_dict()
+                        self.conv_state.dialogue_state = AWAITING_INFO_CONTINUE
+                        self.conv_state.active_topic = new_pending.topic
+                    else:
+                        self.conv_state.dialogue_state = IDLE
+                    for t in detect_topics(user_text):
+                        self.conv_state.active_topic = self.conv_state.active_topic or t
+                        if t.lower() in (reply_text or "").lower():
+                            self.conv_state.compound_topics[t] = "done"
+                        else:
+                            self.conv_state.compound_topics.setdefault(t, "pending")
+                # Stale-event guard: if barge-in bumped reply_seq during speak setup, do not keep pending.
+                if int(getattr(self.conv_state, "reply_seq", 0) or 0) != reply_seq_at_start:
+                    self.conv_state.pending_info = None
+        except Exception as _dlg_exc:
+            logger.debug(f"[IVR] Dialogue state update skipped: {_dlg_exc}")
 
         # Trim history to avoid context explosion
         if len(self._history) > 21:
             self._history = self._history[:1] + self._history[-20:]
 
         # 3. TTS → raw PCM 8 kHz (clean spoken text of markdown/bullets/emojis)
+        # Defense-in-depth: scrub invented self-names before speaking. The prompt
+        # rule stops most cases, but small Gemma models still invent ("My name
+        # is Sarah"). If an invented name slipped through, correct it to the
+        # helpline identity rather than speaking a wrong name.
         spoken_reply = _clean_spoken_text(reply_text)
+        _configured_name = self._assistant_name
+        for _pat in (
+            r"\b(?:I|I'm|I am|This is|You can call me|You may call me)\s+(?P<name>[A-Z][a-z]{2,15})\s*[,]",  # "I am Karen,"
+            r"\b(?:I|I'm|I am|This is|My name is)\s+(?P<name2>[A-Z][a-z]{2,15})\b",  # "My name is Sarah"
+            r"\b(?P<name3>[A-Z][a-z]{2,15})\s+here\b",  # "Sarah here"
+        ):
+            _m = re.search(_pat, spoken_reply)
+            if _m:
+                _n = (_m.groupdict().get("name") or _m.groupdict().get("name2") or _m.groupdict().get("name3") or "").strip()
+                if _n and (not _configured_name or _n.lower() != _configured_name.lower()):
+                    logger.warning(f"[IVR] ⚠️ Invented self-name detected '{_n}' — replacing with helpline identity")
+                    spoken_reply = re.sub(
+                        r"\s*[—–-]\s*",
+                        " ",
+                        re.sub(r"((?i:my name is|i am|i'm|this is|you can call me|you may call me)\s+)" + re.escape(_n) + r"\b", r"\1 helpline assistant", spoken_reply),
+                    )
+                    spoken_reply = re.sub(re.escape(_n) + r"\s+here\b", "the helpline assistant here", spoken_reply)
+                    _hl_name = self._get_helpline_name()
+                    spoken_reply = re.sub(r"\bi (am|'m) helpline assistant\b", f"I am the helpline assistant from {_hl_name}", spoken_reply)
+                    spoken_reply = re.sub(r"My name is helpline assistant\b", f"I am the helpline assistant from {_hl_name}", spoken_reply)
         self._is_synthesizing = True
         pcm_reply = b""
+        was_barge_in_interrupted = False
+        streamed_via_sentences = False
+        reply_seq_for_playback = int(getattr(self.conv_state, "reply_seq", 0) or 0)
+        if self._current_turn_metrics is not None:
+            self._current_turn_metrics.reply_seq = reply_seq_for_playback
+            self._current_turn_metrics.language = self.selected_language
+            self._current_turn_metrics.tts_provider = "audio_service"
+            self._current_turn_metrics.tts_voice = "alloy"
+            self._current_turn_metrics.response_char_count = len(spoken_reply)
+
+        def _playback_still_owned() -> bool:
+            return (
+                not self._cleanup_done
+                and self.menu_machine.state != IVRState.CALL_END
+                and int(getattr(self.conv_state, "reply_seq", 0) or 0) == reply_seq_for_playback
+                and self._active_playback_reply_seq == reply_seq_for_playback
+            )
+
         try:
             cached_pcm = get_cached_prompt_pcm(spoken_reply)
             min_expected_pcm = max(4000, len(spoken_reply) * 80)
@@ -1662,22 +3061,123 @@ class IVRCallSession:
                 pcm_reply = cached_pcm
                 logger.info(f"[IVR] ⚡ Instant TTS Cache Hit ({len(spoken_reply)} chars): {len(pcm_reply)} bytes PCM ({len(pcm_reply)/16000:.1f}s)")
             else:
-                logger.info(
-                    f"[IVR] Synthesizing speech for reply ({len(spoken_reply)} chars, emotion={active_emotion})..."
-                )
-                tts_bytes = await self._audio_service.synthesize(
-                    text=spoken_reply,
-                    model="tts-1",
-                    voice="alloy",
-                    response_format="wav",
-                    emotion=active_emotion,
-                )
-                pcm_reply = await asyncio.to_thread(_tts_output_to_pcm8k, tts_bytes)
-                logger.info(f"[IVR] TTS ready: {len(pcm_reply)} bytes PCM ({len(pcm_reply)/16000:.1f}s)")
-                if pcm_reply and len(pcm_reply) > 500:
-                    store_cached_prompt_pcm(spoken_reply, pcm_reply)
+                from telephony.tts_streamer import split_sentences, stream_tts_sentences
+
+                sentences = split_sentences(spoken_reply)
+                if self._current_turn_metrics is not None:
+                    self._current_turn_metrics.segment_count = len(sentences)
+                if len(sentences) > 1:
+                    await self._stop_processing_sound()
+                    self._is_synthesizing = False
+                    # Own the playback task so barge-in / hangup can cancel mid-stream.
+                    if self._playback_task and not self._playback_task.done() and self._playback_task is not asyncio.current_task():
+                        self._stop_playback(reason="superseded_by_new_reply")
+                        await asyncio.sleep(0)
+                    self._active_playback_reply_seq = reply_seq_for_playback
+                    self._is_playing = True
+                    self._cancelled_by_barge_in = False
+                    self._playback_started_ts = time.monotonic()
+                    self._barge_in_voice_frames = 0
+                    self._playback_task = asyncio.current_task()
+                    if self._current_turn_metrics is not None:
+                        self._current_turn_metrics.mark("tts_start")
+
+                    async def _gated_send(pcm: bytes) -> None:
+                        if not _playback_still_owned():
+                            raise asyncio.CancelledError()
+                        await self._stream_pcm_frames(pcm)
+
+                    try:
+                        metrics = await stream_tts_sentences(
+                            text=spoken_reply,
+                            synthesize_fn=lambda s: self._audio_service.synthesize(
+                                text=s,
+                                model="tts-1",
+                                voice="alloy",
+                                response_format="wav",
+                                emotion=active_emotion,
+                            ),
+                            to_pcm8k_fn=_tts_output_to_pcm8k,
+                            send_pcm_fn=_gated_send,
+                            cache_get_fn=get_cached_prompt_pcm,
+                            cache_put_fn=store_cached_prompt_pcm,
+                            is_active_fn=_playback_still_owned,
+                        )
+                        if self._current_turn_metrics is not None:
+                            if metrics.first_tts_audio_ts:
+                                self._current_turn_metrics.mark("tts_first_audio", metrics.first_tts_audio_ts)
+                            if metrics.first_frame_ts:
+                                self._current_turn_metrics.mark("audiosocket_first_frame", metrics.first_frame_ts)
+                            if metrics.last_frame_ts:
+                                self._current_turn_metrics.mark("last_audio_frame", metrics.last_frame_ts)
+                            self._current_turn_metrics.queue_max_depth = metrics.queue_max_depth
+                            self._current_turn_metrics.queue_overflow_events = metrics.queue_block_waits
+                            if metrics.errors:
+                                self._current_turn_metrics.tts_error = ";".join(metrics.errors[:3])
+                        if metrics.sentences_streamed > 0 and not metrics.cancelled:
+                            streamed_via_sentences = True
+                            logger.info(
+                                f"[IVR] Streamed {metrics.sentences_streamed}/{metrics.sentences_total} sentences "
+                                f"(first_audio={metrics.time_to_first_audio_ms}ms, "
+                                f"first_frame={metrics.time_to_first_frame_ms}ms, "
+                                f"max_gap={metrics.max_inter_segment_gap_ms}ms)"
+                            )
+                        elif metrics.cancelled or metrics.stale_rejected:
+                            was_barge_in_interrupted = True
+                            logger.info(
+                                f"[IVR] ⚡ Sentence stream cancelled "
+                                f"(streamed={metrics.sentences_streamed}/{metrics.sentences_total}, "
+                                f"cancel_ms={metrics.cancellation_completion_ms})"
+                            )
+                    except asyncio.CancelledError:
+                        was_barge_in_interrupted = True
+                        logger.info(
+                            f"[IVR] ⚡ AI sentence stream interrupted by barge-in "
+                            f"(uuid={self.call_uuid})."
+                        )
+                    finally:
+                        self._is_playing = False
+                        if self._playback_task is asyncio.current_task():
+                            self._playback_task = None
+                        if self._active_playback_reply_seq == reply_seq_for_playback:
+                            self._active_playback_reply_seq = -1
+                        if not self._cancelled_by_barge_in and not was_barge_in_interrupted:
+                            self._pcm_buffer.clear()
+                            self._barge_in_captured = False
+                        self._last_voice_ts = time.monotonic()
+                        self._last_playback_end_ts = self._last_voice_ts
+                        if self._current_turn_metrics is not None and streamed_via_sentences:
+                            self._current_turn_metrics.mark("response_audio_complete")
+                            self._current_turn_metrics.emit_summary(logger, status="completed")
+                        elif self._current_turn_metrics is not None and was_barge_in_interrupted:
+                            self._current_turn_metrics.emit_summary(logger, status="interrupted")
+
+                if not streamed_via_sentences and not was_barge_in_interrupted:
+                    logger.info(
+                        f"[IVR] Synthesizing speech for reply ({len(spoken_reply)} chars, emotion={active_emotion})..."
+                    )
+                    if self._current_turn_metrics is not None:
+                        self._current_turn_metrics.mark("tts_start")
+                    tts_bytes = await self._audio_service.synthesize(
+                        text=spoken_reply,
+                        model="tts-1",
+                        voice="alloy",
+                        response_format="wav",
+                        emotion=active_emotion,
+                    )
+                    if self._current_turn_metrics is not None:
+                        self._current_turn_metrics.mark("tts_first_audio")
+                    pcm_reply = await asyncio.to_thread(_tts_output_to_pcm8k, tts_bytes)
+                    logger.info(f"[IVR] TTS ready: {len(pcm_reply)} bytes PCM ({len(pcm_reply)/16000:.1f}s)")
+                    if pcm_reply and len(pcm_reply) > 500:
+                        store_cached_prompt_pcm(spoken_reply, pcm_reply)
+        except asyncio.CancelledError:
+            was_barge_in_interrupted = True
+            logger.info(f"[IVR] TTS cancelled (uuid={self.call_uuid})")
         except Exception as exc:
             logger.error(f"[IVR] TTS error: {exc}")
+            if self._current_turn_metrics is not None:
+                self._current_turn_metrics.tts_error = str(exc)[:200]
             return
         finally:
             self._is_synthesizing = False
@@ -1710,41 +3210,168 @@ class IVRCallSession:
                 )
             )
 
-        # Stop any active waiting/processing chime before streaming the final spoken reply
-        await self._stop_processing_sound()
-
-        # Cancel any prior playback before streaming the new reply so frames never interleave
-        if self._playback_task and not self._playback_task.done():
-            self._stop_playback(reason="superseded_by_new_reply")
-            await asyncio.sleep(0)
-
-        # 4. Send reply over WebSocket as cancellable playback task (supports voice barge-in)
-        self._is_playing = True
-        self._cancelled_by_barge_in = False
-        self._playback_started_ts = time.monotonic()
-        self._barge_in_voice_frames = 0
-        self._playback_task = asyncio.create_task(self._send_pcm_reply(pcm_reply))
-        was_barge_in_interrupted = False
-        try:
-            await self._playback_task
-        except asyncio.CancelledError:
-            was_barge_in_interrupted = self._cancelled_by_barge_in
-            logger.info(f"[IVR] ⚡ AI reply playback interrupted by caller barge-in (uuid={self.call_uuid}).")
-        finally:
-            self._is_playing = False
-            self._playback_task = None
-            # Preserve buffered caller speech frames when cancelled by voice barge-in
-            if not self._cancelled_by_barge_in:
-                self._pcm_buffer.clear()
-                self._barge_in_captured = False
+        # Sentence-stream path already delivered audio (or was interrupted).
+        if streamed_via_sentences or was_barge_in_interrupted:
             self._cancelled_by_barge_in = False
-            self._last_voice_ts = time.monotonic()
-            self._last_playback_end_ts = self._last_voice_ts
+        else:
+            # Stop any active waiting/processing chime before streaming the final spoken reply
+            await self._stop_processing_sound()
+
+            # Cancel any prior playback before streaming the new reply so frames never interleave
+            if self._playback_task and not self._playback_task.done() and self._playback_task is not asyncio.current_task():
+                self._stop_playback(reason="superseded_by_new_reply")
+                await asyncio.sleep(0)
+
+            # 4. Send reply over WebSocket as cancellable playback task (supports voice barge-in)
+            self._active_playback_reply_seq = reply_seq_for_playback
+            self._is_playing = True
+            self._cancelled_by_barge_in = False
+            self._playback_started_ts = time.monotonic()
+            self._barge_in_voice_frames = 0
+            self._playback_task = asyncio.create_task(self._send_pcm_reply(pcm_reply))
+            try:
+                await self._playback_task
+            except asyncio.CancelledError:
+                was_barge_in_interrupted = self._cancelled_by_barge_in or (
+                    int(getattr(self.conv_state, "reply_seq", 0) or 0) != reply_seq_for_playback
+                )
+                logger.info(f"[IVR] ⚡ AI reply playback interrupted by caller barge-in (uuid={self.call_uuid}).")
+            finally:
+                self._is_playing = False
+                self._playback_task = None
+                if self._active_playback_reply_seq == reply_seq_for_playback:
+                    self._active_playback_reply_seq = -1
+                # Preserve buffered caller speech frames when cancelled by voice barge-in
+                if not self._cancelled_by_barge_in:
+                    self._pcm_buffer.clear()
+                    self._barge_in_captured = False
+                self._cancelled_by_barge_in = False
+                self._last_voice_ts = time.monotonic()
+                self._last_playback_end_ts = self._last_voice_ts
+
+        # 4b. Follow-up prompt after a NORMAL answer so the call never goes
+        # silent ("after answering, the AI gets silent"). Crisp, clear, and
+        # interruptible. Skipped for handoffs, closings, reprompts/clarify,
+        # pending CRM/digit collection, feedback state, and barge-ins.
+        if os.getenv("IVR_CLOSE_FOLLOWUP", "true").lower() not in ("0", "false", "no"):
+            _pending = any(
+                getattr(self.conv_state, flag, False)
+                for flag in (
+                    "awaiting_resolution_confirmation",
+                    "awaiting_transfer_confirmation",
+                    "awaiting_feedback",
+                    "awaiting_order_id_digits",
+                    "awaiting_complaint_slots",
+                )
+            )
+            _clarify = any(
+                marker in (reply_text or "").lower()
+                for marker in ("trouble hearing", "please repeat", "repeat your question", "दोबारा", "दोहराएं", "ସ୍ପଷ୍ଟ ଶୁଣାଗଲା ନାହିଁ")
+            )
+            _closing = is_closing_turn(user_text, reply_text)
+            _human = (
+                reply_text.startswith("__HUMAN_AGENT__")
+                or is_transfer_handoff_reply(reply_text)
+                or self.menu_machine.state in (IVRState.ESCALATED, IVRState.HUMAN_TRANSFER)
+            )
+            _feedback_reply = self.menu_machine.state == IVRState.FEEDBACK or (
+                "rating" in (reply_text or "").lower()
+            )
+            # Don't interrupt mid complaint slot-fill with a menu follow-up.
+            _complaint_mid = bool(getattr(self.conv_state, "awaiting_complaint_slots", False))
+            # Status / registration / curated replies that already invite another question.
+            from services.ivr.jana_seva_topics import reply_already_offers_more
+
+            _already_offers_more = reply_already_offers_more(reply_text or "")
+            if (
+                not was_barge_in_interrupted
+                and not _pending
+                and not _clarify
+                and not _closing
+                and not _human
+                and not _feedback_reply
+                and not _complaint_mid
+                and not _already_offers_more
+                and self.menu_machine.state == IVRState.AI_CONVERSATION
+            ):
+                from services.ivr.jana_seva_topics import jana_seva_post_answer_followup
+
+                _topic = getattr(self.conv_state, "active_topic", None) or user_text
+                _follow = jana_seva_post_answer_followup(
+                    self.selected_language or "en",
+                    topic=str(_topic) if _topic else None,
+                )
+                if _follow:
+                    # Brief listen window so "connect me to an agent" right after the answer is captured.
+                    if FOLLOWUP_LISTEN_GAP_SECONDS > 0:
+                        await asyncio.sleep(FOLLOWUP_LISTEN_GAP_SECONDS)
+                    if len(self._pcm_buffer) >= self._min_speech_bytes():
+                        logger.info(
+                            f"[IVR] 🎧 Caller already speaking after answer — skipping follow-up "
+                            f"(uuid={self.call_uuid})."
+                        )
+                    else:
+                        logger.info(f"[IVR] 🔊 Follow-up prompt: '{_follow[:60]}...'")
+                        self._soft_listen_playback = True
+                        try:
+                            await self._play_prompt(_follow)
+                        finally:
+                            self._soft_listen_playback = False
 
         # 5. Auto Cut after Thank You / Closing turn (do NOT auto-cut when awaiting caller reply)
         if any(marker in reply_text.lower() for marker in ("rating us", "valuable feedback", "honest feedback", "बहुमूल्य प्रतिक्रिया", "ମୂଲ୍ୟବାନ ମତାମତ")):
             self.conv_state.awaiting_feedback = False
             self.conv_state.feedback_received = True
+            if self.menu_machine.state == IVRState.FEEDBACK:
+                self.menu_machine.state = IVRState.AI_CONVERSATION
+
+        # Never auto-cut while handing off to a live agent.
+        if (
+            is_transfer_handoff_reply(reply_text)
+            or self.menu_machine.state in (IVRState.ESCALATED, IVRState.HUMAN_TRANSFER)
+        ):
+            return
+
+        hard_bye = is_hard_farewell(user_text)
+        farewell_spoken = any(
+            m in (reply_text or "").lower()
+            for m in (
+                "you can drop the call",
+                "have a wonderful day",
+                "have a great day",
+                "कॉल काट सकते",
+                "दिन शुभ हो",
+                "କଲ୍ କାଟିପାରିବେ",
+                "ଦିନ ଶୁଭ",
+            )
+        )
+        rating_prompt_spoken = any(
+            m in (reply_text or "").lower()
+            for m in (
+                "rate your experience",
+                "from 1 to 5",
+                "1 to 5 on the keypad",
+                "1 से 5",
+                "अनुभव रेट",
+                "୧ ରୁ ୫",
+            )
+        )
+        # Collecting a rating — do not clear FEEDBACK or hang up yet.
+        collecting_rating = (
+            rating_prompt_spoken
+            or (
+                self.menu_machine.state == IVRState.FEEDBACK
+                and self.conv_state.awaiting_feedback
+            )
+        )
+        # Explicit hang-up / farewell reply always cuts — clear sticky survey flags first.
+        # Exception: first bye that just prompted for a 1–5 rating.
+        if (hard_bye or farewell_spoken) and not collecting_rating:
+            self.conv_state.awaiting_feedback = False
+            self.conv_state.awaiting_complaint_slots = False
+            self.conv_state.awaiting_resolution_confirmation = False
+            self.conv_state.awaiting_transfer_confirmation = False
+            self.conv_state.awaiting_order_id_digits = False
             if self.menu_machine.state == IVRState.FEEDBACK:
                 self.menu_machine.state = IVRState.AI_CONVERSATION
 
@@ -1766,12 +3393,17 @@ class IVRCallSession:
             for m in ("any other queries", "किसी अन्य जानकारी", "ଅନ୍ୟ କୌଣସି ପ୍ରଶ୍ନ")
         )
         if (
-            not is_asking_other_query
+            not collecting_rating
+            and not is_asking_other_query
             and not was_barge_in_interrupted
-            and not is_pending_reply
+            and (hard_bye or farewell_spoken or not is_pending_reply)
             and not is_clarify_reply
-            and not (self.menu_machine.state == IVRState.FEEDBACK and self.conv_state.awaiting_feedback)
-            and is_closing_turn(user_text, reply_text)
+            and (
+                hard_bye
+                or farewell_spoken
+                or not (self.menu_machine.state == IVRState.FEEDBACK and self.conv_state.awaiting_feedback)
+            )
+            and (hard_bye or farewell_spoken or is_closing_turn(user_text, reply_text))
         ):
             logger.info(
                 f"[IVR] 📞 Final farewell turn ('{user_text}' → '{reply_text[:50]}...'). "
@@ -1794,13 +3426,32 @@ class IVRCallSession:
         """Stream a spoken AI reply or menu prompt to PBX over WebSocket."""
         await self._stream_pcm_frames(pcm, verbose_logs=True)
 
+    def _playback_ownership_valid(self) -> bool:
+        """True only while this call still owns the active playback reply_seq."""
+        if self._cleanup_done or self.menu_machine.state == IVRState.CALL_END:
+            return False
+        if self._active_playback_reply_seq < 0:
+            return False
+        return int(getattr(self.conv_state, "reply_seq", 0) or 0) == self._active_playback_reply_seq
+
     async def _stream_pcm_frames(self, pcm: bytes, verbose_logs: bool = True) -> None:
         """
         Stream raw PCM frames to PBX over WebSocket with jitter-buffer pre-filling
         and high-precision drift compensation to eliminate glitches and network stutter.
+
+        Rejects stale frames when reply_seq / call ownership has moved on.
         """
         async with self._playback_lock:
+            frames_sent_any = False
             try:
+                if not self._playback_ownership_valid():
+                    logger.info(
+                        f"[IVR] Rejecting stale PCM stream "
+                        f"(uuid={self.call_uuid}, reply_seq={getattr(self.conv_state, 'reply_seq', None)}, "
+                        f"owned={self._active_playback_reply_seq})"
+                    )
+                    raise asyncio.CancelledError()
+
                 if verbose_logs:
                     logger.info(f"[IVR] Sending audio reply to Asterisk (uuid={self.call_uuid})...")
                 if self.call_uuid:
@@ -1816,13 +3467,20 @@ class IVRCallSession:
                 # Asterisk/MizoDroid jitter buffer smoothly without packet drop or glitchy startup.
                 PREBUFFER_FRAMES = min(3, total_chunks)
                 for i in range(PREBUFFER_FRAMES):
+                    if not self._playback_ownership_valid():
+                        raise asyncio.CancelledError()
                     await self._ws.send_bytes(chunks[i])
+                    frames_sent_any = True
+                    if i == 0 and self._current_turn_metrics is not None:
+                        self._current_turn_metrics.mark("audiosocket_first_frame")
 
                 chunks_sent = PREBUFFER_FRAMES
                 start_time = time.monotonic()
                 target_time = start_time
 
                 for i in range(PREBUFFER_FRAMES, total_chunks):
+                    if not self._playback_ownership_valid():
+                        raise asyncio.CancelledError()
                     frame = chunks[i]
                     if self._is_ducking:
                         self._duck_gain = max(BARGE_IN_DUCK_GAIN, self._duck_gain * 0.65)
@@ -1834,7 +3492,10 @@ class IVRCallSession:
                         frame = _scale_pcm_frame(frame, self._duck_gain)
 
                     await self._ws.send_bytes(frame)
+                    frames_sent_any = True
                     chunks_sent += 1
+                    if self._current_turn_metrics is not None:
+                        self._current_turn_metrics.mark("last_audio_frame")
 
                     # Calculate target wall-clock time for subsequent frames (strict 20ms real-time pacing)
                     target_time += FRAME_INTERVAL_SECONDS
@@ -1852,25 +3513,37 @@ class IVRCallSession:
                 # Comfort trailing silence padding (40ms) to prevent abrupt tail click/cutoff
                 silence_frame = b"\x00" * PBX_CHUNK_BYTES
                 for _ in range(2):
+                    if not self._playback_ownership_valid():
+                        raise asyncio.CancelledError()
                     await asyncio.sleep(FRAME_INTERVAL_SECONDS)
                     await self._ws.send_bytes(silence_frame)
+                    frames_sent_any = True
                     chunks_sent += 1
 
                 if verbose_logs:
                     logger.info(f"[IVR] Finished sending audio: {chunks_sent} frames sent.")
+                if self._current_turn_metrics is not None:
+                    self._current_turn_metrics.mark("response_audio_complete")
+                    self._current_turn_metrics.emit_summary(logger, status="completed")
 
             except asyncio.CancelledError:
+                if self._current_turn_metrics is not None:
+                    self._current_turn_metrics.mark("cancellation_completed")
+                    self._current_turn_metrics.emit_summary(logger, status="interrupted")
                 if verbose_logs:
-                    logger.info(f"[IVR] PCM stream cancelled (uuid={self.call_uuid}). Sending soft fade-out.")
-                # Send 2 frames (40ms) of comfort silence to Asterisk so speaker DAC ramps down cleanly
-                try:
-                    silence_frame = b"\x00" * PBX_CHUNK_BYTES
-                    await self._ws.send_bytes(silence_frame)
-                    await self._ws.send_bytes(silence_frame)
-                except Exception:
-                    pass
+                    logger.info(f"[IVR] PCM stream cancelled (uuid={self.call_uuid}).")
+                # Soft fade-out only if we already delivered audio on this stream.
+                if frames_sent_any:
+                    try:
+                        silence_frame = b"\x00" * PBX_CHUNK_BYTES
+                        await self._ws.send_bytes(silence_frame)
+                        await self._ws.send_bytes(silence_frame)
+                    except Exception:
+                        pass
                 raise
             except Exception as exc:
+                if self._current_turn_metrics is not None:
+                    self._current_turn_metrics.transport_error = str(exc)[:200]
                 logger.warning(f"[IVR] Send error (call may have ended): {exc}")
 
 
@@ -1884,6 +3557,106 @@ def _scale_pcm_frame(frame: bytes, gain: float) -> bytes:
         return frame
     samples = np.frombuffer(frame, dtype="<i2").astype(np.float32) * max(0.0, gain)
     return np.clip(samples, -32768.0, 32767.0).astype("<i2").tobytes()
+
+
+def is_explicit_agent_request(user_text: str) -> bool:
+    """True when the caller clearly asks to speak with a live agent / representative."""
+    u = " ".join((user_text or "").lower().split()).strip(" ?!.,")
+    if not u:
+        return False
+    # Whisper variants: "connect me to an agent" / "connect meat an agent" / "please connect…"
+    if re.search(
+        r"\b(connect(?:\s+(?:me|meat|need))?(?:\s+to)?(?:\s+an?\s+)?(?:agent|representative|executive|operator|person|human)|"
+        r"(?:want\s+to\s+|please\s+)?(?:talk|speak)\s+to\s+(?:an?\s+)?(?:agent|representative|executive|operator|human|person)|"
+        r"transfer(?:\s+me|\s+my\s+call|\s+the\s+call|\s+call)?|"
+        r"live\s+agent|customer\s+care|press\s+nine|press\s+9|"
+        r"एजेंट|प्रतिनिधि|बात\s*कराओ|बात\s*करवाओ|ट्रांसफर|"
+        r"ପ୍ରତିନିଧି|ଏଜେଣ୍ଟ|କଥା\s*କରାଅ|ଟ୍ରାନ୍ସଫର)\b",
+        u,
+    ):
+        return True
+    if u in {"agent", "representative", "executive", "operator", "human agent"}:
+        return True
+    return any(
+        w in u
+        for w in (
+            "connect me", "connect to", "to an agent", "to agent",
+            "please connect", "call agent", "human agent",
+        )
+    )
+
+
+def is_transfer_handoff_reply(reply_text: str) -> bool:
+    """True when the assistant is connecting / transferring the caller to a live agent."""
+    r = (reply_text or "").lower()
+    if not r:
+        return False
+    return any(
+        m in r
+        for m in (
+            "connecting you",
+            "connecting your call",
+            "connect you to",
+            "transfer",
+            "please hold the line",
+            "please stay on the line",
+            "live customer care",
+            "available representative",
+            "कनेक्ट कर रही",
+            "ट्रांसफर",
+            "लाइन पर बने रहें",
+            "ସଂଯୋଗ କରୁଛି",
+            "ଟ୍ରାନ୍ସଫର",
+            "ଲାଇନରେ ରୁହନ୍ତୁ",
+        )
+    )
+
+
+def is_skip_rating(user_text: str) -> bool:
+    """True when caller wants to skip the 1–5 satisfaction survey."""
+    u = " ".join((user_text or "").lower().split()).strip(" ?!.,")
+    if not u:
+        return False
+    if re.search(
+        r"\b("
+        r"skip(?:\s+(?:the\s+)?rating)?|no\s+rating|don'?t\s+(?:want\s+to\s+)?rate|"
+        r"without\s+rating|not\s+now|"
+        r"स्किप|रेटिंग\s*नहीं|रेट\s*नहीं|"
+        r"ରେଟିଂ\s*ନାହିଁ"
+        r")\b",
+        u,
+    ):
+        return True
+    return u in {"skip", "skip rating", "no rating", "स्किप"}
+
+
+def is_hard_farewell(user_text: str) -> bool:
+    """True when the caller clearly wants the call to end (bye / hang up / cut the call)."""
+    u = " ".join((user_text or "").lower().split()).strip(" ?!.,")
+    if not u:
+        return False
+    # Whisper often hears "disconnect" as "different" / "differ the call".
+    u = re.sub(
+        r"\b(?:different|differ|difference|defer)\s+(?:the\s+|this\s+)?call\b",
+        "disconnect the call",
+        u,
+    )
+    u = re.sub(r"\b(?:let me|please)\s+(?:different|differ)\s+(?:the\s+)?call\b", "disconnect the call", u)
+    if re.search(
+        r"\b(bye+|goodbye|good\s*bye|ok\s*bye|okay\s*bye|thank(?:s| you)?\s*bye|"
+        r"bye\s*bye|see you|talk later|hang\s*up|hangup|cut (?:the )?call|"
+        r"end (?:the )?call|drop (?:the )?call|"
+        r"disconnect(?: (?:the |this )?call)?|please disconnect|"
+        r"alvida|phir milenge|ବିଦାୟ|अलविदा)\b",
+        u,
+    ):
+        return True
+    return u in {
+        "bye", "goodbye", "good bye", "ok bye", "okay bye", "bye bye",
+        "thank you bye", "thanks bye", "bas", "bas itna", "that's all",
+        "thats all", "that is all", "nothing else", "no more questions",
+        "disconnect", "disconnect the call", "please disconnect", "please disconnect the call",
+    }
 
 
 def is_closing_turn(user_text: str, reply_text: str) -> bool:
@@ -1900,38 +3673,53 @@ def is_closing_turn(user_text: str, reply_text: str) -> bool:
         "?",
         "confirm whether your issue",
         "anything else i can assist",
+        "any other queries",
         "scale of 1 to 5",
+        "from 1 to 5",
+        "rate your experience",
         "how satisfied are you",
         "last 4 digits",
         "trouble hearing",
         "please repeat",
         "क्या आपकी समस्या",
+        "किसी अन्य जानकारी",
         "पुष्टि कर सकते",
+        "1 से 5",
+        "अनुभव रेट",
         "ଆପଣଙ୍କ ସମସ୍ୟାର ସମାଧାନ",
+        "ଅନ୍ୟ କୌଣସି ପ୍ରଶ୍ନ",
+        "୧ ରୁ ୫",
     )
     if any(marker in r for marker in question_or_prompt_markers):
         return False
+
+    # Explicit hang-up / bye always ends the call once the farewell is spoken
+    if is_hard_farewell(u):
+        return True
 
     closing_user_keywords = [
         "thank", "thanks", "thx", "dhanyawad", "dhanyavad", "shukriya", "dhanyabad",
         "धन्यवाद", "शुक्रिया", "bye", "goodbye", "alvida", "अलविदा", "ଧନ୍ୟବାଦ",
         "nothing else", "no more", "that is all", "thats all", "that's all",
         "kuch nahi", "kuch nhi", "aur nahi", "bas itna", "bas thank", "aur kuch nahi",
-        "ଆଉ କିଛି ନାହିଁ", "କିଛି ନାହିଁ", "कुछ नहीं", "बस इतना ही", "नो थैंक", "थैंक यू"
+        "ଆଉ କିଛି ନାହିଁ", "କିଛି ନାହିଁ", "कुछ नहीं", "बस इतना ही", "नो थैंक", "थैंक यू",
+        "hang up", "hangup", "cut the call", "end the call", "drop the call",
     ]
     if any(k in u for k in closing_user_keywords):
         return True
 
     closing_reply_keywords = [
         "have a wonderful day", "have a great day",
-        "दिन शुभ हो", "शुभ दिन",
-        "ଦିନଟି ଶୁଭମୟ",
+        "you can drop the call", "call again anytime",
+        "दिन शुभ हो", "शुभ दिन", "कॉल काट सकते",
+        "ଦିନଟି ଶୁଭମୟ", "କଲ୍ କାଟିପାରିବେ", "ଦିନ ଶୁଭ",
         "हमारी ग्राहक सेवा में संपर्क करने के लिए आभार",
-        "thank you for contacting Jana Seva citizen helpline",
-        "thank you for contacting customer support",
+        "thank you for contacting",
+        "thank you for calling",
         "ଆମ ଗ୍ରାହକ ସେବା ସହିତ ଯୋଗାଯୋଗ କରିଥିବାରୁ କୃତଜ୍ଞତା",
         "you are most welcome",
-        "rating us"
+        "rating us",
+        "take care",
     ]
     if any(k.lower() in r for k in closing_reply_keywords):
         return True

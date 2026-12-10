@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Com One</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">@page { size: A4; margin: 18mm 16mm; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d2330; max-width: none; margin: 0; padding: 0; }
+header#title-block-header { text-align: center; padding: 40px 0 24px; border-bottom: 3px solid #2457a6; margin-bottom: 24px; }
+h1.title { font-size: 26pt; color: #16376b; margin: 0 0 8px; }
+p.subtitle { font-size: 13pt; color: #4a5568; margin: 0 0 8px; }
+p.date { color: #718096; }
+h1 { font-size: 18pt; color: #16376b; border-bottom: 2px solid #2457a6; padding-bottom: 4px; margin-top: 28px; }
+h2 { font-size: 14pt; color: #2457a6; margin-top: 22px; page-break-after: avoid; }
+h4 { font-size: 11pt; color: #2d3748; margin: 12px 0 4px; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #2d3748; margin-top: 16px; page-break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 9.5pt; page-break-inside: avoid; }
+th { background: #2457a6; color: #fff; text-align: left; padding: 6px 8px; }
+td { border-bottom: 1px solid #e2e8f0; padding: 5px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f8fc; }
+code { font-family: Menlo, monospace; font-size: 9pt; background: #edf2f7; padding: 1px 4px; border-radius: 3px; }
+ul, ol { padding-left: 22px; }
+li { margin: 3px 0; }
+strong { color: #16376b; }
+.pagebreak { page-break-after: always; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Com One</h1>
+<p class="subtitle">AI Telephony &amp; Agentic RAG Platform — Project
+Overview — What It Is, Tech Stack, Scalability &amp; Security,
+Features</p>
+<p class="date">December 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#part-a-summary" id="toc-part-a-summary">Part A —
+Summary</a>
+<ul>
+<li><a href="#what-is-the-project" id="toc-what-is-the-project">1. What
+is the project</a></li>
+<li><a href="#tech-stack" id="toc-tech-stack">2. Tech stack</a></li>
+<li><a href="#scalability-and-security" id="toc-scalability-and-security">3. Scalability and security</a></li>
+<li><a href="#features" id="toc-features">4. Features</a></li>
+</ul></li>
+<li><a href="#part-b-detailed-explanation" id="toc-part-b-detailed-explanation">Part B — Detailed Explanation</a>
+<ul>
+<li><a href="#b.1-purpose-and-scope" id="toc-b.1-purpose-and-scope">B.1
+Purpose and scope</a></li>
+<li><a href="#b.2-tech-stack-what-why-and-where" id="toc-b.2-tech-stack-what-why-and-where">B.2 Tech stack — what, why
+and where</a></li>
+<li><a href="#b.3-architecture-and-module-map" id="toc-b.3-architecture-and-module-map">B.3 Architecture and module
+map</a></li>
+<li><a href="#b.4-detailed-flow-of-working" id="toc-b.4-detailed-flow-of-working">B.4 Detailed flow of
+working</a></li>
+<li><a href="#b.5-agentic-rag-what-why-where" id="toc-b.5-agentic-rag-what-why-where">B.5 Agentic RAG — what, why,
+where</a></li>
+<li><a href="#b.6-dynamic-and-generalized-design" id="toc-b.6-dynamic-and-generalized-design">B.6 Dynamic and generalized
+design</a></li>
+<li><a href="#b.7-scalability" id="toc-b.7-scalability">B.7
+Scalability</a></li>
+<li><a href="#b.8-security" id="toc-b.8-security">B.8 Security</a></li>
+<li><a href="#b.9-recent-work-log" id="toc-b.9-recent-work-log">B.9
+Recent work log</a></li>
+<li><a href="#b.10-glossary" id="toc-b.10-glossary">B.10
+Glossary</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="part-a-summary">Part A — Summary</h1>
+<h2 id="what-is-the-project">1. What is the project</h2>
+<p><strong>Com One</strong> is a self-hosted <strong>AI voice helpline
+platform</strong>. A caller dials extension <strong>8000</strong> on an
+Asterisk PBX; the platform listens, transcribes speech, answers from the
+uploaded guide documents using retrieval-augmented generation (RAG) with
+a local Gemma model, speaks the answer back, and can hand the caller to
+a human agent. The same codebase also exposes OpenAI-compatible REST
+APIs for multi-tenant chat, embeddings, document search and audio.</p>
+<p>The helpline is <strong>fully dynamic</strong>: nothing about the
+domain (helpline name, topics, menus, answers) is hardcoded. Uploading a
+new guide PDF re-configures the helpline identity, retrains the local
+mini model, and changes what the AI knows. It currently runs as the
+<em>Jana Seva Odisha Service Helpline</em>.</p>
+<p><strong>How a call works:</strong> Asterisk streams caller audio to a
+bridge, which forwards UUID-tagged PCM frames over a WebSocket to the AI
+platform. The platform detects speech, transcribes it with Whisper,
+analyses intent and emotion, plans the turn with the agentic RAG
+planner, retrieves knowledge from pgvector (with one refinement pass
+when needed), drafts and validates a grounded answer with the mini model
+and Gemma, converts it to speech and streams it back. If the caller asks
+for a person, the platform sends a transfer event and waits for the PBX
+to confirm.</p>
+<h2 id="tech-stack">2. Tech stack</h2>
+<h3 id="com-one-ai-telephony-platform">2.1 Com One AI telephony
+platform</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Why it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API server</td>
+<td>Python 3.13, FastAPI, Uvicorn, Pydantic v2</td>
+<td>Async I/O for WebSockets, streaming audio and concurrent model
+calls</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>PostgreSQL + pgvector, SQLAlchemy async, asyncpg, Alembic</td>
+<td>One store for data and vector search, with tenant filters</td>
+</tr>
+<tr>
+<td>Embeddings</td>
+<td>sentence-transformers, <code>intfloat/multilingual-e5-base</code>
+(768-dim)</td>
+<td>Multilingual (English/Hindi/Odia), offline, free</td>
+</tr>
+<tr>
+<td>Speech-to-text</td>
+<td>Local Whisper (<code>openai/whisper-small</code>)</td>
+<td>Accurate, multilingual, audio stays private</td>
+</tr>
+<tr>
+<td>Text-to-speech</td>
+<td>Edge-TTS (<code>en-IN-NeerjaNeural</code>), 8 kHz PCM</td>
+<td>Natural Indian-English voice, fast</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>Ollama serving <code>gemma2:2b</code> (optional Gemma 4 / GPU /
+hosted)</td>
+<td>Local, private, prompt-cache for the full guide</td>
+</tr>
+<tr>
+<td>Own model</td>
+<td><code>slm_mini_ivr</code> trained from the guide,
+<code>ivr_mini_brain</code> fallback</td>
+<td>Instant answers and a guaranteed fallback</td>
+</tr>
+<tr>
+<td>Telephony</td>
+<td>Asterisk / FreePBX, AudioSocket (9092), WebSocket bridge (9093), ARI
+(8088)</td>
+<td>Standard SIP calls with programmable audio and call control</td>
+</tr>
+<tr>
+<td>Business tools</td>
+<td>Django CRM service (HMAC-signed), CRM Postgres</td>
+<td>Real actions: complaints, status, customer lookup</td>
+</tr>
+</tbody>
+</table>
+<h3 id="epsum-crm-connected-business-system">2.2 Epsum CRM (connected
+business system)</h3>
+<p>The CRM is split into <code>crm_backend</code> (Django API) and
+<code>crm_frontend</code> (React app). The AI helpline calls its tools
+to create complaints, check status and look up customers; human agents
+use it to handle transferred calls.</p>
+<h4 id="backend">Backend</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Why it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3.12</td>
+<td>One language for the CRM API, business rules and background
+jobs</td>
+</tr>
+<tr>
+<td>Django</td>
+<td>Web framework for models, migrations, admin, settings and request
+handling; a Django port of the earlier .NET CRM API</td>
+</tr>
+<tr>
+<td>Django REST Framework</td>
+<td>Exposes the CRM APIs while keeping existing routes and payloads
+compatible with the frontend</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Main database for users, roles, permissions, complaints, leads and
+call records; relational data suits joins and filters</td>
+</tr>
+<tr>
+<td>psycopg2</td>
+<td>PostgreSQL driver for Django</td>
+</tr>
+<tr>
+<td>PyJWT</td>
+<td>Login tokens; frontend sends
+<code>Authorization: Bearer &lt;token&gt;</code> so users are
+authenticated without server sessions</td>
+</tr>
+<tr>
+<td>bcrypt</td>
+<td>Hashes user passwords before storage</td>
+</tr>
+<tr>
+<td>django-cors-headers</td>
+<td>Allows the React app (different origin) to call the API</td>
+</tr>
+<tr>
+<td>drf-spectacular</td>
+<td>Generates Swagger/OpenAPI API documentation</td>
+</tr>
+<tr>
+<td>Gunicorn</td>
+<td>Production application server</td>
+</tr>
+<tr>
+<td>WhiteNoise</td>
+<td>Serves static files from the Django app</td>
+</tr>
+<tr>
+<td>python-dotenv</td>
+<td>Loads secrets and environment settings from <code>.env</code>
+files</td>
+</tr>
+<tr>
+<td>openpyxl</td>
+<td>Reads Excel files for lead import</td>
+</tr>
+<tr>
+<td>SendGrid</td>
+<td>Sends password-reset emails</td>
+</tr>
+<tr>
+<td>PyMySQL</td>
+<td>Reads call/CDR data from the MySQL telephony database</td>
+</tr>
+<tr>
+<td>Docker and Docker Compose</td>
+<td>Run Postgres, the Django API and call-analysis services together in
+development and production</td>
+</tr>
+<tr>
+<td>Faster-Whisper, FastAPI, Uvicorn</td>
+<td>Whisper service that transcribes call recordings through an
+OpenAI-compatible API</td>
+</tr>
+</tbody>
+</table>
+<h4 id="frontend">Frontend</h4>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Why it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>React</td>
+<td>CRM screens as reusable components (login, profile, complaints,
+leads, reports)</td>
+</tr>
+<tr>
+<td>Vite</td>
+<td>Dev server and build tool with fast local reload</td>
+</tr>
+<tr>
+<td>React Router</td>
+<td>Page navigation, protected routes, redirect to the first page a role
+can open</td>
+</tr>
+<tr>
+<td>Zustand</td>
+<td>Shared app state: login token, permissions, profile, list data</td>
+</tr>
+<tr>
+<td>Bootstrap and React Bootstrap</td>
+<td>Layout, forms, modals, cards and responsive UI</td>
+</tr>
+<tr>
+<td>JsSIP</td>
+<td>Browser softphone so agents can place and receive calls from the
+CRM</td>
+</tr>
+<tr>
+<td>ApexCharts and react-apexcharts</td>
+<td>Dashboard and report charts</td>
+</tr>
+<tr>
+<td>jsPDF and jspdf-autotable</td>
+<td>Export reports as PDF</td>
+</tr>
+<tr>
+<td>xlsx</td>
+<td>Export table data to Excel</td>
+</tr>
+<tr>
+<td>react-select</td>
+<td>Searchable dropdowns (users, departments, complaint types)</td>
+</tr>
+<tr>
+<td>react-toastify and SweetAlert2</td>
+<td>Success, error and confirmation messages</td>
+</tr>
+<tr>
+<td><span class="citation" data-cites="dnd-kit">@dnd-kit</span></td>
+<td>Drag-and-drop ordering of list items</td>
+</tr>
+<tr>
+<td>Tabler Icons and React Icons</td>
+<td>Menu, action and profile icons</td>
+</tr>
+<tr>
+<td>date-fns, moment, react-date-range</td>
+<td>Date formatting and date-range filters on bookings and reports</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scalability-and-security">3. Scalability and security</h2>
+<h3 id="scalability">Scalability</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Today</th>
+<th>Path to scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single node, CPU inference: Whisper ~8 s/turn; Gemma full-guide ~15
+s warm, ~70 s cold</td>
+<td>GPU inference (faster-whisper, vLLM or GPU Ollama): 5–20×
+faster</td>
+</tr>
+<tr>
+<td>Call/agent state in one process’s memory</td>
+<td>Shared state in Redis/Postgres, multiple workers sticky by call
+UUID</td>
+</tr>
+<tr>
+<td>One shared PBX WebSocket for all calls</td>
+<td>Sharded bridges or per-call sockets</td>
+</tr>
+<tr>
+<td>One Ollama host, no queue</td>
+<td>LLM request queue with priority; dedicated inference pool</td>
+</tr>
+<tr>
+<td>Full-guide prompt on many turns</td>
+<td>Top-k RAG by default; full guide only for hard questions</td>
+</tr>
+<tr>
+<td>Manual deployment</td>
+<td>Docker/Kubernetes, autoscale on active calls; pgvector HNSW,
+PgBouncer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="security">Security</h3>
+<p><strong>In place:</strong> SHA-256 hashed API keys with scopes,
+per-key rate limiting, strict tenant isolation, HMAC-signed tool calls
+with replay protection, Aadhaar/PAN redaction in logs, local STT/LLM
+(data stays on-premise), groundedness and invented-fact guards on
+answers.</p>
+<p><strong>Gaps to close:</strong></p>
+<ul>
+<li>PBX WebSocket 9093 is plaintext and unauthenticated: firewall it,
+add TLS and a token.</li>
+<li>Shared/hardcoded ARI and SSH credentials: rotate and move to a
+secrets store.</li>
+<li>Master API key can act as any tenant: restrict and audit.</li>
+<li>Recordings unencrypted at rest; API without HTTPS: add encryption
+and TLS.</li>
+<li>Internal audit verdict: <strong>NO-GO for unsupervised
+production</strong>; suitable for pilot/supervised use.</li>
+</ul>
+<h2 id="features">4. Features</h2>
+<ul>
+<li><strong>Voice AI helpline</strong> on extension 8000 with dynamic
+greeting, no fixed menu (direct voice questions).</li>
+<li><strong>Agentic RAG:</strong> plans each turn, retrieves, refines
+with a second targeted search when evidence is weak, verifies the
+answer.</li>
+<li><strong>Full-guide Gemma answers</strong> using the complete guide
+with Ollama prompt caching.</li>
+<li><strong>Compound and follow-up questions</strong> split and answered
+in context.</li>
+<li><strong>Grounded answers only:</strong> blocks invented numbers,
+dates and off-topic replies; safe fallback.</li>
+<li><strong>Human agent transfer</strong> by voice (“connect me to an
+agent”) or pressing 9, with confirmation, 20 s timeout and return-to-AI
+fallback.</li>
+<li><strong>Emotion-aware voice:</strong> intent and emotion detection,
+adaptive speaking rate/pitch, barge-in with keypad.</li>
+<li><strong>Patient listening:</strong> 30 s speech capture, longer
+silence gaps, “still listening” prompts instead of hanging up.</li>
+<li><strong>Multilingual:</strong> English, Hindi and Odia prompts and
+script checks.</li>
+<li><strong>Dynamic knowledge:</strong> upload any PDF; helpline
+identity, topics and own mini model update automatically.</li>
+<li><strong>Continuous learning:</strong> answered turns reinforce
+knowledge; call summaries stored; unanswered questions logged.</li>
+<li><strong>Live business actions</strong> via CRM tools (complaint
+creation/status, customer lookup).</li>
+<li><strong>Multi-call isolation</strong> on a single PBX connection;
+call detail records (CDR) and health monitoring.</li>
+<li><strong>Multi-tenant REST APIs:</strong> OpenAI-compatible chat,
+embeddings, documents/RAG search, audio.</li>
+<li><strong>Pluggable models</strong> through
+<code>config/providers.yaml</code> with fallbacks.</li>
+</ul>
+<div class="pagebreak">
+
+</div>
+<h1 id="part-b-detailed-explanation">Part B — Detailed Explanation</h1>
+<h2 id="b.1-purpose-and-scope">B.1 Purpose and scope</h2>
+<p><strong>What:</strong> an AI receptionist/helpline for citizen
+services (currently <em>Jana Seva Odisha Service Helpline</em>), built
+so the same platform can serve any domain by uploading a different
+guide.</p>
+<p><strong>Why:</strong> callers get instant, 24×7, multilingual answers
+grounded in official guide content, while humans handle only
+escalations.</p>
+<p><strong>Where it runs:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Host</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI platform (FastAPI)</td>
+<td>MacBook, <code>http://127.0.0.1:8000</code></td>
+</tr>
+<tr>
+<td>Asterisk PBX + bridge</td>
+<td>Ubuntu FreePBX server <code>192.168.1.133</code></td>
+</tr>
+<tr>
+<td>Ollama (Gemma)</td>
+<td><code>192.168.1.110:11434</code></td>
+</tr>
+<tr>
+<td>PostgreSQL + pgvector</td>
+<td>Local PostgreSQL</td>
+</tr>
+<tr>
+<td>CRM database</td>
+<td><code>192.168.1.124:5435</code></td>
+</tr>
+<tr>
+<td>Django tool service</td>
+<td>Windows host (<code>192.168.1.108</code> / <code>.141</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b.2-tech-stack-what-why-and-where">B.2 Tech stack — what, why
+and where</h2>
+<h3 id="b.2.1-fastapi-uvicorn-api-and-orchestration">B.2.1 FastAPI +
+Uvicorn (API and orchestration)</h3>
+<ul>
+<li><strong>What:</strong> async Python web framework and ASGI
+server.</li>
+<li><strong>Why:</strong> native <code>async</code>/<code>await</code>
+suits long-lived WebSockets, streaming audio and concurrent I/O to the
+database, Ollama and TTS; Pydantic gives typed request validation;
+automatic OpenAPI docs.</li>
+<li><strong>Where:</strong> <code>services/api/main.py</code>,
+<code>services/api/lifespan.py</code> (startup: DB init, PBX connector,
+warmup daemon, ingestion worker), routes in
+<code>api/routes/</code>.</li>
+</ul>
+<h3 id="b.2.2-postgresql-pgvector">B.2.2 PostgreSQL + pgvector</h3>
+<ul>
+<li><strong>What:</strong> relational database with a vector-similarity
+extension.</li>
+<li><strong>Why:</strong> one store for tenants, API keys, documents,
+chunks, embeddings, call telemetry and ingestion jobs; vector search and
+SQL filters (tenant isolation) in one query; avoids running a separate
+vector database.</li>
+<li><strong>Where:</strong> <code>storage/models/</code>,
+<code>storage/repositories/</code>, migrations in
+<code>storage/migrations/</code>. Chunks are stored in
+<code>document_chunks.embedding_768</code>.</li>
+</ul>
+<h3 id="b.2.3-sentence-transformers-multilingual-e5-base">B.2.3
+sentence-transformers (multilingual-e5-base)</h3>
+<ul>
+<li><strong>What:</strong> local embedding model producing 768-dimension
+vectors.</li>
+<li><strong>Why:</strong> multilingual (English, Hindi, Odia), runs
+offline, no per-call cost.</li>
+<li><strong>Where:</strong>
+<code>providers/embeddings/sentence_transformers.py</code>, used by
+<code>retrieval/embedding_service.py</code> and the ingestion
+worker.</li>
+</ul>
+<h3 id="b.2.4-whisper-speech-to-text">B.2.4 Whisper
+(speech-to-text)</h3>
+<ul>
+<li><strong>What:</strong> OpenAI’s open speech-recognition model
+(<code>whisper-small</code>), run locally through Hugging Face
+<code>transformers</code>.</li>
+<li><strong>Why:</strong> strong accuracy, multilingual, private (audio
+never leaves the network).</li>
+<li><strong>Where:</strong>
+<code>providers/speech_to_text/whisper_local.py</code>; invoked from
+<code>telephony/ivr_session.py</code>. A domain vocabulary file
+<code>config/stt_vocabulary.txt</code> helps with names like
+<em>Subhadra</em>.</li>
+<li><strong>Trade-off:</strong> ~8 s per turn on CPU; Odia accuracy is
+weak.</li>
+</ul>
+<h3 id="b.2.5-edge-tts-text-to-speech">B.2.5 Edge-TTS
+(text-to-speech)</h3>
+<ul>
+<li><strong>What:</strong> Microsoft neural voices
+(<code>en-IN-NeerjaNeural</code>).</li>
+<li><strong>Why:</strong> natural Indian-English voice, emotion-aware
+prosody (rate/pitch), very fast.</li>
+<li><strong>Where:</strong>
+<code>providers/text_to_speech/base.py</code>; output resampled to 8 kHz
+s16le PCM in <code>telephony/pcm_utils.py</code>; common prompts
+pre-rendered in <code>telephony/ivr_audio_cache.py</code> for 0 ms
+playback.</li>
+</ul>
+<h3 id="b.2.6-gemma-via-ollama-llm">B.2.6 Gemma via Ollama (LLM)</h3>
+<ul>
+<li><strong>What:</strong> Google’s open Gemma models
+(<code>gemma2:2b</code>, optional <code>gemma4</code>) served by Ollama
+with an OpenAI-compatible API.</li>
+<li><strong>Why:</strong> local and free to run, private, and Ollama’s
+prompt-prefix cache lets the full guide be reused across calls.</li>
+<li><strong>Where:</strong> aliases in
+<code>config/providers.yaml</code>; invoked via
+<code>orchestration/chat_orchestrator.py</code> from
+<code>services/conversation/response_generator.py</code>.</li>
+</ul>
+<h3 id="b.2.7-own-small-models-slm_mini_ivr-and-ivr_mini_brain">B.2.7
+Own small models: slm_mini_ivr and ivr_mini_brain</h3>
+<ul>
+<li><strong>What:</strong> a lightweight question-answer model
+automatically trained from the ingested guide, plus a rule/extractive
+mini brain.</li>
+<li><strong>Why:</strong> instant answers (milliseconds) and a
+guaranteed fallback when Gemma is slow or offline.</li>
+<li><strong>Where:</strong>
+<code>services/knowledge/slm_mini_ivr_model.py</code>,
+<code>providers/chat/ivr_mini_model.py</code>.</li>
+</ul>
+<h3 id="b.2.8-asterisk-freepbx-audiosocket-websocket-bridge-ari">B.2.8
+Asterisk / FreePBX + AudioSocket + WebSocket bridge + ARI</h3>
+<ul>
+<li><strong>What:</strong> open-source PBX. AudioSocket streams raw call
+audio over TCP; <code>audio_ws_bridge.py</code> converts it to a
+WebSocket; ARI (Asterisk REST Interface) controls channels.</li>
+<li><strong>Why:</strong> standard SIP telephony with programmable media
+and call control.</li>
+<li><strong>Where:</strong> PBX host
+<code>/opt/pbx-ai/audio_ws_bridge.py</code> (ports 9092/9093),
+<code>/opt/pbx-ai/call_tap_ari.py</code>; app side
+<code>telephony/pbx_connector.py</code>,
+<code>telephony/pbx_ws_adapter.py</code>,
+<code>telephony/ivr_session.py</code>,
+<code>telephony/agent_dispatcher.py</code>.</li>
+</ul>
+<h3 id="b.2.9-django-crm-tool-service">B.2.9 Django CRM tool
+service</h3>
+<ul>
+<li><strong>What:</strong> external business service exposing tools
+(create complaint, complaint status, customer lookup).</li>
+<li><strong>Why:</strong> lets the AI perform real actions, not just
+answer questions.</li>
+<li><strong>Where:</strong> <code>tools/remote/django_client.py</code>
+(HMAC signing), tool registry in <code>tools/</code>.</li>
+</ul>
+<h2 id="b.3-architecture-and-module-map">B.3 Architecture and module
+map</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Package</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api/</code></td>
+<td>REST and WebSocket routes, schemas, middleware</td>
+</tr>
+<tr>
+<td><code>platform_core/</code></td>
+<td>Contracts, settings, security (auth, tenant context), logging,
+metrics</td>
+</tr>
+<tr>
+<td><code>orchestration/</code></td>
+<td>Chat orchestrator, model resolver, tool loop, context builder</td>
+</tr>
+<tr>
+<td><code>providers/</code></td>
+<td>Pluggable adapters: chat, embeddings, STT, TTS, vector stores</td>
+</tr>
+<tr>
+<td><code>retrieval/</code></td>
+<td>Chunking, embedding service, semantic search, RAG pipeline</td>
+</tr>
+<tr>
+<td><code>services/knowledge/</code></td>
+<td>Ingestion worker, hybrid retrieval, SLM training, guide quality,
+auto fine-tune</td>
+</tr>
+<tr>
+<td><code>services/conversation/</code></td>
+<td>RAG-first response generator, <strong>agentic RAG planner</strong>,
+context builder</td>
+</tr>
+<tr>
+<td><code>services/ivr/</code></td>
+<td>Dynamic IVR configuration derived from ingested data</td>
+</tr>
+<tr>
+<td><code>audio_intelligence/</code></td>
+<td>Audio quality, VAD, noise suppression</td>
+</tr>
+<tr>
+<td><code>conversation_intelligence/</code></td>
+<td>Intent, emotion, transcript confidence</td>
+</tr>
+<tr>
+<td><code>decision_engine/</code></td>
+<td>Decision manager, escalation rules, transfer policy</td>
+</tr>
+<tr>
+<td><code>telephony/</code></td>
+<td>PBX connector, call session, menus, prompts, agent dispatcher, call
+control/CDR</td>
+</tr>
+<tr>
+<td><code>storage/</code></td>
+<td>ORM models, repositories, migrations</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b.4-detailed-flow-of-working">B.4 Detailed flow of working</h2>
+<h3 id="b.4.1-knowledge-ingestion-flow">B.4.1 Knowledge ingestion
+flow</h3>
+<ol type="1">
+<li>Admin uploads a PDF in the Knowledge UI
+(<code>services/api/static/knowledge.html</code>).</li>
+<li><code>api/routes/knowledge_management.py</code> authenticates (API
+key + tenant), stores the file, and creates a
+<code>knowledge_ingestion_jobs</code> row (status <code>QUEUED</code>),
+returning <code>202</code>.</li>
+<li>The background ingestion worker extracts text, splits it into chunks
+with section metadata, and embeds each chunk (768-dim).</li>
+<li>Chunks and embeddings are saved to <code>document_chunks</code>; the
+job becomes <code>PUBLISHED</code>.</li>
+<li><code>services/ivr/dynamic_config.py</code> derives the helpline
+identity and topics from the guide (preferring uploaded guides over
+call-learning documents).</li>
+<li><code>services/knowledge/auto_finetune.py</code> retrains
+<code>slm_mini_ivr</code> on question-answer pairs and primes the Ollama
+full-guide prompt cache in the background.</li>
+</ol>
+<h3 id="b.4.2-startup-warmup-flow">B.4.2 Startup / warmup flow</h3>
+<p>On server start, <code>services/ai_warmup_daemon.py</code> pre-loads
+Whisper weights, syncs dynamic helpline config, pre-renders TTS prompts,
+pins Gemma in Ollama memory (<code>keep_alive=-1</code>), warms
+embeddings and the database pool, syncs the CRM cache, trains the SLM
+and primes the full-guide cache. <code>/health</code> reports each
+component.</p>
+<h3 id="b.4.3-live-call-flow-one-conversational-turn">B.4.3 Live call
+flow (one conversational turn)</h3>
+<ol type="1">
+<li><strong>Call setup.</strong> Caller dials 8000. Asterisk opens an
+AudioSocket to the bridge, which broadcasts <code>call_start</code> with
+the call UUID. <code>pbx_connector.py</code> creates an
+<code>IVRCallSession</code> for that UUID and plays the dynamic
+greeting.</li>
+<li><strong>Audio streaming.</strong> Each 20 ms audio frame arrives
+tagged <code>PBX\x01 + 16-byte UUID + PCM</code>, so concurrent calls
+never mix.</li>
+<li><strong>Speech capture.</strong> VAD collects speech with an 80 ms
+pre-roll; a turn ends after 1.2 s of silence (0.8 s for short replies)
+or 30 s maximum. If the caller is silent for 25 s, a “still listening”
+prompt plays (never hangs up).</li>
+<li><strong>Audio intelligence.</strong> Quality score, SNR and VAD are
+computed; noisy audio may be enhanced.</li>
+<li><strong>Speech-to-text.</strong> Whisper transcribes the
+utterance.</li>
+<li><strong>Voice intelligence.</strong> Intent, emotion, caller
+certainty and system confidence are estimated;
+<code>DecisionManager</code> chooses continue, clarify, offer transfer
+or transfer.</li>
+<li><strong>Response generation</strong>
+(<code>RAGFirstResponseGenerator</code>):
+<ol type="a">
+<li>Explicit “connect me to an agent” requests short-circuit to
+transfer.</li>
+<li>Meta questions (“who are you”) are answered by the SLM.</li>
+<li><strong>Agentic planner</strong> builds a plan for the turn (see
+B.5).</li>
+<li><strong>Full-guide Gemma path</strong> answers from the complete
+guide when allowed.</li>
+<li><strong>Compound questions</strong> are split and each part
+answered.</li>
+<li><strong>Hybrid retrieval</strong> (pgvector + lexical + reranking);
+one refinement pass if weak.</li>
+<li>SLM draft → Gemma conversational synthesis → extractive fallback →
+deterministic engine → collaborative enrichment.</li>
+<li><strong>Validation:</strong> groundedness, language script, no
+invented numbers/dates/months, relevance check.</li>
+<li><strong>Fallback:</strong> mini brain if everything else fails.</li>
+</ol></li>
+<li><strong>Text-to-speech.</strong> Reply is cleaned (no markdown, no
+invented assistant names), synthesised with emotion-aware prosody,
+cached and streamed back in 20 ms frames. Keypad presses interrupt
+playback (barge-in).</li>
+<li><strong>Follow-up.</strong> “Do you have another question? … press 9
+to talk to an agent.”</li>
+<li><strong>Learning and telemetry.</strong> Turns reinforce matching
+chunks; unanswered questions are recorded; call summaries are stored in
+pgvector; CDR is written to <code>logs/cdr.jsonl</code>.</li>
+</ol>
+<h3 id="b.4.4-human-agent-transfer-flow">B.4.4 Human agent transfer
+flow</h3>
+<ol type="1">
+<li>Caller says “connect me to an agent” or presses 9.</li>
+<li><code>agent_dispatcher</code> selects an idle extension (e.g. 200)
+and marks it busy.</li>
+<li>A transfer announcement plays;
+<code>{&quot;event&quot;:&quot;transfer&quot;, &quot;uuid&quot;, &quot;target_extension&quot;:&quot;200&quot;, ...}</code>
+is sent to the bridge; CDR records <code>forwarded_to</code>.</li>
+<li>The bridge (with the ARI patch) finds the caller’s channel and calls
+<code>POST /ari/channels/{id}/redirect</code> to
+<code>from-internal/200</code>, then replies
+<code>transfer_accepted</code> or <code>transfer_failed</code>.</li>
+<li>If the PBX does not confirm within 20 s or reports failure, the
+extension is released and the caller returns to the AI conversation with
+an apology prompt.</li>
+</ol>
+<h2 id="b.5-agentic-rag-what-why-where">B.5 Agentic RAG — what, why,
+where</h2>
+<p><strong>What:</strong> instead of one fixed retrieve-then-answer
+step, each voice turn is planned and self-corrected:</p>
+<ol type="1">
+<li><strong>Plan</strong> (<code>plan_ivr_turn</code>): classify the
+turn (knowledge, compound, live action, clarify), split subquestions,
+expand short follow-ups with the previous question, pick a retrieval
+budget (max 2 passes), and decide whether the full-guide path is
+allowed.</li>
+<li><strong>Retrieve:</strong> hybrid search with the plan’s
+<code>top_k</code>.</li>
+<li><strong>Reflect and refine:</strong> if the result is not strong,
+generate focused queries from the dominant guide section
+(<code>refinement_queries</code>), retrieve again, merge and dedupe
+(<code>merge_retrieved</code>), re-score the confidence tier.</li>
+<li><strong>Synthesize:</strong> SLM + Gemma answer from the merged
+evidence.</li>
+<li><strong>Verify:</strong> groundedness and fact guards; fall back
+safely if verification fails.</li>
+</ol>
+<p><strong>Why:</strong> callers ask vague follow-ups (“what
+documents?”), noisy transcripts and multi-part questions; a second
+targeted pass recovers answers a single search misses, while strict
+budgets keep voice latency bounded.</p>
+<p><strong>Where:</strong>
+<code>services/conversation/agentic_rag.py</code>; wired into
+<code>services/conversation/response_generator.py</code>.</p>
+<p><strong>Tuning flags:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IVR_AGENTIC_RAG_ENABLED</code></td>
+<td><code>true</code></td>
+<td>Enable planner/refinement</td>
+</tr>
+<tr>
+<td><code>IVR_AGENTIC_RAG_MAX_PASSES</code></td>
+<td><code>2</code></td>
+<td>Max retrieval passes (1–2)</td>
+</tr>
+<tr>
+<td><code>IVR_AGENTIC_RAG_TIME_BUDGET_MS</code></td>
+<td><code>2500</code></td>
+<td>Skip refinement if turn already slower</td>
+</tr>
+<tr>
+<td><code>IVR_FULL_GUIDE_GEMMA_ENABLED</code></td>
+<td><code>true</code></td>
+<td>Allow full-guide Gemma path</td>
+</tr>
+<tr>
+<td><code>IVR_FULL_GUIDE_CONTEXT_CHARS</code></td>
+<td><code>18000</code></td>
+<td>Max guide characters sent to Gemma</td>
+</tr>
+<tr>
+<td><code>IVR_FULL_GUIDE_GEMMA_TIMEOUT_SECONDS</code></td>
+<td><code>80</code></td>
+<td>Full-guide answer timeout</td>
+</tr>
+<tr>
+<td><code>IVR_TRANSFER_TIMEOUT_SECONDS</code></td>
+<td><code>20</code></td>
+<td>Wait for PBX transfer confirmation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b.6-dynamic-and-generalized-design">B.6 Dynamic and generalized
+design</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dynamic aspect</th>
+<th>How it works</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Helpline identity and greeting</td>
+<td>Derived from the uploaded guide title/content</td>
+<td><code>services/ivr/dynamic_config.py</code></td>
+</tr>
+<tr>
+<td>Topics / optional DTMF menu</td>
+<td>Generated from guide sections; direct voice mode by default</td>
+<td><code>services/ivr/dynamic_config.py</code>,
+<code>telephony/ivr_menu.py</code></td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>Any PDF ingested becomes searchable immediately</td>
+<td>ingestion worker, pgvector</td>
+</tr>
+<tr>
+<td>Own mini model</td>
+<td>Retrained automatically after each ingestion</td>
+<td><code>services/knowledge/auto_finetune.py</code>,
+<code>slm_mini_ivr_model.py</code></td>
+</tr>
+<tr>
+<td>Models</td>
+<td>Swappable via YAML aliases and fallbacks</td>
+<td><code>config/providers.yaml</code></td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Discovered from the Django service at runtime</td>
+<td><code>tools/registry</code>, <code>tools/remote/</code></td>
+</tr>
+<tr>
+<td>Agent extensions</td>
+<td>Configured via <code>PBX_AGENT_EXTENSIONS</code></td>
+<td><code>telephony/agent_dispatcher.py</code></td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>English, Hindi, Odia prompts and script guards</td>
+<td><code>telephony/ivr_prompts.py</code>, response guards</td>
+</tr>
+<tr>
+<td>Continuous learning</td>
+<td>Voice turns reinforce chunks; call summaries stored</td>
+<td><code>telephony/voice_learning.py</code></td>
+</tr>
+<tr>
+<td>Runtime tuning</td>
+<td>Timeouts, silence gaps, RAG passes via environment variables</td>
+<td><code>.env</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="b.7-scalability">B.7 Scalability</h2>
+<h3 id="b.7.1-current-measured-performance">B.7.1 Current measured
+performance</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Typical latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whisper STT (CPU)</td>
+<td>~8 s per turn</td>
+</tr>
+<tr>
+<td>Gemma full-guide answer</td>
+<td>~70 s cold, ~15 s with warm prompt cache</td>
+</tr>
+<tr>
+<td>Hybrid retrieval + SLM</td>
+<td>sub-second</td>
+</tr>
+<tr>
+<td>Edge-TTS</td>
+<td>2–5 s per reply</td>
+</tr>
+<tr>
+<td>Cached prompts</td>
+<td>0 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Earlier load tests: 5 concurrent real Whisper calls serialized at
+~7.3 s per turn; bulk Gemma tests timed out under concurrent load.
+Ollama reported a 4096-token context, close to the ~4k-token guide
+prompt.</p>
+<h3 id="b.7.2-bottlenecks">B.7.2 Bottlenecks</h3>
+<ol type="1">
+<li><strong>CPU inference</strong> for Whisper and Gemma (largest
+limit).</li>
+<li><strong>In-process state:</strong> <code>agent_dispatcher</code>,
+<code>call_control_manager</code> and the session map live in one
+worker’s memory.</li>
+<li><strong>Single shared PBX WebSocket</strong> for all calls; the
+bridge also runs Vosk STT for every call.</li>
+<li><strong>Single Ollama host</strong>, no request queue or
+priority.</li>
+</ol>
+<h3 id="b.7.3-scaling-roadmap">B.7.3 Scaling roadmap</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Step</th>
+<th>Change</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GPU inference: faster-whisper, vLLM or GPU Ollama; larger
+context</td>
+<td>5–20× lower turn latency</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Shared state in Redis (sessions, agent busy/idle, CDR buffer)</td>
+<td>Enables multiple workers/nodes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Multiple Uvicorn workers / pods behind a call-aware router (sticky
+by UUID)</td>
+<td>Horizontal call capacity</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Per-call WebSocket or sharded bridges; disable bridge-side Vosk if
+unused</td>
+<td>Removes single-socket limit</td>
+</tr>
+<tr>
+<td>5</td>
+<td>LLM request queue with priority and timeouts; dedicated inference
+pool</td>
+<td>Stable latency under load</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Top-k RAG default, full-guide only for hard questions; streaming
+TTS</td>
+<td>Fewer slow LLM calls</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Postgres read replicas, pgvector HNSW index, connection pooling
+(PgBouncer)</td>
+<td>Large knowledge bases, many tenants</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Containerize (Docker/Kubernetes), autoscale on active calls</td>
+<td>Elastic capacity</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b.8-security">B.8 Security</h2>
+<h3 id="b.8.1-controls-in-place">B.8.1 Controls in place</h3>
+<ul>
+<li><strong>Authentication:</strong> API keys stored as SHA-256 hashes;
+per-key scopes (<code>chat:completions</code>,
+<code>documents:write</code>, <code>audio:transcribe</code>,
+<code>tools:execute</code>).</li>
+<li><strong>Tenant isolation:</strong> every document, chunk and query
+filtered by tenant; cross-tenant RAG tests pass.</li>
+<li><strong>Rate limiting:</strong> sliding-window per key.</li>
+<li><strong>Tool calls:</strong> HMAC-SHA256 signing, timestamp skew
+check, nonce replay protection.</li>
+<li><strong>Privacy:</strong> Aadhaar/PAN redaction in logs; local
+STT/LLM keep audio and text inside the network.</li>
+<li><strong>Answer safety:</strong> groundedness validation,
+invented-fact guard, relevance check, explicit handoff for human
+requests.</li>
+</ul>
+<h3 id="b.8.2-gaps-and-risks">B.8.2 Gaps and risks</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PBX WebSocket 9093 is plaintext and unauthenticated;
+<code>INJECT_LOCALHOST_ONLY=0</code></td>
+<td>Any LAN host could listen, inject audio, hang up or transfer
+calls</td>
+<td>Firewall to AI host only, TLS (<code>wss://</code>), shared token,
+enable localhost-only injection</td>
+</tr>
+<tr>
+<td>Hardcoded ARI defaults; shared SSH password</td>
+<td>Unauthorized PBX control</td>
+<td>Rotate passwords, move to secrets manager/env, SSH keys</td>
+</tr>
+<tr>
+<td>Ollama and CRM DB open on LAN</td>
+<td>Model abuse, data exposure</td>
+<td>Bind to private interfaces, firewall, DB auth/TLS</td>
+</tr>
+<tr>
+<td>Master API key can act as any tenant via
+<code>X-Tenant-ID</code></td>
+<td>Cross-tenant access if leaked</td>
+<td>Restrict master key to admin network, audit log usage</td>
+</tr>
+<tr>
+<td>Recordings/transcripts unencrypted on disk</td>
+<td>Privacy exposure</td>
+<td>Encrypt at rest, retention policy, access controls</td>
+</tr>
+<tr>
+<td>No HTTPS on API</td>
+<td>Credential interception</td>
+<td>TLS termination (reverse proxy)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b.8.3-production-readiness">B.8.3 Production readiness</h3>
+<p>The internal audit (<code>docs/PRODUCTION_READINESS_AUDIT.md</code>)
+rates Com One <strong>NO-GO for unsupervised production</strong> due to
+transfer control, premature hangup edge cases, Odia/Hindi STT quality,
+concurrency and migration drift. Several items have since been addressed
+(transfer ACK/timeout fallback, keypad-9 transfer, longer listening,
+dynamic identity fix), but GPU inference, shared state and PBX hardening
+remain required for production.</p>
+<h2 id="b.9-recent-work-log">B.9 Recent work log</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Area</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upload</td>
+<td>Fixed <code>Queued job undefined</code>: tenant resolution for
+master key, UI error handling, 768-dim embeddings</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Prevented call-learning documents from replacing the helpline
+identity</td>
+</tr>
+<tr>
+<td>Listening</td>
+<td>30 s capture, longer silence gaps, keep-listening prompt</td>
+</tr>
+<tr>
+<td>Full-guide Gemma</td>
+<td>Complete guide in system prompt with Ollama prefix caching and
+background priming</td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>ACK/failure handling, 20 s timeout fallback, CDR forwarding, richer
+payload; PBX ARI redirect patch prepared</td>
+</tr>
+<tr>
+<td>Agentic RAG</td>
+<td>Planner, refinement retrieval pass, merge and re-score,
+verification</td>
+</tr>
+</tbody>
+</table>
+<h2 id="b.10-glossary">B.10 Glossary</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG</td>
+<td>Retrieval-Augmented Generation: answer using retrieved
+documents</td>
+</tr>
+<tr>
+<td>Agentic RAG</td>
+<td>RAG with planning, iterative retrieval and self-verification</td>
+</tr>
+<tr>
+<td>pgvector</td>
+<td>PostgreSQL extension for vector similarity search</td>
+</tr>
+<tr>
+<td>VAD</td>
+<td>Voice Activity Detection</td>
+</tr>
+<tr>
+<td>STT / TTS</td>
+<td>Speech-to-Text / Text-to-Speech</td>
+</tr>
+<tr>
+<td>AudioSocket</td>
+<td>Asterisk protocol to stream raw call audio over TCP</td>
+</tr>
+<tr>
+<td>ARI</td>
+<td>Asterisk REST Interface for call control</td>
+</tr>
+<tr>
+<td>CDR</td>
+<td>Call Detail Record</td>
+</tr>
+<tr>
+<td>DTMF</td>
+<td>Keypad tones (e.g. pressing 9)</td>
+</tr>
+<tr>
+<td>SLM</td>
+<td>Small Language Model (here, the guide-trained mini model)</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

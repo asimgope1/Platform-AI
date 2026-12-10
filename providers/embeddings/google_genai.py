@@ -23,13 +23,15 @@ class GoogleGenAIEmbeddingAdapter(BaseEmbeddingAdapter):
             or config.get("model_id")
             or "text-embedding-004"
         )
-        self.dimension = int(config.get("dimension") or config.get("dimensions") or 384)
+        # Default 768 so offline fallback stays in the same space as DocumentChunk.embedding_768.
+        self.dimension = int(config.get("dimension") or config.get("dimensions") or 768)
         self.api_key = (
             config.get("api_key")
             or os.environ.get("GEMINI_API_KEY")
             or os.environ.get("GOOGLE_API_KEY")
         )
-        self.fallback_model = config.get("fallback_model") or "sentence-transformers/all-MiniLM-L6-v2"
+        # MiniLM (384) used to poison RAG search against embedding_768; keep E5 as fallback.
+        self.fallback_model = config.get("fallback_model") or "intfloat/multilingual-e5-base"
         self._client = None
         self._fallback_adapter = None
 

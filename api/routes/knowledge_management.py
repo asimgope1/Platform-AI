@@ -304,13 +304,18 @@ async def _run_ingestion_job(
             source_type, extracted_text = extract_document_text(filename, raw_bytes)
             chunks = chunk_text(extracted_text, chunk_size=c_size, chunk_overlap=c_overlap) or [extracted_text]
 
-            emb_service = EmbeddingService()
-            embeddings = await emb_service.embed_batch(chunks)
+            # Live DB uses 768-dim pgvector embeddings (multilingual-e5-base). Avoid the
+            # EmbeddingService default (all-MiniLM/384) which the live schema rejects.
+            emb_service = EmbeddingService(
+                provider_id="semantic-default",
+                model="intfloat/multilingual-e5-base",
+            )
+            embeddings = await emb_service.embed_texts(chunks)
 
-            # Validate 384-dim embeddings
+            # Validate 768-dim embeddings for the live pgvector schema
             for emb in embeddings:
-                if len(emb) != 384:
-                    raise ValueError(f"Expected 384-dim embedding, got {len(emb)}")
+                if len(emb) != 768:
+                    raise ValueError(f"Expected 768-dim embedding, got {len(emb)}")
 
             doc = Document(
                 tenant_id=tenant_id,
@@ -339,7 +344,8 @@ async def _run_ingestion_job(
                         tenant_id=tenant_id,
                         chunk_index=idx,
                         content=chunk_txt,
-                        embedding=emb,
+                        embedding=None,
+                        embedding_768=emb,
                         embedding_json=json.dumps(emb),
                         meta_json=json.dumps(meta),
                     )
@@ -360,10 +366,43 @@ async def _run_ingestion_job(
             job.status = pub_status
             await _log_audit(session, tenant_id, "INGEST_COMPLETE", "document", doc.id, {"chunks": len(chunks), "status": pub_status})
             await session.commit()
+
+            # Automatically reconfigure dynamic helpline identity, greeting & topics from ingested guide
+            try:
+                from services.ivr.dynamic_config import auto_publish_ivr_from_document
+
+                section_titles = [category_slug] if category_slug and category_slug != "general" else []
+                await auto_publish_ivr_from_document(
+                    session=session,
+                    document_id=str(doc.id),
+                    title=doc.title or filename,
+                    section_titles=section_titles,
+                    created_by="document_upload",
+                )
+            except Exception as dyn_exc:
+                logger.warning(f"[Knowledge Ingestion] Dynamic helpline auto-config skipped for {doc.id}: {dyn_exc}")
+
+            from services.knowledge.guide_events import schedule_guide_changed
+
+            schedule_guide_changed(tenant_id)
+
+            # Automatically fine-tune & hot-reload our own SLM Mini IVR model from the newly ingested data
+            try:
+                from services.knowledge.auto_finetune import schedule_auto_finetune_and_slm_train
+
+                schedule_auto_finetune_and_slm_train(tenant_id=tenant_id)
+                logger.info(f"[Knowledge Ingestion] Scheduled automatic SLM Mini IVR retraining for doc {doc.id}")
+            except Exception as slm_exc:
+                logger.warning(f"[Knowledge Ingestion] Auto SLM retrain skipped for {doc.id}: {slm_exc}")
         except Exception as exc:
             logger.error(f"[Knowledge Ingestion] Job {job_id} failed: {exc}")
-            job.status = "FAILED"
-            job.error_message = str(exc)[:500]
+            # The session is in a pending-rollback state after a DB flush error; roll
+            # back before marking the parent job as FAILED so the status persists.
+            await session.rollback()
+            job = await session.scalar(select(KnowledgeIngestionJob).where(KnowledgeIngestionJob.id == job_id))
+            if job is not None:
+                job.status = "FAILED"
+                job.error_message = str(exc)[:500]
             await session.commit()
 
 
@@ -477,6 +516,9 @@ async def publish_document(
 
     await _log_audit(session, context.tenant_id, "PUBLISH_DOCUMENT", "document", document_id)
     await session.commit()
+    from services.knowledge.guide_events import schedule_guide_changed
+
+    schedule_guide_changed(context.tenant_id)
     return {"document_id": document_id, "status": "PUBLISHED", "chunks_updated": len(chunks)}
 
 
@@ -503,6 +545,9 @@ async def archive_document(
 
     await _log_audit(session, context.tenant_id, "ARCHIVE_DOCUMENT", "document", document_id)
     await session.commit()
+    from services.knowledge.guide_events import schedule_guide_changed
+
+    schedule_guide_changed(context.tenant_id)
     return {"document_id": document_id, "status": "ARCHIVED"}
 
 
@@ -909,3 +954,27 @@ async def get_job_learning_counts(
         "structured_facts_count": meta.get("structured_facts_count", 0),
         "generated_questions_count": meta.get("generated_questions_count", 0),
     }
+
+
+@router.get("/slm/status")
+async def get_slm_mini_ivr_status():
+    """Inspect the self-trained local SLM Mini IVR model status."""
+    from services.knowledge.slm_mini_ivr_model import slm_mini_ivr
+
+    return slm_mini_ivr.status()
+
+
+@router.post("/slm/train")
+async def trigger_slm_mini_ivr_train(
+    context: TenantContext = Depends(get_current_tenant),
+    use_ollama: bool = True,
+):
+    """Manually trigger retraining of the local SLM Mini IVR model from all ingested data."""
+    from services.knowledge.slm_mini_ivr_model import train_slm_mini_model_from_db
+
+    effective_tenant_id = (
+        "879e9bda-8049-4824-9aa0-fc5e9f0012d9"
+        if context.tenant_id == "tenant-master"
+        else context.tenant_id
+    )
+    return await train_slm_mini_model_from_db(tenant_id=effective_tenant_id, use_ollama=use_ollama)

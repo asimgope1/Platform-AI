@@ -137,7 +137,15 @@ class ProviderRegistry:
         return self.chat_adapters[provider_id]
 
     def get_embedding_adapter(self, provider_id: str = "default") -> BaseEmbeddingAdapter:
-        return self.embedding_adapters.get(provider_id, self.embedding_adapters["default"])
+        if provider_id in self.embedding_adapters:
+            return self.embedding_adapters[provider_id]
+        # RAG must stay on the 768-d E5 space used by embedding_768. Never silently
+        # fall through to google_genai→MiniLM (384) when semantic-default is missing.
+        if provider_id in ("semantic-default", "sentence_transformers"):
+            for fallback_id in ("semantic-default", "sentence_transformers"):
+                if fallback_id in self.embedding_adapters:
+                    return self.embedding_adapters[fallback_id]
+        return self.embedding_adapters["default"]
 
     def get_stt_adapter(self, provider_id: str = "default") -> BaseSpeechToTextAdapter:
         return self.stt_adapters.get(provider_id, self.stt_adapters["default"])

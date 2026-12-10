@@ -41,6 +41,7 @@ from platform_core.contracts.requests import (
     StreamDelta,
 )
 from platform_core.contracts.providers import BaseChatAdapter
+from providers.chat.ollama_native import is_ollama_url, ollama_chat
 
 logger = logging.getLogger(__name__)
 
@@ -51,90 +52,16 @@ logger = logging.getLogger(__name__)
 
 AUTONOMOUS_KNOWLEDGE = {
     "greeting": {
-        "en": "Hello! Welcome to Jana Seva Citizen Helpline. How can I assist you with government services or schemes today?",
-        "hi": "नमस्ते! जन सेवा नागरिक सहायता में आपका स्वागत है। बताइए मैं सरकारी सेवाओं या योजनाओं में आपकी क्या सहायता करूँ?",
-        "or": "ନମସ୍କାର! ଜନ ସେବା ନାଗରିକ ସହାୟତା କେନ୍ଦ୍ରକୁ ସ୍ୱାଗତ। କୁହନ୍ତୁ ସରକାରୀ ଯୋଜନା ବା ସେବାରେ ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିବି?",
-    },
-    "subhadra_scheme": {
-        "en": "Under Subhadra Scheme, eligible women residents of Odisha aged 18 to 60 with family income below 2.5 Lakhs receive financial assistance up to 50,000 rupees. Required documents are Aadhaar card, income certificate, residence certificate, bank passbook, and photo.",
-        "hi": "सुभद्रा योजना के तहत ओडिशा की 18 से 60 वर्ष की पात्र महिलाएं (वार्षिक आय 2.5 लाख से कम) 50,000 रुपये तक सहायता प्राप्त कर सकती हैं। आवश्यक दस्तावेज: आधार कार्ड, आय प्रमाण पत्र, निवास प्रमाण पत्र, बैंक पासबुक और फोटो।",
-        "or": "ସୁଭଦ୍ରା ଯୋଜନା ଅଧୀନରେ ଓଡ଼ିଶାର ୧୮ ରୁ ୬୦ ବର୍ଷ ବୟସ୍କା ମହିଳା (ପାରିବାରିକ ଆୟ ୨.୫ ଲକ୍ଷରୁ କମ୍) ୫୦,୦୦୦ ଟଙ୍କା ପର୍ଯ୍ୟନ୍ତ ସହାୟତା ପାଇପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଆଧାର କାର୍ଡ, ଆୟ ପ୍ରମାଣପତ୍ର, ବାସସ୍ଥାନ ପ୍ରମାଣପତ୍ର, ବ୍ୟାଙ୍କ ପାସବୁକ୍ ଏବଂ ଫଟୋ।",
-    },
-    "caste_certificate": {
-        "en": "You can apply for a Caste Certificate (SC/ST/OBC/SEBC) at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in. Required documents: RoR land record, family caste certificate copy, voter ID or Aadhaar, and photo.",
-        "hi": "जाति प्रमाण पत्र (SC/ST/OBC/SEBC) के लिए आप अपने नजदीकी जन सेवा केंद्र पर या ऑनलाइन edistrict.odisha.gov.in पर आवेदन कर सकते हैं। आवश्यक दस्तावेज: जमीन का खतियान (RoR), परिवार का जाति प्रमाण पत्र, आधार या वोटर कार्ड और फोटो।",
-        "or": "ଜାତି ପ୍ରମାଣପତ୍ର (SC/ST/OBC/SEBC) ପାଇଁ ଆପଣ ନିଜ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ର କିମ୍ବା ଅନଲାଇନରେ edistrict.odisha.gov.in ରେ ଆବେଦନ କରିପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଜମି ପଟ୍ଟା (RoR), ପରିବାରର ଜାତି ପ୍ରମାଣପତ୍ର, ଆଧାର ବା ଭୋଟର କାର୍ଡ ଏବଂ ଫଟୋ।",
-    },
-    "income_certificate": {
-        "en": "You can apply for an Income Certificate at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in. Required documents: salary slip or ITR, land revenue receipt, Aadhaar card, and self-declaration.",
-        "hi": "आय प्रमाण पत्र के लिए आप अपने नजदीकी जन सेवा केंद्र पर या ऑनलाइन edistrict.odisha.gov.in पर आवेदन कर सकते हैं। आवश्यक दस्तावेज: वेतन पर्ची (Salary Slip), जमीन का लगान रसीद, आधार कार्ड और स्व-घोषणा पत्र।",
-        "or": "ଆୟ ପ୍ରମାଣପତ୍ର ପାଇଁ ଆପଣ ନିଜ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ର କିମ୍ବା ଅନଲାଇନରେ edistrict.odisha.gov.in ରେ ଆବେଦନ କରିପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଦରମା ସ୍ଲିପ୍ ବା ଆଇଟିଆର୍, ଜମି ଖଜଣା ରସିଦ ଏବଂ ଆଧାର କାର୍ଡ।",
-    },
-    "residence_certificate": {
-        "en": "You can apply for a Residence / Domicile Certificate at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in (you must be a resident of Odisha). Required documents: RoR land record or house tax receipt, electricity bill, Aadhaar card, and educational records.",
-        "hi": "निवास प्रमाण पत्र के लिए आप अपने नजदीकी जन सेवा केंद्र पर या ऑनलाइन edistrict.odisha.gov.in पर आवेदन कर सकते हैं। आवश्यक दस्तावेज: जमीन का खतियान, बिजली बिल या हाउस टैक्स रसीद, आधार कार्ड और शैक्षणिक प्रमाण पत्र।",
-        "or": "ବାସସ୍ଥାନ ପ୍ରମାଣପତ୍ର ପାଇଁ ଆପଣ ନିଜ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ର କିମ୍ବା ଅନଲାଇନରେ edistrict.odisha.gov.in ରେ ଆବେଦନ କରିପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: ଜମି ପଟ୍ଟା, ବିଦ୍ୟୁତ ବିଲ୍, ଆଧାର କାର୍ଡ ଏବଂ ଶିକ୍ଷାଗତ ପ୍ରମାଣପତ୍ର।",
-    },
-    "bonafide_certificate": {
-        "en": "You can apply for a Bonafide Certificate at your school, college, or nearest Jana Seva Kendra. Required documents: Institute ID card, admission fee receipt, mark sheet, and Aadhaar card.",
-        "hi": "बोनाफाइड प्रमाण पत्र के लिए आप अपने स्कूल, कॉलेज या नजदीकी जन सेवा केंद्र पर आवेदन कर सकते हैं। आवश्यक दस्तावेज: संस्थान का आईडी कार्ड, प्रवेश शुल्क रसीद और आधार कार्ड।",
-        "or": "ବୋନାଫାଇଡ୍ ପ୍ରମାଣପତ୍ର ପାଇଁ ଆପଣ ନିଜ ସ୍କୁଲ, କଲେଜ କିମ୍ବା ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ରରେ ଆବେଦନ କରିପାରିବେ। ଆବଶ୍ୟକ ଡକ୍ୟୁମେଣ୍ଟ: କଲେଜ ଆଇଡି କାର୍ଡ, ଫିସ୍ ରସିଦ ଏବଂ ଆଧାର କାର୍ଡ।",
-    },
-    "where_to_apply": {
-        "en": "You can apply at your nearest Jana Seva Kendra, or online at edistrict.odisha.gov.in for certificates.",
-        "hi": "आप अपने नजदीकी जन सेवा केंद्र पर या प्रमाण पत्रों के लिए ऑनलाइन edistrict.odisha.gov.in पर आवेदन कर सकते हैं।",
-        "or": "ଆପଣ ନିଜ ନିକଟସ୍ଥ ଜନ ସେବା କେନ୍ଦ୍ରରେ କିମ୍ବା ପ୍ରମାଣପତ୍ର ପାଇଁ ଅନଲାଇନରେ edistrict.odisha.gov.in ରେ ଆବେଦନ କରିପାରିବେ।",
-    },
-    "aadhaar_services": {
-        "en": "For Aadhaar services, visit an authorized Aadhaar Seva Kendra for biometric updates, mobile number linking, or address change using valid proof of identity and address.",
-        "hi": "आधार सेवाओं के लिए नजदीकी आधार केंद्र पर जाएं। बायोमेट्रिक अपडेट, मोबाइल नंबर लिंक या पता सुधार के लिए वैध पहचान व पते का प्रमाण साथ ले जाएं।",
-        "or": "ଆଧାର ସେବା ପାଇଁ ଅନୁମୋଦିତ ଆଧାର କେନ୍ଦ୍ରକୁ ଯାଆନ୍ତୁ। ମୋବାଇଲ୍ ଲିଙ୍କ୍, ଫଟୋ ଅପଡେଟ୍ ବା ଠିକଣା ସଂଶୋଧନ ପାଇଁ ପରିଚୟ ପ୍ରମାଣ ଆବଶ୍ୟକ।",
-    },
-    "pan_card": {
-        "en": "For a new PAN card or correction, apply via Form 49A with Aadhaar e-KYC. Instant e-PAN is issued in 2 hours, and the physical plastic card is delivered within 10 to 15 days.",
-        "hi": "नया पैन कार्ड बनवाने या सुधार के लिए आधार ई-केवाईसी द्वारा फॉर्म 49A भरें। ई-पैन 2 घंटे में और भौतिक कार्ड 10 से 15 दिनों में डाक द्वारा मिलता है।",
-        "or": "ନୂଆ ପ୍ୟାନ୍ କାର୍ଡ ପାଇଁ ଆଧାର ଇ-କେୱାଇସି ମାଧ୍ୟମରେ ଫର୍ମ 49A ପୂରଣ କରନ୍ତୁ। ଇ-ପ୍ୟାନ୍ ୨ ଘଣ୍ଟାରେ ଏବଂ ଅସଲ କାର୍ଡ ୧୦ ରୁ ୧୫ ଦିନରେ ଡାକ ଯୋଗେ ଆସିଥାଏ।",
-    },
-    "voter_id": {
-        "en": "Indian citizens aged 18 and above can apply for a Voter ID (EPIC card) using Form 6 with age proof, address proof, and photograph via the Voter Helpline app or Jana Seva Kendra.",
-        "hi": "18 वर्ष या उससे अधिक आयु के नागरिक फॉर्म 6 द्वारा वोटर आईडी कार्ड बनवा सकते हैं। इसके लिए आयु प्रमाण, पता प्रमाण और फोटो आवश्यक है।",
-        "or": "୧୮ ବର୍ଷ ବୟସ୍କ ନାଗରିକ ଫର୍ମ ୬ ମାଧ୍ୟମରେ ନୂଆ ଭୋଟର ଆଇଡି ପାଇଁ ଆବେଦନ କରିପାରିବେ। ବୟସ ପ୍ରମାଣ, ଠିକଣା ପ୍ରମାଣ ଓ ଫଟୋ ଆବଶ୍ୟକ।",
-    },
-    "legal_documents": {
-        "en": "We assist with legal documents including name change affidavits, income affidavits, agreement drafting, and stamp paper documentation through authorized legal notaries.",
-        "hi": "हम शपथ पत्र (Affidavit), नाम परिवर्तन, अनुबंध और स्टांप पेपर दस्तावेजों में सहायता करते हैं। इसके लिए वैध पहचान प्रमाण आवश्यक है।",
-        "or": "ଆମେ ସତ୍ୟପାଠ (Affidavit), ନାମ ପରିବର୍ତ୍ତନ, ଚୁକ୍ତିପତ୍ର ଏବଂ ଷ୍ଟାମ୍ପ ପେପର କାର୍ଯ୍ୟରେ ସହାୟତା କରୁ। ଏଥିପାଇଁ ପରିଚୟ ପ୍ରମାଣ ଆବଶ୍ୟକ।",
-    },
-    "kendra_hours": {
-        "en": "Jana Seva Kendras operate Monday through Saturday from 9:00 AM to 6:00 PM across all blocks and urban centers in Odisha. Closed on Sundays and gazetted holidays.",
-        "hi": "जन सेवा केंद्र सोमवार से शनिवार सुबह 9:00 बजे से शाम 6:00 बजे तक खुले रहते हैं। रविवार और सरकारी छुट्टियों पर बंद रहते हैं।",
-        "or": "ଜନ ସେବା କେନ୍ଦ୍ର ସୋମବାରରୁ ଶନିବାର ସକାଳ ୯:୦୦ ରୁ ସନ୍ଧ୍ୟା ୬:୦୦ ପର୍ଯ୍ୟନ୍ତ ଖୋଲା ରହିଥାଏ। ରବିବାର ଏବଂ ସରକାରୀ ଛୁଟିଦିନରେ ବନ୍ଦ ରହେ।",
-    },
-    "kendra_contact": {
-        "en": "Jana Seva Kendra is located at Kalabuda, Kendrapara, Odisha, PIN 754153. The helpline phone number is +91 1234567890, and email is support@janasevaodisha.com.",
-        "hi": "जन सेवा केंद्र कलाबुदा, केंद्रापड़ा, ओडिशा 754153 में स्थित है। हेल्पलाइन नंबर +91 1234567890 और ईमेल support@janasevaodisha.com है।",
-        "or": "ଜନ ସେବା କେନ୍ଦ୍ର କଳାବୁଦା, କେନ୍ଦ୍ରାପଡ଼ା ୭୫୪୧୫୩ ରେ ଅବସ୍ଥିତ। ହେଲ୍ପଲାଇନ ନମ୍ବର +91 1234567890 ଏବଂ ଇମେଲ support@janasevaodisha.com ଅଟେ।",
-    },
-    "two_pan_prohibition": {
-        "en": "Holding more than one PAN card is strictly illegal under Section 272B of the Income Tax Act with a mandatory 10,000 rupee fine. If lost, apply for a duplicate reprint using your existing PAN number.",
-        "hi": "एक से अधिक पैन कार्ड रखना आयकर अधिनियम की धारा 272B के तहत गैरकानूनी है और 10,000 रुपये का जुर्माना लगता है। खोने पर डुप्लीकेट पैन कार्ड रिप्रिंट कराएं।",
-        "or": "ଏକାଧିକ ପ୍ୟାନ୍ କାର୍ଡ ରଖିବା ଆୟକର ନିୟମ ଅନୁଯାୟୀ ବେଆଇନ ଏବଂ ୧୦,୦୦୦ ଟଙ୍କା ଜୋରିମାନା ଲାଗିଥାଏ। ହଜିଗଲେ ଡୁପ୍ଲିକେଟ୍ ରିପ୍ରିଣ୍ଟ କରନ୍ତୁ।",
-    },
-    "kendra_status": {
-        "en": "Jana Seva Odisha is an independent facilitation service provider, not a government department. It assists with document applications, while official certificates are issued by competent government authorities.",
-        "hi": "जन सेवा केंद्र एक स्वतंत्र नागरिक सुविधा केंद्र है, न कि सरकारी विभाग। यह आवेदन में सहायता करता है, जबकि प्रमाण पत्र केवल सक्षम सरकारी अधिकारियों द्वारा जारी किए जाते हैं।",
-        "or": "ଜନ ସେବା କେନ୍ଦ୍ର ଏକ ସ୍ୱତନ୍ତ୍ର ନାଗରିକ ସୁବିଧା କେନ୍ଦ୍ର, ସରକାରୀ ବିଭାଗ ନୁହେଁ। ଏହା ଆବେଦନରେ ସାହାଯ୍ୟ କରେ କିନ୍ତୁ ପ୍ରମାଣପତ୍ର ସରକାରୀ ଅଧିକାରୀଙ୍କ ଦ୍ୱାରା ପ୍ରଦାନ କରାଯାଏ।",
-    },
-    "website_tools": {
-        "en": "The Jana Seva website provides digital document tools: JPG to PDF conversion, Word to PDF conversion, and photo resizing tools for portal uploads.",
-        "hi": "वेबसाइट पर मुफ्त दस्तावेज टूल उपलब्ध हैं: JPG से PDF, Word से PDF और फोटो रीसाइज़ टूल।",
-        "or": "ୱେବସାଇଟରେ ଡକ୍ୟୁମେଣ୍ଟ ଟୁଲ୍ସ ଉପଲବ୍ଧ ଅଛି: JPG ରୁ PDF, Word ରୁ PDF ଏବଂ ଫଟୋ ସାଇଜ୍ ଛୋଟ କରିବା ଟୁଲ୍।",
+        "en": "Hello! Welcome to the AI Helpline. How can I assist you today?",
+        "hi": "नमस्ते! एआई हेल्पलाइन में आपका स्वागत है। आज मैं आपकी क्या सहायता कर सकती हूँ?",
+        "or": "ନମସ୍କାର! ଏଆଇ ହେଲ୍ପଲାଇନକୁ ସ୍ୱାଗତ। ଆଜି ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
     },
     "human_agent": {
-        "en": "Connecting you with a live customer care representative right away. Please hold the line.",
-        "hi": "मैं आपको तुरंत हमारे ग्राहक सेवा प्रतिनिधि से कनेक्ट कर रही हूँ। कृपया लाइन पर बने रहें।",
-        "or": "ମୁଁ ଆପଣଙ୍କୁ ତୁରନ୍ତ ଆମ ପ୍ରତିନିଧିଙ୍କ ସହିତ ସଂଯୋଗ କରୁଛି। ଦୟାକରି ଲାଇନରେ ରୁହନ୍ତୁ।",
+        "en": "Please wait. I am connecting you to a live agent now. Kindly stay on the line.",
+        "hi": "कृपया प्रतीक्षा करें। मैं आपको अभी लाइव एजेंट से जोड़ रही हूँ। कृपया लाइन पर बने रहें।",
+        "or": "ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ। ମୁଁ ଆପଣଙ୍କୁ ବର୍ତ୍ତମାନ ଲାଇଭ୍ ଏଜେଣ୍ଟ ସହିତ ସଂଯୋଗ କରୁଛି। ଦୟାକରି ଲାଇନରେ ରୁହନ୍ତୁ।",
     },
+
     "voice_clarification": {
         "en": "Yes, I can hear you clearly! How can I assist you with your request?",
         "hi": "हाँजी, मुझे आपकी आवाज़ बिल्कुल साफ़ सुनाई दे रही है। बताइए मैं क्या सहायता करूँ?",
@@ -146,14 +73,26 @@ AUTONOMOUS_KNOWLEDGE = {
         "or": "ଆପଣଙ୍କୁ ସ୍ୱାଗତ! ଆପଣଙ୍କ ଦିନଟି ଶୁଭମୟ ହେଉ!",
     },
     "fallback": {
-        "en": "I don't have the knowledge about this. If you want, I can connect you to an agent for more information regarding your query.",
-        "hi": "मुझे इस विषय की जानकारी नहीं है। यदि आप चाहें, तो मैं आपके प्रश्न की अधिक जानकारी के लिए आपको एक एजेंट से जोड़ सकती हूँ।",
-        "or": "ମୋ ପାଖରେ ଏ ବିଷୟରେ ସୂଚନା ନାହିଁ। ଆପଣ ଚାହିଁଲେ, ଆପଣଙ୍କ ପ୍ରଶ୍ନର ଅଧିକ ସୂଚନା ପାଇଁ ମୁଁ ଆପଣଙ୍କୁ ଜଣେ ପ୍ରତିନିଧିଙ୍କ ସହ ଯୋଡ଼ିପାରିବି।",
+        "en": (
+            "Sorry, I don't have knowledge about that question. "
+            "If you want, I can transfer your call to an agent for further information. "
+            "Please say yes, or press 9."
+        ),
+        "hi": (
+            "माफ़ कीजिए, इस सवाल के बारे में मेरे पास जानकारी नहीं है। "
+            "अगर आप चाहें, तो आगे की जानकारी के लिए मैं आपकी कॉल एजेंट को ट्रांसफर कर सकती हूँ। "
+            "कृपया हाँ बोलिए, या 9 दबा दीजिए।"
+        ),
+        "or": (
+            "କ୍ଷମା କରନ୍ତୁ, ଏହି ପ୍ରଶ୍ନ ବିଷୟରେ ମୋ ପାଖରେ ଜ୍ଞାନ ନାହିଁ। "
+            "ଆପଣ ଚାହିଁଲେ, ଅଧିକ ସୂଚନା ପାଇଁ ମୁଁ ଆପଣଙ୍କ କଲ୍ ଏଜେଣ୍ଟଙ୍କୁ ଟ୍ରାନ୍ସଫର କରିପାରିବି। "
+            "ଦୟାକରି ହଁ କୁହନ୍ତୁ, କିମ୍ବା 9 ଦବାନ୍ତୁ।"
+        ),
     },
     "capabilities": {
-        "en": "I can assist you with Subhadra Scheme, Caste, Income, and Residence certificates, Aadhaar, PAN card, Voter ID, and citizen grievance registration.",
-        "hi": "मैं सुभद्रा योजना, जाति, आय और निवास प्रमाण पत्र, आधार, पैन कार्ड, वोटर आईडी और नागरिक शिकायत पंजीकरण में आपकी मदद कर सकती हूँ।",
-        "or": "ମୁଁ ସୁଭଦ୍ରା ଯୋଜନା, ଜାତି, ଆୟ ଏବଂ ବାସସ୍ଥାନ ପ୍ରମାଣପତ୍ର, ଆଧାର, ପ୍ୟାନ୍ କାର୍ଡ, ଭୋଟର ଆଇଡି ଏବଂ ଅଭିଯୋଗ ପଞ୍ଜୀକରଣରେ ସାହାଯ୍ୟ କରିପାରିବି।",
+        "en": "I can answer questions based on our ingested knowledge base and guide. Please ask your question, or press 9 to speak with a representative.",
+        "hi": "मैं हमारे ज्ञान आधार और गाइड के अनुसार आपके प्रश्नों का उत्तर दे सकती हूँ। कृपया अपना प्रश्न पूछें, या प्रतिनिधि से बात करने के लिए 9 दबाएँ।",
+        "or": "ମୁଁ ଆମ ଜ୍ଞାନ ଆଧାର ଏବଂ ଗାଇଡ୍ ଅନୁଯାୟୀ ଆପଣଙ୍କ ପ୍ରଶ୍ନର ଉତ୍ତର ଦେଇପାରିବି। ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ, କିମ୍ବା ପ୍ରତିନିଧିଙ୍କ ସହ କଥା ହେବା ପାଇଁ 9 ଦବାନ୍ତୁ।",
     },
     "feedback": {
         "en": "Thank you for your valuable feedback! We truly appreciate you sharing your thoughts with us. Have a wonderful day!",
@@ -181,9 +120,9 @@ AUTONOMOUS_KNOWLEDGE = {
         "or": "ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରି ମୁଁ ଖୁସି! ଆପଣଙ୍କ ସମସ୍ୟାର ସମାଧାନ ହୋଇଗଲା କି?",
     },
     "unrelated_general": {
-        "en": "I specialize in Jana Seva Odisha citizen government services and don't have information on that topic. If you want, I can connect you to an agent for more information.",
-        "hi": "मैं जन सेवा ओडिशा नागरिक सेवाओं में सहायता करती हूँ और मुझे इस विषय की जानकारी नहीं है। यदि आप चाहें, तो मैं आपको अधिक जानकारी के लिए एजेंट से जोड़ सकती हूँ।",
-        "or": "ମୁଁ ଜନ ସେବା ଓଡ଼ିଶା ନାଗରିକ ସେବାରେ ସାହାଯ୍ୟ କରେ ଏବଂ ମୋ ପାଖରେ ଏହି ବିଷୟରେ ସୂଚନା ନାହିଁ। ଆପଣ ଚାହିଁଲେ, ମୁଁ ଆପଣଙ୍କୁ ଅଧିକ ସୂଚନା ପାଇଁ ପ୍ରତିନିଧିଙ୍କ ସହ ଯୋଡ଼ିପାରିବି।",
+        "en": "I don't have information on that topic in the current knowledge base. If you want, I can connect you to a representative for more help.",
+        "hi": "मेरे पास वर्तमान ज्ञान आधार में इस विषय की जानकारी नहीं है। यदि आप चाहें, तो मैं आपको अधिक जानकारी के लिए प्रतिनिधि से जोड़ सकती हूँ।",
+        "or": "ମୋ ପାଖରେ ବର୍ତ୍ତମାନ ଜ୍ଞାନ ଆଧାରରେ ଏହି ବିଷୟରେ ସୂଚନା ନାହିଁ। ଆପଣ ଚାହିଁଲେ, ମୁଁ ଆପଣଙ୍କୁ ଅଧିକ ସୂଚନା ପାଇଁ ପ୍ରତିନିଧିଙ୍କ ସହ ଯୋଡ଼ିପାରିବି।",
     },
     "order_status_ask_digits": {
         "en": "Certainly! Please tell me the last 4 digits of your Order ID so I can check and share its complete status.",
@@ -267,107 +206,11 @@ _SPOKEN_DIGIT_WORDS = {
 # Geographic Entity Catalog: Indian States & Major Cities Normalization
 # ──────────────────────────────────────────────────────────────────────────────
 
-CANONICAL_INDIAN_STATES: Dict[str, str] = {
-    # Odisha
-    "odisha": "Odisha", "orissa": "Odisha", "ओडिशा": "Odisha", "उड़ीसा": "Odisha", "उड़ीसा": "Odisha", "ଓଡ଼ିଶା": "Odisha",
-    # West Bengal
-    "west bengal": "West Bengal", "bengal": "West Bengal", "wb": "West Bengal", "पश्चिम बंगाल": "West Bengal", "ପଶ୍ଚିମ ବଙ୍ଗ": "West Bengal",
-    # Bihar
-    "bihar": "Bihar", "बिहार": "Bihar", "ବିହାର": "Bihar",
-    # Jharkhand
-    "jharkhand": "Jharkhand", "झारखंड": "Jharkhand", "ଝାଡ଼ଖଣ୍ଡ": "Jharkhand",
-    # Maharashtra
-    "maharashtra": "Maharashtra", "महाराष्ट्र": "Maharashtra", "ମହାରାଷ୍ଟ୍ର": "Maharashtra",
-    # Delhi NCT
-    "delhi": "Delhi", "new delhi": "Delhi", "nct of delhi": "Delhi", "दिल्ली": "Delhi", "नई दिल्ली": "Delhi", "ଦିଲ୍ଲୀ": "Delhi",
-    # Karnataka
-    "karnataka": "Karnataka", "कर्नाटक": "Karnataka", "କର୍ଣ୍ଣାଟକ": "Karnataka",
-    # Telangana
-    "telangana": "Telangana", "तेलंगाना": "Telangana", "ତେଲେଙ୍ଗାନା": "Telangana",
-    # Andhra Pradesh
-    "andhra pradesh": "Andhra Pradesh", "andhra": "Andhra Pradesh", "आंध्र प्रदेश": "Andhra Pradesh", "ଆନ୍ଧ୍ର ପ୍ରଦେଶ": "Andhra Pradesh",
-    # Tamil Nadu
-    "tamil nadu": "Tamil Nadu", "tamilnadu": "Tamil Nadu", "तमिलनाडु": "Tamil Nadu", "ତାମିଲନାଡୁ": "Tamil Nadu",
-    # Kerala
-    "kerala": "Kerala", "केरल": "Kerala", "କେରଳ": "Kerala",
-    # Gujarat
-    "gujarat": "Gujarat", "गुजरात": "Gujarat", "ଗୁଜରାଟ": "Gujarat",
-    # Rajasthan
-    "rajasthan": "Rajasthan", "राजस्थान": "Rajasthan", "ରାଜସ୍ଥାନ": "Rajasthan",
-    # Uttar Pradesh
-    "uttar pradesh": "Uttar Pradesh", "up": "Uttar Pradesh", "उत्तर प्रदेश": "Uttar Pradesh", "ଉତ୍ତର ପ୍ରଦେଶ": "Uttar Pradesh",
-    # Madhya Pradesh
-    "madhya pradesh": "Madhya Pradesh", "mp": "Madhya Pradesh", "मध्य प्रदेश": "Madhya Pradesh", "ମଧ୍ୟ ପ୍ରଦେଶ": "Madhya Pradesh",
-    # Chhattisgarh
-    "chhattisgarh": "Chhattisgarh", "छत्तीसगढ़": "Chhattisgarh", "ଛତିଶଗଡ଼": "Chhattisgarh",
-    # Punjab
-    "punjab": "Punjab", "पंजाब": "Punjab", "ପଞ୍ଜାବ": "Punjab",
-    # Haryana
-    "haryana": "Haryana", "हरियाणा": "Haryana", "ହରିୟାଣା": "Haryana",
-    # Assam
-    "assam": "Assam", "असम": "Assam", "ଆସାମ": "Assam",
-    # Goa
-    "goa": "Goa", "गोवा": "Goa", "ଗୋଆ": "Goa",
-    # Uttarakhand
-    "uttarakhand": "Uttarakhand", "उत्तराखंड": "Uttarakhand", "ଉତ୍ତରାଖଣ୍ଡ": "Uttarakhand",
-    # Himachal Pradesh
-    "himachal pradesh": "Himachal Pradesh", "himachal": "Himachal Pradesh", "हिमाचल प्रदेश": "Himachal Pradesh", "ହିମାଚଳ ପ୍ରଦେଶ": "Himachal Pradesh",
-    # Jammu and Kashmir
-    "jammu and kashmir": "Jammu and Kashmir", "jammu & kashmir": "Jammu and Kashmir", "j&k": "Jammu and Kashmir", "जम्मू और कश्मीर": "Jammu and Kashmir", "ଜମ୍ମୁ ଓ କାଶ୍ମୀର": "Jammu and Kashmir",
-}
+def _locations() -> Tuple[Dict[str, str], Dict[str, Tuple[str, str]]]:
+    """State and city aliases (English/Hindi/Odia) from the always-active locations domain pack."""
+    from services.knowledge import domain_packs
 
-CANONICAL_INDIAN_CITIES: Dict[str, Tuple[str, str]] = {
-    # Odisha Cities
-    "bhubaneswar": ("Bhubaneswar", "Odisha"), "bbsr": ("Bhubaneswar", "Odisha"), "भुवनेश्वर": ("Bhubaneswar", "Odisha"), "ଭୁବନେଶ୍ୱର": ("Bhubaneswar", "Odisha"),
-    "cuttack": ("Cuttack", "Odisha"), "कटक": ("Cuttack", "Odisha"), "କଟକ": ("Cuttack", "Odisha"),
-    "rourkela": ("Rourkela", "Odisha"), "राउरकेला": ("Rourkela", "Odisha"), "ରାଉରକେଲା": ("Rourkela", "Odisha"),
-    "berhampur": ("Berhampur", "Odisha"), "brahmapur": ("Berhampur", "Odisha"), "बरहमपुर": ("Berhampur", "Odisha"), "ବ୍ରହ୍ମପୁର": ("Berhampur", "Odisha"),
-    "sambalpur": ("Sambalpur", "Odisha"), "संबलपुर": ("Sambalpur", "Odisha"), "ସମ୍ବଲପୁର": ("Sambalpur", "Odisha"),
-    "puri": ("Puri", "Odisha"), "पुरी": ("Puri", "Odisha"), "ପୁରୀ": ("Puri", "Odisha"),
-    "balasore": ("Balasore", "Odisha"), "baleswar": ("Balasore", "Odisha"), "बालासोर": ("Balasore", "Odisha"), "ବାଲେଶ୍ୱର": ("Balasore", "Odisha"),
-    "bhadrak": ("Bhadrak", "Odisha"), "भद्रक": ("Bhadrak", "Odisha"), "ଭଦ୍ରକ": ("Bhadrak", "Odisha"),
-    "kendrapara": ("Kendrapara", "Odisha"), "केद्रपाड़ा": ("Kendrapara", "Odisha"), "କେନ୍ଦ୍ରାପଡ଼ା": ("Kendrapara", "Odisha"),
-    "angul": ("Angul", "Odisha"), "अनुगुल": ("Angul", "Odisha"), "ଅନୁଗୋଳ": ("Angul", "Odisha"),
-    "dhenkanal": ("Dhenkanal", "Odisha"), "धेनकनाल": ("Dhenkanal", "Odisha"), "ଢେଙ୍କାନାଳ": ("Dhenkanal", "Odisha"),
-    "jharsuguda": ("Jharsuguda", "Odisha"), "झारसुगुड़ा": ("Jharsuguda", "Odisha"), "ଝାରସୁଗୁଡ଼ା": ("Jharsuguda", "Odisha"),
-    "bargarh": ("Bargarh", "Odisha"), "बरगढ़": ("Bargarh", "Odisha"), "ବରଗଡ଼": ("Bargarh", "Odisha"),
-    "jeypore": ("Jeypore", "Odisha"), "जयपुर ओडिशा": ("Jeypore", "Odisha"), "ଜୟପୁର": ("Jeypore", "Odisha"),
-    "baripada": ("Baripada", "Odisha"), "बारीपदा": ("Baripada", "Odisha"), "ବାରିପଦା": ("Baripada", "Odisha"),
-    "rayagada": ("Rayagada", "Odisha"), "रायगड़ा": ("Rayagada", "Odisha"), "ରାୟଗଡ଼ା": ("Rayagada", "Odisha"),
-    "koraput": ("Koraput", "Odisha"), "कोरापुट": ("Koraput", "Odisha"), "କୋରାପୁଟ": ("Koraput", "Odisha"),
-    "jagatsinghpur": ("Jagatsinghpur", "Odisha"), "जगतसिंहपुर": ("Jagatsinghpur", "Odisha"), "ଜଗତସିଂହପୁର": ("Jagatsinghpur", "Odisha"),
-    "paradeep": ("Paradeep", "Odisha"), "paradip": ("Paradeep", "Odisha"), "पारादीप": ("Paradeep", "Odisha"), "ପାରାଦ୍ୱୀପ": ("Paradeep", "Odisha"),
-    "khordha": ("Khordha", "Odisha"), "khurda": ("Khordha", "Odisha"), "खोर्धा": ("Khordha", "Odisha"), "ଖୋର୍ଦ୍ଧା": ("Khordha", "Odisha"),
-    # Major Metro & State Hubs
-    "mumbai": ("Mumbai", "Maharashtra"), "bombay": ("Mumbai", "Maharashtra"), "मुंबई": ("Mumbai", "Maharashtra"), "ମୁମ୍ବାଇ": ("Mumbai", "Maharashtra"),
-    "pune": ("Pune", "Maharashtra"), "पुणे": ("Pune", "Maharashtra"), "ପୁଣେ": ("Pune", "Maharashtra"),
-    "nagpur": ("Nagpur", "Maharashtra"), "नागपुर": ("Nagpur", "Maharashtra"), "ନାଗପୁର": ("Nagpur", "Maharashtra"),
-    "kolkata": ("Kolkata", "West Bengal"), "calcutta": ("Kolkata", "West Bengal"), "कोलकाता": ("Kolkata", "West Bengal"), "କୋଲକାତା": ("Kolkata", "West Bengal"),
-    "howrah": ("Howrah", "West Bengal"), "हावड़ा": ("Howrah", "West Bengal"), "ହାଓଡ଼ା": ("Howrah", "West Bengal"),
-    "patna": ("Patna", "Bihar"), "पटना": ("Patna", "Bihar"), "ପାଟନା": ("Patna", "Bihar"),
-    "gaya": ("Gaya", "Bihar"), "गया": ("Gaya", "Bihar"), "ଗୟା": ("Gaya", "Bihar"),
-    "ranchi": ("Ranchi", "Jharkhand"), "रांची": ("Ranchi", "Jharkhand"), "ରାଞ୍ଚି": ("Ranchi", "Jharkhand"),
-    "jamshedpur": ("Jamshedpur", "Jharkhand"), "tatanagar": ("Jamshedpur", "Jharkhand"), "जमशेदपुर": ("Jamshedpur", "Jharkhand"), "ଜାମସେଦପୁର": ("Jamshedpur", "Jharkhand"),
-    "dhanbad": ("Dhanbad", "Jharkhand"), "धनबाद": ("Dhanbad", "Jharkhand"), "ଧନବାଦ": ("Dhanbad", "Jharkhand"),
-    "delhi": ("New Delhi", "Delhi"), "new delhi": ("New Delhi", "Delhi"), "नई दिल्ली": ("New Delhi", "Delhi"), "दिल्ली": ("New Delhi", "Delhi"), "ଦିଲ୍ଲୀ": ("New Delhi", "Delhi"),
-    "noida": ("Noida", "Uttar Pradesh"), "नोएडा": ("Noida", "Uttar Pradesh"), "ନୋଇଡା": ("Noida", "Uttar Pradesh"),
-    "gurugram": ("Gurugram", "Haryana"), "gurgaon": ("Gurugram", "Haryana"), "गुरुग्राम": ("Gurugram", "Haryana"), "ଗୁରୁଗ୍ରାମ": ("Gurugram", "Haryana"),
-    "lucknow": ("Lucknow", "Uttar Pradesh"), "लखनऊ": ("Lucknow", "Uttar Pradesh"), "ଲକ୍ଷ୍ନୌ": ("Lucknow", "Uttar Pradesh"),
-    "kanpur": ("Kanpur", "Uttar Pradesh"), "कानपुर": ("Kanpur", "Uttar Pradesh"), "କାନପୁର": ("Kanpur", "Uttar Pradesh"),
-    "varanasi": ("Varanasi", "Uttar Pradesh"), "kashi": ("Varanasi", "Uttar Pradesh"), "वाराणसी": ("Varanasi", "Uttar Pradesh"), "ବାରାଣସୀ": ("Varanasi", "Uttar Pradesh"),
-    "jaipur": ("Jaipur", "Rajasthan"), "जयपुर": ("Jaipur", "Rajasthan"), "ଜୟପୁର": ("Jaipur", "Rajasthan"),
-    "bengaluru": ("Bengaluru", "Karnataka"), "bangalore": ("Bengaluru", "Karnataka"), "बेंगलुरु": ("Bengaluru", "Karnataka"), "ବାଙ୍ଗାଲୋର": ("Bengaluru", "Karnataka"),
-    "hyderabad": ("Hyderabad", "Telangana"), "हैदराबाद": ("Hyderabad", "Telangana"), "ହାଇଦ୍ରାବାଦ": ("Hyderabad", "Telangana"),
-    "chennai": ("Chennai", "Tamil Nadu"), "madras": ("Chennai", "Tamil Nadu"), "चेन्नई": ("Chennai", "Tamil Nadu"), "ଚେନ୍ନାଇ": ("Chennai", "Tamil Nadu"),
-    "kochi": ("Kochi", "Kerala"), "cochin": ("Kochi", "Kerala"), "कोच्चि": ("Kochi", "Kerala"), "କୋଚି": ("Kochi", "Kerala"),
-    "ahmedabad": ("Ahmedabad", "Gujarat"), "अहमदाबाद": ("Ahmedabad", "Gujarat"), "ଅହମଦାବାଦ": ("Ahmedabad", "Gujarat"),
-    "surat": ("Surat", "Gujarat"), "सूरत": ("Surat", "Gujarat"), "ସୁରଟ": ("Surat", "Gujarat"),
-    "bhopal": ("Bhopal", "Madhya Pradesh"), "भोपाल": ("Bhopal", "Madhya Pradesh"), "ଭୋପାଲ": ("Bhopal", "Madhya Pradesh"),
-    "indore": ("Indore", "Madhya Pradesh"), "इंदौर": ("Indore", "Madhya Pradesh"), "ଇନ୍ଦୋର": ("Indore", "Madhya Pradesh"),
-    "raipur": ("Raipur", "Chhattisgarh"), "रायपुर": ("Raipur", "Chhattisgarh"), "ରାୟପୁର": ("Raipur", "Chhattisgarh"),
-    "guwahati": ("Guwahati", "Assam"), "गुवाहाटी": ("Guwahati", "Assam"), "ଗୁଆହାଟୀ": ("Guwahati", "Assam"),
-    "chandigarh": ("Chandigarh", "Punjab"), "चंडीगढ़": ("Chandigarh", "Punjab"), "ଚଣ୍ଡିଗଡ଼": ("Chandigarh", "Punjab"),
-}
+    return domain_packs.locations()
 
 
 def normalize_indian_state(text: str) -> Optional[str]:
@@ -376,9 +219,10 @@ def normalize_indian_state(text: str) -> Optional[str]:
         return None
     raw = str(text).strip().lower()
     clean = re.sub(r"^(?:my state is|i am in|i live in|state is|state|in)\s+", "", raw).strip()
-    if clean in CANONICAL_INDIAN_STATES:
-        return CANONICAL_INDIAN_STATES[clean]
-    for key, val in CANONICAL_INDIAN_STATES.items():
+    states, _cities = _locations()
+    if clean in states:
+        return states[clean]
+    for key, val in states.items():
         if key in clean.split() or key == clean:
             return val
     return None
@@ -390,9 +234,10 @@ def normalize_indian_city(text: str) -> Optional[Tuple[str, str]]:
         return None
     raw = str(text).strip().lower()
     clean = re.sub(r"^(?:my city is|i am in|i live in|city is|city|in)\s+", "", raw).strip()
-    if clean in CANONICAL_INDIAN_CITIES:
-        return CANONICAL_INDIAN_CITIES[clean]
-    for key, val in CANONICAL_INDIAN_CITIES.items():
+    _states, cities = _locations()
+    if clean in cities:
+        return cities[clean]
+    for key, val in cities.items():
         if key in clean.split() or key == clean:
             return val
     return None
@@ -885,6 +730,14 @@ def extract_complaint_identifier(text: str, allow_bare_digits: bool = False) -> 
         return None
 
     # 5. Direct number sequences, padded zeros, or pure digit utterances (e.g. '0001', '0 0 0 1', 'Zero, zero zero one.', '1')
+    # Spoken "one"+"one" in certificate/apply asks must NOT become ticket 11.
+    has_literal_digits = bool(re.search(r"\d", lower))
+    has_complaint_ctx = any(
+        w in lower
+        for w in (
+            "complaint", "ticket", "case", "cmp", "शिकायत", "टिकट", "ଅଭିଯୋଗ", "ଟିକେଟ୍",
+        )
+    )
     normalized_spoken = lower
     for word, digit in _SPOKEN_DIGIT_WORDS.items():
         normalized_spoken = re.sub(rf'\b{word}\b', digit, normalized_spoken)
@@ -893,6 +746,13 @@ def extract_complaint_identifier(text: str, allow_bare_digits: bool = False) -> 
         digit_seq = ''.join(found_digits)
         if len(digit_seq) == 10 and digit_seq[0] in '6789':
             return digit_seq
+        spoken_only = not has_literal_digits
+        if spoken_only and not has_complaint_ctx:
+            # Awaiting-digit turns accept short spoken IDs ("one" / "zero zero one").
+            # Multi-word certificate/apply asks must never invent ticket 11 from two "one"s.
+            word_count = len(re.findall(r"[a-zA-Z\u0900-\u097f\u0b00-\u0b7f]+", lower))
+            if (not allow_bare_digits) or word_count > 4:
+                return None
         non_digit_words = [
             w for w in re.findall(r'[a-zA-Z\u0900-\u097f\u0b00-\u0b7f]+', normalized_spoken)
             if w not in ('and', 'or', 'the', 'is', 'it', 'my', 'please', 'no', 'number', 'ticket', 'id', 'dot', 'zero')
@@ -1034,7 +894,7 @@ class IVRRAGMiniModel:
                 pad4 = f"{tnum_val:04d}"
                 cname = str(r["customername"] or "Customer").strip()
                 status = str(r["status"] or "In Progress").strip()
-                city = str(r["city"] or "Odisha").strip()
+                city = str(r["city"] or "").strip()
                 dept = str(r["department"] or "Customer Support").strip()
                 bdate = r["complaindatetime"]
                 bdate_str = bdate.strftime("%d %B %Y") if bdate else "recently"
@@ -1162,19 +1022,40 @@ class IVRRAGMiniModel:
 
     def _has_problem_description(self, lower_query: str) -> bool:
         """Determines if the caller utterance already contains a concrete problem description."""
-        clean = (lower_query or "").strip().lower()
+        return self._is_usable_complaint_description(lower_query)
+
+    def _is_usable_complaint_description(self, text: str) -> bool:
+        """True only when the utterance has a real problem statement — not fillers/intent-only."""
+        clean = (text or "").strip().lower()
+        if len(clean) < 4:
+            return False
+        ack_or_filler = {
+            "uh", "um", "uhm", "ah", "oh", "hmm", "hm", "huh", "er", "eh",
+            "okay", "ok", "alright", "yes", "yeah", "yep", "haan", "ha", "ji",
+            "hello", "hi", "hey", "thanks", "thank you", "please",
+            "ठीक", "ठीक है", "हाँ", "हां", "जी", "ଠିକ୍", "ହଁ",
+        }
+        bare = re.sub(r"[^\w\s\u0900-\u097f\u0b00-\u0b7f]", "", clean).strip()
+        if bare in ack_or_filler:
+            return False
         for phrase in (
+            "i wanted to register a new complaint that", "i wanted to register a new complaint",
+            "i wanted to register a complaint that", "i wanted to register a complaint",
+            "i wanted to register complaint", "i want to register complaint",
             "i want to register a new complaint that", "i want to register a new complaint",
             "i want to register a complaint that", "i want to register a complaint",
             "i want to file a new complaint", "i want to file a complaint",
+            "i wanted to file a complaint", "i would like to register a complaint",
             "register a new complaint that", "register a new complaint",
             "register new complaint that", "register new complaint",
-            "register a complaint that", "register a complaint",
-            "file a new complaint", "file a complaint",
-            "book a new complaint", "book a complaint",
-            "lodge a new complaint", "lodge a complaint",
+            "register a complaint that", "register a complaint", "register complaint",
+            "file a new complaint", "file a complaint", "file complaint",
+            "book a new complaint", "book a complaint", "book complaint",
+            "lodge a new complaint", "lodge a complaint", "lodge complaint",
             "new complaint", "fresh complaint", "want to complain",
             "register new one", "register a new one", "new one",
+            "okay i wanted to register a complaint", "ok i wanted to register a complaint",
+            "okay i want to register a complaint", "ok i want to register a complaint",
             "नई शिकायत दर्ज करनी है", "नई शिकायत दर्ज करना है", "शिकायत दर्ज करनी है", "शिकायत दर्ज करना है",
             "एक नई शिकायत लिखनी है", "नई शिकायत", "नया शिकायत",
             "ନୂଆ ଅଭିଯୋଗ ଦାଖଲ କରିବାକୁ ଚାହେଁ", "ଅଭିଯୋଗ ଦାଖଲ କରିବାକୁ ଚାହେଁ",
@@ -1182,12 +1063,38 @@ class IVRRAGMiniModel:
         ):
             clean = clean.replace(phrase, "")
         clean = clean.strip(" ,.-!?:;")
-        return len(clean.split()) >= 2
+        # Keep "about/that/regarding X" content words; strip only intent scaffolding.
+        scaffold = {
+            "i", "want", "wanted", "to", "please", "need", "like", "would",
+            "a", "an", "the", "my", "me", "for", "help", "just",
+            "register", "file", "lodge", "book", "new", "fresh",
+            "complaint", "complain", "grievance", "ticket",
+            "शिकायत", "दर्ज", "नया", "नई", "ଅଭିଯୋଗ", "ଦାଖଲ", "ନୂଆ",
+        }
+        meaningful = [w for w in clean.split() if w not in scaffold and w not in ack_or_filler]
+        if len(meaningful) >= 2:
+            return True
+        # Single concrete noun after about/that is enough ("complaint about water")
+        if len(meaningful) == 1 and len(meaningful[0]) >= 4:
+            return True
+        return False
 
     def _is_complaint_status_intent(self, lower_query: str) -> bool:
         """Checks if the user wants to check the status or track an existing complaint."""
         clean = (lower_query or "").strip().lower()
         if self._is_complaint_register_intent(clean):
+            return False
+        # A scheme/service application status is not a CRM complaint lookup.
+        # Explicit complaint/ticket wording below still wins for genuine CRM asks.
+        has_complaint_reference = any(
+            w in clean
+            for w in ("complaint", "ticket", "cmp", "शिकायत", "टिकट", "ଅଭିଯୋଗ", "ଟିକେଟ୍")
+        )
+        if not has_complaint_reference and (
+            re.search(r"\b(?:subhadra|yojana|scheme|pension|mbpy|ssepd)\b", clean)
+            or re.search(r"\bmadhu\s+babu\b", clean)
+            or re.search(r"\b(?:application|benefit|pension)\s+(?:status|tracking)\b", clean)
+        ):
             return False
         if extract_complaint_identifier(clean, allow_bare_digits=False):
             return True
@@ -1199,7 +1106,14 @@ class IVRRAGMiniModel:
             return True
         if tokens.intersection({
             "status", "track", "cmp", "स्थिति", "ଟ୍ରାକ୍", "ସ୍ଥିତି"
-        }) and not any(w in clean for w in ("aadhaar", "pan", "voter", "certificate", "आधार", "पैन", "प्रमाण")):
+        }) and not any(
+            w in clean
+            for w in (
+                "aadhaar", "pan", "voter", "certificate", "application", "scheme", "yojana",
+                "subhadra", "benefit", "pension", "madhu", "mbpy", "ssepd",
+                "आधार", "पैन", "प्रमाण", "पेंशन", "मधु",
+            )
+        ):
             return True
         return any(
             phrase in clean
@@ -1485,8 +1399,11 @@ class IVRRAGMiniModel:
         """
         global _NEXT_TICKET_COUNTER
         clean_desc = (description or "").strip()
-        if len(clean_desc) < 3:
-            clean_desc = "Customer service inquiry and follow-up"
+        # Never invent a placeholder ticket body — caller must describe the problem first.
+        if not self._is_usable_complaint_description(clean_desc):
+            return AUTONOMOUS_KNOWLEDGE["complaint_register_ask_problem"].get(
+                lang, AUTONOMOUS_KNOWLEDGE["complaint_register_ask_problem"]["en"]
+            )
 
         phone = str(caller_phone or "").strip()
         if phone.lower() in ("unknown", "anonymous", "none", "s"):
@@ -1568,19 +1485,22 @@ class IVRRAGMiniModel:
         loc_confirm_hi = f" {clean_city}, {clean_state} के लिए" if clean_city and clean_state else (f" {clean_city} के लिए" if clean_city else "")
         loc_confirm_or = f" {clean_city}, {clean_state} ପାଇଁ" if clean_city and clean_state else (f" {clean_city} ପାଇଁ" if clean_city else "")
 
+        from telephony.ivr_prompts import CONTINUE_CONVERSATION
+
+        more = CONTINUE_CONVERSATION.get(lang, CONTINUE_CONVERSATION["en"])
         if lang == "hi":
             return (
                 f"आपकी शिकायत{loc_confirm_hi} सफलतापूर्वक टिकट नंबर {ticket_num} (संदर्भ सीएमपी {pad_4}) के तहत दर्ज कर ली गई है। "
-                f"हमारी सपोर्ट टीम जल्द जांच करके आपसे संपर्क करेगी। क्या मैं और कोई सहायता करूँ?"
+                f"हमारी सपोर्ट टीम जल्द जांच करके आपसे संपर्क करेगी। {more}"
             )
-        elif lang == "or":
+        if lang == "or":
             return (
                 f"ଆପଣଙ୍କ ଅଭିଯୋଗ{loc_confirm_or} ସଫଳତାର ସହ ଟିକେଟ୍ ନମ୍ବର {ticket_num} (ସିଏମ୍‌ପି {pad_4}) ଅଧୀନରେ ପଞ୍ଜୀକୃତ ହୋଇଛି। "
-                f"ଆମ ସପୋର୍ଟ ଟିମ୍ ଖୁବ୍ ଶୀଘ୍ର ଯୋଗାଯୋଗ କରିବେ। ଆଉ କିଛି ସାହାଯ୍ୟ ଦରକାର କି?"
+                f"ଆମ ସପୋର୍ଟ ଟିମ୍ ଖୁବ୍ ଶୀଘ୍ର ଯୋଗାଯୋଗ କରିବେ। {more}"
             )
         return (
             f"Your complaint has been successfully registered under ticket number {ticket_num} (reference CMP {pad_4}){loc_confirm_en}. "
-            f"Our support team will investigate the issue and update you shortly. Is there anything else I can help you with today?"
+            f"Our support team will investigate the issue and update you shortly. {more}"
         )
 
     def synthesize(
@@ -1600,31 +1520,36 @@ class IVRRAGMiniModel:
         Runs entirely in local memory with zero external API/GPU dependencies.
         """
         clean_query = (user_query or "").strip()
-
-        # Telephony Whisper acoustic normalization for Indian English & regional terms
-        clean_query = re.sub(r'(?i)\byou\s+can\s+apply\b', 'who can apply', clean_query)
-        clean_query = re.sub(r'(?i)\b(?:madurai|to\s+badraheel|badraheel|subadra|suvadra|suvardha|svadraski|sub-?adraski|sub-?adurai)\s*(?:scheme|sikim|team|stream|screen|scene)?\b', 'Subhadra Scheme', clean_query)
-        clean_query = re.sub(r'(?i)\b(?:subhadra\s+(?:team|stream|screen|scene)|subhadraskim|submit\s+the\s+rights\s+team)\b', 'Subhadra Scheme', clean_query)
-        clean_query = re.sub(r'(?i)\bsubadra\b', 'Subhadra', clean_query)
-        clean_query = re.sub(r'(?i)\b(?:cur|car|cor|kas|kos|cas)[\w]*s?atificat\w*\b', 'caste certificate', clean_query)
-        clean_query = re.sub(r'(?i)\b(?:cost|cast|coast|cars)\s+certificates?\b', 'caste certificate', clean_query)
-        clean_query = re.sub(r'(?i)\bcertificat\w*\b', 'certificate', clean_query)
-        clean_query = re.sub(r'(?i)\bpan\s+cart\b', 'PAN card', clean_query)
-        clean_query = re.sub(r'(?i)\b(?:water|voter)\s+(?:id|cart|card)\b', 'voter ID card', clean_query)
-        clean_query = re.sub(r'(?i)\bbonafide\s+cart\b', 'bonafide certificate', clean_query)
-
-        cat_str = str(service_category or "").lower()
-        if "subhadra" in cat_str or "subhadra" in clean_query.lower():
-            clean_query = re.sub(r'(?i)\b(?:given\s+)?to\s+the\s+weather\b', 'given to women under Subhadra', clean_query)
-            clean_query = re.sub(r'(?i)\bweather\b', 'women', clean_query)
-
         lower_query = clean_query.lower()
         lang = self._detect_language(clean_query, messages, default_lang=language)
 
         # Check active slot collection guards in complaint registration
         awaiting_complaint_desc = self._was_asked_for_complaint_description(messages)
         awaiting_complaint_id = self._was_asked_for_complaint_id(messages)
+        # Sticky telephony flag survives barge-in / history gaps
+        if intelligence_context and intelligence_context.get("awaiting_complaint_slots"):
+            awaiting_complaint_desc = True
         is_in_reg_slots = bool(awaiting_complaint_desc)
+
+        # 0. While waiting for complaint description, ignore fillers / empty STT /
+        # bare acks / greetings — keep asking until a real problem is spoken.
+        if awaiting_complaint_desc:
+            cid_probe_early = extract_complaint_identifier(clean_query, allow_bare_digits=False)
+            if cid_probe_early:
+                return self.lookup_complaint_status(cid_probe_early, lang=lang)
+            if self._is_usable_complaint_description(clean_query):
+                slots_early = self._extract_registration_slots_from_history(messages)
+                return self.register_new_complaint(
+                    description=clean_query,
+                    lang=lang,
+                    caller_phone=caller_phone,
+                    customer_name=customer_name,
+                    call_uuid=call_uuid,
+                    state=slots_early.get("state") or "",
+                    city=slots_early.get("city") or "",
+                    address=slots_early.get("address") or "",
+                )
+            return AUTONOMOUS_KNOWLEDGE["complaint_register_ask_problem"][lang]
 
         # 1. Check for appreciation / closing farewell turns (triggers auto-cut)
         # Note: Must NOT trigger if caller is currently describing their complaint
@@ -1713,26 +1638,16 @@ class IVRRAGMiniModel:
             ]):
                 intel_emo = "satisfied"
 
-        # 4f. Check unrelated / general knowledge queries (only if NOT asking about citizen services/certificates)
-        is_known_service_query = (
-            bool(service_category)
-            or any(w in lower_query for w in (
-                "subhadra", "caste", "income", "residence", "bonafide", "aadhaar", "pan", "voter",
-                "kendra", "certificate", "ticket", "complaint", "legal", "affidavit", "notary",
-                "scheme", "yojana", "documents", "timing", "phone", "address", "email", "hours",
-                "money", "amount", "given", "receive", "apply", "benefit", "eligible", "paisa", "tanka",
-                "team", "free", "cost", "fee", "how to", "tell me", "explain", "who can", "where to",
-                "ପ୍ରମାଣପତ୍ର", "ଅଭିଯୋଗ", "ସୁଭଦ୍ରା", "ଯୋଜନା", "ଆଧାର", "ପ୍ୟାନ୍", "ସତ୍ୟପାଠ"
-            ))
-        )
+        # 4f. Dynamic check: only reject obvious out-of-scope trivia if our trained SLM has no match
         is_real_unrelated = any(w in lower_query for w in [
             "capital of", "who won", "tell me a joke", "cricket", "football",
             "prime minister", "president", "meaning of life", "how old are you", "what is ai",
-            "weather forecast", "weather today", "what is the weather", "temperature today",
-            "मौसम कैसा है", "आज का मौसम", "राजधानी", "क्रिकेट", "जोक", "ପାଣିପାଗ"
+            "मौसम कैसा है", "राजधानी", "क्रिकेट", "जोक",
         ])
-        if not is_known_service_query and is_real_unrelated:
-            return AUTONOMOUS_KNOWLEDGE["unrelated_general"][lang]
+        if is_real_unrelated and not rag_context.strip():
+            from services.knowledge.slm_mini_ivr_model import slm_mini_ivr
+            if slm_mini_ivr.answer(clean_query, conversation_history=messages, language=lang) is None:
+                return slm_mini_ivr.polite_no_coverage()
 
         # 4g. Check if caller answered an affirmative 'yeah' / 'yes' to 'Is there anything else I can help you with today?'
         clean_words = re.sub(r'[^a-zA-Z\u0900-\u097f\u0b00-\u0b7f\s]', '', lower_query).strip()
@@ -1758,14 +1673,15 @@ class IVRRAGMiniModel:
         is_status_intent = self._is_complaint_status_intent(lower_query)
 
         # 5a. If previous turn asked caller to describe their complaint issue:
+        # (Defense in depth — early gate above should already handle this path.)
         if awaiting_complaint_desc:
-            # Check if caller answered with an explicit ticket number instead of problem description
             cid_probe = extract_complaint_identifier(clean_query, allow_bare_digits=False)
             if cid_probe:
                 ans = self.lookup_complaint_status(cid_probe, lang=lang)
                 return self.apply_sentiment_tone(ans, intel_emo, lang=lang, previous_attempts=prev_attempts)
-            
-            # Extract collected State, City, and Address from previous turns
+            if not self._is_usable_complaint_description(clean_query):
+                ask_ans = AUTONOMOUS_KNOWLEDGE["complaint_register_ask_problem"][lang]
+                return self.apply_sentiment_tone(ask_ans, intel_emo, lang=lang, previous_attempts=prev_attempts)
             slots = self._extract_registration_slots_from_history(messages)
             ans = self.register_new_complaint(
                 description=clean_query,
@@ -1882,11 +1798,7 @@ class IVRRAGMiniModel:
         # 5f. Multi-turn context for Order ID / other services
         inferred_intent = self._infer_intent_with_history(lower_query, messages)
         awaiting_digits = self._was_asked_for_order_digits(messages)
-        if awaiting_digits and inferred_intent not in (
-            "subhadra_scheme", "caste_certificate", "income_certificate", "residence_certificate",
-            "bonafide_certificate", "aadhaar_services", "pan_card", "voter_id", "legal_documents",
-            "kendra_hours", "capabilities", "complaint", "complaint_status",
-        ):
+        if awaiting_digits and inferred_intent not in ("capabilities", "complaint", "complaint_status"):
             inferred_intent = "order_status"
 
         # Dedicated Stateful Order ID Verification & Complete Status Lookup
@@ -1901,37 +1813,39 @@ class IVRRAGMiniModel:
             ask_ans = AUTONOMOUS_KNOWLEDGE["order_status_ask_digits"][lang]
             return self.apply_sentiment_tone(ask_ans, intel_emo, lang=lang, previous_attempts=prev_attempts)
 
-        # 6. RAG Grounding: If pgvector chunks are provided, extract matching factual sentences
+        # 6. Own Self-Trained SLM Mini IVR Model (dynamic from ANY ingested guide/data)
+        try:
+            from services.knowledge.slm_mini_ivr_model import slm_mini_ivr
+
+            slm_ans = slm_mini_ivr.answer(
+                clean_query,
+                conversation_history=messages,
+                language=lang,
+                preferred_category=service_category,
+            )
+            if slm_ans is not None and slm_ans.text:
+                return self.apply_sentiment_tone(slm_ans.text, intel_emo, lang=lang, previous_attempts=prev_attempts)
+        except Exception as _slm_err:
+            logger.debug(f"[IVR Mini] SLM lookup notice: {_slm_err}")
+
+        # 7. RAG Grounding: If pgvector chunks are provided, extract matching factual sentences
         if rag_context.strip():
             rag_answer = self._synthesize_from_rag_chunks(rag_context, lower_query, lang)
             if rag_answer:
                 return self.apply_sentiment_tone(rag_answer, intel_emo, lang=lang, previous_attempts=prev_attempts)
 
-        # 7. Autonomous Knowledge Base Fallback
+        # 8. Generic Protocol Fallback (capabilities, human_agent, etc.)
         if inferred_intent and inferred_intent in AUTONOMOUS_KNOWLEDGE:
             ans = AUTONOMOUS_KNOWLEDGE[inferred_intent][lang]
             return self.apply_sentiment_tone(ans, intel_emo, lang=lang, previous_attempts=prev_attempts)
 
-        # 8. Service-category guided response
-        if service_category:
-            cat_lower = service_category.lower()
-            if "subhadra" in cat_lower or "3" in cat_lower:
-                return self.apply_sentiment_tone(AUTONOMOUS_KNOWLEDGE["subhadra_scheme"][lang], intel_emo, lang=lang, previous_attempts=prev_attempts)
-            elif "certificate" in cat_lower or "4" in cat_lower:
-                return self.apply_sentiment_tone(AUTONOMOUS_KNOWLEDGE["caste_certificate"][lang], intel_emo, lang=lang, previous_attempts=prev_attempts)
-            elif "identity" in cat_lower or "card" in cat_lower or "5" in cat_lower:
-                return self.apply_sentiment_tone(AUTONOMOUS_KNOWLEDGE["aadhaar_services"][lang], intel_emo, lang=lang, previous_attempts=prev_attempts)
-            elif "legal" in cat_lower or "affidavit" in cat_lower or "6" in cat_lower:
-                return self.apply_sentiment_tone(AUTONOMOUS_KNOWLEDGE["legal_documents"][lang], intel_emo, lang=lang, previous_attempts=prev_attempts)
-            elif "kendra" in cat_lower or "7" in cat_lower:
-                return self.apply_sentiment_tone(AUTONOMOUS_KNOWLEDGE["kendra_hours"][lang], intel_emo, lang=lang, previous_attempts=prev_attempts)
-            elif "complaint" in cat_lower or "2" in cat_lower:
-                return self.apply_sentiment_tone(AUTONOMOUS_KNOWLEDGE["complaint_status_ask_id"][lang], intel_emo, lang=lang, previous_attempts=prev_attempts)
-            elif "citizen" in cat_lower or "1" in cat_lower:
-                return self.apply_sentiment_tone(AUTONOMOUS_KNOWLEDGE["capabilities"][lang], intel_emo, lang=lang, previous_attempts=prev_attempts)
+        # 9. Dynamic polite fallback based on ingested guide/data
+        try:
+            from services.knowledge.slm_mini_ivr_model import slm_mini_ivr
 
-        # 9. Polite general fallback
-        ans = AUTONOMOUS_KNOWLEDGE["fallback"][lang]
+            ans = slm_mini_ivr.polite_no_coverage()
+        except Exception:
+            ans = AUTONOMOUS_KNOWLEDGE["fallback"][lang]
         return self.apply_sentiment_tone(ans, intel_emo, lang=lang, previous_attempts=prev_attempts)
 
     # ── Helpers ───────────────────────────────────────────────────────────────
@@ -2063,7 +1977,9 @@ class IVRRAGMiniModel:
             "धन्यवाद", "शुक्रिया", "bye", "goodbye", "alvida", "अलविदा", "ଧନ୍ୟବାଦ",
             "nothing else", "no more", "that is all", "thats all", "that's all",
             "kuch nahi", "kuch nhi", "aur nahi", "bas itna", "bas thank", "aur kuch nahi",
-            "ଆଉ କିଛି ନାହିଁ", "କିଛି ନାହିଁ", "कुछ नहीं", "बस इतना ही", "नो थैंक", "थैंक यू"
+            "ଆଉ କିଛି ନାହିଁ", "କିଛି ନାହିଁ", "कुछ नहीं", "बस इतना ही", "नो थैंक", "थैंक यू",
+            "hang up", "hangup", "cut the call", "end the call", "drop the call",
+            "ok bye", "okay bye", "bye bye",
         ]
         return any(k in clean for k in keywords)
 
@@ -2092,262 +2008,31 @@ class IVRRAGMiniModel:
         messages: Optional[List[ChatMessage]],
     ) -> Optional[str]:
         """
-        Classifies user query intent using query semantics and preceding dialogue history.
-        Uses token boundary checks for short acronyms/words (sc, st, obc, pan, etc.) to prevent
-        accidental substring collisions (e.g. 'sc' in 'scheme' or 'st' in 'status').
+        Domain-agnostic intent classifier: detects ONLY universal telephony
+        intents (capabilities, order_status, complaint_status). All domain
+        topics are resolved dynamically from ingested data via `slm_mini_ivr`
+        and RAG chunks.
         """
-        tokens = set(re.findall(r'\b[a-zA-Z0-9_\u0900-\u097f\u0b00-\u0b7f]+\b', lower_query))
-
-        # Capabilities / What can you do
         if any(w in lower_query for w in [
-            "what can you do", "what do you do", "what think you can do",
-            "help me with", "your services", "what services", "capabilities",
+            "what can you do", "what do you do", "what are you doing", "what are you",
+            "help me with",
+            "your services", "what services", "capabilities",
             "kya kar sakte", "kya kar sakti", "क्या कर सकती", "क्या सहायता", "କଣ କରିପାରିବ",
-            "service list", "services available", "all services", "citizen services",
         ]):
             return "capabilities"
 
-        # Subhadra Scheme / Citizen Schemes (evaluated before individual certificates)
-        if (
-            any(w in lower_query for w in [
-                "subhadra", "subadra", "subhadhra", "suvadra",
-                "सुभद्रा", "सु बदद्र", "सुबदद्र", "सुभद्र", "सुभदरा",
-                "ସୁଭଦ୍ରା", "ସୁ ବଦଦ୍ର", "ସୁଭଦ୍ର",
-                "50000", "50,000", "women scheme", "women financial",
-                "women assistance", "scheme", "schemes", "the scheme", "about the scheme", "tell me about the scheme",
-                "yojana", "योजना", "योदना", "योजाना", "ଯୋଜନା", "ଯୋଦନା",
-                "sarkari yojana", "sarkari scheme", "government scheme",
-                "citizen scheme", "financial scheme",
-            ])
-            or bool(tokens.intersection({"subhadra", "yojana", "scheme", "schemes"}))
-        ):
-            return "subhadra_scheme"
-
-        # Caste Certificate (strictly token-bounded for short codes like SC/ST/OBC/SEBC to prevent substring false-positives)
-        caste_phrases = ["caste", "jati", "caste certificate", "cost certificate", "cast certificate", "जाति", "जाति प्रमाण", "ଜାତି", "ଜାତି ପ୍ରମାଣପତ୍ର"]
-        caste_short_codes = {"sc", "st", "obc", "sebc", "jati"}
-        if (
-            any(w in lower_query for w in caste_phrases)
-            or bool(tokens.intersection(caste_short_codes))
-        ):
-            return "caste_certificate"
-
-        # Income Certificate (token-bounded for short words like 'aay' to avoid matching 'today', 'pay', etc.)
-        if (
-            any(w in lower_query for w in [
-                "income certificate", "aay praman", "aaya praman", "salary certificate",
-                "आय प्रमाण", "आय प्रमाण पत्र", "ଆୟ ପ୍ରମାଣପତ୍ର", "ଆୟ ପ୍ରମାଣ",
-            ])
-            or bool(tokens.intersection({"aay", "aaya", "income"}))
-        ):
-            return "income_certificate"
-
-        # Residence / Domicile Certificate
-        if (
-            any(w in lower_query for w in [
-                "residence", "residential", "resident certificate", "domicile", "niwas", "basasthana", "निवास प्रमाण", "निवास", "ବାସସ୍ଥାନ",
-            ])
-            or bool(tokens.intersection({"domicile", "niwas", "resident"}))
-        ):
-            return "residence_certificate"
-
-        # Bonafide Certificate
-        if (
-            any(w in lower_query for w in [
-                "bonafide", "bona fide", "bonafied", "bona fied", "student certificate", "बोनाफाइड", "ବୋନାଫାଇଡ୍",
-            ])
-            or bool(tokens.intersection({"bonafide", "bonafied"}))
-        ):
-            return "bonafide_certificate"
-
-        # Aadhaar Card Services
-        if (
-            any(w in lower_query for w in [
-                "aadhaar", "aadhhar", "aadhar", "adhaar", "adhar", "uidai", "aadhar card", "आधार", "ଆଧାର",
-            ])
-            or bool(tokens.intersection({"aadhaar", "aadhhar", "aadhar", "adhaar", "adhar", "uidai"}))
-        ):
-            return "aadhaar_services"
-
-        # PAN Card Services
-        if (
-            any(w in lower_query for w in [
-                "pan card", "pancard", "nsdl", "uti", "पैन कार्ड", "पैन", "ପ୍ୟାନ୍",
-            ])
-            or bool(tokens.intersection({"pan"}))
-        ):
-            return "pan_card"
-
-        # Voter ID Services
-        if (
-            any(w in lower_query for w in [
-                "voter", "voter id", "epic", "election card", "वोटर आईडी", "वोटर", "ଭୋଟର",
-            ])
-            or bool(tokens.intersection({"voter", "epic"}))
-        ):
-            return "voter_id"
-
-        # Where to apply (generic follow-up, evaluated after explicit services)
         if any(w in lower_query for w in [
-            "where to apply", "where can i apply", "where i can apply", "where should i apply",
-            "where do i apply", "where are you gonna play", "to where",
-            "कहाँ आवेदन", "कहां आवेदन", "କେଉଁଠାରେ ଆବେଦନ",
-        ]) and not any(w in lower_query for w in ("legal", "affidavit", "agreement", "stamp", "notary")):
-            return "where_to_apply"
-
-        # Legal Documents & Affidavits
-        if (
-            any(w in lower_query for w in [
-                "affidavit", "legal document", "stamp paper", "notary", "deed", "agreement",
-                "शपथ पत्र", "स्टांप", "सत्यपाଠ", "ଆଫିଡେଭିଟ୍", "ସତ୍ୟପାଠ", "ଦଲିଲ", "ଷ୍ଟାମ୍ପ",
-            ])
-            or bool(tokens.intersection({"affidavit", "notary"}))
-        ):
-            return "legal_documents"
-
-        # Kendra Contact / Phone / Address / Email / Location
-        if any(w in lower_query for w in [
-            "phone number", "contact number", "helpline", "call number", "address", "location",
-            "kendrapara", "kalabuda", "email", "mail id", "website", "संपर्क", "फोन नंबर", "पता", "ईमेल",
-            "ଫୋନ ନମ୍ବର", "ଠିକଣା", "ଇମେଲ", "ଯୋଗାଯୋଗ", "ୱେବସାଇଟ୍"
-        ]) or (bool(tokens.intersection({"phone", "address", "location", "email", "kendrapara", "kalabuda", "website"})) and not bool(tokens.intersection({"complaint", "status"}))):
-            return "kendra_contact"
-
-        # Two PAN Cards / Lost PAN / Duplicate PAN
-        if (
-            any(w in lower_query for w in ["two pan", "second pan", "2 pan", "another pan", "do pan", "dusra pan", "duplicate pan", "lost pan", "pan lost"])
-            or ("pan" in lower_query and any(w in lower_query for w in ["two", "second", "another", "duplicate", "lost", "reprint", "do", "dusra", "haji"]))
-        ):
-            return "two_pan_prohibition"
-
-        # Government vs Private / Organisation Status
-        if any(w in lower_query for w in [
-            "government or private", "is it government", "government agency", "government body",
-            "सरकारी है या", "सरकारी विभाग", "ସରକାରୀ ଅନୁଷ୍ଠାନ", "ସରକାରୀ କି"
-        ]):
-            return "kendra_status"
-
-        # Website Tools & Utilities (PDF / Photo resize)
-        if any(w in lower_query for w in [
-            "jpg to pdf", "word to pdf", "resize photo", "photo resize", "tools", "utilities", "टूल", "फोटो रीसाइज"
-        ]):
-            return "website_tools"
-
-        # Kendra Timings & Information
-        if (
-            any(w in lower_query for w in [
-                "kendra", "office hours", "timings", "timing", "open", "closing", "working hours",
-                "समय", "खुलती", "खुला", "କେନ୍ଦ୍ର ସମୟ", "ସମୟ କଣ", "କେବେ ଖୋଲେ"
-            ])
-            or (bool(tokens.intersection({"timing", "timings", "hours"})) and not bool(tokens.intersection({"complaint", "ticket", "status"})))
-        ):
-            return "kendra_hours"
-
-        if any(w in lower_query for w in [
-            "order", "order id", "delivery", "parcel", "shipment", "courier", "track", "tracking",
-            "ऑर्डर", "डिलीवरी", "पार्सल", "ट्रैक", "ଅର୍ଡର", "ଡେଲିଭରି", "ପାର୍ସଲ",
+            "order status", "my order", "track order", "tracking", "order id",
+            "ऑर्डर स्टेटस", "मेरा ऑर्डर", "ଅର୍ଡର ସ୍ଥିତି",
         ]):
             return "order_status"
 
-        if self._is_complaint_register_intent(lower_query):
-            return "complaint_register"
-
-        if self._is_complaint_status_intent(lower_query) or any(w in lower_query for w in [
-            "complaint", "ticket", "cmp", "cmp/", "cmp-", "status of complaint", "my complaint",
-            "शिकायत", "अभिযোগ", "ଅଭିଯୋଗ", "ଟିକେଟ୍",
-        ]):
-            return "complaint_status"
-
-        # Multi-turn context resolution: if caller asks an anaphoric follow-up ("how much time?", "documents required?")
-        if messages and len(messages) >= 2:
-            prev_turns = " ".join(
-                str(m.get("content") if isinstance(m, dict) else getattr(m, "content", "") or "")
-                for m in messages[-4:]
-                if (m.get("role") if isinstance(m, dict) else getattr(m, "role", None)) in ("user", "assistant")
-            ).lower()
-            if any(w in lower_query for w in (
-                "cost", "fee", "fees", "charge", "charges", "document", "documents", "required",
-                "how much", "how long", "kaise", "kahan", "kitna", "kaun", "କେମିତି", "କେତେ",
-            )):
-                for kw, intent_name in (
-                    ("income", "income_certificate"),
-                    ("caste", "caste_certificate"),
-                    ("residence", "residence_certificate"),
-                    ("domicile", "residence_certificate"),
-                    ("bonafide", "bonafide_certificate"),
-                    ("subhadra", "subhadra_scheme"),
-                    ("aadhaar", "aadhaar_services"),
-                    ("pan ", "pan_card"),
-                    ("voter", "voter_id"),
-                ):
-                    if kw in prev_turns:
-                        return intent_name
-
-            if any(w in lower_query for w in ["apply", "how to apply", "where to apply", "process", "procedure", "kaise apply", "kahan"]):
-                if "caste" in prev_turns or "jati" in prev_turns:
-                    return "caste_certificate"
-                if "subhadra" in prev_turns or "scheme" in prev_turns or "yojana" in prev_turns:
-                    return "subhadra_scheme"
-                if "income" in prev_turns or "aay" in prev_turns:
-                    return "income_certificate"
-                if "residence" in prev_turns or "niwas" in prev_turns:
-                    return "residence_certificate"
-                if "pan" in prev_turns:
-                    return "pan_card"
-                if "voter" in prev_turns:
-                    return "voter_id"
-
-            if any(w in lower_query for w in ["money", "benefit", "amount", "cash", "rupees", "kitna", "kete", "tanka", "tell me about", "about"]):
-                if "subhadra" in prev_turns or "scheme" in prev_turns or "yojana" in prev_turns:
-                    return "subhadra_scheme"
-                if "caste" in prev_turns:
-                    return "caste_certificate"
-                if "income" in prev_turns:
-                    return "income_certificate"
-                if "residence" in prev_turns:
-                    return "residence_certificate"
-                if "pan" in prev_turns:
-                    return "pan_card"
-
-            if any(w in lower_query for w in ["time", "kitna time", "kab tak", "how long", "କେତେ ସମୟ", "duration", "hours"]):
-                if "subhadra" in prev_turns or "scheme" in prev_turns or "yojana" in prev_turns:
-                    return "subhadra_scheme"
-                if "caste" in prev_turns or "jati" in prev_turns:
-                    return "caste_certificate"
-                if "income" in prev_turns or "aay" in prev_turns:
-                    return "income_certificate"
-                if "residence" in prev_turns or "niwas" in prev_turns:
-                    return "residence_certificate"
-                if "aadhaar" in prev_turns:
-                    return "aadhaar_services"
-                if "pan" in prev_turns:
-                    return "pan_card"
-                if "voter" in prev_turns:
-                    return "voter_id"
-                if "affidavit" in prev_turns or "legal" in prev_turns:
-                    return "legal_documents"
-                if "kendra" in prev_turns or "timing" in prev_turns or "open" in prev_turns:
-                    return "kendra_hours"
-                if "complaint" in prev_turns:
-                    return "complaint_status"
-
-            if any(w in lower_query for w in ["document", "what needed", "kya chahiye", "documents", "documents required", "କ'ଣ ଦରକାର"]):
-                if "subhadra" in prev_turns or "scheme" in prev_turns or "yojana" in prev_turns:
-                    return "subhadra_scheme"
-                if "caste" in prev_turns or "jati" in prev_turns:
-                    return "caste_certificate"
-                if "income" in prev_turns or "aay" in prev_turns:
-                    return "income_certificate"
-                if "residence" in prev_turns or "niwas" in prev_turns:
-                    return "residence_certificate"
-                if "aadhaar" in prev_turns:
-                    return "aadhaar_services"
-                if "pan" in prev_turns:
-                    return "pan_card"
-                if "voter" in prev_turns:
-                    return "voter_id"
-                if "affidavit" in prev_turns or "legal" in prev_turns:
-                    return "legal_documents"
+        if messages:
+            prev_turns = " ".join(str(m.content or "") for m in messages[-4:]).lower()
+            if "complaint" in prev_turns and any(
+                w in lower_query for w in ("status", "time", "how long", "kab tak", "स्थिति")
+            ):
+                return "complaint_status"
 
         return None
 
@@ -2365,31 +2050,34 @@ class IVRRAGMiniModel:
         if not rag_context or not rag_context.strip():
             return None
 
+        lower_query = re.sub(r"\bbona\s+fide\b", "bonafide", lower_query)
+        _META_TOC_MARKERS = (
+            "scope and how to use this guide",
+            "visibly lists eight service cards",
+            "the website provides detailed page content",
+            "labelled as indicative",
+            "/services/",
+            "call conversation episode",
+            "caller:",
+            "assistant:",
+            "that was a long list of questions!",
+        )
+        # Site-navigation slug lists ("some-scheme, legal-documents, caste-certificate, ...").
+        _SLUG_LIST_RE = re.compile(r"(?:\b[a-z0-9]+(?:-[a-z0-9]+)+\b\s*,\s*){2,}")
+        filtered_lines = [
+            ln for ln in rag_context.splitlines()
+            if not any(m in ln.lower() for m in _META_TOC_MARKERS) and not _SLUG_LIST_RE.search(ln.lower())
+        ]
+        if filtered_lines:
+            rag_context = "\n".join(filtered_lines)
+
+        if re.search(r"\bexact\b.*\b(date|fee|limit|deadline|stamp duty)\b|\b(instalment payment date|application deadline)\b", lower_query):
+            return None
+
         ctx_lower = rag_context.lower()
 
-        # Grounding guard: never claim positive government affiliation without supporting evidence
-        is_gov_query = any(k in lower_query for k in ("government", "affiliated", "connected", "official")) and any(
-            k in lower_query for k in ("jana seva", "organisation", "organization", "centre", "center", "odisha")
-        )
-        if is_gov_query:
-            has_non_gov_evidence = any(
-                k in ctx_lower
-                for k in ("not a government", "not affiliated", "not directly connected", "independent", "private")
-            )
-            has_pos_gov_evidence = "is a government" in ctx_lower or "directly connected to the odisha government" in ctx_lower
-            if not has_non_gov_evidence and not has_pos_gov_evidence:
-                return (
-                    "The available guide does not confirm that Jana Seva is a government organisation "
-                    "or directly connected to the Odisha Government."
-                )
-
-        # Grounding guard: lost PAN card procedure must not invent external steps
-        is_lost_pan = "pan" in lower_query and any(k in lower_query for k in ("lose", "lost", "misplaced", "missing"))
-        if is_lost_pan and "lost pan" not in ctx_lower and "income tax department" not in ctx_lower:
-            return (
-                "The available guide does not specify the exact procedure for a lost PAN card. "
-                "It supports PAN correction or reprint through an authorised PAN service provider or official PAN channel."
-            )
+        # Grounding: skip hardcoded domain-specific guards; all answers come strictly
+        # from the retrieved RAG context or our self-trained SLM Mini IVR model.
 
         # 0. Prefer deterministic section_summary blocks when section title matches query
         # Also support question-aware follow-up routing (location, eligibility, documents, steps)
@@ -2458,64 +2146,20 @@ class IVRRAGMiniModel:
                 elif lang == "en" and not any(ch >= "\u0900" for ch in r):
                     score += 2.0
 
-                # Specific entity match bonus with high-precision disambiguation
+                # Domain-agnostic entity match bonus (email, phone, fee, validity, timing, steps)
                 if any(w in query_words for w in ("email", "mail", "ईमेल", "ଇମେଲ")) and "@" in r:
-                    score += 50.0
-                elif any(w in query_words for w in ("phone", "number", "call", "contact", "helpline", "नंबर", "फ़ोन", "ଫୋନ", "ଫୋନ୍", "ନମ୍ବର", "ଯୋଗାଯୋଗ")) and any(d in r for d in ("1234567890", "+91", "हेल्पलाइन", "ହେଲ୍ପଲାଇନ", "ଫୋନ")):
-                    score += 50.0
-                elif any(w in query_words for w in ("address", "location", "where", "located", "पता", "ଠିକଣା")) and not any(w in query_words for w in ("email", "mail")) and any(l in r_lower for l in ("kalabuda", "kendrapara", "କଳାବୁଦା", "कलाबुदा")):
-                    score += 30.0
-
-                if any(w in query_words for w in ("two", "second", "another", "दो", "दूसरा", "ଦୁଇଟି")) and any(p in r_lower for p in ("illegal", "272b", "penalty", "गैरकानूनी", "ବେଆଇନ")):
-                    score += 25.0
-
-                if any(w in query_words for w in ("caste", "jati", "जाति", "ଜାତି")) and any(c in r_lower for c in ("caste", "ror", "sc", "st", "obc", "sebc", "जाति", "ଜାତି")):
-                    score += 30.0
-                elif any(w in query_words for w in ("income", "salary", "aay", "आय", "ଆୟ")) and any(i in r_lower for i in ("income", "salary", "itr", "आय", "ଆୟ")):
-                    score += 30.0
-                elif any(w in query_words for w in ("residence", "resident", "domicile", "niwas", "निवास", "ବାସସ୍ଥାନ")) and any(rd in r_lower for rd in ("residence", "domicile", "resident", "निवास", "ବାସସ୍ଥାନ")):
-                    score += 30.0
-
-                # Disambiguation penalties between certificate types
-                if any(w in query_words for w in ("residence", "resident", "domicile", "niwas", "निवास", "ବାସସ୍ଥାନ")):
-                    if not any(w in query_words for w in ("income", "salary", "आय", "ଆୟ")) and any(i in r_lower for i in ("salary slip", "itr", "family income")):
-                        score -= 25.0
-                    if not any(w in query_words for w in ("caste", "jati", "जाति", "ଜାତି")) and any(c in r_lower for c in ("sc", "st", "obc", "sebc", "lineage")):
-                        score -= 25.0
-
-                # Bank account & DBT requirements
-                if any(w in query_words for w in ("bank", "account", "dbt", "passbook", "खाता", "ବ୍ୟାଙ୍କ", "ଖାତା")) and any(b in r_lower for b in ("bank account", "single-holder", "aadhaar-seeded", "dbt", "passbook", "खाता", "ବ୍ୟାଙ୍କ")):
+                    score += 40.0
+                elif any(w in query_words for w in ("phone", "number", "call", "contact", "helpline", "नंबर", "फ़ोन", "ଫୋନ", "ଫୋନ୍", "ନମ୍ବର", "ଯୋଗାଯୋଗ")) and any(d in r for d in ("+91", "helpline", "हेल्पलाइन", "ହେଲ୍ପଲାଇନ", "phone")):
                     score += 35.0
-
-                # Fee & Charges
                 if any(w in query_words for w in ("fee", "fees", "cost", "charge", "charges", "charged", "free", "price", "शुल्क", "फीस", "ମାଗଣା", "ଫି")) and any(f in r_lower for f in ("free of cost", "free", "zero fee", "charge", "fee", "शुल्क", "ମାଗଣା")):
-                    score += 40.0
-
-                # Validity period
-                if any(w in query_words for w in ("validity", "valid", "period", "expiry", "expire", "years", "year", "वैधता", "ମିଆଦ", "ବୈଧତା")) and any(v in r_lower for v in ("validity", "valid", "3 years", "three financial years", "साल", "ବର୍ଷ")):
-                    score += 40.0
-
-                if any(w in query_words for w in ("precautions", "precaution", "checklist", "bring", "carry", "visit", "visiting")) and any(ch in r_lower for ch in ("original documents", "self-attested", "photocopies", "checklist")):
-                    score += 25.0
-
-                if any(w in query_words for w in ("timing", "timings", "hours", "open", "time", "closing", "sunday")) and any(t in r_lower for t in ("9:00", "monday", "closed", "सोमवार", "ସୋମବାର")):
+                    score += 35.0
+                if any(w in query_words for w in ("validity", "valid", "period", "expiry", "expire", "years", "year", "वैधता", "ମିଆଦ", "ବୈଧତା")) and any(v in r_lower for v in ("validity", "valid", "years", "साल", "ବର୍ଷ")):
+                    score += 30.0
+                if any(w in query_words for w in ("timing", "timings", "hours", "open", "time", "closing", "sunday")) and any(t in r_lower for t in ("am", "pm", "monday", "closed", "सोमवार", "ସୋମବାର")):
                     score += 20.0
-
-                # Application process / how-to-apply disambiguation (do not penalize eligibility when caller asks "who")
-                is_who_eligible = any(w in query_words for w in ("who", "eligible", "eligibility", "कौन", "पात्र", "କିଏ", "ଯୋଗ୍ୟ"))
-                if not is_who_eligible and any(w in query_words for w in ("apply", "application", "process", "procedure", "register", "enroll", "submit", "आवेदन", "प्रक्रिया", "ଆବେଦନ", "ପ୍ରକ୍ରିୟା")):
-                    if any(a in r_lower for a in ("visit", "portal", "kendra", "submit", "form", "anganwadi", "csc", "online", "offline", "आवेदन", "ଆବେଦନ")):
-                        score += 45.0
-                    if r_lower.startswith("no.") or r_lower.startswith("yes, all eligible") or r_lower.startswith("subhadra scheme is an odisha") or "excluded" in r_lower:
-                        score -= 30.0
-                elif is_who_eligible:
-                    if r_lower.startswith("yes, all eligible"):
-                        score += 45.0
-                    if r_lower.startswith("subhadra scheme is an odisha"):
-                        score -= 25.0
-
-                if "age" in query_words and any(a in r_lower for a in ("18 to 60", "18–60", "उम्र", "ବୟସ")):
-                    score += 20.0
+                if any(w in query_words for w in ("apply", "application", "process", "procedure", "register", "enroll", "submit", "आवेदन", "प्रक्रिया", "ଆବେଦନ", "ପ୍ରକ୍ରିୟା")):
+                    if any(a in r_lower for a in ("visit", "portal", "submit", "form", "online", "offline", "apply", "आवेदन", "ଆବେଦନ")):
+                        score += 30.0
 
                 scored_res.append((score, r))
 
@@ -2533,7 +2177,7 @@ class IVRRAGMiniModel:
 
             lower_raw = l.lower()
 
-            # Skip metadata headers (e.g. Context: Jana Seva Odisha Guide..., Topic: ...)
+            # Skip metadata headers (e.g. Context: ..., Topic: ...)
             if any(lower_raw.startswith(m) for m in (
                 "context:", "topic:", "category:", "title:", "document id:", "source:", "document title:"
             )):
@@ -2588,10 +2232,9 @@ class IVRRAGMiniModel:
             if l.endswith("?"):
                 continue
 
-            # Skip portal/source-reference lists, navigation/directory listings, and document headers
+            # Skip directory/header/URL lines
             if any(ref in lower_l for ref in [
-                "government portals", "official subhadra portal", "uidai,",
-                "income tax department/pan", "research date:", "service directory |",
+                "research date:", "service directory |",
                 "visibly lists", "service cards:", "scope and how to use", "end of guide",
                 "http://", "https://",
             ]):
@@ -2636,24 +2279,7 @@ class IVRRAGMiniModel:
                 overlap = len(query_words.intersection(cand_words))
                 score = float(overlap) * 2.0
 
-                # Domain entity boosts
-                if any(w in cand_lower for w in ("+91", "1234567890", "kalabuda", "kendrapara", "support@janasevaodisha.com")):
-                    score += 6.0
-                if any(w in cand_lower for w in ("subhadra", "50,000", "50000", "2,50,000", "2.5 lakh", "18-60", "18 to 60")):
-                    score += 5.0
-                if any(w in cand_lower for w in ("caste", "income", "residence", "bonafide", "certificate", "tahasil", "revenue inspector")):
-                    score += 4.0
-                if any(w in cand_lower for w in ("pan", "form 49a", "second pan", "272b", "penalty", "aadhaar", "biometric")):
-                    score += 4.0
-                if any(w in cand_lower for w in ("voter", "epic", "form 6", "form 8", "electoral roll")):
-                    score += 4.0
-                if any(w in cand_lower for w in ("notarisation", "notary", "registration", "affidavit", "stamp paper")):
-                    score += 4.0
-                if any(w in cand_lower for w in ("jpg to pdf", "word to pdf", "resize photos", "utilities", "tools")):
-                    score += 4.0
-                if any(w in cand_lower for w in ("complaint", "ticket", "cmp/", "cmp_", "sla", "resolved")):
-                    score += 4.0
-
+                # Pure domain-agnostic lexical relevance (no hardcoded domain boosts)
                 if score > 0:
                     scored_candidates.append((score, candidate))
 
@@ -2721,38 +2347,86 @@ class IVRRAGMiniModel:
             content = m.get("content") if isinstance(m, dict) else getattr(m, "content", None)
             if role == "assistant" and content:
                 c = str(content).lower()
+                # Registration confirmations also say "ticket number" — those are not ID prompts.
+                if any(
+                    done in c
+                    for done in (
+                        "successfully registered",
+                        "has been registered",
+                        "सफलतापूर्वक",
+                        "ସଫଳତାର ସହ",
+                    )
+                ):
+                    return False
                 return any(
                     marker in c
                     for marker in (
-                        "complaint ticket number", "complaint ticket", "registered phone number",
-                        "ticket number", "शिकायत टिकट", "पंजीकृत मोबाइल", "ଅଭିଯୋଗ ଟିକେଟ୍",
+                        "please provide your complaint ticket",
+                        "share your complaint ticket",
+                        "tell me your complaint ticket",
+                        "complaint ticket number",
+                        "registered phone number",
+                        "your ticket number",
+                        "शिकायत टिकट",
+                        "पंजीकृत मोबाइल",
+                        "ଅଭିଯୋଗ ଟିକେଟ୍",
                     )
                 )
         return False
 
+    def _append_any_other_queries(self, answer: str, lang: str = "en") -> str:
+        """Ensure status / lookup answers invite another question (no double-ask)."""
+        text = (answer or "").strip()
+        if not text:
+            return text
+        lower = text.lower()
+        if any(
+            m in lower
+            for m in (
+                "anything else",
+                "any other quer",
+                "any other question",
+                "which ticket would you like",
+                "किसी अन्य",
+                "और कोई सहायता",
+                "क्या मैं और",
+                "ଅନ୍ୟ କୌଣସି",
+                "ଆଉ କିଛି",
+            )
+        ):
+            return text
+        from telephony.ivr_prompts import CONTINUE_CONVERSATION
+
+        more = CONTINUE_CONVERSATION.get(lang, CONTINUE_CONVERSATION["en"]).strip()
+        return f"{text.rstrip()} {more}"
+
     def lookup_complaint_status(self, identifier: str, lang: str = "en") -> str:
         """
-        Returns strictly the status only of a complaint ticket or phone number without unnecessary explanations.
+        Returns complaint status for a ticket or phone, then invites any other queries.
         """
         key = str(identifier).strip()
         if key in COMPLAINT_STATUS_CATALOG:
-            return COMPLAINT_STATUS_CATALOG[key].get(lang, COMPLAINT_STATUS_CATALOG[key]["en"])
+            ans = COMPLAINT_STATUS_CATALOG[key].get(lang, COMPLAINT_STATUS_CATALOG[key]["en"])
+            return self._append_any_other_queries(ans, lang=lang)
 
         # 10-digit phone lookup fallback
         if len(key) == 10 and key.isdigit():
             if lang == "hi":
-                return f"मोबाइल नंबर {key} के लिए कोई खुली शिकायत नहीं मिली।"
+                ans = f"मोबाइल नंबर {key} के लिए कोई खुली शिकायत नहीं मिली।"
             elif lang == "or":
-                return f"ମୋବାଇଲ୍ ନମ୍ବର {key} ପାଇଁ କୌଣସି ଅଭିଯୋଗ ମିଳିଲା ନାହିଁ।"
-            return f"No active complaint found for phone number {key}."
+                ans = f"ମୋବାଇଲ୍ ନମ୍ବର {key} ପାଇଁ କୌଣସି ଅଭିଯୋଗ ମିଳିଲା ନାହିଁ।"
+            else:
+                ans = f"No active complaint found for phone number {key}."
+            return self._append_any_other_queries(ans, lang=lang)
 
         # Numeric ticket fallback
         if lang == "hi":
-            return f"शिकायत टिकट {key} की स्थिति प्रक्रियाधीन (In Progress) है।"
+            ans = f"शिकायत टिकट {key} की स्थिति प्रक्रियाधीन (In Progress) है।"
         elif lang == "or":
-            return f"ଆପଣଙ୍କ ଅଭିଯୋଗ ଟିକେଟ୍ {key} ପ୍ରକ୍ରିୟାଧୀନ (In Progress) ଅଛି।"
-        return f"The status of complaint ticket {key} is In Progress."
-
+            ans = f"ଆପଣଙ୍କ ଅଭିଯୋଗ ଟିକେଟ୍ {key} ପ୍ରକ୍ରିୟାଧୀନ (In Progress) ଅଛି।"
+        else:
+            ans = f"The status of complaint ticket {key} is In Progress."
+        return self._append_any_other_queries(ans, lang=lang)
 
 # Module-level singleton
 ivr_mini_brain = IVRRAGMiniModel()
@@ -2798,25 +2472,33 @@ class IVRRAGMiniModelAdapter(BaseChatAdapter):
                 f"Question: {user_query}\n\nSnippets:\n{snippet}"
             )
             t0 = time.perf_counter()
-            async with httpx.AsyncClient(timeout=timeout_sec) as client:
-                resp = await client.post(
-                    f"{base_url}/chat/completions",
-                    json={
-                        "model": model_name,
-                        "messages": [{"role": "user", "content": prompt}],
-                        "max_tokens": 8,
-                        "temperature": 0.0,
-                    },
-                )
-                dur_ms = round((time.perf_counter() - t0) * 1000, 1)
-                if resp.status_code == 200:
-                    ans = resp.json()["choices"][0]["message"]["content"].strip().lower()
-                    logger.info(
-                        f"[IVR] Gemma topic check model={model_name} duration_ms={dur_ms} "
-                        f"timeout_seconds={timeout_sec} result={'rag' if 'rag' in ans else 'fallback'}"
+            ans = ""
+            if is_ollama_url(base_url):
+                ans = (await ollama_chat(
+                    base_url, model_name, [{"role": "user", "content": prompt}],
+                    temperature=0.0, max_tokens=8, timeout=timeout_sec,
+                )).lower()
+            else:
+                async with httpx.AsyncClient(timeout=timeout_sec) as client:
+                    resp = await client.post(
+                        f"{base_url}/chat/completions",
+                        json={
+                            "model": model_name,
+                            "messages": [{"role": "user", "content": prompt}],
+                            "max_tokens": 8,
+                            "temperature": 0.0,
+                        },
                     )
-                    if "rag" in ans:
-                        return "rag"
+                    if resp.status_code == 200:
+                        ans = resp.json()["choices"][0]["message"]["content"].strip().lower()
+            dur_ms = round((time.perf_counter() - t0) * 1000, 1)
+            if ans:
+                logger.info(
+                    f"[IVR] Gemma topic check model={model_name} duration_ms={dur_ms} "
+                    f"timeout_seconds={timeout_sec} result={'rag' if 'rag' in ans else 'fallback'}"
+                )
+                if "rag" in ans:
+                    return "rag"
         except Exception as exc:
             logger.warning(
                 f"[IVR] Gemma topic check failed/timed out ({type(exc).__name__}); "

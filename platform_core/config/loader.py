@@ -35,6 +35,7 @@ def build_model_metadata_map(config: ProvidersConfigFile) -> Dict[str, ModelMeta
             underlying_model=alias_cfg.model,
             description=alias_cfg.description or "",
             capabilities=capabilities,
+            context_tokens=alias_cfg.context_tokens or getattr(config.providers.get(alias_cfg.provider), "num_ctx", None),
         )
 
     return model_map

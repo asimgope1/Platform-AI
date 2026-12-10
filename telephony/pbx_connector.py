@@ -22,12 +22,12 @@ import os
 logger = logging.getLogger(__name__)
 
 # ── config ────────────────────────────────────────────────────────────────────
-PBX_WS_URL      = os.getenv("PBX_WS_URL",      "ws://192.168.1.133:9093")
-IVR_CHAT_MODEL  = os.getenv("IVR_CHAT_MODEL",  "ivr-rag-mini")
-IVR_LANGUAGE    = os.getenv("IVR_LANGUAGE",    "en")
+PBX_WS_URL = os.getenv("PBX_WS_URL", "ws://192.168.1.133:9093")
+IVR_CHAT_MODEL = os.getenv("IVR_CHAT_MODEL", "ivr-rag-mini")
+IVR_LANGUAGE = os.getenv("IVR_LANGUAGE", "en")
 
-RECONNECT_MIN   = 2.0    # seconds before first retry
-RECONNECT_MAX   = 30.0   # cap on backoff
+RECONNECT_MIN = 2.0  # seconds before first retry
+RECONNECT_MAX = 30.0  # cap on backoff
 
 
 # ── connector ─────────────────────────────────────────────────────────────────
@@ -61,7 +61,7 @@ class PBXConnector:
         while self._running:
             try:
                 await self._connect_and_serve()
-                delay = RECONNECT_MIN          # successful session → reset backoff
+                delay = RECONNECT_MIN  # successful session → reset backoff
             except asyncio.CancelledError:
                 break
             except Exception as exc:
@@ -92,11 +92,13 @@ class PBXConnector:
             try:
                 raw = await asyncio.wait_for(ws.recv(), timeout=5)
                 hello = json.loads(raw) if isinstance(raw, str) else {}
-                logger.info(f"[PBX] hello: {hello.get('message','?')} | "
-                            f"format={hello.get('audio_format','?')} "
-                            f"{hello.get('rate','?')}Hz")
+                logger.info(
+                    f"[PBX] hello: {hello.get('message', '?')} | "
+                    f"format={hello.get('audio_format', '?')} "
+                    f"{hello.get('rate', '?')}Hz"
+                )
             except Exception:
-                pass   # some PBX versions skip the hello
+                pass  # some PBX versions skip the hello
 
             # ── Build session (one session per WebSocket connection) ─────────
             from audio.service import AudioService
@@ -104,7 +106,7 @@ class PBXConnector:
             from telephony.ivr_session import IVRCallSession
             from telephony.pbx_ws_adapter import PBXWebSocketAdapter
 
-            orchestrator  = ChatOrchestrator()
+            orchestrator = ChatOrchestrator()
             audio_service = AudioService()
 
             # Wrap the raw websockets.WebSocketClientProtocol in a thin adapter
@@ -118,102 +120,149 @@ class PBXConnector:
                 chat_model=IVR_CHAT_MODEL,
                 language=IVR_LANGUAGE,
             )
+            adapted_ws._ivr_sessions = {}
 
             logger.info("[PBX] Waiting for calls … (dial ext 8000 on MizoDroid)")
 
-            # ── Main receive loop ────────────────────────────────────────────
-            async for message in ws:
-                if isinstance(message, bytes):
-                    if message.startswith(b"UUID:") and len(message) > 41:
-                        uid = message[5:41].decode("ascii", errors="ignore").strip()
-                        pcm = message[41:]
-                        target_sess = getattr(adapted_ws, "_ivr_sessions", {}).get(uid, session)
-                        await target_sess.on_pcm_frame(pcm)
-                    else:
-                        await session.on_pcm_frame(message)
-
-                elif isinstance(message, str):
+            try:
+                await self._serve_calls(ws, adapted_ws, session, orchestrator, audio_service)
+            finally:
+                # WebSocket drop / reconnect: end every active call-scoped session.
+                sess_map = getattr(adapted_ws, "_ivr_sessions", {}) or {}
+                for uid, sess in list(sess_map.items()):
                     try:
-                        event = json.loads(message)
-                    except json.JSONDecodeError:
-                        continue
+                        sess.on_call_end({"uuid": uid, "reason": "pbx_websocket_disconnect"})
+                    except Exception as cleanup_exc:
+                        logger.debug(f"[PBX] Session cleanup after disconnect failed ({uid}): {cleanup_exc}")
+                sess_map.clear()
+                try:
+                    session.on_call_end(
+                        {
+                            "uuid": getattr(session, "call_uuid", None),
+                            "reason": "pbx_websocket_disconnect",
+                        }
+                    )
+                except Exception:
+                    pass
 
-                    etype = event.get("event", "").lower()
-                    uid = event.get("uuid") or ""
-                    logger.debug(f"[PBX] event: {etype}")
+    async def _serve_calls(self, ws, adapted_ws, session, orchestrator, audio_service):
+        """Main receive loop for one PBX WebSocket connection."""
+        from telephony.ivr_session import IVRCallSession
+        from telephony.pbx_ws_adapter import PBXWebSocketAdapter
 
-                    if etype == "call_start":
-                        caller = (
-                            event.get("caller")
-                            or event.get("caller_id")
-                            or event.get("caller_num")
-                            or event.get("caller_number")
-                            or event.get("from")
-                            or event.get("channel")
-                            or "Unknown"
+        async for message in ws:
+            if isinstance(message, bytes):
+                if message.startswith(b"PBX\x01") and len(message) > 20:
+                    import uuid as uuid_lib
+
+                    try:
+                        uid = str(uuid_lib.UUID(bytes=message[4:20]))
+                    except Exception:
+                        uid = ""
+                    pcm = message[20:]
+                    target_sess = getattr(adapted_ws, "_ivr_sessions", {}).get(uid, session)
+                    await target_sess.on_pcm_frame(pcm)
+                elif message.startswith(b"UUID:") and len(message) > 41:
+                    uid = message[5:41].decode("ascii", errors="ignore").strip()
+                    pcm = message[41:]
+                    target_sess = getattr(adapted_ws, "_ivr_sessions", {}).get(uid, session)
+                    await target_sess.on_pcm_frame(pcm)
+                else:
+                    await session.on_pcm_frame(message)
+
+            elif isinstance(message, str):
+                try:
+                    event = json.loads(message)
+                except json.JSONDecodeError:
+                    continue
+
+                etype = event.get("event", "").lower()
+                uid = event.get("uuid") or ""
+                logger.debug(f"[PBX] event: {etype}")
+
+                if etype == "call_start":
+                    caller = (
+                        event.get("caller")
+                        or event.get("caller_id")
+                        or event.get("caller_num")
+                        or event.get("caller_number")
+                        or event.get("from")
+                        or event.get("channel")
+                        or "Unknown"
+                    )
+                    logger.info(
+                        f"[PBX] 📞 Call started from caller: '{caller}' | "
+                        f"uuid={event.get('uuid', '?')} | event={event}"
+                    )
+                    if uid:
+                        call_ws = PBXWebSocketAdapter(ws)
+                        call_ws.set_call_uuid(uid)
+                        session = IVRCallSession(
+                            ws=call_ws,
+                            orchestrator=orchestrator,
+                            audio_service=audio_service,
+                            chat_model=IVR_CHAT_MODEL,
+                            language=IVR_LANGUAGE,
                         )
-                        logger.info(f"[PBX] 📞 Call started from caller: '{caller}' | uuid={event.get('uuid','?')} | event={event}")
-                        if uid:
-                            session = IVRCallSession(
-                                ws=adapted_ws,
-                                orchestrator=orchestrator,
-                                audio_service=audio_service,
-                                chat_model=IVR_CHAT_MODEL,
-                                language=IVR_LANGUAGE,
-                            )
-                            if not hasattr(adapted_ws, "_ivr_sessions"):
-                                adapted_ws._ivr_sessions = {}
-                            adapted_ws._ivr_sessions[uid] = session
-                        session.on_call_start(event)
-
-                    elif etype == "transcript":
-                        target_sess = getattr(adapted_ws, "_ivr_sessions", {}).get(uid, session)
-                        # Only process complete sentences / final transcripts!
-                        # Ignore partial streaming snippets ("final": false)
-                        is_final = event.get("final", True)
-                        if is_final is not False:
-                            await target_sess.on_transcript(event)
-                        else:
-                            logger.debug(f"[PBX] Partial transcript ignored: {event.get('text')}")
-
-                    elif etype in ("dtmf", "keypad", "dtmf_digit") or "digit" in event or "dtmf" in event:
-                        target_sess = getattr(adapted_ws, "_ivr_sessions", {}).get(uid, session)
-                        digit = str(
-                            event.get("digit")
-                            or event.get("dtmf")
-                            or event.get("key")
-                            or event.get("value")
-                            or ""
-                        ).strip()
-                        if digit:
-                            logger.info(f"[PBX] 🔢 DTMF keypad digit received: '{digit}' | uuid={event.get('uuid','?')}")
-                            await target_sess.on_dtmf(digit, event)
-
-                    elif etype == "call_end":
-                        sess_map = getattr(adapted_ws, "_ivr_sessions", {})
-                        target_sess = sess_map.pop(uid, session)
-                        target_sess.on_call_end(event)
-                        logger.info("[PBX] 📵 Call ended")
-                        if not sess_map:
-                            session = IVRCallSession(
-                                ws=adapted_ws,
-                                orchestrator=orchestrator,
-                                audio_service=audio_service,
-                                chat_model=IVR_CHAT_MODEL,
-                                language=IVR_LANGUAGE,
-                            )
-
-                    elif etype in ("extension_status", "device_state", "peer_status", "agent_status"):
-                        from telephony.agent_dispatcher import agent_dispatcher
-                        agent_dispatcher.update_from_pbx_event(event)
-
-                    elif etype == "hello":
-                        pass   # re-hello after reconnect
-
+                        if not hasattr(adapted_ws, "_ivr_sessions"):
+                            adapted_ws._ivr_sessions = {}
+                        adapted_ws._ivr_sessions[uid] = session
                     else:
-                        logger.debug(f"[PBX] Ignored unknown event: {etype}")
+                        adapted_ws.set_call_uuid(event.get("uuid"))
+                    session.on_call_start(event)
+
+                elif etype == "transcript":
+                    target_sess = getattr(adapted_ws, "_ivr_sessions", {}).get(uid, session)
+                    # Only process complete sentences / final transcripts!
+                    # Ignore partial streaming snippets ("final": false)
+                    is_final = event.get("final", True)
+                    if is_final is not False:
+                        await target_sess.on_transcript(event)
+                    else:
+                        logger.debug(f"[PBX] Partial transcript ignored: {event.get('text')}")
+
+                elif etype in ("dtmf", "keypad", "dtmf_digit") or "digit" in event or "dtmf" in event:
+                    target_sess = getattr(adapted_ws, "_ivr_sessions", {}).get(uid, session)
+                    digit = str(
+                        event.get("digit")
+                        or event.get("dtmf")
+                        or event.get("key")
+                        or event.get("value")
+                        or ""
+                    ).strip()
+                    if digit:
+                        logger.info(
+                            f"[PBX] 🔢 DTMF keypad digit received: '{digit}' | "
+                            f"uuid={event.get('uuid', '?')}"
+                        )
+                        await target_sess.on_dtmf(digit, event)
+
+                elif etype == "call_end":
+                    sess_map = getattr(adapted_ws, "_ivr_sessions", {})
+                    target_sess = sess_map.pop(uid, session)
+                    target_sess.on_call_end(event)
+                    adapted_ws.set_call_uuid(None)
+                    logger.info("[PBX] 📵 Call ended")
+                    if not sess_map:
+                        session = IVRCallSession(
+                            ws=adapted_ws,
+                            orchestrator=orchestrator,
+                            audio_service=audio_service,
+                            chat_model=IVR_CHAT_MODEL,
+                            language=IVR_LANGUAGE,
+                        )
+
+                elif etype in ("extension_status", "device_state", "peer_status", "agent_status"):
+                    from telephony.agent_dispatcher import agent_dispatcher
+
+                    agent_dispatcher.update_from_pbx_event(event)
+
+                elif etype == "hello":
+                    pass  # re-hello after reconnect
+
+                else:
+                    logger.debug(f"[PBX] Ignored unknown event: {etype}")
 
 
 # ── module-level singleton ────────────────────────────────────────────────────
 pbx_connector = PBXConnector()
-

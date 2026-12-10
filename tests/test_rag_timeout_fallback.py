@@ -79,6 +79,63 @@ def test_source_aware_retrieval_excludes_voice_learning_by_default():
     asyncio.run(_run())
 
 
+def test_source_type_voice_call_excluded_even_without_episode_prefix():
+    """Factual retrieval must exclude source_type=voice_call, not only content prefixes."""
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+    from storage.database import Base
+    from storage.models.tenant import Tenant
+    from storage.models.document import Document, DocumentChunk
+    from storage.repositories.document_repo import DocumentRepository
+
+    async def _run():
+        engine = create_async_engine("sqlite+aiosqlite:///:memory:")
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
+
+        async with SessionLocal() as s:
+            t = Tenant(id="t-src2", name="Test Org")
+            d_guide = Document(id="d-guide", tenant_id="t-src2", title="Guide", source_type="pdf", total_chunks=1)
+            d_voice = Document(id="d-voice", tenant_id="t-src2", title="Learnings", source_type="voice_call", total_chunks=1)
+            s.add_all([t, d_guide, d_voice])
+            await s.flush()
+
+            # Voice chunk intentionally lacks the conversation-episode prefix.
+            vec_guide = [0.1] * 768
+            vec_voice = [0.9] * 768
+            s.add_all([
+                DocumentChunk(
+                    id="c-guide",
+                    document_id="d-guide",
+                    tenant_id="t-src2",
+                    chunk_index=0,
+                    content="Subhadra Scheme supports eligible women residents of Odisha.",
+                    embedding_768=vec_guide,
+                ),
+                DocumentChunk(
+                    id="c-voice-noprefix",
+                    document_id="d-voice",
+                    tenant_id="t-src2",
+                    chunk_index=0,
+                    content="Subhadra pays exactly on the first of every month.",
+                    embedding_768=vec_voice,
+                ),
+            ])
+            await s.commit()
+
+            repo = DocumentRepository(s)
+            default_hits = await repo.search_similar_chunks("t-src2", vec_voice, top_k=5)
+            assert [c.id for c, _ in default_hits] == ["c-guide"]
+            assert all(c.id != "c-voice-noprefix" for c, _ in default_hits)
+
+            all_hits = await repo.search_similar_chunks("t-src2", vec_voice, top_k=5, include_episodes=True)
+            assert {c.id for c, _ in all_hits} == {"c-guide", "c-voice-noprefix"}
+
+        await engine.dispose()
+
+    asyncio.run(_run())
+
+
 def test_portal_list_excluded_and_bare_ack_does_not_trigger_ticket():
     rag_ctx = (
         "Odisha government portals, the official Subhadra portal and guidelines, UIDAI, Income Tax Department/PAN service.\n"

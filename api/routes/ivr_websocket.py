@@ -81,7 +81,12 @@ async def ivr_websocket(ws: WebSocket):
 
             # ── Binary: raw PCM from caller ──────────────────────────────────
             if "bytes" in message and message["bytes"] is not None:
-                await session.on_pcm_frame(message["bytes"])
+                data = message["bytes"]
+                # The PBX bridge prepends 'PBX\x01<uuid16>' to audio frames.
+                # Strip the 20-byte binary header so raw PCM starts exactly here.
+                if data.startswith(b"PBX\x01"):
+                    data = data[20:]
+                await session.on_pcm_frame(data)
 
             # ── Text: JSON control events ────────────────────────────────────
             elif "text" in message and message["text"]:

@@ -574,7 +574,7 @@ async def search_knowledge_documents(
         sem_service = SemanticSearchService(doc_repo=doc_repo, embedding_service=emb_service)
         raw_results = await sem_service.search(
             tenant_id=ctx.tenant_id,
-            query=HybridRetrievalService._augment_cross_lingual_query(clean_query),
+            query=HybridRetrievalService._augment_cross_lingual_query(clean_query, ctx.tenant_id),
             top_k=max(effective_k * 2, 6),
         )
         reranked = HybridRetrievalService.hybrid_rerank(
