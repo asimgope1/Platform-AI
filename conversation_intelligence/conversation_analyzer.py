@@ -136,6 +136,13 @@ class ConversationAnalyzer:
         if text_res.primary_emotion == voice_res.primary_emotion:
             fused_emotion = text_res.primary_emotion
             fused_conf = min(1.0, round(text_res.confidence * text_weight + voice_res.confidence * voice_weight + 0.10, 3))
+        elif (
+            text_res.primary_emotion == "neutral"
+            and voice_res.primary_emotion in ("angry", "frustrated")
+            and voice_res.confidence >= 0.55
+        ):
+            fused_emotion = "frustrated"
+            fused_conf = round(max(voice_res.confidence, 0.35), 3)
         elif text_res.primary_emotion != "neutral" or text_res.confidence >= voice_res.confidence:
             fused_emotion = text_res.primary_emotion
             fused_conf = round(text_res.confidence * text_weight, 3)

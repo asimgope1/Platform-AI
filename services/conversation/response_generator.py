@@ -78,6 +78,12 @@ class GeneratedResponse:
     validation_mode: str = ""
     # When True, telephony should arm transfer-confirmation (caller can say yes / press 9)
     offer_transfer: bool = False
+    # Conditional STT normalization telemetry
+    normalization_attempted: bool = False
+    normalization_skipped_reason: str = ""
+    normalization_latency_ms: float = 0.0
+    normalization_changed: bool = False
+    normalization_validation_failed: bool = False
 
 
 def _redact_pii(text: str) -> str:
@@ -716,14 +722,118 @@ _SEMANTIC_CACHE: Dict[str, Tuple[float, Any]] = {}
 _SEMANTIC_CACHE_TTL_SECONDS: float = 300.0
 
 
-async def normalize_stt_with_ollama(text: str, language: str = "en") -> str:
-    """Normalize STT transcripts using Ollama before splitting and intent routing."""
+_PROTECTED_ENTITIES = (
+    "subhadra", "bonafide", "residence", "income", "caste",
+    "pension", "ration", "aadhaar", "aadhar", "pan",
+)
+
+
+_SHORT_BYPASS_TOKENS = frozenset({
+    "yes", "no",
+    "हाँ", "हां", "नहीं", "ना",
+    "ହଁ", "ନା",
+})
+
+_NEGATION_RE = re.compile(
+    r"(?:^|[\s,.;:!?])("
+    r"not|no|never|cannot|can't|won't|don't|doesn't|didn't|"
+    r"नहीं|मत|ना|"
+    r"ନାହିଁ|ନୁହେଁ|ନା"
+    r")(?=$|[\s,.;:!?।])",
+    re.IGNORECASE,
+)
+
+
+def _should_normalize_stt(
+    text: str,
+    transcript_confidence: Optional[float] = None,
+) -> tuple[bool, str]:
+    """Return (should_call_ollama, reason) for conditional STT normalization."""
+    clean = (text or "").strip()
+    if not clean:
+        return False, "empty_transcript"
+    token_clean = clean.strip(" \t\r\n?.!,।\"'").lower()
+    if token_clean in _SHORT_BYPASS_TOKENS or re.fullmatch(r"\d+", token_clean):
+        return False, "short_utterance_bypass"
+    if _is_garbled_stt(clean):
+        return True, "garbled_stt"
+    if transcript_confidence is None:
+        return True, "missing_confidence"
+    try:
+        conf = float(transcript_confidence)
+    except (TypeError, ValueError):
+        return True, "missing_confidence"
+    if conf < 0.75:
+        return True, "low_confidence"
+    return False, "clean_high_confidence"
+
+
+def _validate_normalized_stt(original: str, normalized: str) -> tuple[bool, str]:
+    """Validate Ollama-normalized STT text; reject truncation, entity, number, or negation changes."""
+    orig = (original or "").strip()
+    norm = (normalized or "").strip()
+    if not norm:
+        return False, "empty_result"
+    if len(orig) >= 5 and len(norm) < 3:
+        return False, "truncated"
+    if len(orig) >= 12 and len(norm) < len(orig) * 0.45:
+        return False, "truncated"
+    if len(norm) > len(orig) * 2 + 40:
+        return False, "expanded_too_much"
+
+    # Preserve standalone numbers, monetary amounts (including Indian grouping), dates, years, and ref numbers
+    orig_nums = [n.replace(",", "") for n in re.findall(r"\d+(?:,\d+)*(?:\.\d+)?", orig)]
+    norm_nums = [n.replace(",", "") for n in re.findall(r"\d+(?:,\d+)*(?:\.\d+)?", norm)]
+    if sorted(orig_nums) != sorted(norm_nums):
+        return False, "protected_number_changed"
+
+    # Preserve explicit negation polarity across English, Hindi, and Odia
+    orig_negs = _NEGATION_RE.findall(orig)
+    norm_negs = _NEGATION_RE.findall(norm)
+    if len(orig_negs) != len(norm_negs):
+        return False, "negation_changed"
+
+    orig_lower = orig.lower()
+    norm_lower = norm.lower()
+    for ent in _PROTECTED_ENTITIES:
+        if re.search(rf"\b{re.escape(ent)}\b", orig_lower) and not re.search(rf"\b{re.escape(ent)}\b", norm_lower):
+            return False, f"protected_entity_changed:{ent}"
+    # Preserve PAN-like tokens
+    for pan in re.findall(r"\b[A-Z]{5}[0-9]{4}[A-Z]\b", orig):
+        if pan not in norm:
+            return False, "protected_entity_changed:pan_id"
+    # Preserve 12-digit Aadhaar-like numbers (with or without spaces)
+    orig_digits = re.findall(r"\b\d{4}\s?\d{4}\s?\d{4}\b", orig)
+    for aadhaar in orig_digits:
+        if aadhaar.replace(" ", "") not in norm.replace(" ", ""):
+            return False, "protected_entity_changed:aadhaar_id"
+    return True, ""
+
+
+async def normalize_stt_with_ollama(
+    text: str,
+    language: str = "en",
+    transcript_confidence: Optional[float] = None,
+    telemetry: Optional[Dict[str, Any]] = None,
+) -> str:
+    """Normalize STT transcripts using Ollama when quality gate requires it."""
     global _OLLAMA_UNREACHABLE_UNTIL
-    if not text or not text.strip():
+    meta = telemetry if telemetry is not None else {}
+    meta.setdefault("normalization_attempted", False)
+    meta.setdefault("normalization_skipped_reason", "")
+    meta.setdefault("normalization_latency_ms", 0.0)
+    meta.setdefault("normalization_changed", False)
+    meta.setdefault("normalization_validation_failed", False)
+
+    should_run, gate_reason = _should_normalize_stt(text, transcript_confidence=transcript_confidence)
+    if not should_run:
+        meta["normalization_skipped_reason"] = gate_reason
         return text
     if os.getenv("IVR_OLLAMA_NORMALIZE_ENABLED", "true").lower() not in ("1", "true", "yes"):
+        meta["normalization_skipped_reason"] = "disabled"
         return text
     if time.monotonic() < _OLLAMA_UNREACHABLE_UNTIL:
+        meta["normalization_skipped_reason"] = "ollama_backoff"
         return text
 
     base_url = os.getenv("OLLAMA_BASE_URL", "http://192.168.1.110:11434/v1")
@@ -737,6 +847,8 @@ async def normalize_stt_with_ollama(text: str, language: str = "en") -> str:
         "and punctuation. Keep the exact meaning, language, and question structure. "
         "Output ONLY the corrected text with no explanation or quotes."
     )
+    meta["normalization_attempted"] = True
+    t0 = time.perf_counter()
     try:
         from providers.chat.ollama_native import ollama_chat
 
@@ -751,14 +863,21 @@ async def normalize_stt_with_ollama(text: str, language: str = "en") -> str:
             max_tokens=128,
             timeout=timeout,
         )
+        meta["normalization_latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
         normalized = (normalized or "").strip().strip('"\'')
-        if not normalized or (len(text.strip()) >= 5 and len(normalized) < 3) or len(normalized) > len(text) * 2 + 40:
+        valid, val_reason = _validate_normalized_stt(text, normalized)
+        if not valid:
+            meta["normalization_validation_failed"] = True
+            meta["normalization_skipped_reason"] = val_reason
             return text
         if normalized != text.strip():
+            meta["normalization_changed"] = True
             logger.info(f"[IVR] ✨ Ollama normalized: {text!r} -> {normalized!r}")
         return normalized
     except Exception as exc:  # noqa: BLE001
+        meta["normalization_latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
         _OLLAMA_UNREACHABLE_UNTIL = time.monotonic() + 60.0
+        meta["normalization_skipped_reason"] = "ollama_error"
         logger.debug(f"[IVR] Ollama normalize skipped (backing off 60s): {exc}")
         return text
 
@@ -940,7 +1059,7 @@ def split_subquestions(raw: str) -> List[str]:
             seg = _re.sub(r"^(?:and|so|then|also)\s+", "", seg).strip()
             if seg:
                 cleaned.append(seg)
-        if len(cleaned) >= 2:
+        if len(cleaned) >= 2 and all(len(s.split()) >= 3 for s in cleaned) and not cleaned[0].endswith(","):
             return cleaned[:12]
 
     # 4) Whisper without question marks: split at strong question-word
@@ -1831,6 +1950,7 @@ class RAGFirstResponseGenerator:
         caller_number: Optional[str] = None,
         tools_require_remote: bool = False,
         _skip_compound: bool = False,
+        norm_telemetry: Optional[Dict[str, Any]] = None,
     ) -> GeneratedResponse:
         """Answer cache and exact guide facts first, then the full RAG/guide pipeline."""
         t_start = time.perf_counter()
@@ -1903,6 +2023,7 @@ class RAGFirstResponseGenerator:
                     answer_cache.put(tenant_id, guide_version, language, user_message, response.text, response.source)
                     return response
 
+        _norm_telemetry: Dict[str, Any] = {}
         response = await self._generate_uncached(
             user_message,
             conversation_history,
@@ -1925,7 +2046,14 @@ class RAGFirstResponseGenerator:
             call_uuid=call_uuid,
             caller_number=caller_number,
             tools_require_remote=tools_require_remote,
+            norm_telemetry=_norm_telemetry,
         )
+        if _norm_telemetry and isinstance(response, GeneratedResponse):
+            response.normalization_attempted = bool(_norm_telemetry.get("normalization_attempted", False))
+            response.normalization_skipped_reason = str(_norm_telemetry.get("normalization_skipped_reason", ""))
+            response.normalization_latency_ms = float(_norm_telemetry.get("normalization_latency_ms", 0.0))
+            response.normalization_changed = bool(_norm_telemetry.get("normalization_changed", False))
+            response.normalization_validation_failed = bool(_norm_telemetry.get("normalization_validation_failed", False))
         if guide_version and should_store(response, user_message, tool_output=tool_output):
             answer_cache.put(tenant_id, guide_version, language, user_message, response.text, response.source)
         return response
@@ -1954,6 +2082,7 @@ class RAGFirstResponseGenerator:
         caller_number: Optional[str] = None,
         tools_require_remote: bool = False,
         _skip_compound: bool = False,
+        norm_telemetry: Optional[Dict[str, Any]] = None,
     ) -> GeneratedResponse:
         t_start = time.perf_counter()
 
@@ -2033,6 +2162,33 @@ class RAGFirstResponseGenerator:
             )
             if _in_complaint:
                 from types import SimpleNamespace
+
+                if ivr_mini_brain._was_asked_for_complaint_description(conversation_history):
+                    _guide_kws = (
+                        "subhadra", "legal", "affidavit", "notar", "will", "power of attorney", "agreement",
+                        "caste", "income", "aadhaar", "aadhar", "uidai", "pan", "bonafide", "bona fide",
+                        "residence", "domicile", "voter", "epic", "banking", "bank", "pdf", "photo", "resize",
+                        "certificate", "scheme", "application", "apply", "portal", "edistrict", "jana seva",
+                        "janaseva", "helpline", "document", "status", "fee", "kendra", "csc",
+                        "सुभद्रा", "जाति", "आय", "आधार", "पैन", "निवास", "मतदाता", "प्रमाणपत्र", "योजना",
+                        "ସୁଭଦ୍ରା", "ଜାତି", "ଆୟ", "ଆଧାର", "ପ୍ୟାନ୍", "ବାସିନ୍ଦା", "ଭୋଟର", "ପ୍ରମାଣପତ୍ର", "ଯୋଜନା",
+                    )
+                    if not any(kw in _low_c for kw in _guide_kws):
+                        _off_topic_cmp = {
+                            "en": "This complaint is not related to the helpline. If you want, I can connect you to an agent for further enquiry or information. Please say yes, or press 9.",
+                            "hi": "यह शिकायत हेल्पलाइन से संबंधित नहीं है। यदि आप चाहें, तो मैं आपको अधिक जानकारी के लिए एजेंट से जोड़ सकती हूँ। कृपया हाँ कहें या 9 दबाएँ।",
+                            "or": "ଏହି ଅଭିଯୋଗ ହେଲ୍ପଲାଇନ୍ ସହିତ ସମ୍ପର୍କିତ ନୁହେଁ। ଯଦି ଆପଣ ଚାହାଁନ୍ତି, ଅଧିକ ସୂଚନା ପାଇଁ ମୁଁ ଆପଣଙ୍କୁ ଏଜେଣ୍ଟଙ୍କ ସହିତ ସଂଯୋଗ କରିପାରିବି। ଦୟାକରି ହଁ କୁହନ୍ତୁ କିମ୍ବା 9 ଦବାନ୍ତୁ।",
+                        }
+                        _lk = (language or "en").lower().split("-")[0]
+                        return GeneratedResponse(
+                            text=_off_topic_cmp.get(_lk, _off_topic_cmp["en"]),
+                            source="complaint_out_of_scope",
+                            retrieval_eval=SimpleNamespace(tier=SimpleNamespace(value="weak")),
+                            grounded=False,
+                            used_fallback=True,
+                            offer_transfer=True,
+                            latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
+                        )
 
                 complaint_reply = ivr_mini_brain.synthesize(
                     user_query=user_message,
@@ -2119,7 +2275,22 @@ class RAGFirstResponseGenerator:
         _detected_topics: Optional[List[str]] = None
 
         # Optional LLM polish is applied only to a working copy and never replaces the original.
-        _ollama_working = await normalize_stt_with_ollama(user_message, language=language)
+        _norm_telemetry: Dict[str, Any] = norm_telemetry if isinstance(norm_telemetry, dict) else {}
+        _stt_conf: Optional[float] = None
+        if isinstance(intelligence_context, dict):
+            if intelligence_context.get("transcript_confidence") is not None:
+                try:
+                    _stt_conf = float(intelligence_context["transcript_confidence"])
+                except (TypeError, ValueError):
+                    _stt_conf = None
+            elif intelligence_context.get("transcript_quality") == "high":
+                _stt_conf = 0.85
+        _ollama_working = await normalize_stt_with_ollama(
+            user_message,
+            language=language,
+            transcript_confidence=_stt_conf,
+            telemetry=_norm_telemetry,
+        )
 
         if _is_garbled_stt(original_transcript) and _is_garbled_stt(_ollama_working):
             from types import SimpleNamespace

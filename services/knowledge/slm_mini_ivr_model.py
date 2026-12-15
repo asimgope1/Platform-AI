@@ -230,6 +230,8 @@ def _normalize_stt_entities(text: str) -> str:
     s = re.sub(r"(?i)\bvideo\s*kyd\b", "Video KYC", s)
     s = re.sub(r"(?i)\bk\s*y\s*d\b", "KYC", s)
     s = re.sub(r"(?i)\bk\s*y\s*c\b", "KYC", s)
+    s = re.sub(r"(?i)\billegal\s+documents?\b", "legal documents", s)
+    s = re.sub(r"(?i)\bstudent\s+certificates?\b", "bonafide certificate", s)
     s = re.sub(r"(?i)\baadhar\b", "Aadhaar", s)
     # Whisper mangles Aadhaar → Aadhaswara / Aadhaswar / Adhar / etc.
     s = re.sub(
@@ -1403,6 +1405,45 @@ class SLMMiniIVRModel:
                 matched_question="",
             )
 
+        # Exact normalized question match in curated qa_pairs
+        _q_norm = re.sub(r"[^\w\s]", "", (query or "").lower()).strip()
+        if _q_norm:
+            _stop = {"what", "is", "the", "a", "an", "of", "for", "to", "in", "and", "or", "can", "i", "my", "how", "do", "does", "are", "be", "with", "on", "at", "by", "from", "this", "that", "it", "you", "your"}
+            _q_toks = {w for w in _q_norm.split() if len(w) > 2 and w not in _stop}
+            _best_overlap = 0.0
+            _best_qa = None
+            for _qa in reversed(getattr(self, "_qa_pairs", [])):
+                _cand = re.sub(r"[^\w\s]", "", (_qa.get("question") or "").lower()).strip()
+                if not _cand:
+                    continue
+                if _cand == _q_norm:
+                    from services.conversation.multilang_ivr import localize_spoken_answer
+
+                    return SLMResponse(
+                        text=localize_spoken_answer(_qa["answer"], language=language),
+                        confidence=1.0,
+                        section=_qa.get("section", "curated_guide"),
+                        source=_qa.get("source", "curated_guide"),
+                        matched_question=_qa.get("question", ""),
+                    )
+                if _q_toks:
+                    _c_toks = {w for w in _cand.split() if len(w) > 2 and w not in _stop}
+                    if _c_toks:
+                        _ov = len(_q_toks & _c_toks) / max(len(_q_toks), len(_c_toks))
+                        if _ov >= 0.75 and _ov > _best_overlap:
+                            _best_overlap = _ov
+                            _best_qa = _qa
+            if _best_qa is not None:
+                from services.conversation.multilang_ivr import localize_spoken_answer
+
+                return SLMResponse(
+                    text=localize_spoken_answer(_best_qa["answer"], language=language),
+                    confidence=round(_best_overlap, 3),
+                    section=_best_qa.get("section", "curated_guide"),
+                    source=_best_qa.get("source", "curated_guide"),
+                    matched_question=_best_qa.get("question", ""),
+                )
+
         if not self.qa_pairs and not self.section_summaries:
             return None
 
@@ -1998,3 +2039,49 @@ async def train_slm_mini_model_from_db(
         except Exception as exc:  # noqa: BLE001
             logger.warning("[SLM Trainer] Curated catalog rematch skipped: %s", exc)
     return status
+
+
+_SLM_FRUSTRATION_CUES = (
+    "frustrated", "angry", "terrible", "worst", "fed up", "useless", "waste of time",
+    "ridiculous", "stop repeating", "horrible", "hate this", "pathetic", "not helping",
+    "annoying", "irritating", "pareshan", "gussa", "bekaar", "tension",
+    "चिंता", "परेशान", "गुस्सा", "फंस गया", "तनाव", "बकवास", "बेकार", "फालतू",
+    "दिमाग खराब", "टाइम खराब", "ରାଗ ଲାଗୁଛି", "ସମୟ ନଷ୍ଟ", "ବେକାର", "ବକବାସ", "ଅସୁବିଧା ହେଉଛି",
+)
+_SLM_CONCERN_CUES = (
+    "concerned", "confused", "stuck", "unsure", "nervous", "worried", "worry", "urgent",
+    "समझ नहीं", "ଅସୁବିଧା", "ଚିନ୍ତା",
+)
+_SLM_POSITIVE_CUES = (
+    "thank you", "thanks", "great", "wonderful", "awesome", "helpful",
+    "dhanyawad", "shukriya", "धन्यवाद", "ଧନ୍ୟବାଦ",
+)
+_SLM_AGENT_CUES = (
+    "human agent", "live agent", "customer care", "representative", "speak to someone",
+    "talk to human", "connect to agent", "officer", "manager",
+    "एजेंट से बात", "कस्टमर केयर", "प्रतिनिधि", "ପ୍ରତିନିଧି", "ଏଜେଣ୍ଟ", "ମଣିଷ ସହ କଥା",
+)
+
+
+def understand_utterance(text: str, language: str = "en") -> Dict[str, Any]:
+    """Unified fast SLM understanding: intent, sentiment, urgency, and agent-request cues."""
+    raw = (text or "").strip()
+    lower = raw.lower()
+    intent = _detect_intent(raw)
+
+    if any(c in lower for c in _SLM_FRUSTRATION_CUES):
+        sentiment = "frustrated"
+    elif any(c in lower for c in _SLM_CONCERN_CUES):
+        sentiment = "concerned"
+    elif any(c in lower for c in _SLM_POSITIVE_CUES):
+        sentiment = "satisfied"
+    else:
+        sentiment = "neutral"
+
+    wants_agent = any(c in lower for c in _SLM_AGENT_CUES)
+    return {
+        "intent": intent,
+        "sentiment": sentiment,
+        "wants_agent": wants_agent,
+        "language": (language or "en").split("-")[0].lower(),
+    }

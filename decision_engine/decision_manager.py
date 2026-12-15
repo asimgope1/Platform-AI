@@ -142,8 +142,8 @@ class DecisionManager:
                 priority=4,
             )
 
-        # 5. Resolution confirmed -> Collect Satisfaction Feedback (Priority 5)
-        if state.resolution_status == "resolved":
+        # 5. Resolution confirmed -> Collect Satisfaction Feedback only on closing/gratitude (Priority 5)
+        if state.resolution_status == "resolved" and state.intent in ("closing", "farewell", "feedback", "gratitude", "thank_you"):
             if state.customer_confirmed and not state.feedback_requested and not state.feedback_received:
                 return DecisionResult(
                     action=Action.FEEDBACK,

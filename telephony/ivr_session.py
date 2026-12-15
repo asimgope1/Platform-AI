@@ -68,6 +68,7 @@ from audio_intelligence import AudioIntelligencePipeline, AudioQualityReport, En
 from conversation_intelligence.transcript_confidence import mask_sensitive_text
 from decision_engine.decision_manager import Action
 from telephony.intelligence import ConversationState, TelephonyIntelligencePipeline
+from telephony.turn_latency_telemetry import TurnLatencyTracker
 
 logger = logging.getLogger(__name__)
 
@@ -2001,6 +2002,14 @@ class IVRCallSession:
 
     async def _run_stt_ai_tts(self, pcm: bytes, *, from_barge_in: bool = False) -> None:
         # 1. Audio Intelligence (Milestone 1): analyze & enhance while preserving original PCM
+        self._turn_seq = getattr(self, "_turn_seq", 0) + 1
+        _turn_tracker = TurnLatencyTracker(
+            call_id=str(getattr(self, "call_uuid", "") or ""),
+            turn_id=f"{getattr(self, 'call_uuid', '')}:{self._turn_seq}",
+            language=str(getattr(self, "selected_language", "en") or "en"),
+        )
+        self._turn_latency = _turn_tracker
+        _turn_tracker.mark("vad_utterance_complete")
         quality = await self.audio_pipeline.analyze(pcm)
         self.last_audio_quality = quality
         logger.info(
@@ -2033,6 +2042,8 @@ class IVRCallSession:
         self._start_processing_sound()
         try:
             enhanced_result = await self.audio_pipeline.enhance(pcm, quality=quality)
+            if getattr(self, "_turn_latency", None):
+                self._turn_latency.mark("audio_enhancement_complete")
             self.last_enhanced_audio = enhanced_result
             stt_pcm = enhanced_result.segmented_pcm or enhanced_result.enhanced_pcm or pcm
 
@@ -2048,6 +2059,8 @@ class IVRCallSession:
                     language=stt_lang,
                 )
                 self._last_stt_result = stt_result if isinstance(stt_result, dict) else {"text": str(stt_result or "")}
+                if getattr(self, "_turn_latency", None):
+                    self._turn_latency.mark("whisper_stt_complete")
                 user_text = (self._last_stt_result.get("text") or "").strip()
                 detected_lang = str(self._last_stt_result.get("language") or "").lower()
                 # If Whisper auto-detected Urdu/Arabic script for spoken Hindi, re-transcribe forced to Hindi (Devanagari)
@@ -2223,6 +2236,10 @@ class IVRCallSession:
             await self._run_ai_and_reply(norm_user_text)
         finally:
             await self._stop_processing_sound()
+            _status = "complete" if "first_pcm_frame_sent" in _turn_tracker.marks_ns else "interrupted"
+            _turn_tracker.finalize(status=_status)
+            if getattr(self, "_turn_latency", None) is _turn_tracker:
+                self._turn_latency = None
 
     async def _run_ai_and_reply(self, user_text: str) -> None:
         """
@@ -2406,6 +2423,8 @@ class IVRCallSession:
         from services.conversation.dialogue_state import dialogue_context_from_state
 
         intel_ctx = dict(plan.intelligence_context or {})
+        if getattr(self, "_turn_latency", None):
+            self._turn_latency.mark("conversation_intelligence_complete")
         intel_ctx.update(dialogue_context_from_state(self.conv_state))
         plan.intelligence_context = intel_ctx
         self._last_turn_intel_ctx = intel_ctx
@@ -2599,12 +2618,11 @@ class IVRCallSession:
         fused_emo = str(self.conv_state.emotion.get("fused") or "").lower()
         frustration_keywords = (
             "fed up", "useless", "waste of time", "ridiculous", "frustrated", "stop repeating",
-            "terrible", "horrible", "screw", "angry", "hate this", "damn", "manager", "connect human",
-            "talk to human", "speak to someone", "representative", "agent", "executive", "person", "operator",
-            "बकवास", "बेकार", "परेशान हो गया", "दिमाग खराब", "पागल बना रहे हो", "गुस्सा", "फालतू",
-            "टाइम खराब", "मज़ाक बना रखा है", "चुप करो", "एजेंट से बात", "कस्टमर केयर", "प्रतिनिधि",
+            "terrible", "horrible", "screw", "angry", "hate this", "damn", "worst", "pathetic",
+            "not helping", "annoying", "irritating", "has been pending", "pending for",
+            "बकवास", "बेकार", "परेशान हो गया", "परेशान", "दिमाग खराब", "पागल बना रहे हो", "गुस्सा", "फालतू",
+            "टाइम खराब", "मज़ाक बना रखा है", "चुप करो",
             "ବେକାର", "ବକବାସ", "ରାଗ ଲାଗୁଛି", "ସମୟ ନଷ୍ଟ", "କିଛି ବୁଝୁନ", "ଅସୁବିଧା ହେଉଛି", "କଣ ମଜାକ କରୁଛ",
-            "ପ୍ରତିନିଧି", "ଏଜେଣ୍ଟ", "ମଣିଷ ସହ କଥା"
         )
         is_explicit_agent = is_explicit_agent_request(lower_user)
         # Soft confirmations after we offered transfer on a fallback/abstention turn
@@ -2613,12 +2631,16 @@ class IVRCallSession:
             "हाँ", "हां", "जी", "ठीक है", "ହଁ", "ହଁ ଆଜ୍ଞା", "ଠିକ୍ ଅଛି",
             "transfer", "agent", "9", "nine",
         }
+        _clean_yes_words = re.sub(r"[^\w\s]", " ", lower_user).split()
+        _has_no = any(w in ("no", "nope", "nahi", "nahin", "ना", "नहीं", "ନା", "ନାହିଁ") for w in _clean_yes_words)
         accepted_transfer_offer = bool(
             getattr(self.conv_state, "transfer_accepted", False)
             or (
                 getattr(self.conv_state, "awaiting_transfer_confirmation", False)
+                and not _has_no
                 and (
                     lower_user.strip() in _yes_tokens
+                    or any(w in _yes_tokens for w in _clean_yes_words)
                     or any(t in lower_user for t in ("transfer", "agent", "press 9", "representative"))
                 )
             )
@@ -2632,39 +2654,48 @@ class IVRCallSession:
 
         has_explicit_frust_kw = any(kw in lower_user for kw in frustration_keywords)
         is_appreciation_turn = str(getattr(self.conv_state, "intent", "") or "").lower() == "appreciation"
-        # Don't auto-transfer on soft frustration keywords alone while mid-complaint registration.
         is_high_frustration = (
-            not is_in_complaint_flow
-            and not (is_appreciation_turn and not has_explicit_frust_kw)
+            not (is_appreciation_turn and not has_explicit_frust_kw)
             and (
                 fused_emo in ("frustration", "anger", "angry", "frustrated", "distressed")
                 or has_explicit_frust_kw
-                or (self.conv_state.failed_attempts >= 2 and fused_emo != "neutral")
+                or (not is_in_complaint_flow and self.conv_state.failed_attempts >= 2 and fused_emo != "neutral")
             )
         )
 
-        if is_explicit_agent or is_high_frustration or accepted_transfer_offer:
-            reason_str = (
-                "sentiment_high_frustration"
-                if is_high_frustration and not is_explicit_agent and not accepted_transfer_offer
-                else "caller_requested_agent"
-            )
-            if is_high_frustration and not is_explicit_agent and not accepted_transfer_offer:
+        if is_explicit_agent or accepted_transfer_offer:
+            if fused_emo in ("frustration", "anger", "angry", "frustrated", "distressed") or self.conv_state.transfer_reason == "sentiment_high_frustration":
                 announcement = {
-                    "en": "I understand your frustration and I am connecting you to an available representative right now. Please hold the line.",
-                    "hi": "मैं आपकी परेशानी बिल्कुल समझती हूँ। मैं आपको तुरंत उपलब्ध प्रतिनिधि से जोड़ रही हूँ। कृपया लाइन पर बने रहें।",
-                    "or": "ମୁଁ ଆପଣଙ୍କ ଅସୁବିଧା ଭଲ ଭାବରେ ବୁଝିପାରୁଛି। ମୁଁ ଆପଣଙ୍କୁ ତୁରନ୍ତ ଉପଲବ୍ଧ ପ୍ରତିନିଧିଙ୍କ ସହିତ ସଂଯୋଗ କରୁଛି। ଦୟାକରି ଲାଇନରେ ରୁହନ୍ତୁ।",
-                }.get(self.selected_language, HUMAN_TRANSFER["en"])
+                    "en": "I am sorry for the inconvenience. I am connecting you to an available representative right now. Please hold the line.",
+                    "hi": "असुविधा के लिए मुझे खेद है। मैं आपको तुरंत उपलब्ध प्रतिनिधि से जोड़ रही हूँ। कृपया लाइन पर बने रहें।",
+                    "or": "ଅସୁବିଧା ପାଇଁ ମୁଁ ଦୁଃଖିତ। ମୁଁ ଆପଣଙ୍କୁ ତୁରନ୍ତ ଉପଲବ୍ଧ ପ୍ରତିନିଧିଙ୍କ ସହିତ ସଂଯୋଗ କରୁଛି। ଦୟାକରି ଲାଇନରେ ରୁହନ୍ତୁ।",
+                }.get(self.selected_language, "I am sorry for the inconvenience. I am connecting you to an available representative right now. Please hold the line.")
             else:
                 announcement = AUTONOMOUS_KNOWLEDGE["human_agent"].get(
                     self.selected_language, AUTONOMOUS_KNOWLEDGE["human_agent"]["en"]
                 )
             await self._initiate_live_transfer(
-                reason=reason_str,
-                summary=f"Voice handoff ({reason_str}, emotion={fused_emo})",
+                reason="caller_requested_agent" if is_explicit_agent else "caller_accepted_transfer_offer",
+                summary=f"Voice handoff (caller_requested_agent, emotion={fused_emo})",
                 announcement=announcement,
             )
             return
+
+        if is_high_frustration and not getattr(self.conv_state, "awaiting_transfer_confirmation", False):
+            self.conv_state.awaiting_transfer_confirmation = True
+            self.conv_state.transfer_reason = "sentiment_high_frustration"
+            offer_prompt = {
+                "en": "I understand this has been frustrating. Would you like me to connect you to a human agent?",
+                "hi": "मैं आपकी परेशानी समझती हूँ। क्या आप चाहेंगे कि मैं आपको एक मानव प्रतिनिधि से जोड़ दूँ?",
+                "or": "ମୁଁ ଆପଣଙ୍କ ଅସୁବିଧା ବୁଝିପାରୁଛି। ଆପଣ ଚାହୁଁଛନ୍ତି କି ମୁଁ ଆପଣଙ୍କୁ ଜଣେ ମାନବ ପ୍ରତିନିଧିଙ୍କ ସହିତ ସଂଯୋଗ କରିଦେବି?",
+            }.get(
+                self.selected_language,
+                "I understand this has been frustrating. Would you like me to connect you to a human agent?",
+            )
+            logger.info(
+                f"[IVR] 🤝 Offering agent transfer due to voice/text frustration (emotion={fused_emo}): '{offer_prompt}'"
+            )
+            return await self._finalize_and_speak(effective_user, offer_prompt)
 
         # D. Opening greeting on very first turn
         user_turn_count = len([m for m in self._history if m.role == "user"])
@@ -2783,6 +2814,8 @@ class IVRCallSession:
             self._current_turn_metrics = TurnMetrics(call_uuid=self.call_uuid or "unknown")
             self._current_turn_metrics.mark("stt_final")
             self._current_turn_metrics.mark("rag_start")
+            if getattr(self, "_turn_latency", None):
+                self._turn_latency.mark("response_generation_start")
             gen_res = await self.response_generator.generate_response(
                 user_message=effective_user,
                 conversation_history=self._history,
@@ -2810,6 +2843,14 @@ class IVRCallSession:
                 caller_number=self.caller_number,
                 tools_require_remote=remote_tools_active,
             )
+            if getattr(self, "_turn_latency", None):
+                self._turn_latency.mark("response_generation_complete")
+                self._turn_latency.set_metadata(
+                    response_path=str(getattr(gen_res, "source", "") or ""),
+                    normalization_attempted=bool(getattr(gen_res, "normalization_attempted", False)),
+                    normalization_skipped_reason=str(getattr(gen_res, "normalization_skipped_reason", "") or ""),
+                    normalization_latency_ms=float(getattr(gen_res, "normalization_latency_ms", 0.0) or 0.0),
+                )
             reply_text = gen_res.text
             # Hard handoff from generator — actually transfer (don't only speak "Connecting…")
             if gen_res.source == "human_agent":
@@ -3546,13 +3587,27 @@ class IVRCallSession:
                 # PREBUFFERING: Send initial burst of 3 frames (60 ms) immediately to fill
                 # Asterisk/MizoDroid jitter buffer smoothly without packet drop or glitchy startup.
                 PREBUFFER_FRAMES = min(3, total_chunks)
+                _pb_id = getattr(self.conv_state, "reply_seq", 0)
+                _send_durations_ms: list[float] = []
+                _send_intervals_ms: list[float] = []
+                _deadline_lags_ms: list[float] = []
+                _resync_count = 0
+                _last_send_ts = time.monotonic()
+
+                _is_wait_tune = bool(getattr(self, "_processing_sound_task", None) and not self._processing_sound_task.done())
+                if not _is_wait_tune and getattr(self, "_turn_latency", None):
+                    self._turn_latency.mark("first_tts_sentence_complete")
                 for i in range(PREBUFFER_FRAMES):
                     if not self._playback_ownership_valid():
                         raise asyncio.CancelledError()
+                    _t_s0 = time.monotonic()
                     await self._ws.send_bytes(chunks[i])
+                    _send_durations_ms.append((time.monotonic() - _t_s0) * 1000.0)
                     frames_sent_any = True
                     if i == 0 and self._current_turn_metrics is not None:
                         self._current_turn_metrics.mark("audiosocket_first_frame")
+                    if i == 0 and not _is_wait_tune and getattr(self, "_turn_latency", None):
+                        self._turn_latency.mark("first_pcm_frame_sent")
 
                 chunks_sent = PREBUFFER_FRAMES
                 start_time = time.monotonic()
@@ -3571,7 +3626,14 @@ class IVRCallSession:
                     if self._duck_gain < 0.999:
                         frame = _scale_pcm_frame(frame, self._duck_gain)
 
+                    _t_now = time.monotonic()
+                    _send_intervals_ms.append((_t_now - _last_send_ts) * 1000.0)
+                    _last_send_ts = _t_now
+                    _deadline_lags_ms.append((_t_now - target_time) * 1000.0)
+
+                    _t_s0 = time.monotonic()
                     await self._ws.send_bytes(frame)
+                    _send_durations_ms.append((time.monotonic() - _t_s0) * 1000.0)
                     frames_sent_any = True
                     chunks_sent += 1
                     if self._current_turn_metrics is not None:
@@ -3584,6 +3646,7 @@ class IVRCallSession:
 
                     # If behind by more than 80ms due to system freeze, resync smoothly
                     if sleep_duration < -0.080:
+                        _resync_count += 1
                         target_time = now
                         sleep_duration = 0
 
@@ -3601,7 +3664,14 @@ class IVRCallSession:
                     chunks_sent += 1
 
                 if verbose_logs:
-                    logger.info(f"[IVR] Finished sending audio: {chunks_sent} frames sent.")
+                    _max_int = round(max(_send_intervals_ms), 2) if _send_intervals_ms else 0.0
+                    _max_dur = round(max(_send_durations_ms), 2) if _send_durations_ms else 0.0
+                    _max_lag = round(max(_deadline_lags_ms), 2) if _deadline_lags_ms else 0.0
+                    logger.info(
+                        f"[IVR] Finished sending audio: {chunks_sent} frames sent "
+                        f"(pb_id={_pb_id}, prebuf={PREBUFFER_FRAMES}, max_interval_ms={_max_int}, "
+                        f"max_ws_ms={_max_dur}, max_lag_ms={_max_lag}, resyncs={_resync_count})."
+                    )
                 if self._current_turn_metrics is not None:
                     self._current_turn_metrics.mark("response_audio_complete")
                     self._current_turn_metrics.emit_summary(logger, status="completed")

@@ -46,12 +46,11 @@ class EscalationRules:
 
         frustration_keywords = (
             "fed up", "useless", "waste of time", "ridiculous", "frustrated", "stop repeating",
-            "terrible", "horrible", "screw", "angry", "hate this", "damn", "manager", "connect human",
-            "talk to human", "speak to someone", "representative", "agent",
-            "बकवास", "बेकार", "परेशान हो गया", "दिमाग खराब", "पागल बना रहे हो", "गुस्सा", "फालतू",
-            "टाइम खराब", "मज़ाक बना रखा है", "चुप करो", "एजेंट से बात", "कस्टमर केयर",
+            "terrible", "horrible", "screw", "angry", "hate this", "damn", "worst", "pathetic",
+            "not helping", "annoying", "irritating", "has been pending", "pending for",
+            "बकवास", "बेकार", "परेशान हो गया", "परेशान", "दिमाग खराब", "पागल बना रहे हो", "गुस्सा", "फालतू",
+            "टाइम खराब", "मज़ाक बना रखा है", "चुप करो",
             "ବେକାର", "ବକବାସ", "ରାଗ ଲାଗୁଛି", "ସମୟ ନଷ୍ଟ", "କିଛି ବୁଝୁନ", "ଅସୁବିଧା ହେଉଛି", "କଣ ମଜାକ କରୁଛ",
-            "ପ୍ରତିନିଧି", "ଏଜେଣ୍ଟ"
         )
         has_explicit_frustration_kw = any(kw in last_text for kw in frustration_keywords)
         is_appreciation = str(getattr(state, "intent", "") or "").lower() == "appreciation"
@@ -66,8 +65,8 @@ class EscalationRules:
 
         if is_high_frustration:
             return EscalationEvaluation(
-                should_transfer_immediately=True,
-                should_offer_transfer=False,
+                should_transfer_immediately=False,
+                should_offer_transfer=True,
                 reason="sentiment_high_frustration",
             )
 

@@ -12,45 +12,15 @@ from typing import Dict, List, Optional, Tuple
 
 # (digit, service_key, display en/hi/or)
 JANA_SEVA_DTMF_TOPICS: Tuple[Tuple[str, str, Dict[str, str]], ...] = (
-    ("1", "subhadra", {
-        "en": "Subhadra Scheme",
-        "hi": "सुभद्रा योजना",
-        "or": "ସୁଭଦ୍ରା ଯୋଜନା",
+    ("1", "informational", {
+        "en": "Informational Support (Subhadra Scheme, Certificates, Aadhaar, PAN, Voter ID)",
+        "hi": "जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान)",
+        "or": "ସୂଚନା ଏବଂ ସହାୟତା (ସୁଭଦ୍ରା ଯୋଜନା, ପ୍ରମାଣପତ୍ର, ଆଧାର, ପ୍ୟାନ୍, ଭୋଟର୍ ଆଇଡି)",
     }),
-    ("2", "legal_documents", {
-        "en": "Legal Documents",
-        "hi": "कानूनी दस्तावेज़",
-        "or": "ଆଇନଗତ ଦଲିଲ",
-    }),
-    ("3", "caste_certificate", {
-        "en": "Caste Certificate",
-        "hi": "जाति प्रमाण पत्र",
-        "or": "ଜାତି ପ୍ରମାଣପତ୍ର",
-    }),
-    ("4", "income_certificate", {
-        "en": "Income Certificate",
-        "hi": "आय प्रमाण पत्र",
-        "or": "ଆୟ ପ୍ରମାଣପତ୍ର",
-    }),
-    ("5", "residence_certificate", {
-        "en": "Residence Certificate",
-        "hi": "निवास प्रमाण पत्र",
-        "or": "ବାସସ୍ଥାନ ପ୍ରମାଣପତ୍ର",
-    }),
-    ("6", "bonafide_certificate", {
-        "en": "Bonafide Certificate",
-        "hi": "बोनाफाइड प्रमाण पत्र",
-        "or": "ବୋନାଫାଇଡ୍ ପ୍ରମାଣପତ୍ର",
-    }),
-    ("7", "aadhaar", {
-        "en": "Aadhaar Card",
-        "hi": "आधार कार्ड",
-        "or": "ଆଧାର କାର୍ଡ",
-    }),
-    ("8", "pan", {
-        "en": "PAN Card",
-        "hi": "पैन कार्ड",
-        "or": "ପ୍ୟାନ୍ କାର୍ଡ",
+    ("2", "actionable", {
+        "en": "Complaint Registration, Complaint Status, or Agent Connection",
+        "hi": "शिकायत दर्ज करना, शिकायत स्थिति जानना, या एजेंट से जुड़ना",
+        "or": "ଅଭିଯୋଗ ପଞ୍ଜୀକରଣ, ଅଭିଯୋଗ ସ୍ଥିତି ଯାଞ୍ଚ, କିମ୍ବା ଏଜେଣ୍ଟଙ୍କ ସହିତ ସଂଯୋଗ",
     }),
 )
 
@@ -127,11 +97,9 @@ def jana_seva_menu_lines(lang: str = "en") -> List[str]:
 
 
 def jana_seva_service_menus() -> Dict[str, str]:
-    return {
-        "en": " ".join(jana_seva_menu_lines("en")),
-        "hi": " ".join(jana_seva_menu_lines("hi")),
-        "or": " ".join(jana_seva_menu_lines("or")),
-    }
+    from telephony.ivr_prompts import SERVICE_MENUS
+
+    return dict(SERVICE_MENUS)
 
 
 def jana_seva_capability_blurb(lang: str = "en") -> str:

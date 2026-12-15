@@ -517,3 +517,17 @@ def dialogue_context_from_state(state: Any) -> Dict[str, Any]:
         "original_transcript": getattr(state, "original_transcript", None),
         "interrupted": getattr(state, "dialogue_state", "") == INTERRUPTED,
     }
+
+
+_VAGUE_NO_TOPIC_RE = re.compile(
+    r"^\s*(?:how much|what(?: is|'s)? the fee|fees?|documents?|what documents|"
+    r"how long|timeline|who can apply|eligibility|how to apply)\s*\??\s*$",
+    re.IGNORECASE,
+)
+
+
+def is_vague_without_topic(user_text: str, active_topic: Optional[str]) -> bool:
+    """Return True when the caller asks a bare aspect question with no active service topic."""
+    if active_topic:
+        return False
+    return bool(_VAGUE_NO_TOPIC_RE.match((user_text or "").strip()))

@@ -684,6 +684,8 @@ def extract_complaint_identifier(text: str, allow_bare_digits: bool = False) -> 
     lower = re.sub(r'\bvideo\b(?=(?:[\s,]+video)*[\s,]+(?:and\s*)?\d)', 'zero', lower)
     # Guard against 'new one', 'another one', 'register a new one', etc. being misheard or parsed as digit 1
     lower = re.sub(r'\b(?:new|another|a\s+new|fresh)\s+one\b', 'new_ticket', lower)
+    # Guard against duration numbers ('20 days', '2 months', '1 year') being parsed as ticket IDs
+    lower = re.sub(r'\b\d+\s*(?:days?|weeks?|months?|years?|hours?|minutes?|दिन|महीने|साल|ଦିନ|ମାସ|ବର୍ଷ)\b', 'duration_expr', lower)
 
     # Guard against feedback, ratings, and star numbers being extracted as ticket IDs
     if re.search(r"\b[1-5]\s*(?:star|stars|स्टार|ଷ୍ଟାର୍)\b", lower):
@@ -1405,6 +1407,26 @@ class IVRRAGMiniModel:
                 lang, AUTONOMOUS_KNOWLEDGE["complaint_register_ask_problem"]["en"]
             )
 
+        # Guide-relatedness guard: only register complaints related to the ingested Jana Seva guide.
+        _guide_kws = (
+            "subhadra", "residence", "resident", "income", "caste", "bonafide", "aadhaar", "aadhar",
+            "pan", "voter", "pension", "ration", "certificate", "edistrict", "jana seva", "kendra",
+            "csc", "tehsil", "tahasildar", "application", "acknowledgement", "legal document",
+            "सुभद्रा", "निवास", "आय", "जाति", "बोनाफाइड", "आधार", "पैन", "प्रमाण पत्र", "पेंशन", "राशन",
+            "ସୁଭଦ୍ରା", "ବାସସ୍ଥାନ", "ଆୟ", "ଜାତି", "ବୋନାଫାଇଡ୍", "ଆଧାର", "ପ୍ୟାନ୍", "ପ୍ରମାଣପତ୍ର", "ପେନସନ", "ରାସନ",
+        )
+        _desc_low = clean_desc.lower()
+        _is_guide_related = any(
+            re.search(rf"(?:^|[\s,.;:!?()'\"-]){re.escape(kw)}(?=$|[\s,.;:!?()'\"-।])", _desc_low)
+            for kw in _guide_kws
+        )
+        if not _is_guide_related:
+            return {
+                "en": "This complaint is not related to the helpline. If you want, I can connect you to an agent for further enquiry.",
+                "hi": "यह शिकायत हेल्पलाइन से संबंधित नहीं है। यदि आप चाहें, तो मैं आगे की जानकारी के लिए आपको एक एजेंट से जोड़ सकती हूँ।",
+                "or": "ଏହି ଅଭିଯୋଗ ହେଲ୍ପଲାଇନ୍ ସହିତ ସମ୍ପର୍କିତ ନୁହେଁ। ଆପଣ ଚାହିଁଲେ, ଅଧିକ ସୂଚନା ପାଇଁ ମୁଁ ଆପଣଙ୍କୁ ଜଣେ ଏଜେଣ୍ଟଙ୍କ ସହିତ ସଂଯୋଗ କରିପାରିବି।",
+            }.get(lang, "This complaint is not related to the helpline. If you want, I can connect you to an agent for further enquiry.")
+
         phone = str(caller_phone or "").strip()
         if phone.lower() in ("unknown", "anonymous", "none", "s"):
             phone = ""
@@ -1635,7 +1657,11 @@ class IVRRAGMiniModel:
                 or any(w in lower_query for w in [
                     "frustrated", "angry", "terrible", "worst", "stress", "pareshan", "chinta",
                     "fas gaya", "parisan", "gussa", "tension", "bekaar", "worry", "worried", "urgent",
-                    "चिंता", "परेशान", "गुस्सा", "फंस गया", "तनाव", "ଠକେଇ", "ଚିନ୍ତା",
+                    "fed up", "useless", "waste of time", "ridiculous", "stop repeating",
+                    "horrible", "hate this", "pathetic", "not helping", "annoying",
+                    "चिंता", "परेशान", "गुस्सा", "फंस गया", "तनाव", "बकवास", "बेकार", "फालतू",
+                    "दिमाग खराब", "टाइम खराब", "ठेकेदार", "ଠକେଇ", "ଚିନ୍ତା", "ବେକାର", "ବକବାସ",
+                    "ରାଗ ଲାଗୁଛି", "ସମୟ ନଷ୍ଟ", "ଅସୁବିଧା ହେଉଛି",
                 ])
             ):
                 intel_emo = "frustrated"
@@ -2415,6 +2441,30 @@ class IVRRAGMiniModel:
         Returns complaint status for a ticket or phone, then invites any other queries.
         """
         key = str(identifier).strip()
+
+        # 1. Try live /api/ComplainStatus endpoint first for rich dynamic ai_message (200, 404, 429, 500)
+        if not (len(key) == 10 and key.isdigit()):
+            try:
+                import urllib.request
+                import urllib.parse
+                import urllib.error
+                import json as _json
+
+                _api_base = os.getenv("COMPLAIN_STATUS_API_BASE", "http://192.168.1.124:8002").rstrip("/")
+                _cid = key if "/" in str(key) else f"CMP/{int(key):04d}/26-27" if str(key).isdigit() else str(key)
+                _req = urllib.request.Request(f"{_api_base}/api/ComplainStatus?complain_id={urllib.parse.quote(_cid, safe='')}", method="GET")
+                _opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+                try:
+                    with _opener.open(_req, timeout=5.0) as _resp:
+                        _payload = _json.loads(_resp.read().decode("utf-8"))
+                except urllib.error.HTTPError as _he:
+                    _payload = _json.loads(_he.read().decode("utf-8"))
+                _ai_msg = ((_payload.get("data") or {}).get("ai_message") or "").strip()
+                if _ai_msg:
+                    return self._append_any_other_queries(_ai_msg, lang=lang)
+            except Exception:
+                pass
+
         if key in COMPLAINT_STATUS_CATALOG:
             ans = COMPLAINT_STATUS_CATALOG[key].get(lang, COMPLAINT_STATUS_CATALOG[key]["en"])
             return self._append_any_other_queries(ans, lang=lang)
@@ -2428,6 +2478,27 @@ class IVRRAGMiniModel:
             else:
                 ans = f"No active complaint found for phone number {key}."
             return self._append_any_other_queries(ans, lang=lang)
+
+        # Try new /api/ComplainStatus/{complain_id} endpoint for rich ai_message (200, 404, 429, 500)
+        try:
+            import urllib.request
+            import urllib.parse
+            import urllib.error
+            import json as _json
+
+            _api_base = os.getenv("COMPLAIN_STATUS_API_BASE", "http://192.168.1.124:8002").rstrip("/")
+            _cid = key if "/" in str(key) else f"CMP/{int(key):04d}/26-27" if str(key).isdigit() else str(key)
+            _req = urllib.request.Request(f"{_api_base}/api/ComplainStatus?complain_id={urllib.parse.quote(_cid, safe='')}", method="GET")
+            try:
+                with urllib.request.urlopen(_req, timeout=1.5) as _resp:
+                    _payload = _json.loads(_resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as _he:
+                _payload = _json.loads(_he.read().decode("utf-8"))
+            _ai_msg = ((_payload.get("data") or {}).get("ai_message") or "").strip()
+            if _ai_msg:
+                return self._append_any_other_queries(_ai_msg, lang=lang)
+        except Exception:
+            pass
 
         # Numeric ticket fallback
         if lang == "hi":

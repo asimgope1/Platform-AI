@@ -18,20 +18,15 @@ WELCOME_AND_LANGUAGE = (
 # ── 2. Jana Seva topic menus (fallback when dynamic snapshot is empty) ────────
 SERVICE_MENUS: Dict[str, str] = {
     "en": (
-        "For Subhadra Scheme, press 1. For Legal Documents, press 2. "
-        "For Caste Certificate, press 3. For Income Certificate, press 4. "
-        "For Residence Certificate, press 5. For Bonafide Certificate, press 6. "
-        "For Aadhaar Card, press 7. For PAN Card, press 8. "
-        "For Voter ID, say Voter ID. To register a complaint, say register complaint. "
-        "To check complaint status, say check complaint status. "
+        "For support and service information across Subhadra Scheme, Legal Documents, "
+        "Caste, Income, Residence, Bonafide, Aadhaar, PAN, and Voter ID, press 1. "
+        "To register a complaint, check complaint status, or connect to an agent, press 2. "
         "Press 0 to go back to the previous menu, or 9 to speak to a representative."
     ),
     "hi": (
-        "सुभद्रा योजना के लिए 1, कानूनी दस्तावेज़ के लिए 2, जाति प्रमाण पत्र के लिए 3, "
-        "आय प्रमाण पत्र के लिए 4, निवास प्रमाण पत्र के लिए 5, बोनाफाइड के लिए 6, "
-        "आधार के लिए 7, पैन के लिए 8 दबाएं। मतदाता पहचान के लिए 'मतदाता पहचान' कहें। "
-        "शिकायत दर्ज के लिए 'शिकायत दर्ज' कहें, स्थिति के लिए 'शिकायत स्थिति' कहें। "
-        "पिछले मेनू के लिए 0, प्रतिनिधि के लिए 9 दबाएँ।"
+        "सुभद्रा योजना, कानूनी दस्तावेज़, जाति, आय, निवास, बोनाफाइड, आधार, पैन और मतदाता पहचान की जानकारी के लिए 1 दबाएं। "
+        "शिकायत दर्ज करने, शिकायत स्थिति जानने या एजेंट से जुड़ने के लिए 2 दबाएं। "
+        "पिछले मेनू के लिए 0, प्रतिनिधि के लिए 9 दबाएं।"
     ),
     "or": (
         "ସୁଭଦ୍ରା ଯୋଜନା ପାଇଁ 1, ଆଇନଗତ ଦଲିଲ ପାଇଁ 2, ଜାତି ପ୍ରମାଣପତ୍ର ପାଇଁ 3, "
@@ -65,7 +60,7 @@ SERVICE_ACKS: Dict[str, str] = {
     "en": (
         "Sure, I can help you with {service_name}. "
         "You can ask about how to apply, required documents, fees or timeline, or status. "
-        "For the previous menu, press 0 or say go back to previous menu. "
+        "For the previous menu, press 0. "
         "What do you need?"
     ),
     "hi": (
@@ -194,18 +189,10 @@ HELP_MENU_INTRO: Dict[str, str] = {
 
 
 def _service_menu_text(language: str = "en") -> str:
-    """Full spoken service menu for the selected language."""
+    """Full spoken service menu for the selected language (2-option Informational vs Actionable)."""
     lang = (language or "en").strip().lower()
     if lang not in ("en", "hi", "or"):
         lang = "en"
-    try:
-        from services.ivr.jana_seva_topics import jana_seva_service_menus
-
-        snap = (jana_seva_service_menus() or {}).get(lang, "")
-        if len(str(snap).strip()) >= 10:
-            return str(snap).strip()
-    except Exception:
-        pass
     return SERVICE_MENUS.get(lang, SERVICE_MENUS["en"])
 
 
