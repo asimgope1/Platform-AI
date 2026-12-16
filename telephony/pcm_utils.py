@@ -213,6 +213,18 @@ def wav_bytes_to_pcm8k(wav_bytes: bytes) -> bytes:
 import shutil
 
 
+def _resolve_ffmpeg() -> Optional[str]:
+    """Return path to ffmpeg executable from PATH or bundled imageio-ffmpeg."""
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
 def audio_bytes_to_pcm8k(audio_bytes: bytes, ext: str = ".mp3") -> bytes:
     """
     Convert arbitrary audio bytes (mp3 / m4a / wav / …) to raw s16le mono 8 kHz
@@ -225,7 +237,7 @@ def audio_bytes_to_pcm8k(audio_bytes: bytes, ext: str = ".mp3") -> bytes:
             return wav_bytes_to_pcm8k(audio_bytes)
 
         # 1. On non-macOS (or if ffmpeg is available), prefer ffmpeg
-        if shutil.which("ffmpeg"):
+        if _resolve_ffmpeg():
             return _ffmpeg_to_pcm8k(audio_bytes, ext=ext)
 
         # 2. On macOS fallback to built-in afconvert
@@ -240,10 +252,11 @@ def audio_bytes_to_pcm8k(audio_bytes: bytes, ext: str = ".mp3") -> bytes:
 
 def _ffmpeg_to_pcm8k(audio_bytes: bytes, ext: str = ".mp3") -> bytes:
     """Convert audio bytes to raw s16le mono 8 kHz via ffmpeg pipe."""
+    ffmpeg_bin = _resolve_ffmpeg() or "ffmpeg"
     try:
         proc = subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg_bin,
                 "-hide_banner",
                 "-loglevel", "error",
                 "-f", ext.lstrip(".").lower() or "mp3",
@@ -282,7 +295,7 @@ def _ffmpeg_to_pcm8k(audio_bytes: bytes, ext: str = ".mp3") -> bytes:
             out_path = out_f.name
         try:
             subprocess.run(
-                ["ffmpeg", "-y", "-i", in_path, "-ac", "1", "-ar", "8000", out_path],
+                [ffmpeg_bin, "-y", "-i", in_path, "-ac", "1", "-ar", "8000", out_path],
                 check=True,
                 capture_output=True,
                 timeout=10,

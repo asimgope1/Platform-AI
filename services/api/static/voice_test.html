@@ -40,6 +40,9 @@
       <button class="btn-green" id="startBtn" onclick="startCall()">Start Call</button>
       <button class="btn-primary" id="micBtn" onclick="toggleMic()" disabled>Hold / Click to Speak</button>
       <button class="btn-red" id="stopBtn" onclick="stopSpeaking()">Stop AI (Barge-in)</button>
+      <button class="btn-green" id="gemmaBtn" onclick="toggleGemma()" style="display:none;">Gemma LLM: ON</button>
+      <button class="btn-green" id="ollamaBtn" onclick="toggleOllama()" style="display:none;">Ollama LLM: ON</button>
+      <button class="btn-ghost" id="retrainBtn" onclick="retrainWithOllama()" style="display:none;" disabled>Retrain Data (LLM)</button>
     </div>
 
     <div class="lang-bar">
@@ -60,16 +63,49 @@
 
   <script>
     let lang = 'en';
+    let useGemma = true;
+    let gemmaAvailable = false;
+    let useOllama = true;
+    let ollamaAvailable = false;
+    let totalAnswers = 0;
+    let verifiedAnswers = 0;
     let recognition = null;
     let listening = false;
     const sessionId = 'voice-test-' + Math.random().toString(36).slice(2, 10);
     const chatEl = document.getElementById('chat');
     const statusEl = document.getElementById('status');
 
-    function addMsg(role, text, meta = '') {
+    function updateRetrainGate() {
+      const btn = document.getElementById('retrainBtn');
+      if (!btn || !ollamaAvailable) return;
+      const allVerified = totalAnswers > 0 && verifiedAnswers === totalAnswers;
+      btn.disabled = !allVerified;
+      btn.textContent = allVerified
+        ? 'Retrain Data (LLM)'
+        : `Retrain Data (LLM) (${verifiedAnswers}/${totalAnswers} verified)`;
+    }
+
+    function addMsg(role, text, meta = '', verifiable = false) {
       const div = document.createElement('div');
       div.className = 'msg ' + role;
       div.innerHTML = text + (meta ? `<div class="meta">${meta}</div>` : '');
+      if (role === 'ai' && verifiable) {
+        totalAnswers += 1;
+        const vBtn = document.createElement('button');
+        vBtn.className = 'btn-ghost';
+        vBtn.style.cssText = 'margin-top:6px;padding:3px 8px;font-size:12px;';
+        vBtn.textContent = '✓ Verify Answer';
+        vBtn.onclick = () => {
+          if (vBtn.dataset.verified === '1') return;
+          vBtn.dataset.verified = '1';
+          vBtn.className = 'btn-green';
+          vBtn.textContent = '✓ Verified';
+          verifiedAnswers += 1;
+          updateRetrainGate();
+        };
+        div.appendChild(vBtn);
+        updateRetrainGate();
+      }
       chatEl.appendChild(div);
       chatEl.scrollTop = chatEl.scrollHeight;
     }
@@ -136,7 +172,13 @@
         const res = await fetch('/api/v1/voice-test/turn', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text, language: lang, session_id: sessionId })
+          body: JSON.stringify({
+            message: text,
+            language: lang,
+            session_id: sessionId,
+            use_gemma: gemmaAvailable && useGemma,
+            use_ollama: ollamaAvailable && useOllama
+          })
         });
         const data = await res.json();
         const ms = Math.round(performance.now() - t0);
@@ -146,7 +188,7 @@
           statusEl.textContent = `Error (${ms}ms)`;
           return;
         }
-        addMsg('ai', data.text, `source=${data.source} | grounded=${data.grounded} | ${ms}ms`);
+        addMsg('ai', data.text, `source=${data.source} | grounded=${data.grounded} | ${ms}ms`, true);
         speak(data.text);
         statusEl.textContent = `Ready (${ms}ms)`;
       } catch (e) {
@@ -191,6 +233,70 @@
       };
       recognition.start();
     }
+
+    function toggleGemma() {
+      useGemma = !useGemma;
+      const btn = document.getElementById('gemmaBtn');
+      btn.textContent = useGemma ? 'Gemma LLM: ON' : 'Gemma LLM: OFF';
+      btn.className = useGemma ? 'btn-green' : 'btn-ghost';
+      statusEl.textContent = useGemma ? 'Gemma LLM answering enabled.' : 'Gemma LLM answering disabled.';
+    }
+
+    function toggleOllama() {
+      useOllama = !useOllama;
+      const btn = document.getElementById('ollamaBtn');
+      btn.textContent = useOllama ? 'Ollama LLM: ON' : 'Ollama LLM: OFF';
+      btn.className = useOllama ? 'btn-green' : 'btn-ghost';
+      statusEl.textContent = useOllama ? 'Ollama LLM answering enabled.' : 'Ollama LLM answering disabled (RAG/SLM only).';
+    }
+
+    async function retrainWithOllama() {
+      const btn = document.getElementById('retrainBtn');
+      btn.disabled = true;
+      btn.textContent = 'Retraining...';
+      statusEl.textContent = 'Retraining system knowledge with Ollama LLM...';
+      try {
+        const res = await fetch('/api/v1/voice-test/retrain', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ total_answers: totalAnswers, verified_answers: verifiedAnswers })
+        });
+        const data = await res.json();
+        statusEl.textContent = res.ok
+          ? `Retrained: ${data.qa_pairs_count ?? '?'} QA pairs (ollama_sections=${data.ollama_distilled_sections ?? '?'})`
+          : `Retrain blocked: ${data.error || res.status}`;
+      } catch (e) {
+        statusEl.textContent = 'Retrain error: ' + e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Retrain Data (LLM)';
+      }
+    }
+
+    (async function checkOllama() {
+      try {
+        const res = await fetch('/api/v1/voice-test/ollama-status');
+        const data = await res.json();
+        if (data) {
+          if (data.gemma && data.gemma.available) {
+            gemmaAvailable = true;
+            const gBtn = document.getElementById('gemmaBtn');
+            gBtn.style.display = 'inline-block';
+            gBtn.title = `Model: ${data.gemma.model}`;
+          }
+          if (data.ollama ? data.ollama.available : data.available) {
+            ollamaAvailable = true;
+            const btn = document.getElementById('ollamaBtn');
+            btn.style.display = 'inline-block';
+            btn.title = `Model: ${(data.ollama && data.ollama.model) || data.model}`;
+          }
+          if (gemmaAvailable || ollamaAvailable) {
+            document.getElementById('retrainBtn').style.display = 'inline-block';
+            updateRetrainGate();
+          }
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>

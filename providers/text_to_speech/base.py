@@ -323,7 +323,7 @@ class MockTextToSpeechAdapter(BaseTextToSpeechAdapter):
             spoken_text = normalize_for_speech(spoken_text, language=tts_lang)
         except Exception:
             pass
-        neural_voice = "en-IN-NeerjaNeural"
+        neural_voice = "hi-IN-SwaraNeural" if has_hindi else "en-IN-NeerjaNeural"
 
         # Secondary: Ultra-realistic neural speech modulated by caller emotion
         try:

@@ -46,7 +46,7 @@ model_aliases:
 
   gemma-guide:
     provider: ollama_guide
-    model: gemma2:2b
+    model: qwen3:1.7b
     description: "Gemma for full-guide / section-context IVR answers; separate endpoint keeps its prompt cache warm"
     capabilities:
       - chat
@@ -177,7 +177,7 @@ embeddings:
 speech_to_text:
   default:
     provider: whisper_local
-    model: openai/whisper-base
+    model: openai/whisper-small
 
 text_to_speech:
   default:

@@ -250,6 +250,8 @@ def create_app() -> FastAPI:
         message = str(payload.get("message") or "").strip()
         language = str(payload.get("language") or "en").strip() or "en"
         session_id = str(payload.get("session_id") or "voice-test-default").strip() or "voice-test-default"
+        use_gemma = bool(payload.get("use_gemma", False))
+        use_ollama = bool(payload.get("use_ollama", False))
         if not message:
             return {"text": "Please say or type your question.", "source": "validation", "grounded": False}
 
@@ -423,9 +425,72 @@ def create_app() -> FastAPI:
                 "awaiting_complaint_slots": bool(meta.get("awaiting_complaint_slots")),
             },
         )
+        final_text = resp.text or ""
+        final_source = str(getattr(resp, "source", "") or "")
+        if (use_gemma or use_ollama) and final_text:
+            try:
+                import httpx
+                gemma_base = os.getenv("LOCAL_GEMMA_BASE_URL", "http://127.0.0.1:8081/v1").rstrip("/")
+                ollama_base = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1").replace("/v1", "").rstrip("/")
+                ollama_model = os.getenv("OLLAMA_GEMMA_MODEL", "qwen3:1.7b")
+                lang_name = {"hi": "Hindi", "or": "Odia"}.get(lang, "English")
+                sys_prompt = (
+                    f"You are a helpful Jana Seva Odisha helpline voice assistant. Answer in {lang_name}. "
+                    "Use ONLY the grounded RAG/SLM facts provided below; do not invent policies, fees, or URLs. "
+                    "Keep the answer clear, natural, and concise for voice."
+                )
+                user_prompt = f"User question: {message}\n\nGrounded RAG/SLM facts:\n{final_text}"
+                used_llm = False
+                async with httpx.AsyncClient(timeout=120.0) as client:
+                    if use_gemma:
+                        try:
+                            rg = await client.post(
+                                f"{gemma_base}/chat/completions",
+                                json={
+                                    "model": "gemma-4-E2B-it",
+                                    "max_tokens": 120,
+                                    "temperature": 0.2,
+                                    "chat_template_kwargs": {"enable_thinking": False},
+                                    "messages": [
+                                        {"role": "system", "content": sys_prompt},
+                                        {"role": "user", "content": user_prompt},
+                                    ],
+                                },
+                            )
+                            if rg.status_code == 200:
+                                msg_obj = (rg.json().get("choices") or [{}])[0].get("message") or {}
+                                g_reply = (msg_obj.get("content") or "").strip()
+                                if g_reply:
+                                    final_text = g_reply
+                                    final_source = f"{final_source}+gemma(gemma-4-E2B-it)"
+                                    used_llm = True
+                        except Exception:
+                            pass
+                    if not used_llm and use_ollama:
+                        r = await client.post(
+                            f"{ollama_base}/api/chat",
+                            json={
+                                "model": ollama_model,
+                                "stream": False,
+                                "think": False,
+                                "options": {"temperature": 0.2},
+                                "messages": [
+                                    {"role": "system", "content": sys_prompt},
+                                    {"role": "user", "content": user_prompt},
+                                ],
+                            },
+                        )
+                        if r.status_code == 200:
+                            llm_reply = ((r.json().get("message") or {}).get("content") or "").strip()
+                            if llm_reply:
+                                final_text = llm_reply
+                                final_source = f"{final_source}+ollama({ollama_model})"
+            except Exception:
+                pass
+
         history.append(ChatMessage(role="user", content=message))
-        history.append(ChatMessage(role="assistant", content=resp.text or ""))
-        reply_low = (resp.text or "").lower()
+        history.append(ChatMessage(role="assistant", content=final_text))
+        reply_low = final_text.lower()
         if any(m in reply_low for m in ("describe the issue", "describe the problem", "issue or problem", "समस्या", "ସମସ୍ୟା")):
             meta["awaiting_complaint_slots"] = True
         if any(m in reply_low for m in ("successfully registered", "ticket number", "टिकट नंबर", "ଟିକେଟ୍ ନମ୍ବର")):
@@ -440,15 +505,15 @@ def create_app() -> FastAPI:
             session_id,
             language,
             message,
-            resp.text or "",
+            final_text,
             topic=str(meta.get("active_topic") or ""),
         )
         _voice_test_persist_turn(
             session_id,
             language,
             message,
-            resp.text or "",
-            source=str(getattr(resp, "source", "") or ""),
+            final_text,
+            source=final_source,
             grounded=bool(getattr(resp, "grounded", False)),
             topic=str(meta.get("active_topic") or ""),
             latency_ms=getattr(resp, "latency_ms", None),
@@ -463,13 +528,65 @@ def create_app() -> FastAPI:
             reply_text = f"{reply_text} {_follow}"
 
         return {
-            "text": reply_text,
-            "source": resp.source,
+            "text": final_text,
+            "source": final_source,
             "grounded": resp.grounded,
             "latency_ms": getattr(resp, "latency_ms", None),
         }
 
     _voice_test_tts_cache: dict[str, bytes] = {}
+
+    @app.get("/api/v1/voice-test/ollama-status", include_in_schema=False)
+    async def voice_test_ollama_status():
+        import httpx
+        gemma_base = os.getenv("LOCAL_GEMMA_BASE_URL", "http://127.0.0.1:8081/v1").rstrip("/")
+        ollama_base = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1").replace("/v1", "").rstrip("/")
+        ollama_model = os.getenv("OLLAMA_GEMMA_MODEL", "qwen3:1.7b")
+        gemma_info = {"available": False, "model": "gemma-4-E2B-it (D:\\Gemma)"}
+        ollama_info = {"available": False, "model": ollama_model, "models": []}
+        try:
+            async with httpx.AsyncClient(timeout=1.5) as client:
+                rg = await client.get(f"{gemma_base}/models")
+                if rg.status_code == 200:
+                    gemma_info["available"] = True
+        except Exception:
+            pass
+        try:
+            async with httpx.AsyncClient(timeout=1.5) as client:
+                r = await client.get(f"{ollama_base}/api/tags")
+                if r.status_code == 200:
+                    models = [m.get("name") for m in (r.json().get("models") or []) if m.get("name")]
+                    ollama_info["available"] = len(models) > 0
+                    ollama_info["models"] = models
+        except Exception:
+            pass
+        return {
+            "available": gemma_info["available"] or ollama_info["available"],
+            "model": gemma_info["model"] if gemma_info["available"] else ollama_info["model"],
+            "models": ollama_info["models"],
+            "gemma": gemma_info,
+            "ollama": ollama_info,
+        }
+
+    @app.post("/api/v1/voice-test/retrain", include_in_schema=False)
+    async def voice_test_retrain(payload: dict = None):
+        from fastapi.responses import JSONResponse
+        body = payload or {}
+        total = int(body.get("total_answers") or 0)
+        verified = int(body.get("verified_answers") or 0)
+        if total <= 0 or verified != total:
+            return JSONResponse(
+                status_code=400,
+                content={"error": f"All answers must be verified before retraining ({verified}/{total} verified)."},
+            )
+        from pathlib import Path
+        from services.knowledge.slm_mini_ivr_model import MODEL_PATH, slm_mini_ivr, train_slm_mini_model_from_db
+        tenant_id = os.getenv("TENANT_ID", "879e9bda-8049-4824-9aa0-fc5e9f0012d9")
+        st = await train_slm_mini_model_from_db(tenant_id=tenant_id, use_ollama=True)
+        catalog = Path(MODEL_PATH).parent / "jana_seva_spoken_catalog.json"
+        if catalog.exists():
+            st = slm_mini_ivr.merge_curated_catalog(catalog)
+        return st
 
     @app.post("/api/v1/voice-test/tts", include_in_schema=False)
     async def voice_test_tts(payload: dict):
