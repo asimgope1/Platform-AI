@@ -233,6 +233,7 @@ def _normalize_stt_entities(text: str) -> str:
     s = re.sub(r"(?i)\billegal\s+documents?\b", "legal documents", s)
     s = re.sub(r"(?i)\bstudent\s+certificates?\b", "bonafide certificate", s)
     s = re.sub(r"सूभ\s*द़?रा|सुभ\s*द़?रा|सू\s*भगदरा|सुभदरा|सुबदरा|सॉभत?दरा", "सुभद्रा", s)
+    s = re.sub(r"सुभद्रा\s+की\s+योजना", "सुभद्रा योजना", s)
     s = re.sub(r"हुयजिना|युयजिना|योजिना|हुर्युना|हुरयुना|यु+ना", "योजना", s)
     s = re.sub(r"बारहें|बारे\s*हैं|बारेम", "बारे में", s)
     s = re.sub(r"बोनफाइड|बोना\s*फाइड", "बोनाफाइड", s)
@@ -657,6 +658,11 @@ class SLMMiniIVRModel:
         self.ollama_distilled_sections = int(data.get("ollama_distilled_sections") or 0)
         self.extractive_sections = int(data.get("extractive_sections") or 0)
         self._rebuild_exact_index()
+        if not self._exact_index and hasattr(self, "merge_curated_guide_qa"):
+            try:
+                self.merge_curated_guide_qa()
+            except Exception as exc:
+                logger.debug(f"[SLM Mini IVR] Curated Q&A auto-merge skipped: {exc}")
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -755,6 +761,11 @@ class SLMMiniIVRModel:
         self.ollama_distilled_sections = ollama_count
         self.extractive_sections = extractive_count
         self._rebuild_exact_index()
+        if not self._exact_index and hasattr(self, "merge_curated_guide_qa"):
+            try:
+                self.merge_curated_guide_qa()
+            except Exception as exc:
+                logger.debug(f"[SLM Mini IVR] Curated Q&A auto-merge skipped: {exc}")
         self.save()
         logger.info(
             "[SLM Mini IVR] Trained for '%s': %d topics, %d QA pairs (ollama=%d, extractive=%d)",
@@ -841,6 +852,11 @@ class SLMMiniIVRModel:
         self.idf = self._compute_idf(self.qa_pairs)
         self.trained_at = datetime.now(timezone.utc).isoformat()
         self._rebuild_exact_index()
+        if not self._exact_index and hasattr(self, "merge_curated_guide_qa"):
+            try:
+                self.merge_curated_guide_qa()
+            except Exception as exc:
+                logger.debug(f"[SLM Mini IVR] Curated Q&A auto-merge skipped: {exc}")
         self.save()
         logger.info(
             "[SLM Mini IVR] Merged %d curated guide Q&As incl. WH variants (total qa=%d, exact_index=%d)",
