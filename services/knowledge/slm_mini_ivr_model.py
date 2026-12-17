@@ -232,6 +232,13 @@ def _normalize_stt_entities(text: str) -> str:
     s = re.sub(r"(?i)\bk\s*y\s*c\b", "KYC", s)
     s = re.sub(r"(?i)\billegal\s+documents?\b", "legal documents", s)
     s = re.sub(r"(?i)\bstudent\s+certificates?\b", "bonafide certificate", s)
+    s = re.sub(r"सूभ\s*द़?रा|सुभ\s*द़?रा|सू\s*भगदरा|सुभदरा|सुबदरा|सॉभत?दरा", "सुभद्रा", s)
+    s = re.sub(r"हुयजिना|युयजिना|योजिना|हुर्युना|हुरयुना|यु+ना", "योजना", s)
+    s = re.sub(r"बारहें|बारे\s*हैं|बारेम", "बारे में", s)
+    s = re.sub(r"बोनफाइड|बोना\s*फाइड", "बोनाफाइड", s)
+    s = re.sub(r"निबास|नीवास", "निवास", s)
+    s = re.sub(r"आधार\s*काड|अधार", "आधार", s)
+    s = re.sub(r"पैन\s*काड|पेन\s*कार्ड", "पैन कार्ड", s)
     s = re.sub(r"(?i)\baadhar\b", "Aadhaar", s)
     # Whisper mangles Aadhaar → Aadhaswara / Aadhaswar / Adhar / etc.
     s = re.sub(

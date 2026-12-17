@@ -2053,11 +2053,21 @@ class IVRCallSession:
             wav_bytes = _raw_pcm_to_wav(stt_pcm, sample_rate=PBX_SAMPLE_RATE)
             try:
                 stt_lang = None if os.getenv("IVR_AUTO_LANG_SWITCH", "false").lower() in ("1", "true", "yes") else self._language
-                stt_result = await self._audio_service.transcribe(
-                    audio_bytes=wav_bytes,
-                    filename="call_audio.wav",
-                    language=stt_lang,
-                )
+                if stt_lang in ("hi", "or"):
+                    from providers.speech_to_text.indic_conformer_onnx import IndicConformerONNXSpeechToTextAdapter
+                    if not hasattr(self, "_indic_stt_adapter") or self._indic_stt_adapter is None:
+                        self._indic_stt_adapter = IndicConformerONNXSpeechToTextAdapter()
+                    stt_result = await self._indic_stt_adapter.transcribe(
+                        audio_bytes=wav_bytes,
+                        filename="call_audio.wav",
+                        language=stt_lang,
+                    )
+                else:
+                    stt_result = await self._audio_service.transcribe(
+                        audio_bytes=wav_bytes,
+                        filename="call_audio.wav",
+                        language=stt_lang,
+                    )
                 self._last_stt_result = stt_result if isinstance(stt_result, dict) else {"text": str(stt_result or "")}
                 if getattr(self, "_turn_latency", None):
                     self._turn_latency.mark("whisper_stt_complete")
