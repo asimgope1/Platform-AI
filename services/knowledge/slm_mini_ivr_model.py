@@ -664,6 +664,59 @@ class SLMMiniIVRModel:
             except Exception as exc:
                 logger.debug(f"[SLM Mini IVR] Curated Q&A auto-merge skipped: {exc}")
 
+    def _neural_match(self, query: str, min_sim: float = 0.80) -> Optional[Dict[str, Any]]:
+        """Multilingual neural embedding fallback (intfloat/multilingual-e5-base) over curated Q&As."""
+        if not query or not self.qa_pairs:
+            return None
+        try:
+            import numpy as np
+            from sentence_transformers import SentenceTransformer
+        except Exception:
+            return None
+
+        if not hasattr(self, "_neural_model") or self._neural_model is None:
+            try:
+                self._neural_model = SentenceTransformer("intfloat/multilingual-e5-base")
+            except Exception:
+                return None
+
+        if not hasattr(self, "_neural_index") or self._neural_index is None:
+            seen_ans = set()
+            entries = []
+            for e in self.qa_pairs:
+                ans = str(e.get("answer") or "").strip()
+                q = str(e.get("question") or "").strip()
+                if not ans or not q or ans in seen_ans:
+                    continue
+                seen_ans.add(ans)
+                entries.append(e)
+                if len(entries) >= 400:
+                    break
+            if not entries:
+                return None
+            embs = self._neural_model.encode(
+                ["passage: " + str(e.get("question") or "") for e in entries],
+                normalize_embeddings=True,
+                batch_size=64,
+            )
+            self._neural_index = (entries, np.asarray(embs, dtype=np.float32))
+
+        entries, mat = self._neural_index
+        q_emb = self._neural_model.encode("query: " + query, normalize_embeddings=True)
+        sims = mat @ np.asarray(q_emb, dtype=np.float32)
+        best_idx = int(np.argmax(sims))
+        best_sim = float(sims[best_idx])
+        if best_sim < min_sim:
+            return None
+        best = entries[best_idx]
+        return SLMResponse(
+            text=str(best.get("answer") or ""),
+            confidence=round(best_sim, 3),
+            section=str(best.get("topic") or "general"),
+            source="slm_neural_e5",
+            matched_question=str(best.get("question") or ""),
+        )
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             "version": "1.0",
@@ -1393,6 +1446,9 @@ class SLMMiniIVRModel:
                 )
             return SLMResponse(text=msg, confidence=1.0, section="_meta", source="slm_meta")
 
+        neural_hit = self._neural_match(query)
+        if neural_hit is not None:
+            return neural_hit
         return None
 
     def answer(
