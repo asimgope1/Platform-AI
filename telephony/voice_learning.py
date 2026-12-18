@@ -179,6 +179,12 @@ def is_non_informative_transcript(text: str) -> bool:
         return False
     if _QUESTION_OR_INTENT.search(joined):
         return False
+    if re.search(
+        r"(?:क्या|कैसे|कब|कहाँ|कहां|कौन|कितना|कितने|बताइए|बताओ|सुभद्रा|योजना|आय|जाति|निवास|पैन|आधार|वोटर|बोनाफाइड|"
+        r"କଣ|କେତେ|କେମିତି|କେଉଁଠି|କୁହନ୍ତୁ|ସୁଭଦ୍ରା|ଯୋଜନା|ଆୟ|ଜାତି|ବାସସ୍ଥାନ|ପାନ୍|ଆଧାର|ଭୋଟର)",
+        raw,
+    ):
+        return False
     try:
         from services.knowledge.slm_mini_ivr_model import _service_entities
 

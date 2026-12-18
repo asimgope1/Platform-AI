@@ -664,9 +664,14 @@ class SLMMiniIVRModel:
             except Exception as exc:
                 logger.debug(f"[SLM Mini IVR] Curated Q&A auto-merge skipped: {exc}")
 
-    def _neural_match(self, query: str, min_sim: float = 0.80) -> Optional[Dict[str, Any]]:
+    def _neural_match(self, query: str, language: str = "en", min_sim: float = 0.80) -> Optional[SLMResponse]:
         """Multilingual neural embedding fallback (intfloat/multilingual-e5-base) over curated Q&As."""
         if not query or not self.qa_pairs:
+            return None
+        # Skip neural match on short follow-ups with no explicit topic/entity so CAG+RAG keeps conversation context
+        if len(query.split()) <= 5 and not _service_entities(query) and not any(
+            k in query for k in ("सुभद्रा", "आय", "जाति", "निवास", "पैन", "आधार", "वोटर", "बोनाफाइड", "ସୁଭଦ୍ରା", "ଆୟ", "ଜାତି", "ବାସସ୍ଥାନ", "ପାନ୍", "ଆଧାର", "ଭୋଟର")
+        ):
             return None
         try:
             import numpy as np
@@ -679,6 +684,48 @@ class SLMMiniIVRModel:
                 self._neural_model = SentenceTransformer("intfloat/multilingual-e5-base")
             except Exception:
                 return None
+
+        # Check language-specific multilingual_kb.json first for hi / or
+        if language in ("hi", "or"):
+            kb_path = Path("data/multilingual_kb.json")
+            if not kb_path.exists():
+                return None
+            if not hasattr(self, "_ml_kb_cache"):
+                self._ml_kb_cache = {}
+            if language not in self._ml_kb_cache:
+                try:
+                    recs = [
+                        r for r in json.loads(kb_path.read_text(encoding="utf-8"))
+                        if r.get("language") == language and r.get("answer") and r.get("question")
+                    ]
+                except Exception:
+                    recs = []
+                if recs:
+                    embs = self._neural_model.encode(
+                        ["passage: " + str(r["question"]) for r in recs],
+                        normalize_embeddings=True,
+                        batch_size=64,
+                    )
+                    self._ml_kb_cache[language] = (recs, np.asarray(embs, dtype=np.float32))
+                else:
+                    self._ml_kb_cache[language] = ([], None)
+            recs, mat = self._ml_kb_cache[language]
+            if not recs or mat is None:
+                return None
+            q_emb = self._neural_model.encode("query: " + query, normalize_embeddings=True)
+            sims = mat @ np.asarray(q_emb, dtype=np.float32)
+            best_idx = int(np.argmax(sims))
+            best_sim = float(sims[best_idx])
+            if best_sim < min_sim:
+                return None
+            best = recs[best_idx]
+            return SLMResponse(
+                text=str(best["answer"]),
+                confidence=round(best_sim, 3),
+                section=str(best.get("topic") or "general"),
+                source="slm_multilingual_kb",
+                matched_question=str(best["question"]),
+            )
 
         if not hasattr(self, "_neural_index") or self._neural_index is None:
             seen_ans = set()
@@ -929,6 +976,8 @@ class SLMMiniIVRModel:
         q = " ".join((query or "").lower().split()).strip(" ?!.,")
         if not q:
             return None
+        if language != "en":
+            return self._neural_match(query, language=language)
 
         hl = self.helpline_name or "AI Helpline"
         lang = (language or "en").lower()
@@ -1446,9 +1495,10 @@ class SLMMiniIVRModel:
                 )
             return SLMResponse(text=msg, confidence=1.0, section="_meta", source="slm_meta")
 
-        neural_hit = self._neural_match(query)
-        if neural_hit is not None:
-            return neural_hit
+        if language == "en":
+            neural_hit = self._neural_match(query)
+            if neural_hit is not None:
+                return neural_hit
         return None
 
     def answer(
@@ -1463,6 +1513,8 @@ class SLMMiniIVRModel:
         meta = self.answer_meta(query, language=language, conversation_history=conversation_history)
         if meta is not None:
             return meta
+        if language != "en":
+            return None
 
         try:
             from services.conversation.answer_cache import is_off_topic_question

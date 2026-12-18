@@ -2555,10 +2555,14 @@ class IVRRAGMiniModelAdapter(BaseChatAdapter):
             t0 = time.perf_counter()
             ans = ""
             if is_ollama_url(base_url):
-                ans = (await ollama_chat(
-                    base_url, model_name, [{"role": "user", "content": prompt}],
-                    temperature=0.0, max_tokens=8, timeout=timeout_sec,
-                )).lower()
+                ans = (
+                    (
+                        await ollama_chat(
+                            base_url, model_name, [{"role": "user", "content": prompt}],
+                            temperature=0.0, max_tokens=8, timeout=timeout_sec,
+                        )
+                    ) or ""
+                ).lower()
             else:
                 async with httpx.AsyncClient(timeout=timeout_sec) as client:
                     resp = await client.post(
@@ -2582,7 +2586,7 @@ class IVRRAGMiniModelAdapter(BaseChatAdapter):
                     return "rag"
         except Exception as exc:
             logger.warning(
-                f"[IVR] Gemma topic check failed/timed out ({type(exc).__name__}); "
+                f"[IVR] Gemma topic check failed/timed out ({type(exc).__name__}: {exc}); "
                 f"falling back to extractive RAG."
             )
         return None

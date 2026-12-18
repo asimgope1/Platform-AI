@@ -39,6 +39,7 @@ def _payload(
     temperature: Optional[float],
     max_tokens: Optional[int],
     response_format: Optional[str],
+    think: Optional[bool] = None,
 ) -> Dict[str, Any]:
     options: Dict[str, Any] = {"num_ctx": ollama_num_ctx()}
     if temperature is not None:

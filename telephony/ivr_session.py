@@ -3063,6 +3063,9 @@ class IVRCallSession:
             f"[IVR] 💬 Reply Sentiment: sentiment={active_emotion} trend={active_trend} "
             f"satisfaction={sat_str} tts_rate={tts_rate} tts_pitch={tts_pitch}"
         )
+        if reply_text:
+            reply_text = re.sub(r"\*+|`+|#+\s*", "", reply_text)
+            reply_text = re.sub(r"\s{2,}", " ", reply_text).strip()
         logger.info(f"[IVR] AI reply (emotion={active_emotion}, trend={active_trend}): '{reply_text}'")
 
         # Keep rolling history

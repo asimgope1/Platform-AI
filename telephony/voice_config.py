@@ -26,7 +26,7 @@ VOICE_CONFIGS: Dict[str, VoiceConfig] = {
     "hi": VoiceConfig(
         language="hi",
         provider="edge_tts",
-        voice="hi-IN-SwaraNeural",
+        voice="en-IN-NeerjaNeural",
         rate="-4%",
         pitch="+0Hz",
         fallback_voice="Lekha",
