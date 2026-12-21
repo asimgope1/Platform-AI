@@ -615,12 +615,12 @@ def _resolve_multilang_followup(query: str, conversation_history: Optional[Seque
     if not q:
         return ""
     intent_rules = [
-        (("आवेदन कैसे", "अप्लाई कैसे", "कैसे आवेदन", "कैसे करे", "कैसे करें", "कैसे बनेगा", "ଆବେଦନ କେମିତି", "କେମିତି କରିବି"), "how to apply"),
-        (("दस्तावेज", "दस्तावेज़", "कागज", "कागज़", "डॉक्यूमेंट", "ଡକୁମେଣ୍ଟ", "କାଗଜପତ୍ର"), "what documents are required"),
-        (("पात्रता", "योग्यता", "कौन पात्र", "ଯୋଗ୍ୟତା", "କିଏ ଯୋଗ୍ୟ"), "who is eligible"),
-        (("फीस", "शुल्क", "कितना पैसा", "कितना खर्च", "ଫି", "ଖର୍ଚ୍ଚ"), "what is the fee"),
-        (("स्थिति", "स्टेटस", "कब मिलेगा", "ସ୍ଥିତି", "ଷ୍ଟାଟସ୍", "କେବେ ମିଳିବ"), "how to check status"),
-        (("कितना समय", "कितने दिन", "କେତେ ଦିନ", "କେତେ ସମୟ"), "how long does it take"),
+        (("आवेदन कैसे", "अप्लाई कैसे", "कैसे आवेदन", "कैसे करे", "कैसे करें", "कैसे बनेगा", "aavedan kaise", "apply kaise", "kaise apply", "kaise kare", "kaise karen", "kaise banega", "how to apply", "ଆବେଦନ କେମିତି", "କେମିତି କରିବି"), "how to apply"),
+        (("दस्तावेज", "दस्तावेज़", "कागज", "कागज़", "डॉक्यूमेंट", "dastavej", "kagaj", "kagaz", "document", "ଡକୁମେଣ୍ଟ", "କାଗଜପତ୍ର"), "what documents are required"),
+        (("पात्रता", "योग्यता", "कौन पात्र", "patrata", "yogyata", "kaun patra", "eligib", "ଯୋଗ୍ୟତା", "କିଏ ଯୋଗ୍ୟ"), "who is eligible"),
+        (("फीस", "शुल्क", "कितना पैसा", "कितना खर्च", "fees", "fee", "shulk", "kitna paisa", "kitna kharch", "ଫି", "ଖର୍ଚ୍ଚ"), "what is the fee"),
+        (("स्थिति", "स्टेटस", "कब मिलेगा", "sthiti", "status", "kab milega", "ସ୍ଥିତି", "ଷ୍ଟାଟସ୍", "କେବେ ମିଳିବ"), "how to check status"),
+        (("कितना समय", "कितने दिन", "kitna samay", "kitna time", "kitne din", "କେତେ ଦିନ", "କେତେ ସମୟ"), "how long does it take"),
     ]
     en_intent = ""
     for keys, en_phrase in intent_rules:
@@ -656,25 +656,22 @@ def _resolve_multilang_followup(query: str, conversation_history: Optional[Seque
 
 
 def _slm_translate(text: str, src_lang: str, dst_lang: str) -> str:
-    """Translate short IVR queries/answers via local Ollama for English SLM fallback."""
+    """Translate short IVR queries/answers via OpenRouter (if configured) or local Ollama."""
     t = (text or "").strip()
     if not t or src_lang == dst_lang:
         return t
     import os
     import requests as _req
 
-    base = os.getenv("OLLAMA_BASE_URL", "http://192.168.1.102:11434/v1").rstrip("/")
-    chat_url = base[:-3] + "/api/chat" if base.endswith("/v1") else base + "/api/chat"
-    model = os.getenv("OLLAMA_GEMMA_MODEL", "gemma2:2b")
     if dst_lang == "en":
         prompt = (
-            f"Translate this {src_lang} phone-call question into concise natural English. "
+            f"Translate this {src_lang} or Hinglish (Hindi written in English letters) phone-call question into concise natural English. "
             "Output ONLY the English translation.\n\nText: " + t
         )
     elif dst_lang == "hi":
         prompt = (
             "Translate into natural, polite spoken Hindi (Devanagari) as a human phone-support agent. "
-            "Do NOT translate 'Sure' as 'सूर' (use 'जी हाँ,' or start directly). "
+            "Do NOT translate 'Sure' as 'सूर' (use 'बिल्कुल,' or 'जी हाँ,' or start directly). "
             "Keep Subhadra -> सुभद्रा, PAN -> पैन कार्ड, eDistrict -> ई-डिस्ट्रिक्ट. "
             "Output ONLY the Hindi translation.\n\nText: " + t
         )
@@ -684,6 +681,36 @@ def _slm_translate(text: str, src_lang: str, dst_lang: str) -> str:
             "Keep Subhadra -> ସୁଭଦ୍ରା, PAN -> ପାନ୍ କାର୍ଡ, eDistrict -> ଇ-ଡିଷ୍ଟ୍ରିକ୍ଟ. "
             "Output ONLY the Odia translation.\n\nText: " + t
         )
+
+    or_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    if or_key:
+        or_base = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+        or_model = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+        try:
+            r = _req.post(
+                f"{or_base}/chat/completions",
+                headers={"Authorization": f"Bearer {or_key}", "Content-Type": "application/json"},
+                json={
+                    "model": or_model,
+                    "temperature": 0.1,
+                    "max_tokens": 350,
+                    "messages": [{"role": "user", "content": prompt}],
+                },
+                timeout=12,
+            )
+            if r.status_code == 200:
+                choices = r.json().get("choices") or []
+                if choices:
+                    out = ((choices[0].get("message") or {}).get("content") or "").strip()
+                    out = re.sub(r"\*+|`+|#+\s*", "", out).strip()
+                    if out:
+                        return out
+        except Exception as exc:
+            logger.debug("[SLM Translate/OpenRouter] %s->%s failed: %s", src_lang, dst_lang, exc)
+
+    base = os.getenv("OLLAMA_BASE_URL", "http://192.168.1.102:11434/v1").rstrip("/")
+    chat_url = base[:-3] + "/api/chat" if base.endswith("/v1") else base + "/api/chat"
+    model = os.getenv("OLLAMA_GEMMA_MODEL", "gemma2:2b")
     try:
         r = _req.post(
             chat_url,
@@ -1637,8 +1664,6 @@ class SLMMiniIVRModel:
                                 section=en_resp.section,
                                 source=f"{en_resp.source}_translated",
                                 matched_question=en_resp.matched_question,
-                                topic=en_resp.topic,
-                                needs_clarification=en_resp.needs_clarification,
                             )
             return None
 

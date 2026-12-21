@@ -48,7 +48,7 @@ class OpenAICompatibleChatAdapter(BaseChatAdapter):
             self.num_ctx = int(num_ctx) if num_ctx else None
         except (TypeError, ValueError):
             self.num_ctx = None
-        self.use_native_ollama = bool(self.is_ollama and self.num_ctx)
+        self.use_native_ollama = bool(self.is_ollama and self.num_ctx and "openrouter.ai" not in (self.base_url or "").lower())
 
     def _get_headers(self) -> Dict[str, str]:
         headers = {"Content-Type": "application/json"}

@@ -38,16 +38,16 @@ model_aliases:
 
   gemma2:
     provider: windows_ollama
-    model: qwen3:1.7b
-    description: "Fast lightweight Gemma 2B model running via Ollama on Windows host (completion only, no tool calling)"
+    model: openai/gpt-4o-mini
+    description: "Fast OpenRouter gpt-4o-mini model for low-latency IVR synthesis"
     capabilities:
       - chat
       - streaming
 
   gemma-guide:
     provider: ollama_guide
-    model: qwen3:1.7b
-    description: "Gemma for full-guide / section-context IVR answers; separate endpoint keeps its prompt cache warm"
+    model: openai/gpt-4o-mini
+    description: "OpenRouter gpt-4o-mini for full-guide / section-context IVR answers"
     capabilities:
       - chat
       - streaming
@@ -97,6 +97,7 @@ providers:
   windows_ollama:
     type: openai_compatible
     base_url_env: OLLAMA_BASE_URL
+    api_key_env: OPENROUTER_API_KEY
     base_url: http://192.168.1.141:11434/v1
     api_key: ollama
     timeout_seconds: 120.0
@@ -108,6 +109,7 @@ providers:
     type: openai_compatible
     # Dedicated Ollama instance/slot for guide traffic; falls back to the main Ollama server.
     base_url_env: IVR_GUIDE_OLLAMA_BASE_URL,OLLAMA_BASE_URL
+    api_key_env: OPENROUTER_API_KEY
     base_url: http://192.168.1.141:11434/v1
     api_key: ollama
     timeout_seconds: 120.0
