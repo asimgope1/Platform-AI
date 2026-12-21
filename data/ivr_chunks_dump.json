@@ -1192,22 +1192,6 @@
     }
   },
   {
-    "id": "e38ac566-aa0c-4e31-8846-c09c85ad7bb7",
-    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
-    "document_title": "Continuous Voice Call Learnings",
-    "source_type": "voice_call",
-    "chunk_index": 66,
-    "content": "Call Conversation Episode [Session b82d1d41-1ea9-418f-8358-0c64c85c8fea]:\nService Category: bonafide_certificate\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Bonafide Certificate. Please ask your question, I'm listening.\nCaller: I need a one of a certificate forest policy, how can I get one?\nAssistant: The status of complaint ticket 11 is New. Is there anything else I can help you with today?\nCaller: PAN\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty.\nCaller: Good for opening, bank account.\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty.\nKey Inquiries: I need a one of a certificate forest policy, how can I get one?, PAN, Good for opening, bank account.",
-    "meta": {
-      "type": "conversation_episode",
-      "call_uuid": "b82d1d41-1ea9-418f-8358-0c64c85c8fea",
-      "category": "bonafide_certificate",
-      "language": "en",
-      "turn_count": 7,
-      "verified": true
-    }
-  },
-  {
     "id": "78de655a-882e-4682-8686-7673743c635d",
     "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
     "document_title": "Continuous Voice Call Learnings",
@@ -1220,6 +1204,22 @@
       "category": "legal_documents",
       "language": "en",
       "turn_count": 20,
+      "verified": true
+    }
+  },
+  {
+    "id": "e38ac566-aa0c-4e31-8846-c09c85ad7bb7",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 66,
+    "content": "Call Conversation Episode [Session b82d1d41-1ea9-418f-8358-0c64c85c8fea]:\nService Category: bonafide_certificate\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Bonafide Certificate. Please ask your question, I'm listening.\nCaller: I need a one of a certificate forest policy, how can I get one?\nAssistant: The status of complaint ticket 11 is New. Is there anything else I can help you with today?\nCaller: PAN\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty.\nCaller: Good for opening, bank account.\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty.\nKey Inquiries: I need a one of a certificate forest policy, how can I get one?, PAN, Good for opening, bank account.",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "b82d1d41-1ea9-418f-8358-0c64c85c8fea",
+      "category": "bonafide_certificate",
+      "language": "en",
+      "turn_count": 7,
       "verified": true
     }
   },
@@ -1240,22 +1240,6 @@
     }
   },
   {
-    "id": "c598e6fe-c820-46d8-a108-0075ebb5f567",
-    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
-    "document_title": "Continuous Voice Call Learnings",
-    "source_type": "voice_call",
-    "chunk_index": 69,
-    "content": "Call Conversation Episode [Session aaeb3fb3-f727-4d01-9e73-42de776a9c52]:\nService Category: legal_documents\nLanguage: en\nDialogue Consultation Flow:\nCaller: Do I prepare a legal document without knowing which document type I need?\nAssistant: Understood. Just to confirm, would you like me to proceed with this request for you?\nCaller: Can I prepare a legal document without knowing which document I find it?\nAssistant: Understood. Just to confirm, would you like me to proceed with this request for you?\nCaller: PAN,\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty.\nCaller: What happened after I provide my all documents?\nAssistant: You'll need proof of identity, address, and date of birth. For correction or reprint, please bring your existing PAN details.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Do I need to verify the agreement before she greenish her?\nAssistant: Come to a Jana Seva Kendra — the centre helps prepare the paper, then you complete it before the concerned office.\nCaller: Should I check the droughts before shining it?\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: It is time duty required for every legal document.\nAssistant: All parties whose consent/signature is legally required should be identified and available. Specific eligibility, stamp duty, registration and witness requirements depend on document type and applicable law.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: It's registration, compulsory for every agreement.\nAssistant: People come for affidavits, agreements, powers of attorney, wills, and notarisation help.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nKey Inquiries: Do I prepare a legal document without knowing which document type I need?, Can I prepare a legal document without knowing which document I find it?, PAN,, What happened after I provide my all documents?",
-    "meta": {
-      "type": "conversation_episode",
-      "call_uuid": "aaeb3fb3-f727-4d01-9e73-42de776a9c52",
-      "category": "legal_documents",
-      "language": "en",
-      "turn_count": 20,
-      "verified": true
-    }
-  },
-  {
     "id": "d9f766bc-857a-4e4f-b138-354a5e3aec04",
     "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
     "document_title": "Continuous Voice Call Learnings",
@@ -1268,6 +1252,22 @@
       "category": "bonafide_certificate",
       "language": "en",
       "turn_count": 11,
+      "verified": true
+    }
+  },
+  {
+    "id": "c598e6fe-c820-46d8-a108-0075ebb5f567",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 69,
+    "content": "Call Conversation Episode [Session aaeb3fb3-f727-4d01-9e73-42de776a9c52]:\nService Category: legal_documents\nLanguage: en\nDialogue Consultation Flow:\nCaller: Do I prepare a legal document without knowing which document type I need?\nAssistant: Understood. Just to confirm, would you like me to proceed with this request for you?\nCaller: Can I prepare a legal document without knowing which document I find it?\nAssistant: Understood. Just to confirm, would you like me to proceed with this request for you?\nCaller: PAN,\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty.\nCaller: What happened after I provide my all documents?\nAssistant: You'll need proof of identity, address, and date of birth. For correction or reprint, please bring your existing PAN details.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Do I need to verify the agreement before she greenish her?\nAssistant: Come to a Jana Seva Kendra — the centre helps prepare the paper, then you complete it before the concerned office.\nCaller: Should I check the droughts before shining it?\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: It is time duty required for every legal document.\nAssistant: All parties whose consent/signature is legally required should be identified and available. Specific eligibility, stamp duty, registration and witness requirements depend on document type and applicable law.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: It's registration, compulsory for every agreement.\nAssistant: People come for affidavits, agreements, powers of attorney, wills, and notarisation help.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nKey Inquiries: Do I prepare a legal document without knowing which document type I need?, Can I prepare a legal document without knowing which document I find it?, PAN,, What happened after I provide my all documents?",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "aaeb3fb3-f727-4d01-9e73-42de776a9c52",
+      "category": "legal_documents",
+      "language": "en",
+      "turn_count": 20,
       "verified": true
     }
   },
@@ -1960,22 +1960,6 @@
     }
   },
   {
-    "id": "061e3174-8e0b-47c8-ab6c-871f0a6e8421",
-    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
-    "document_title": "Continuous Voice Call Learnings",
-    "source_type": "voice_call",
-    "chunk_index": 114,
-    "content": "Call Conversation Episode [Session 06203bf4-f278-456c-b208-1d45caab0cb2]:\nService Category: income_certificate\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Income Certificate. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: I will give the income certificate to the application\nAssistant: Check the rejection reason and status against your eDistrict application reference. Correct the missing or inconsistent income and identity proofs, then resubmit or make a fresh application as the portal or concerned Tahasil directs. If the reason is unclear, contact that Tahasil or use the eDistrict grievance channel. Would you also like to know about documents, whose income is counted, how to apply, or student cases? Or do you have another question?\nCaller: I live in a night shelter, so can I apply for an income certificate or voter ID card\nAssistant: 1. Income Certificate — Answer: An income certificate is an official record of an individual’s or family’s annual income, commonly used for schemes, scholarships and social-security benefits. 2. Income Certificate — Answer: Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C SC or Jana Seva Kendra. Keep the application reference to track it.\nKey Inquiries: I will give the income certificate to the application, I live in a night shelter, so can I apply for an income certificate or voter ID card",
-    "meta": {
-      "type": "conversation_episode",
-      "call_uuid": "06203bf4-f278-456c-b208-1d45caab0cb2",
-      "category": "income_certificate",
-      "language": "en",
-      "turn_count": 5,
-      "verified": true
-    }
-  },
-  {
     "id": "81f230bd-5996-47a6-a32e-e952f523ad66",
     "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
     "document_title": "Continuous Voice Call Learnings",
@@ -1988,6 +1972,22 @@
       "category": "caste_certificate",
       "language": "en",
       "turn_count": 9,
+      "verified": true
+    }
+  },
+  {
+    "id": "061e3174-8e0b-47c8-ab6c-871f0a6e8421",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 114,
+    "content": "Call Conversation Episode [Session 06203bf4-f278-456c-b208-1d45caab0cb2]:\nService Category: income_certificate\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Income Certificate. You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0 or say go back to previous menu. What do you need?\nCaller: I will give the income certificate to the application\nAssistant: Check the rejection reason and status against your eDistrict application reference. Correct the missing or inconsistent income and identity proofs, then resubmit or make a fresh application as the portal or concerned Tahasil directs. If the reason is unclear, contact that Tahasil or use the eDistrict grievance channel. Would you also like to know about documents, whose income is counted, how to apply, or student cases? Or do you have another question?\nCaller: I live in a night shelter, so can I apply for an income certificate or voter ID card\nAssistant: 1. Income Certificate — Answer: An income certificate is an official record of an individual’s or family’s annual income, commonly used for schemes, scholarships and social-security benefits. 2. Income Certificate — Answer: Register or sign in at edistrict.odisha.gov.in, choose Issuance of Income Certificate, complete the form, and upload the applicable income proofs. You may also take help at a C SC or Jana Seva Kendra. Keep the application reference to track it.\nKey Inquiries: I will give the income certificate to the application, I live in a night shelter, so can I apply for an income certificate or voter ID card",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "06203bf4-f278-456c-b208-1d45caab0cb2",
+      "category": "income_certificate",
+      "language": "en",
+      "turn_count": 5,
       "verified": true
     }
   },
@@ -3688,6 +3688,374 @@
     }
   },
   {
+    "id": "296d51bd-72e7-4f9e-ae68-d22aae317854",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 222,
+    "content": "Call Conversation Episode [Session 5096f13a-c32f-44c5-bed2-8929912814b6]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: यूज बदरा, है, बारे नाब पडाटा है\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nKey Inquiries: यूज बदरा, है, बारे नाब पडाटा है",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "5096f13a-c32f-44c5-bed2-8929912814b6",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 4,
+      "verified": true
+    }
+  },
+  {
+    "id": "39acb6fb-6d4c-4b8d-b8f1-fcf32ba822ce",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 223,
+    "content": "Call Conversation Episode [Session dececb4a-d3ba-42ec-bebf-2d6ef5f1606e]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: अजि सूभत्बत्य रही ये दीना के बारें बताएगी रुक\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: अजि सूभत्बत्य रही ये दीना के बारें बताएगी रुक",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "dececb4a-d3ba-42ec-bebf-2d6ef5f1606e",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "5fc99c9d-7e1e-4cd7-a1ff-993392a63c30",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 224,
+    "content": "Call Conversation Episode [Session 36f7c81f-2b3e-4d0b-b4c3-adfb039821c7]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: सूभ द़्रा, हुयजिना के बारहें, बताएए. अग, वागरी, या जो जुस्बस्म्थी रस्स्रिए, अर्रीवा\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nKey Inquiries: सूभ द़्रा, हुयजिना के बारहें, बताएए. अग, वागरी, या जो जुस्बस्म्थी रस्स्रिए, अर्रीवा",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "36f7c81f-2b3e-4d0b-b4c3-adfb039821c7",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 4,
+      "verified": true
+    }
+  },
+  {
+    "id": "3946ae39-5ccb-40e6-8b36-6b8ef4eba939",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 225,
+    "content": "Call Conversation Episode [Session 612c8403-8f70-46fe-8597-d2bd76285e2b]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: मूझे सॉभत्दरा, हुर्युना के बारेम बताएए, अगर पर वोगा\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nCaller: अगर देख्छान, में जब आर लिए बज़़ तो रग्दे पुर, कि जो जर वीवेष पर जुताए, क्चिजोडर �\nKey Inquiries: मूझे सॉभत्दरा, हुर्युना के बारेम बताएए, अगर पर वोगा, अगर देख्छान, में जब आर लिए बज़़ तो रग्दे पुर, कि जो जर वीवेष पर जुताए, क्चिजोडर �",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "612c8403-8f70-46fe-8597-d2bd76285e2b",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 4,
+      "verified": true
+    }
+  },
+  {
+    "id": "303afad6-5cb2-4c82-afe6-b8ebeeaa5bab",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 226,
+    "content": "Call Conversation Episode [Session d852b8ed-229e-4856-9882-da43f1d1705d]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nCaller: मूझे सू भज़रा, யो जनके बारे में बताएए\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: मूझे सू भज़रा, யो जनके बारे में बताएए",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "d852b8ed-229e-4856-9882-da43f1d1705d",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "46d2dc17-5cf0-4f2f-ba3a-6a3245ad6b53",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 227,
+    "content": "Call Conversation Episode [Session 375f0032-0c95-47b6-8bdf-3839637f7e70]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: मूझे सू भग्दरा, । युुना के बारे में बताएए, अगर वादा\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: मूझे सू भग्दरा, । युुना के बारे में बताएए, अगर वादा",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "375f0032-0c95-47b6-8bdf-3839637f7e70",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "5570a90a-1b0c-48d8-a63c-9a09aa724345",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 228,
+    "content": "Call Conversation Episode [Session 8c2c35a8-618d-4126-afcf-0a46dd1735ff]:\nService Category: informational\nLanguage: en\nDialogue Consultation Flow:\nCaller: What documents are needed or residence certificates\nAssistant: Bring any accepted residence proofs such as Aadhaar or voter ID, ration card, electricity or water bill, R O R or land records, bank passbook first page, lease agreement, or similar — plus photo and signature as asked. Would you also like to know about documents, how to apply, validity, or where to submit? Or do you have another question?\nCaller: List of documents for the residence, particularly\nAssistant: Bring any accepted residence proofs such as Aadhaar or voter ID, ration card, electricity or water bill, R O R or land records, bank passbook first page, lease agreement, or similar — plus photo and signature as asked. Would you also like to know about documents, how to apply, validity, or where to submit? Or do you have another question?\nCaller: Do I need Aadhaar for residence certificate\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: Photo under signature is mandatory for applying residence certificate\nAssistant: You'll need it when school, a scheme, or another office asks you to prove where you live. Would you also like to know about documents, how to apply, validity, or where to submit? Or do you have another question?\nCaller: Photo under signature is mandatory for applying the residence certificate\nAssistant: You'll need it when school, a scheme, or another office asks you to prove where you live. Would you also like to know about documents, how to apply, validity, or where to submit? Or do you have another question?\nCaller: How many passport photos needed for applying residence certificate\nAssistant: You'll need it when school, a scheme, or another office asks you to prove where you live. Would you also like to know about documents, how to apply, validity, or where to submit? Or do you have another question?\nCaller: Subhadra Scheme\nAssistant: Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nCaller: Is passport size, photo needed for applying Subhadra\nAssistant: It is meant to financially empower women in Odisha with direct benefit support, digital inclusion, and a Subhadra card — not a pregnancy-only scheme. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nCaller: Customer support size photo is needed for applying Subhadra scheme\nAssistant: It is meant to financially empower women in Odisha with direct benefit support, digital inclusion, and a Subhadra card — not a pregnancy-only scheme. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nCaller: Is passport size, photon needed for applying Subhadra scheme? Yes or no\nAssistant: 1. Answer: It is meant to financially empower women in Odisha with direct benefit support, digital inclusion, and a Subhadra card — not a pregnancy-only scheme. 2. Answer: For Subhadra, the applicant must be at least twenty-one years old and below sixty on the qualifying date. The date of birth recorded in Aadhaar is used to decide age. Receiving the benefit is not a guarantee; approval rests with the concerned office. Would you also like to know about eligibility, documents, benefit amount, or how to apply? Or do you have another question?\nKey Inquiries: What documents are needed or residence certificates, List of documents for the residence, particularly, Do I need Aadhaar for residence certificate, Photo under signature is mandatory for applying residence certificate",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "8c2c35a8-618d-4126-afcf-0a46dd1735ff",
+      "category": "informational",
+      "language": "en",
+      "turn_count": 20,
+      "verified": true
+    }
+  },
+  {
+    "id": "63cefc3a-3931-4684-b15a-f94b117e2ec8",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 229,
+    "content": "Call Conversation Episode [Session 1ebefbcf-c58b-4687-b445-f396515398d1]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: मूझे सॉभत्दरा,विु्जणा के बारे में बताएए. सौभ्थरा मेरे लिए पच्छाया आता\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: मूझे सॉभत्दरा,विु्जणा के बारे में बताएए. सौभ्थरा मेरे लिए पच्छाया आता",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "1ebefbcf-c58b-4687-b445-f396515398d1",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "6c30f9d9-bcb1-483a-9c7f-84d4961970dc",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 230,
+    "content": "Call Conversation Episode [Session c230f578-97ce-4368-877b-88f8347112b7]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: सुभद्रा योजना क्या है\nAssistant: Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme.\nCaller: जी इसकी पात्रता बताइए\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: सुभद्रा योजना क्या है, जी इसकी पात्रता बताइए",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "c230f578-97ce-4368-877b-88f8347112b7",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "073c0682-1809-4e49-a40b-c62b88411fa5",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 231,
+    "content": "Call Conversation Episode [Session 16170e28-b4f4-4a5c-87cf-d890a8292bae]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. क्या आप आवेदन कैसे करें, सुधार, आधार से लिंक, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nCaller: आवेदन कैसे करें\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: पैन कार्ड कैसे अप्लाई करें, आवेदन कैसे करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "16170e28-b4f4-4a5c-87cf-d890a8292bae",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "3d3aacb0-1bc7-4c48-a8b9-e77bb2adf7e4",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 232,
+    "content": "Call Conversation Episode [Session 381f5512-cf39-48e2-a795-1b5df3ce2965]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड आवेदन कैसे करें\nAssistant: Yes — we can help with a new PAN, a correction, or a reprint. One important thing: never apply for a second PAN if you already have one — having more than one can attract a heavy penalty. क्या आप आवेदन कैसे करें, सुधार, आधार से लिंक, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nKey Inquiries: पैन कार्ड आवेदन कैसे करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "381f5512-cf39-48e2-a795-1b5df3ce2965",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "7ae3459d-aed0-4b08-81eb-2cb75e6f1d7e",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 233,
+    "content": "Call Conversation Episode [Session e79d761a-c88a-4a92-b16c-49050a11bd48]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: Caller: Okay, what is the Subhad Mini-model draft: I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration. क्या आप आवेदन कैसे करें, सुधार, आधार से लिंक, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nCaller: आवेदन कैसे करें\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: पैन कार्ड कैसे अप्लाई करें, आवेदन कैसे करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "e79d761a-c88a-4a92-b16c-49050a11bd48",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "891762e0-4191-4d87-a458-b9375530aa9a",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 234,
+    "content": "Call Conversation Episode [Session 662140b6-530a-4f6a-97ed-7524304c712a]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: Caller: Okay, what is the Subhad Mini-model draft: I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration. क्या आप आवेदन कैसे करें, सुधार, आधार से लिंक, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nCaller: इसके लिए कौन से दस्तावेज चाहिए\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: पैन कार्ड कैसे अप्लाई करें, इसके लिए कौन से दस्तावेज चाहिए",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "662140b6-530a-4f6a-97ed-7524304c712a",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "b79cffeb-df52-4d62-9a9a-238dce9bf9fa",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 235,
+    "content": "Call Conversation Episode [Session 40291649-8dc5-4dac-9912-5c42ff1d5702]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: Caller: Okay, what is the Subhad Mini-model draft: I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration. क्या आप आवेदन कैसे करें, सुधार, आधार से लिंक, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nKey Inquiries: पैन कार्ड कैसे अप्लाई करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "40291649-8dc5-4dac-9912-5c42ff1d5702",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "087187c9-730d-4bef-a692-8fd41779bed3",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 236,
+    "content": "Call Conversation Episode [Session 190c0bb1-2635-498a-8919-db31395e6cec]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: Caller: Okay, what is the Subhad Mini-model draft: I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration. क्या आप आवेदन कैसे करें, सुधार, आधार से लिंक, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nKey Inquiries: पैन कार्ड कैसे अप्लाई करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "190c0bb1-2635-498a-8919-db31395e6cec",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 4,
+      "verified": true
+    }
+  },
+  {
+    "id": "549bfea6-097c-4d1e-810c-2d1839a8324f",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 237,
+    "content": "Call Conversation Episode [Session 36a4348e-caf1-42bf-9154-c71af5ea223a]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: भद्रा योजना क्या है\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: भद्रा योजना क्या है",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "36a4348e-caf1-42bf-9154-c71af5ea223a",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "fdf29212-4744-43ba-b33f-d881c76f01fb",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 238,
+    "content": "Call Conversation Episode [Session 5b4ad548-cab7-4e18-92cd-1491728e3ffd]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: नहीं, पैन कार्ड के दो घंटे में सुनिश्चित नहीं किया जा सकता है। प्रक्रिया समय वित्तीय पैन चैनल और सत्यापन के अनुसार भिन्न होता है। आधिकारिक चैनल से सबमिट करें और वर्तमान स्थिति के लिए प्रमाणन प्राप्त करें।\nCaller: जी हां इसकी पात्रता के बारे में बताइए\nAssistant: हाँ। eDistrict सेवा आम जनता के लिए है, इसलिए छात्र होने से आवेदन करने से रोक नहीं है। प्रमाण पत्र परिवार आय और समर्थन प्रमाणों के आधार पर जारी होगा; कम उम्र के व्यक्ति को आवेदक या वरिष्ठ व्यक्ति के लिए संबंधित ताहसील से मार्गदर्शन लेना चाहिए।\nCaller: आवेदन कैसे करें पैन कार्ड के लिए\nAssistant: हाँ। eDistrict सेवा आम जनता के लिए है, इसलिए छात्र होने से आवेदन करने से रोक नहीं है। प्रमाण पत्र परिवार आय और समर्थन प्रमाणों के आधार पर जारी होगा; कम उम्र के व्यक्ति को आवेदक या वरिष्ठ व्यक्ति के लिए संबंधित ताहसील से मार्गदर्शन लेना चाहिए।\nKey Inquiries: पैन कार्ड कैसे अप्लाई करें, जी हां इसकी पात्रता के बारे में बताइए, आवेदन कैसे करें पैन कार्ड के लिए",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "5b4ad548-cab7-4e18-92cd-1491728e3ffd",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 7,
+      "verified": true
+    }
+  },
+  {
+    "id": "33b5626e-2070-41c2-b512-ca4c110bf332",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 239,
+    "content": "Call Conversation Episode [Session ef996179-3de4-4c22-a112-373186d0c745]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: नहीं, पैन कार्ड के दो घंटे में सुनिश्चित नहीं किया जा सकता है। प्रक्रिया समय वित्तीय पैन चैनल और सत्यापन के अनुसार भिन्न होता है। आधिकारिक चैनल से सबमिट करें और वर्तमान स्थिति के लिए प्रमाणन प्राप्त करें।\nKey Inquiries: पैन कार्ड कैसे अप्लाई करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "ef996179-3de4-4c22-a112-373186d0c745",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "0d6f61b8-a62b-4d7c-a2e2-ce5d206409f8",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 240,
+    "content": "Call Conversation Episode [Session 559ebde6-980a-4417-8265-5484b17c2185]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: आय प्रमाण पत्र के लिए कौन से दस्तावेज चाहिए\nAssistant: ओडिशा eDistrict सेवा में रोजगार रिकॉर्ड, वेतन प्रमाणपत्र, आयकर रिटर्न और अन्य आय के लिए दस्तावेजों का एक प्रति शामिल है। प्रत्येक परिवार आय स्रोत के लिए प्रमाणपत्रों को सबमिट करें, साथ ही आवेदन में अनुरोधित पहचान, फोटो, हस्ताक्षर या घोषणा भी।\nCaller: जातीय प्रमाण पत्र बनाने के लिए कितना समय लगता है\nAssistant: अगर समर्थन दस्तावेज अपर्याप्त हैं, तो आवेदन चेक किया जा सकता है, रद्द किया जा सकता है या अस्वीकृत किया जा सकता है। eDistrict स्थिति का टिप्पणी, उसमें लापता जाति, परिवार, पहचान या निवास प्रमाणों को जोड़ें, और Tahasil के निर्देशानुसार फिर से दाखिल करें या फिर से आवेदन करें।\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: नहीं, पैन कार्ड के दो घंटे में सुनिश्चित नहीं किया जा सकता है। प्रक्रिया समय वित्तीय पैन चैनल और सत्यापन के अनुसार भिन्न होता है। आधिकारिक चैनल से सबमिट करें और वर्तमान स्थिति के लिए प्रमाणन प्राप्त करें।\nCaller: सुभद्रा योजना क्या है\nAssistant: सूर, ओडिशा की प्रमुख योजना महिलाओं के वित्तीय सहायता के लिए सबहाड़ा है। पात्र महिलाओं को पाँच वर्षों में 50,000 रुपये तक सहायता मिल सकती है - सालाना 10,000 रुपये - लेकिन यह नियमों का पालन हर साल करना अनिवार्य है। यह मातृत्व या गर्भवती महिलाओं के लिए योजना नहीं है।\nKey Inquiries: आय प्रमाण पत्र के लिए कौन से दस्तावेज चाहिए, जातीय प्रमाण पत्र बनाने के लिए कितना समय लगता है, पैन कार्ड कैसे अप्लाई करें, सुभद्रा योजना क्या है",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "559ebde6-980a-4417-8265-5484b17c2185",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 9,
+      "verified": true
+    }
+  },
+  {
+    "id": "2c44f6c6-22da-437c-8bb5-ec7497a88a34",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 241,
+    "content": "Call Conversation Episode [Session ba368e30-b3bd-4c9c-bc4e-2e1ddb9b5312]:\nService Category: informational\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Informational Support (Subhadra Scheme, Certificates, Aadhaar, PAN, Voter ID). You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0. What do you need?\nCaller: What is Subhadra Scheme\nAssistant: Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme.\nKey Inquiries: What is Subhadra Scheme",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "ba368e30-b3bd-4c9c-bc4e-2e1ddb9b5312",
+      "category": "informational",
+      "language": "en",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "ab9835c4-00ab-470a-9e96-58987820ff70",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 242,
+    "content": "Call Conversation Episode [Session 742a5b9d-abea-4191-942d-e4d77b64e029]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: सुभद्रा योजना क्या है\nAssistant: जी — सुभद्रा ओडिशा की महिलाओं के लिए फ्लैगशिप आर्थिक सहायता योजना है। पात्र महिलाओं को पाँच साल में पचास हज़ार रुपये तक — साल में दस हज़ार — मिल सकते हैं, अगर हर साल नियम पूरे हों। ये गर्भावस्था या सिर्फ प्रेग्नेंट महिलाओं की योजना नहीं है। क्या आप पात्रता, दस्तावेज़, आवेदन कैसे करें, शुल्क, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nCaller: दस्तावेज के बारे में बताइए\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: सुभद्रा योजना क्या है, दस्तावेज के बारे में बताइए",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "742a5b9d-abea-4191-942d-e4d77b64e029",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 6,
+      "verified": true
+    }
+  },
+  {
+    "id": "74f35a6c-72d2-49d7-bfee-331c51364f6f",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 243,
+    "content": "Call Conversation Episode [Session ec157c06-57b9-43c3-a7c3-68a945875827]:\nService Category: informational\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Informational Support (Subhadra Scheme, Certificates, Aadhaar, PAN, Voter ID). You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0. What do you need?\nCaller: What is Subhadra Scheme\nAssistant: Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme.\nCaller: You can apply in this field\nAssistant: Q intent=apply: Ask your school, college, or office what format they accept, then give them a request letter with your purpose and identity proofs.\nKey Inquiries: What is Subhadra Scheme, You can apply in this field",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "ec157c06-57b9-43c3-a7c3-68a945875827",
+      "category": "informational",
+      "language": "en",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "d7502c5c-3a3b-42f8-80b8-8e3afdaf6982",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 244,
+    "content": "Call Conversation Episode [Session cd2c6245-4caa-40f3-9f75-cc2112f05af3]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: सुभद्रा योजना क्या है\nAssistant: सुभद्रा ओडिशा की महिलाओं के लिए वित्तीय सहायता का प्रमुख योजना है। पात्र महिलाओं को पाँच सालों में तक 50,000 रुपये मिल सकते हैं, सालाना 10,000 रुपये। लेकिन हर साल नियमों का पालन करना होगा। यह मातृत्व या गर्भवती महिलाओं के लिए योजना नहीं है।\nCaller: आवेदन कैसे करे\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: सुभद्रा योजना क्या है, आवेदन कैसे करे",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "cd2c6245-4caa-40f3-9f75-cc2112f05af3",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
     "id": "4d1728e4-9a40-4964-880d-c934050263e4",
     "document_id": "0e6ed0b6-93d1-43b3-b7b7-e0af2266c1c3",
     "document_title": "Complaint Status for Ticket CMP/0040/26-27 (Customer)",
@@ -3709,6 +4077,42 @@
       "effective_date": "2026-11-18",
       "ask_count": 1
     }
+  },
+  {
+    "id": "1ace3dc1-f398-47e2-a382-6551862e6009",
+    "document_id": "1c05776b-d748-45e2-b2ec-4207f2c8787e",
+    "document_title": "IVR Call Routing & Voice Menu Prompts (Hindi & English)",
+    "source_type": "ivr_audio_script",
+    "chunk_index": 0,
+    "content": "[IVR SYSTEM GREETING - HINDI & ENGLISH VOICE SCRIPTS]\n\nAudio Prompt ID: IVR-PROMPT-001\nHindi Voice Transcript:\n\"नमस्ते! हमारी 24x7 ग्राहक सेवा हेल्पलाइन में आपका स्वागत है। \nहिंदी में जारी रखने के लिए 1 दबाएं। \nTo continue in English, press 2.\nखाता शेष और बिलिंग पूछताछ के लिए 3 दबाएं।\nयूपीआई भुगतान विफलता या रिफंड स्थिति के लिए 4 दबाएं।\nऑर्डर और कूरियर ट्रैकिंग के लिए 5 दबाएं।\nवीडियो केवाईसी और खाता अनब्लॉक के लिए 6 दबाएं।\nहमारे ग्राहक सेवा प्रतिनिधि (Customer Care Executive) से सीधे बात करने क",
+    "meta": null
+  },
+  {
+    "id": "3481599d-7b32-46a8-95ff-ff0482cda6d8",
+    "document_id": "1c05776b-d748-45e2-b2ec-4207f2c8787e",
+    "document_title": "IVR Call Routing & Voice Menu Prompts (Hindi & English)",
+    "source_type": "ivr_audio_script",
+    "chunk_index": 1,
+    "content": "िनिधि (Customer Care Executive) से सीधे बात करने के लिए किसी भी समय 9 दबाएं या 'एजेंट' बोलें।\"\n\nAudio Prompt ID: IVR-PROMPT-002\nEnglish Voice Transcript:\n\"Thank you for calling Customer Support.\nFor Account Balance and Billing inquiries, press 1.\nFor UPI transaction failure, deduction issues, and refund status, press 2.\nTo track your recent delivery or shipment, press 3.\nFor Video KYC verification and profile unlock, press 4.\nTo transfer your call directly to a live customer service specialist,",
+    "meta": null
+  },
+  {
+    "id": "39d9e903-b409-4ded-bcbe-e126e3c72083",
+    "document_id": "1c05776b-d748-45e2-b2ec-4207f2c8787e",
+    "document_title": "IVR Call Routing & Voice Menu Prompts (Hindi & English)",
+    "source_type": "ivr_audio_script",
+    "chunk_index": 2,
+    "content": "l directly to a live customer service specialist, press 9 or say 'Representative' at any prompt.\"\n\n[DTMF KEYPAD ROUTING LOGIC]\n- Key 1 / Hindi Key 3: Routes to Account Balance & Billing sub-menu.\n- Key 2 / Hindi Key 4: Routes to Instant UPI & Refund automated resolution engine.\n- Key 3 / Hindi Key 5: Requests 10-digit Order ID or Registered Mobile number for live shipment tracking.\n- Key 4 / Hindi Key 6: Triggers automated SMS with a secure Video KYC link.\n- Key 9: Bypasses automated voice promp",
+    "meta": null
+  },
+  {
+    "id": "f2dbc24d-2a24-48d1-bbe2-12a0fa20fa4b",
+    "document_id": "1c05776b-d748-45e2-b2ec-4207f2c8787e",
+    "document_title": "IVR Call Routing & Voice Menu Prompts (Hindi & English)",
+    "source_type": "ivr_audio_script",
+    "chunk_index": 3,
+    "content": "KYC link.\n- Key 9: Bypasses automated voice prompts and places call in human executive queue. Average wait time is under 2 minutes.",
+    "meta": null
   },
   {
     "id": "1fcabe33-ee11-4595-be80-0ad2c321450e",
@@ -4024,6 +4428,33 @@
     }
   },
   {
+    "id": "79a7d488-894c-4fe3-9ce6-3509e91590d7",
+    "document_id": "3e17d64f-9d06-48e8-afa1-7be80954518f",
+    "document_title": "Order Tracking, Cancellation & Refund Policy (Hindi & English)",
+    "source_type": "order_billing_policy",
+    "chunk_index": 0,
+    "content": "[ORDER SHIPMENT, CANCELLATION & BILLING POLICY]\n\nAudio Prompt ID: IVR-PROMPT-ORD-01\nHindi Voice & Chat Rules:\n\"ऑर्डर डिलीवरी, रद्दीकरण और रिफंड नीतियां:\n1. डिलीवरी स्थिति: ऑर्डर डिस्पैच होते ही लाइव जीपीएस ट्रैकिंग लिंक आपके फोन पर एसएमएस द्वारा भेजा जाता है। डिलीवरी का सामान्य समय 2 से 4 कार्यदिवस है।\n2. ऑर्डर रद्दीकरण: गोदाम से निकलने (Dispatch) से पहले आप ऐप में 'Cancel Order' दबाकर या चैट में 'CANCEL <OrderID>' लिखकर बिना किसी शुल्क के ऑर्डर रद्द कर सकते हैं।\n3. रिफंड की समय-सीमा:\n   - यूपी",
+    "meta": null
+  },
+  {
+    "id": "a0b69381-2677-4598-bdd7-77d97ab18aa5",
+    "document_id": "3e17d64f-9d06-48e8-afa1-7be80954518f",
+    "document_title": "Order Tracking, Cancellation & Refund Policy (Hindi & English)",
+    "source_type": "order_billing_policy",
+    "chunk_index": 1,
+    "content": "रद्द कर सकते हैं।\n3. रिफंड की समय-सीमा:\n   - यूपीआई (UPI) और वॉलेट भुगतान: 24 घंटे के भीतर रिफंड।\n   - क्रेडिट/डेबिट कार्ड या नेट बैंकिंग: 5 से 7 कार्यदिवस (Business Days)।\n4. क्षतिग्रस्त उत्पाद या रिटर्न: यदि पार्सल क्षतिग्रस्त है या गलत सामान मिला है, तो 7 दिनों के भीतर चैट में फोटो अपलोड करके मुफ्त रिप्लेसमेंट प्राप्त करें।\"\n\nAudio Prompt ID: IVR-PROMPT-ORD-02\nEnglish Voice & Chat Rules:\n\"Shipment Tracking, Cancellation, and Refund Terms:\n- Tracking: Type 'TRACK <Order_ID>' in chat or press",
+    "meta": null
+  },
+  {
+    "id": "6684db7f-aeee-4849-ae33-68720873dfab",
+    "document_id": "3e17d64f-9d06-48e8-afa1-7be80954518f",
+    "document_title": "Order Tracking, Cancellation & Refund Policy (Hindi & English)",
+    "source_type": "order_billing_policy",
+    "chunk_index": 2,
+    "content": "racking: Type 'TRACK <Order_ID>' in chat or press 3 on the IVR. Real-time courier partner tracking and OTP details are sent via SMS.\n- Free Cancellation: You can cancel orders free of charge at any moment prior to dispatch.\n- Refund SLAs:\n  - UPI & Digital Wallets: Within 24 hours.\n  - Credit/Debit Cards & NetBanking: 5 to 7 business days depending on the card-issuing bank.\n- Returns: 7-day hassle-free return window for damaged, defective, or incorrect items with zero pickup fees.\"",
+    "meta": null
+  },
+  {
     "id": "9f31b276-ef0f-421f-915d-8969a2a0f16f",
     "document_id": "422fdd8d-30ec-4bff-95ef-f85fa3168a26",
     "document_title": "Complaint Status for Ticket CMP/0053/26-27 (Customer)",
@@ -4114,6 +4545,42 @@
       "effective_date": "2026-11-18",
       "ask_count": 1
     }
+  },
+  {
+    "id": "40cef4eb-fcc1-4ea1-ae76-f9c67d45b096",
+    "document_id": "516cc2b7-0640-41df-8668-d1a2877f23e7",
+    "document_title": "UPI Payment Failures & Refund Timelines (Hindi & English)",
+    "source_type": "support_policy",
+    "chunk_index": 0,
+    "content": "[UPI PAYMENT FAILURE & AUTO-REFUND RESOLUTION PROTOCOL]\n\nAudio Prompt ID: IVR-PROMPT-UPI-01\nHindi Voice & Chat Guidance:\n\"यूपीआई पेमेंट विफलता और रिफंड दिशानिर्देश:\nयदि आपके बैंक खाते से पैसे कट गए हैं परंतु मर्चेंट या ऑर्डर को भुगतान प्राप्त नहीं हुआ है, तो घबराएं नहीं। \nभारतीय राष्ट्रीय भुगतान निगम (NPCI) और भारतीय रिजर्व बैंक (RBI) के नियमानुसार, ऐसी सभी विफल लेनदेन की राशि 24 से 48 बैंकिंग घंटों (24 to 48 Banking Hours) के भीतर स्वतः आपके मूल बैंक खाते में वापस (Auto-Refund) जमा कर दी जाती",
+    "meta": null
+  },
+  {
+    "id": "7f4cf464-1471-43bf-b359-81126f601a97",
+    "document_id": "516cc2b7-0640-41df-8668-d1a2877f23e7",
+    "document_title": "UPI Payment Failures & Refund Timelines (Hindi & English)",
+    "source_type": "support_policy",
+    "chunk_index": 1,
+    "content": "ल बैंक खाते में वापस (Auto-Refund) जमा कर दी जाती है।\nरिफंड की स्थिति ट्रैक करने के लिए:\n1. अपने बैंक या यूपीआई ऐप (GPay, PhonePe, Paytm) में 12-अंकों का यूपीआई यूटीआर नंबर (UTR - Unique Transaction Reference) देखें।\n2. चैट में 'REFUND <12-अंकों का UTR>' लिखकर भेजें या IVR पर 4 दबाएं।\n3. यदि 48 घंटे के बाद भी पैसा वापस न आए, तो चैट में 'DISPUTE' टाइप करें या 9 दबाकर बैंक विवाद निपटान अधिकारी से बात करें।\"\n\nAudio Prompt ID: IVR-PROMPT-UPI-02\nEnglish Voice & Chat Guidance:\n\"UPI Transaction Failure",
+    "meta": null
+  },
+  {
+    "id": "17126546-c0fa-4c94-a2b2-7a1a0ac8e928",
+    "document_id": "516cc2b7-0640-41df-8668-d1a2877f23e7",
+    "document_title": "UPI Payment Failures & Refund Timelines (Hindi & English)",
+    "source_type": "support_policy",
+    "chunk_index": 2,
+    "content": "sh Voice & Chat Guidance:\n\"UPI Transaction Failure and Refund Protocol:\nIf funds have been debited from your account via UPI but the transaction displays as pending or failed, the amount is held securely in the NPCI inter-bank settlement pool.\nUnder official RBI guidelines, debited amounts from failed UPI transactions are automatically refunded to your originating bank account within 24 to 48 business hours.\nHow to track or escalate:\n- Locate the 12-digit UTR (Unique Transaction Reference) numbe",
+    "meta": null
+  },
+  {
+    "id": "62ca59ec-1daa-444b-a514-c38eb815d969",
+    "document_id": "516cc2b7-0640-41df-8668-d1a2877f23e7",
+    "document_title": "UPI Payment Failures & Refund Timelines (Hindi & English)",
+    "source_type": "support_policy",
+    "chunk_index": 3,
+    "content": "12-digit UTR (Unique Transaction Reference) number from your bank statement or UPI application.\n- In support chat, message 'REFUND <12-digit UTR>' or enter it on the IVR keypad after selecting option 2.\n- If funds are not credited after 48 banking hours, an automated dispute ticket is created and routed directly to the bank nodal officer.\"",
+    "meta": null
   },
   {
     "id": "a980fb4e-9d03-452d-baac-bed26e20fd39",
@@ -4277,6 +4744,40 @@
     }
   },
   {
+    "id": "afcaeace-7736-42dc-bd88-2e36775210bd",
+    "document_id": "59343225-e19d-4b9b-b7ea-1aae27d7bb89",
+    "document_title": "Digital Video KYC & Document Verification (Hindi & English)",
+    "source_type": "kyc_procedure",
+    "chunk_index": 0,
+    "content": "[VIDEO KYC & IDENTITY VERIFICATION GUIDELINES]\n\nAudio Prompt ID: IVR-PROMPT-KYC-01\nHindi Guidance:\n\"वीडियो केवाईसी और खाता सत्यापन प्रक्रिया:\nअपने खाते की सीमा बढ़ाने या पूर्ण केवाईसी पूरा करने के लिए:\n1. आवश्यक दस्तावेज: आपका मूल पैन कार्ड (Original Physical PAN Card) और आधार कार्ड।\n2. चैट सपोर्ट में 'START KYC' या 'केवाईसी शुरू करें' लिखकर भेजें।\n3. आपको एसएमएस और चैट में एक सुरक्षित वीडियो कॉल लिंक प्राप्त होगा।\n4. शांत और अच्छी रोशनी वाले कमरे में लिंक खोलें। हमारे प्रमाणित अधिकारी 2 मिनट क",
+    "meta": null
+  },
+  {
+    "id": "1db848cf-e67e-4f59-9ba4-c564b5233834",
+    "document_id": "59343225-e19d-4b9b-b7ea-1aae27d7bb89",
+    "document_title": "Digital Video KYC & Document Verification (Hindi & English)",
+    "source_type": "kyc_procedure",
+    "chunk_index": 1,
+    "content": "रे में लिंक खोलें। हमारे प्रमाणित अधिकारी 2 मिनट की वीडियो कॉल में आपके मूल पैन कार्ड की तस्वीर लेंगे और लाइव फेस मैच करेंगे।\n5. सत्यापन पूरा होने के 1 घंटे के भीतर खाता पूर्ण सक्रिय हो जाता है।\"\n\nAudio Prompt ID: IVR-PROMPT-KYC-02\nEnglish Guidance:\n\"Digital Video KYC and Identity Verification:\n- Purpose: Complete full identity verification to increase monthly transaction limits and enable international services.\n- Mandatory Prerequisites: Original physical PAN card, Aadhaar-linked registered mo",
+    "meta": {
+      "ask_count": 5,
+      "last_asked_at": "2026-12-18T09:49:11.157845+00:00",
+      "variants": [
+        "पैन कार्ड कैसे अप्लाई करें",
+        "आवेदन कैसे करें पैन कार्ड के लिए"
+      ]
+    }
+  },
+  {
+    "id": "bf259aa2-b5ee-43da-896e-cc2bb8c0ae46",
+    "document_id": "59343225-e19d-4b9b-b7ea-1aae27d7bb89",
+    "document_title": "Digital Video KYC & Document Verification (Hindi & English)",
+    "source_type": "kyc_procedure",
+    "chunk_index": 2,
+    "content": "al physical PAN card, Aadhaar-linked registered mobile for OTP, well-lit environment, and front camera access.\n- How to Initiate: Request 'Start Video KYC' in chat or press 4 on the IVR. A secure one-time video conference link will be dispatched via SMS.\n- Turnaround Time: The call takes 2 to 3 minutes. Your account is fully unlocked within 1 hour post-verification.\"",
+    "meta": null
+  },
+  {
     "id": "f173669c-38f7-470c-ae5b-1b3f7dba316c",
     "document_id": "5a6f3381-d0c5-4332-8b6f-59fea6398568",
     "document_title": "Structured KB — Income Certificate (Odisha eDistrict)",
@@ -4335,7 +4836,11 @@
       "topic": "income_documents",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 10
+      "ask_count": 11,
+      "last_asked_at": "2026-12-18T09:48:09.534090+00:00",
+      "variants": [
+        "आय प्रमाण पत्र के लिए कौन से दस्तावेज चाहिए"
+      ]
     }
   },
   {
@@ -4535,10 +5040,12 @@
       "topic": "contact_phone",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 11,
-      "last_asked_at": "2026-12-09T09:00:17.754120+00:00",
+      "ask_count": 13,
+      "last_asked_at": "2026-12-21T05:13:19.840376+00:00",
       "variants": [
-        "Tell me about the Subhadai Scheme. Explain."
+        "Tell me about the Subhadai Scheme. Explain.",
+        "What is Subhadr Scheme?",
+        "What is Subhadrak Scheme?"
       ]
     }
   },
@@ -4663,7 +5170,11 @@
       "source_type": "structured_web_kb",
       "verified": true,
       "version": "2026-12-09",
-      "ask_count": 8
+      "ask_count": 9,
+      "last_asked_at": "2026-12-18T09:11:34.474853+00:00",
+      "variants": [
+        "जी हां इसकी पात्रता के बारे में बताइए"
+      ]
     }
   },
   {
@@ -5110,7 +5621,11 @@
       "topic": "subhadra_definition",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 10
+      "ask_count": 13,
+      "last_asked_at": "2026-12-21T05:31:15.782212+00:00",
+      "variants": [
+        "सुभद्रा योजना क्या है"
+      ]
     }
   },
   {
@@ -5140,7 +5655,11 @@
       "topic": "subhadra_documents",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 10
+      "ask_count": 11,
+      "last_asked_at": "2026-12-16T05:48:46.521353+00:00",
+      "variants": [
+        "Do I need Aadhaar for residence certificate?"
+      ]
     }
   },
   {
@@ -6733,7 +7252,11 @@
       "topic": "residence_apply",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 10
+      "ask_count": 11,
+      "last_asked_at": "2026-12-21T05:13:56.749723+00:00",
+      "variants": [
+        "You can apply in this field."
+      ]
     }
   },
   {
@@ -7106,6 +7629,33 @@
       "effective_date": "2026-11-18",
       "ask_count": 1
     }
+  },
+  {
+    "id": "22ffc9f9-4a3f-4893-b95b-365de63eb4de",
+    "document_id": "cf36e6bc-6a25-4233-84c4-9e0b8e38b098",
+    "document_title": "Live Agent Transfer & Customer Care Escalation (Hindi & English)",
+    "source_type": "escalation_guide",
+    "chunk_index": 0,
+    "content": "[LIVE AGENT ESCALATION & CALL TRANSFER PROTOCOL]\n\nAudio Prompt ID: IVR-PROMPT-ESC-01\nHindi Voice & Chat Support Script:\n\"कस्टमर केयर एक्जीक्यूटिव से लाइव बातचीत (Agent Transfer):\nयदि आप हमारे किसी सहायता विशेषज्ञ से सीधे बात करना चाहते हैं, तो:\n1. IVR कॉल पर 9 दबाएं या स्पष्ट स्वर में 'कस्टमर केयर' या 'एजेंट' बोलें।\n2. हमारी लाइव सपोर्ट टीम सप्ताह के सातों दिन (सोमवार से रविवार) सुबह 8:00 बजे से रात 11:00 बजे तक उपलब्ध रहती है।\n3. कॉल ट्रांसफर से पहले कृपया अपना 4-अंकीय टेलीफोन पिन (T-PIN) या प",
+    "meta": null
+  },
+  {
+    "id": "086f017c-e7f0-4ab6-b951-fa7f0362e33e",
+    "document_id": "cf36e6bc-6a25-4233-84c4-9e0b8e38b098",
+    "document_title": "Live Agent Transfer & Customer Care Escalation (Hindi & English)",
+    "source_type": "escalation_guide",
+    "chunk_index": 1,
+    "content": "े पहले कृपया अपना 4-अंकीय टेलीफोन पिन (T-PIN) या पंजीकृत मोबाइल नंबर पर आया ओटीपी (OTP) तैयार रखें।\n4. किसी भी वित्तीय धोखाधड़ी या कार्ड/खाता तुरंत ब्लॉक करने के लिए IVR पर 0 दबाएं, यह कॉल बिना किसी प्रतीक्षा के आपातकालीन सुरक्षा डेस्क पर ट्रांसफर हो जाएगी।\"\n\nAudio Prompt ID: IVR-PROMPT-ESC-02\nEnglish Voice & Chat Support Script:\n\"Connecting to a Live Customer Support Specialist:\n- To speak with a human support agent at any time, press 9 on your dial pad or speak 'Agent' or 'Representative'.\n- O",
+    "meta": null
+  },
+  {
+    "id": "4d4e413c-65a8-4713-9e08-5a97a5d4299d",
+    "document_id": "cf36e6bc-6a25-4233-84c4-9e0b8e38b098",
+    "document_title": "Live Agent Transfer & Customer Care Escalation (Hindi & English)",
+    "source_type": "escalation_guide",
+    "chunk_index": 2,
+    "content": "dial pad or speak 'Agent' or 'Representative'.\n- Operating Hours: Live phone and chat assistance is available 7 days a week, 8:00 AM to 11:00 PM IST.\n- Average Queue Wait Time: Under 2 minutes during peak hours.\n- Verification Requirement: You will be asked to confirm the last 4 digits of your registered mobile number or enter a 4-digit IVR T-PIN.\n- Emergency Fraud Hotkey: Press 0 immediately to report unauthorized activity or freeze your account with zero queue delay.\"",
+    "meta": null
   },
   {
     "id": "c8fe3731-3220-4426-8f0b-2644fb318228",
@@ -7804,7 +8354,11 @@
       "topic": "caste_processing",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 10
+      "ask_count": 11,
+      "last_asked_at": "2026-12-18T09:48:35.568235+00:00",
+      "variants": [
+        "जातीय प्रमाण पत्र बनाने के लिए कितना समय लगता है"
+      ]
     }
   },
   {

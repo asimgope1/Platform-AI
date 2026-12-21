@@ -32,10 +32,27 @@ def _extract_numbers(text: str) -> List[str]:
 
 
 def _translate_text(text: str, target_lang: str, retries: int = 2) -> str:
-    lang_name = "Hindi (Devanagari)" if target_lang == "hi" else "Odia (Odia script)"
+    if target_lang == "hi":
+        lang_name = "Hindi (Devanagari)"
+        style_notes = (
+            "Write as a polite, fluent human phone-support agent speaking natural everyday Hindi "
+            "(NOT literal word-for-word translation). "
+            "Do NOT translate 'Sure' as 'सूर' — use 'जी हाँ,' or start directly. "
+            "Use proper Hindi spellings for scheme/portal names: Subhadra -> सुभद्रा, "
+            "PAN -> पैन कार्ड, eDistrict -> ई-डिस्ट्रिक्ट, Aadhaar -> आधार. "
+        )
+    else:
+        lang_name = "Odia (Odia script)"
+        style_notes = (
+            "Write as a polite, fluent human phone-support agent speaking natural everyday Odia "
+            "(NOT literal word-for-word translation). "
+            "Use proper Odia spellings for scheme/portal names: Subhadra -> ସୁଭଦ୍ରା, "
+            "PAN -> ପାନ୍ କାର୍ଡ, eDistrict -> ଇ-ଡିଷ୍ଟ୍ରିକ୍ଟ, Aadhaar -> ଆଧାର. "
+        )
     prompt = (
         f"Translate the following government-service text into natural, polite spoken {lang_name}. "
-        f"Preserve all numbers, dates, amounts, and scheme/portal names (e.g. Subhadra, eDistrict, ORTPS, UIDAI, PAN, UTIITSL) accurately. "
+        f"{style_notes}"
+        f"Preserve all numbers, dates, amounts, and rules accurately. "
         f"Output ONLY the {lang_name} translation with no extra commentary or markdown.\n\n"
         f"Text: {text}"
     )

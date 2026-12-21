@@ -609,6 +609,103 @@ def _norm_question_key(text: str) -> str:
     return " ".join(out)
 
 
+def _resolve_multilang_followup(query: str, conversation_history: Optional[Sequence[Any]] = None) -> str:
+    """Offline Hindi/Odia follow-up resolver using active topic from conversation_history."""
+    q = (query or "").strip().lower()
+    if not q:
+        return ""
+    intent_rules = [
+        (("आवेदन कैसे", "अप्लाई कैसे", "कैसे आवेदन", "कैसे करे", "कैसे करें", "कैसे बनेगा", "ଆବେଦନ କେମିତି", "କେମିତି କରିବି"), "how to apply"),
+        (("दस्तावेज", "दस्तावेज़", "कागज", "कागज़", "डॉक्यूमेंट", "ଡକୁମେଣ୍ଟ", "କାଗଜପତ୍ର"), "what documents are required"),
+        (("पात्रता", "योग्यता", "कौन पात्र", "ଯୋଗ୍ୟତା", "କିଏ ଯୋଗ୍ୟ"), "who is eligible"),
+        (("फीस", "शुल्क", "कितना पैसा", "कितना खर्च", "ଫି", "ଖର୍ଚ୍ଚ"), "what is the fee"),
+        (("स्थिति", "स्टेटस", "कब मिलेगा", "ସ୍ଥିତି", "ଷ୍ଟାଟସ୍", "କେବେ ମିଳିବ"), "how to check status"),
+        (("कितना समय", "कितने दिन", "କେତେ ଦିନ", "କେତେ ସମୟ"), "how long does it take"),
+    ]
+    en_intent = ""
+    for keys, en_phrase in intent_rules:
+        if any(k in q for k in keys):
+            en_intent = en_phrase
+            break
+    if not en_intent:
+        return ""
+    topic_rules = [
+        (("सुभद्रा", "subhadra", "ସୁଭଦ୍ରା"), "Subhadra scheme"),
+        (("पैन", "pan", "ପାନ"), "PAN card"),
+        (("आय प्रमाण", "income", "ଆୟ ପ୍ରମାଣ"), "income certificate"),
+        (("जाति", "जातीय", "caste", "ଜାତି"), "caste certificate"),
+        (("निवास", "residence", "domicile", "ବାସିନ୍ଦା"), "residence certificate"),
+        (("आधार", "aadhaar", "ଆଧାର"), "Aadhaar"),
+        (("वोटर", "voter", "epic", "ଭୋଟର"), "voter ID"),
+        (("राशन", "ration", "ରାସନ"), "ration card"),
+        (("पेंशन", "pension", "ପେନସନ"), "pension"),
+    ]
+    # Search latest query + recent history in reverse
+    texts = [q]
+    for m in reversed(list(conversation_history or [])):
+        content = getattr(m, "content", None)
+        if content is None and isinstance(m, dict):
+            content = m.get("content")
+        if content:
+            texts.append(str(content).lower())
+    for t in texts:
+        for keys, topic_name in topic_rules:
+            if any(k in t for k in keys):
+                return f"{topic_name} {en_intent}"
+    return en_intent
+
+
+def _slm_translate(text: str, src_lang: str, dst_lang: str) -> str:
+    """Translate short IVR queries/answers via local Ollama for English SLM fallback."""
+    t = (text or "").strip()
+    if not t or src_lang == dst_lang:
+        return t
+    import os
+    import requests as _req
+
+    base = os.getenv("OLLAMA_BASE_URL", "http://192.168.1.102:11434/v1").rstrip("/")
+    chat_url = base[:-3] + "/api/chat" if base.endswith("/v1") else base + "/api/chat"
+    model = os.getenv("OLLAMA_GEMMA_MODEL", "gemma2:2b")
+    if dst_lang == "en":
+        prompt = (
+            f"Translate this {src_lang} phone-call question into concise natural English. "
+            "Output ONLY the English translation.\n\nText: " + t
+        )
+    elif dst_lang == "hi":
+        prompt = (
+            "Translate into natural, polite spoken Hindi (Devanagari) as a human phone-support agent. "
+            "Do NOT translate 'Sure' as 'सूर' (use 'जी हाँ,' or start directly). "
+            "Keep Subhadra -> सुभद्रा, PAN -> पैन कार्ड, eDistrict -> ई-डिस्ट्रिक्ट. "
+            "Output ONLY the Hindi translation.\n\nText: " + t
+        )
+    else:
+        prompt = (
+            "Translate into natural, polite spoken Odia (Odia script) as a human phone-support agent. "
+            "Keep Subhadra -> ସୁଭଦ୍ରା, PAN -> ପାନ୍ କାର୍ଡ, eDistrict -> ଇ-ଡିଷ୍ଟ୍ରିକ୍ଟ. "
+            "Output ONLY the Odia translation.\n\nText: " + t
+        )
+    try:
+        r = _req.post(
+            chat_url,
+            proxies={"http": None, "https": None},
+            json={
+                "model": model,
+                "stream": False,
+                "keep_alive": "30m",
+                "options": {"temperature": 0.1, "num_predict": 220},
+                "messages": [{"role": "user", "content": prompt}],
+            },
+            timeout=15,
+        )
+        if r.status_code == 200:
+            out = (r.json().get("message") or {}).get("content", "").strip()
+            out = re.sub(r"\*+|`+|#+\s*", "", out).strip()
+            return out
+    except Exception as exc:
+        logger.debug("[SLM Translate] %s->%s failed: %s", src_lang, dst_lang, exc)
+    return ""
+
+
 class SLMMiniIVRModel:
     """Own self-training, domain-agnostic conversational mini IVR model."""
 
@@ -716,7 +813,7 @@ class SLMMiniIVRModel:
             sims = mat @ np.asarray(q_emb, dtype=np.float32)
             best_idx = int(np.argmax(sims))
             best_sim = float(sims[best_idx])
-            if best_sim < min_sim:
+            if best_sim < max(min_sim, 0.89):
                 return None
             best = recs[best_idx]
             return SLMResponse(
@@ -1514,6 +1611,35 @@ class SLMMiniIVRModel:
         if meta is not None:
             return meta
         if language != "en":
+            if language in ("hi", "or"):
+                en_q = _slm_translate(query, src_lang=language, dst_lang="en")
+                if not en_q:
+                    en_q = _resolve_multilang_followup(query, conversation_history)
+                if en_q:
+                    en_resp = self.answer(
+                        en_q,
+                        conversation_history=conversation_history,
+                        language="en",
+                        min_confidence=min_confidence,
+                        preferred_category=preferred_category,
+                    )
+                    if en_resp and en_resp.text:
+                        tr_text = _slm_translate(en_resp.text, src_lang="en", dst_lang=language)
+                        if not tr_text:
+                            # Fallback to direct multilingual_kb lookup using the resolved English question
+                            kb_hit = self._neural_match(en_resp.matched_question or en_q, language=language, min_sim=0.78)
+                            if kb_hit and kb_hit.text:
+                                return kb_hit
+                        if tr_text:
+                            return SLMResponse(
+                                text=tr_text,
+                                confidence=en_resp.confidence,
+                                section=en_resp.section,
+                                source=f"{en_resp.source}_translated",
+                                matched_question=en_resp.matched_question,
+                                topic=en_resp.topic,
+                                needs_clarification=en_resp.needs_clarification,
+                            )
             return None
 
         try:

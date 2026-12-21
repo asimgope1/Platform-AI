@@ -146,16 +146,17 @@
         "How can I call you?",
         "Jana Seva phone number",
         "Mobile number of Jana Seva",
-        "Centre phone number",
-        "Jana Seva contact number"
+        "Subhadra helpline",
+        "What is Subhadra helpline number?"
       ],
-      "answer": "The Jana Seva centre phone listed on the website should be verified at the centre or on janasevaodisha.com before you dial it. For Subhadra Scheme specifically, use the official state helpline one four six seven eight, or the portal subhadra.odisha.gov.in.",
+      "answer": "The contact number listed in the guide is +91 1234567890. For Subhadra Scheme specifically, the official state helpline is one four six seven eight.",
       "keywords": [
         "phone",
         "contact",
-        "jana seva phone",
-        "centre phone",
-        "mobile number"
+        "helpline",
+        "14678",
+        "call you",
+        "jana seva phone"
       ],
       "section": "13. Website contact details"
     },
@@ -14250,37 +14251,6 @@
       "section": "Complaint",
       "intent": "status",
       "service": "complaint"
-    },
-    {
-      "question": "I don't have my college ID — can I still apply for an income certificate?",
-      "variants": [
-        "Can a college student get an income certificate?",
-        "Is an income certificate required for college admission?",
-        "Do I need income certificate for college admission?",
-        "Which certificate is needed for college admission?",
-        "income certificate without college ID",
-        "Can I get income certificate without college ID card?",
-        "I lost my college ID do I need it for income certificate",
-        "Is college ID required for income certificate?",
-        "homemade college id for income certificate"
-      ],
-      "answer": "College ID is not a standard income-certificate proof. For income certificate, submit accepted income or family income evidence such as salary certificate if applicable, self-declaration, land or R O R records, pension papers, or other proofs listed on eDistrict. A college ID is mainly for bonafide or campus use — ask your college office for alternate student proof if you need a bonafide.",
-      "keywords": [
-        "college",
-        "id",
-        "income",
-        "certificate",
-        "without",
-        "proof",
-        "student",
-        "documents",
-        "don",
-        "still",
-        "apply"
-      ],
-      "section": "Income Certificate (Odisha eDistrict)",
-      "intent": "documents",
-      "service": "income"
     }
   ]
 }
