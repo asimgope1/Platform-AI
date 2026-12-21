@@ -626,7 +626,7 @@ class IVRCallSession:
     @staticmethod
     def speech_listening_states() -> tuple:
         """States where caller microphone audio is accepted for STT."""
-        return (IVRState.AI_CONVERSATION, IVRState.FEEDBACK, IVRState.SERVICE_SELECTION)
+        return (IVRState.LANGUAGE_SELECTION, IVRState.AI_CONVERSATION, IVRState.FEEDBACK, IVRState.SERVICE_SELECTION)
 
     def _accepts_caller_speech(self) -> bool:
         return self.menu_machine.state in self.speech_listening_states()
@@ -2179,6 +2179,21 @@ class IVRCallSession:
                 f"'{mask_sensitive_text(user_text)}'"
             )
 
+            # Spoken language selection over audio during LANGUAGE_SELECTION
+            if self.menu_machine.state == IVRState.LANGUAGE_SELECTION:
+                _lang_t = (user_text or "").strip().lower()
+                _lang_digit = None
+                if any(k in _lang_t for k in ("english", "angrezi", "अंग्रेजी", "अंग्रेज़ी", "ଇଂରାଜୀ", "one", "1")):
+                    _lang_digit = "1"
+                elif any(k in _lang_t for k in ("hindi", "हिंदी", "हिन्दी", "ହିନ୍ଦୀ", "two", "2")):
+                    _lang_digit = "2"
+                elif any(k in _lang_t for k in ("odia", "oriya", "ओड़िया", "ओडिया", "उड़िया", "ଓଡ଼ିଆ", "ଓଡିଆ", "three", "3")):
+                    _lang_digit = "3"
+                if _lang_digit:
+                    logger.info(f"[IVR] 🗣️ Spoken language selection '{user_text}' -> DTMF '{_lang_digit}'")
+                    await self.on_dtmf(_lang_digit)
+                    return
+
             # Normalize STT mangling early (Aadhaswara→Aadhaar, manual list→menu list)
             # so junk-gate + spoken-nav see the corrected phrase.
             try:
@@ -2643,10 +2658,19 @@ class IVRCallSession:
         }
         _clean_yes_words = re.sub(r"[^\w\s]", " ", lower_user).split()
         _has_no = any(w in ("no", "nope", "nahi", "nahin", "ना", "नहीं", "ନା", "ନାହିଁ") for w in _clean_yes_words)
+        _last_ai_text = ""
+        for _m in reversed(list(getattr(self.conv_state, "history", []) or [])):
+            if str(getattr(_m, "role", "") or (_m.get("role") if isinstance(_m, dict) else "")) == "assistant":
+                _last_ai_text = str(getattr(_m, "content", "") or (_m.get("content") if isinstance(_m, dict) else "")).lower()
+                break
+        _implicit_offer = any(
+            tok in _last_ai_text
+            for tok in ("say yes", "press 9", "transfer you to an agent", "हाँ बोलिए", "9 दबा", "एजेंट से जोड़", "ଏଜେଣ୍ଟ")
+        )
         accepted_transfer_offer = bool(
             getattr(self.conv_state, "transfer_accepted", False)
             or (
-                getattr(self.conv_state, "awaiting_transfer_confirmation", False)
+                (getattr(self.conv_state, "awaiting_transfer_confirmation", False) or _implicit_offer)
                 and not _has_no
                 and (
                     lower_user.strip() in _yes_tokens

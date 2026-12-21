@@ -609,13 +609,32 @@ def _norm_question_key(text: str) -> str:
     return " ".join(out)
 
 
+def _split_multi_question(query: str) -> List[str]:
+    """Split a caller turn into sub-questions only when it clearly joins 2+ intents."""
+    q = (query or "").strip()
+    if not q or len(q) < 18:
+        return []
+    parts = [p.strip(" ?!.,") for p in re.split(r"\s+(?:and|aur|और|ଏବଂ|ଓ)\s+|;\s*", q, flags=re.IGNORECASE) if p.strip()]
+    if len(parts) < 2 or len(parts) > 3:
+        return []
+    intent_kw = (
+        "what", "how", "who", "when", "where", "fee", "fees", "cost", "document", "eligib", "apply", "status", "time", "days",
+        "क्या", "कैसे", "कौन", "कब", "फीस", "शुल्क", "दस्तावेज", "पात्रता", "आवेदन", "अप्लाई", "स्थिति", "कितने दिन",
+        "kya", "kaise", "kaun", "kab", "kitni", "kitna", "dastavej", "patrata", "banaye", "chahiye", "lagenge",
+        "କଣ", "କେମିତି", "କିଏ", "କେବେ", "ଫି", "ଡକୁମେଣ୍ଟ", "ଯୋଗ୍ୟତା", "ଆବେଦନ", "ସ୍ଥିତି",
+    )
+    if sum(1 for p in parts if any(k in p.lower() for k in intent_kw)) >= 2:
+        return parts
+    return []
+
+
 def _resolve_multilang_followup(query: str, conversation_history: Optional[Sequence[Any]] = None) -> str:
     """Offline Hindi/Odia follow-up resolver using active topic from conversation_history."""
     q = (query or "").strip().lower()
     if not q:
         return ""
     intent_rules = [
-        (("आवेदन कैसे", "अप्लाई कैसे", "कैसे आवेदन", "कैसे करे", "कैसे करें", "कैसे बनेगा", "aavedan kaise", "apply kaise", "kaise apply", "kaise kare", "kaise karen", "kaise banega", "how to apply", "ଆବେଦନ କେମିତି", "କେମିତି କରିବି"), "how to apply"),
+        (("आवेदन कैसे", "हांवेदन", "आ वेदन", "अवेदन", "वेदन कैसे", "अप्लाई कैसे", "कैसे आवेदन", "कैसे करे", "कैसे करें", "कैसे बनेगा", "aavedan kaise", "apply kaise", "kaise apply", "kaise kare", "kaise karen", "kaise banega", "how to apply", "ଆବେଦନ କେମିତି", "କେମିତି କରିବି"), "how to apply"),
         (("दस्तावेज", "दस्तावेज़", "कागज", "कागज़", "डॉक्यूमेंट", "dastavej", "kagaj", "kagaz", "document", "ଡକୁମେଣ୍ଟ", "କାଗଜପତ୍ର"), "what documents are required"),
         (("पात्रता", "योग्यता", "कौन पात्र", "patrata", "yogyata", "kaun patra", "eligib", "ଯୋଗ୍ୟତା", "କିଏ ଯୋଗ୍ୟ"), "who is eligible"),
         (("फीस", "शुल्क", "कितना पैसा", "कितना खर्च", "fees", "fee", "shulk", "kitna paisa", "kitna kharch", "ଫି", "ଖର୍ଚ୍ଚ"), "what is the fee"),
@@ -670,16 +689,22 @@ def _slm_translate(text: str, src_lang: str, dst_lang: str) -> str:
         )
     elif dst_lang == "hi":
         prompt = (
-            "Translate into natural, polite spoken Hindi (Devanagari) as a human phone-support agent. "
+            "Rewrite into warm, natural, everyday spoken Hindi (Devanagari) like a friendly human helpline executive on a phone call. "
+            "Answer directly with only the essential facts asked; skip unrelated notes, labels, or filler. "
+            "Never output labels like 'विषय:', 'चाबी:', 'Topic:', 'Key:', or 'Q intent='. "
             "Do NOT translate 'Sure' as 'सूर' (use 'बिल्कुल,' or 'जी हाँ,' or start directly). "
             "Keep Subhadra -> सुभद्रा, PAN -> पैन कार्ड, eDistrict -> ई-डिस्ट्रिक्ट. "
-            "Output ONLY the Hindi translation.\n\nText: " + t
+            "Preserve all numbers, amounts, and rules accurately. "
+            "Output ONLY the spoken Hindi reply.\n\nText: " + t
         )
     else:
         prompt = (
-            "Translate into natural, polite spoken Odia (Odia script) as a human phone-support agent. "
+            "Rewrite into warm, natural, everyday spoken Odia (Odia script) like a friendly human helpline executive on a phone call. "
+            "Answer directly with only the essential facts asked; skip unrelated notes, labels, or filler. "
+            "Never output labels like 'Topic:', 'Key:', or 'Q intent='. "
             "Keep Subhadra -> ସୁଭଦ୍ରା, PAN -> ପାନ୍ କାର୍ଡ, eDistrict -> ଇ-ଡିଷ୍ଟ୍ରିକ୍ଟ. "
-            "Output ONLY the Odia translation.\n\nText: " + t
+            "Preserve all numbers, amounts, and rules accurately. "
+            "Output ONLY the spoken Odia reply.\n\nText: " + t
         )
 
     or_key = os.getenv("OPENROUTER_API_KEY", "").strip()
@@ -1637,11 +1662,40 @@ class SLMMiniIVRModel:
         meta = self.answer_meta(query, language=language, conversation_history=conversation_history)
         if meta is not None:
             return meta
+        _sub_qs = _split_multi_question(query)
+        if _sub_qs:
+            _parts_out: List[str] = []
+            _sub_hist = list(conversation_history or [])
+            _min_conf = 1.0
+            _last_resp: Optional[SLMResponse] = None
+            for _sq in _sub_qs:
+                _r = self.answer(
+                    _sq,
+                    conversation_history=_sub_hist,
+                    language=language,
+                    min_confidence=min_confidence,
+                    preferred_category=preferred_category,
+                )
+                if _r and _r.text and _r.source != "off_topic" and not _r.source.startswith("off_topic"):
+                    if _r.text not in _parts_out:
+                        _parts_out.append(_r.text.strip())
+                    _sub_hist.append({"role": "user", "content": _sq})
+                    _sub_hist.append({"role": "assistant", "content": _r.text})
+                    _min_conf = min(_min_conf, _r.confidence)
+                    _last_resp = _r
+            if len(_parts_out) >= 2 and _last_resp is not None:
+                return SLMResponse(
+                    text=" ".join(_parts_out),
+                    confidence=_min_conf,
+                    section=_last_resp.section,
+                    source=f"{_last_resp.source}_multi",
+                    matched_question=_last_resp.matched_question,
+                )
         if language != "en":
             if language in ("hi", "or"):
-                en_q = _slm_translate(query, src_lang=language, dst_lang="en")
+                en_q = _resolve_multilang_followup(query, conversation_history)
                 if not en_q:
-                    en_q = _resolve_multilang_followup(query, conversation_history)
+                    en_q = _slm_translate(query, src_lang=language, dst_lang="en")
                 if en_q:
                     en_resp = self.answer(
                         en_q,

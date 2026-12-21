@@ -3192,22 +3192,6 @@
     }
   },
   {
-    "id": "92c1b3e8-4289-4cc1-9418-7d0b76fb7bc8",
-    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
-    "document_title": "Continuous Voice Call Learnings",
-    "source_type": "voice_call",
-    "chunk_index": 191,
-    "content": "Call Conversation Episode [Session 4a17509a-e5e6-4a14-bbbf-b82efd4813b1]:\nService Category: informational\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Informational Support (Subhadra Scheme, Certificates, Aadhaar, PAN, Voter ID). You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0. What do you need?\nCaller: Call to apply, Rassan card\nAssistant: First decide whether you need a new enrolment, a name or address update, a biometric update, or just a download. Book an appointment if needed on the U ID A I appointment site, go to an authorised centre, complete verification, and keep your acknowledgement slip. Would you also like to know about eligibility, documents, how to apply, fees, or status? Or do you have another question?\nCaller: How can I apply for a residence certificate\nAssistant: You can apply on edistrict.odisha.gov.in after one-time registration, or take help at a C SC / Jana Seva Kendra. Submit the form with proofs and track with your acknowledgement.\nCaller: How does, how do come, what documents are required\nAssistant: I understand this has been frustrating. Would you like me to transfer you to a live customer care agent?\nKey Inquiries: Call to apply, Rassan card, How can I apply for a residence certificate, How does, how do come, what documents are required",
-    "meta": {
-      "type": "conversation_episode",
-      "call_uuid": "4a17509a-e5e6-4a14-bbbf-b82efd4813b1",
-      "category": "informational",
-      "language": "en",
-      "turn_count": 7,
-      "verified": true
-    }
-  },
-  {
     "id": "bb0c7368-6286-421d-a9ca-cd000d8be9f9",
     "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
     "document_title": "Continuous Voice Call Learnings",
@@ -3217,6 +3201,22 @@
     "meta": {
       "type": "conversation_episode",
       "call_uuid": "40cc00d2-89ae-4d1a-8905-28c608dadbcc",
+      "category": "informational",
+      "language": "en",
+      "turn_count": 7,
+      "verified": true
+    }
+  },
+  {
+    "id": "92c1b3e8-4289-4cc1-9418-7d0b76fb7bc8",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 191,
+    "content": "Call Conversation Episode [Session 4a17509a-e5e6-4a14-bbbf-b82efd4813b1]:\nService Category: informational\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Informational Support (Subhadra Scheme, Certificates, Aadhaar, PAN, Voter ID). You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0. What do you need?\nCaller: Call to apply, Rassan card\nAssistant: First decide whether you need a new enrolment, a name or address update, a biometric update, or just a download. Book an appointment if needed on the U ID A I appointment site, go to an authorised centre, complete verification, and keep your acknowledgement slip. Would you also like to know about eligibility, documents, how to apply, fees, or status? Or do you have another question?\nCaller: How can I apply for a residence certificate\nAssistant: You can apply on edistrict.odisha.gov.in after one-time registration, or take help at a C SC / Jana Seva Kendra. Submit the form with proofs and track with your acknowledgement.\nCaller: How does, how do come, what documents are required\nAssistant: I understand this has been frustrating. Would you like me to transfer you to a live customer care agent?\nKey Inquiries: Call to apply, Rassan card, How can I apply for a residence certificate, How does, how do come, what documents are required",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "4a17509a-e5e6-4a14-bbbf-b82efd4813b1",
       "category": "informational",
       "language": "en",
       "turn_count": 7,
@@ -4056,6 +4056,214 @@
     }
   },
   {
+    "id": "e6414da4-f87a-45f6-b01b-ac05e63e9717",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 245,
+    "content": "Call Conversation Episode [Session e2f16675-f425-44e6-9073-234566aee2bd]:\nService Category: informational\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Informational Support (Subhadra Scheme, Certificates, Aadhaar, PAN, Voter ID). You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0. What do you need?\nCaller: Tell me the schemes you have\nAssistant: Topic: Helpline scope & identity Key: scope - Helps with Subhadra, legal documents, caste, income, Aadhaar, PAN, bonafide, residence, voter ID. Jana Seva Odisha is an independent service centre, not a government office.\nKey Inquiries: Tell me the schemes you have",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "e2f16675-f425-44e6-9073-234566aee2bd",
+      "category": "informational",
+      "language": "en",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "9f6f6fe3-7b8c-4751-af15-e3479e374627",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 246,
+    "content": "Call Conversation Episode [Session 25871529-35f8-4961-b0bc-4cb6ef8db127]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nCaller: सुभद्रा योजना क्या है\nAssistant: सुभद्रा ओडिशा की महिलाओं के लिए वित्तीय सहायता का प्रमुख योजना है। पात्र महिलाओं को पाँच सालों में तक 50,000 रुपये मिल सकते हैं, सालाना 10,000 रुपये। लेकिन हर साल नियमों का पालन करना होगा। यह मातृत्व या गर्भवती महिलाओं के लिए योजना नहीं है।\nCaller: आवेदन कैसे करें\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nCaller: आवेदन कैसे करे सुभद्रा योजना के लिए\nAssistant: सुभद्रा पोर्टल पर आवेदन करें, subhadra.odisha.gov.in पर। या फिर, अगर आपको कोई मदद चाहिए, तो जना सेवा केंद्र या सीएससी में जाएं। आपके दस्तावेजों के साथ। आपको भुगतान केवल सत्यापन और स्वीकृति के बाद ही आपके आधार-सक्षम बैंक खाते में ट्रांसफर किया जाएगा।\nCaller: पैन कार्ड के लिए कौन सा दस्तावेज चाहिए\nAssistant: Caller: Okay, what is the Subhad Mini-model draft: I can assist you with Subhadra Scheme, Caste, Income, and Residence certificate, Aadhaar, PAN card, voter ID card, and citizen grievance registration. क्या आप आवेदन कैसे करें, सुधार, आधार से लिंक, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nKey Inquiries: सुभद्रा योजना क्या है, आवेदन कैसे करें, आवेदन कैसे करे सुभद्रा योजना के लिए, पैन कार्ड के लिए कौन सा दस्तावेज चाहिए",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "25871529-35f8-4961-b0bc-4cb6ef8db127",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 11,
+      "verified": true
+    }
+  },
+  {
+    "id": "2c2c9e01-e2ec-46e9-86a5-0226e8d46566",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 247,
+    "content": "Call Conversation Episode [Session 0ea1e2be-c008-4384-a325-bbcd1f296912]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: सुभद्रा योजना क्या है\nAssistant: सुभद्रा ओडिशा की महिलाओं के लिए वित्तीय सहायता का प्रमुख योजना है। पात्र महिलाओं को पाँच सालों में तक 50,000 रुपये मिल सकते हैं, सालाना 10,000 रुपये। लेकिन हर साल नियमों का पालन करना होगा। यह मातृत्व या गर्भवती महिलाओं के लिए योजना नहीं है।\nKey Inquiries: सुभद्रा योजना क्या है",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "0ea1e2be-c008-4384-a325-bbcd1f296912",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "641c5b6d-683f-4905-a4cc-4f08ec148c94",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 248,
+    "content": "Call Conversation Episode [Session b0734e3c-f63e-4bdf-81c3-eabfc7975295]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: सुभद्रा योजना क्या है\nAssistant: सुभद्रा ओडिशा की महिलाओं के लिए वित्तीय सहायता का प्रमुख योजना है। पात्र महिलाओं को पाँच सालों में तक 50,000 रुपये मिल सकते हैं, सालाना 10,000 रुपये। लेकिन हर साल नियमों का पालन करना होगा। यह मातृत्व या गर्भवती महिलाओं के लिए योजना नहीं है।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nCaller: हांवेदन कैसे करें\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: सुभद्रा योजना क्या है, हांवेदन कैसे करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "b0734e3c-f63e-4bdf-81c3-eabfc7975295",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 6,
+      "verified": true
+    }
+  },
+  {
+    "id": "c3bd876d-ed00-45f7-9a73-842a3acbc836",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 249,
+    "content": "Call Conversation Episode [Session 684ca8b1-7587-487a-88fc-440836df5d2b]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: सुभद्रा योजना क्या है\nAssistant: सुभद्रा ओडिशा की महिलाओं के लिए वित्तीय सहायता का प्रमुख योजना है। पात्र महिलाओं को पाँच सालों में तक 50,000 रुपये मिल सकते हैं, सालाना 10,000 रुपये। लेकिन हर साल नियमों का पालन करना होगा। यह मातृत्व या गर्भवती महिलाओं के लिए योजना नहीं है।\nCaller: अ अप्लाई कैसे करें\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: सुभद्रा योजना क्या है, अ अप्लाई कैसे करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "684ca8b1-7587-487a-88fc-440836df5d2b",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "0d745222-856d-4453-a288-0730269b30a7",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 250,
+    "content": "Call Conversation Episode [Session d86df2b8-5813-480a-9780-ffaca45c112e]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: पैन कार्ड कसे अप्लाई करें\nAssistant: सुभद्रा केंद्र या पैन केंद्र/आधिकारिक आयकर पैन चैनल से आवेदन कर सकते हैं।\nCaller: सुभद्रा योजना क्या है\nAssistant: सुभद्रा ओडिशा की महिलाओं के लिए वित्तीय सहायता का प्रमुख योजना है। पात्र महिलाओं को पाँच सालों में तक 50,000 रुपये मिल सकते हैं, सालाना 10,000 रुपये। लेकिन हर साल नियमों का पालन करना होगा। यह मातृत्व या गर्भवती महिलाओं के लिए योजना नहीं है।\nCaller: जी हाँ बताइए पात्रता के बारे में\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nKey Inquiries: पैन कार्ड कसे अप्लाई करें, सुभद्रा योजना क्या है, जी हाँ बताइए पात्रता के बारे में",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "d86df2b8-5813-480a-9780-ffaca45c112e",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 9,
+      "verified": true
+    }
+  },
+  {
+    "id": "612bf12b-cf1f-4da7-ae29-663d94cee06f",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 251,
+    "content": "Call Conversation Episode [Session fb13c868-b8ba-4aca-81f9-d66c37367cbe]:\nService Category: general\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: माफ़ कीजिए, आपकी आवाज़ साफ़ समझ नहीं आई। कृपया दोबारा बोलें।\nCaller: नाफे सर्टिफिकेट के बारे में मेरे को बताइए\nKey Inquiries: नाफे सर्टिफिकेट के बारे में मेरे को बताइए",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "fb13c868-b8ba-4aca-81f9-d66c37367cbe",
+      "category": "general",
+      "language": "hi",
+      "turn_count": 2,
+      "verified": true
+    }
+  },
+  {
+    "id": "d7548cd8-650f-49d1-97a8-2cb6b09852e0",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 252,
+    "content": "Call Conversation Episode [Session 88e6f8b5-f91a-4157-b0ac-8c27a13e28a8]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: मुनाफा सर्टिफिकेट के बारे में मेरे को बताइए नहींल\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: मुनाफा सर्टिफिकेट के बारे में मेरे को बताइए नहींल",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "88e6f8b5-f91a-4157-b0ac-8c27a13e28a8",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "2bd76365-2d6b-495d-b5e0-80e00948d9ec",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 253,
+    "content": "Call Conversation Episode [Session 1b932e77-7bb3-4bf3-bd9e-3522671137dc]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nCaller: सुभोदा योजना के बारे में मेरे को बताइए\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nCaller: सुभद्रा योजना के बारे में मेरे को बताइए\nAssistant: जी — सुभद्रा ओडिशा की महिलाओं के लिए फ्लैगशिप आर्थिक सहायता योजना है। पात्र महिलाओं को पाँच साल में पचास हज़ार रुपये तक — साल में दस हज़ार — मिल सकते हैं, अगर हर साल नियम पूरे हों। ये गर्भावस्था या सिर्फ प्रेग्नेंट महिलाओं की योजना नहीं है। क्या आप पात्रता, दस्तावेज़, आवेदन कैसे करें, शुल्क, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nAssistant: माफ़ कीजिए, आपकी आवाज़ साफ़ समझ नहीं आई। कृपया दोबारा बोलें।\nCaller: सुभद्रा योजना पर कैसे अपप्लाय कर\nAssistant: जी — सुभद्रा ओडिशा की महिलाओं के लिए फ्लैगशिप आर्थिक सहायता योजना है। पात्र महिलाओं को पाँच साल में पचास हज़ार रुपये तक — साल में दस हज़ार — मिल सकते हैं, अगर हर साल नियम पूरे हों। ये गर्भावस्था या सिर्फ प्रेग्नेंट महिलाओं की योजना नहीं है। क्या आप पात्रता, दस्तावेज़, आवेदन कैसे करें, शुल्क, या स्थिति के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nCaller: क्या बनाा सफ क्या बनाफा सर्टिफिकेट\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: सुभोदा योजना के बारे में मेरे को बताइए, सुभद्रा योजना के बारे में मेरे को बताइए, सुभद्रा योजना पर कैसे अपप्लाय कर, क्या बनाा सफ क्या बनाफा सर्टिफिकेट",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "1b932e77-7bb3-4bf3-bd9e-3522671137dc",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 12,
+      "verified": true
+    }
+  },
+  {
+    "id": "d05cc096-9c90-4419-9cfa-91f845cb8b07",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 254,
+    "content": "Call Conversation Episode [Session 39603f72-b78d-4bec-81f7-4606013db234]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: मुनाफा सर्टिफिकेट के बारे में मेरे को बताइए\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nCaller: बोनाफाइड सर्टिफिकेट के बारे में बताइए\nAssistant: You can get help with application and acquisition assistance for bonafide certificates, often requested by educational institutions or employers to confirm a person’s association or status. Please note: There is no single statewide bonafide certificate eligibility rule. क्या आप दस्तावेज़, आवेदन कैसे करें, या कॉलेज और स्कूल उपयोग के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nCaller: बोनाफाइड में कैसे अप्लाई करे\nAssistant: You can get help with application and acquisition assistance for bonafide certificates, often requested by educational institutions or employers to confirm a person’s association or status. Please note: There is no single statewide bonafide certificate eligibility rule. क्या आप दस्तावेज़, आवेदन कैसे करें, या कॉलेज और स्कूल उपयोग के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nKey Inquiries: मुनाफा सर्टिफिकेट के बारे में मेरे को बताइए, बोनाफाइड सर्टिफिकेट के बारे में बताइए, बोनाफाइड में कैसे अप्लाई करे",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "39603f72-b78d-4bec-81f7-4606013db234",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 7,
+      "verified": true
+    }
+  },
+  {
+    "id": "493895a6-2d15-4b1f-9918-bb5245e3d0c9",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 255,
+    "content": "Call Conversation Episode [Session be11949e-3916-4fc1-b591-42dc758f99fe]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: मुनाफा एक सर्टिफिकेट के बारे में बताइयए\nAssistant: माफ़ कीजिए, ये जानकारी मेरे पास नहीं है। चाहें तो मैं एजेंट से जोड़ सकती हूँ जो मदद कर सकें — हाँ बोलिए, या 9 दबा दीजिए।\nKey Inquiries: मुनाफा एक सर्टिफिकेट के बारे में बताइयए",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "be11949e-3916-4fc1-b591-42dc758f99fe",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 3,
+      "verified": true
+    }
+  },
+  {
+    "id": "de773815-7034-4acc-9e0e-64ebd1ed59a8",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 256,
+    "content": "Call Conversation Episode [Session 90e26b07-920a-4d1d-bab9-29d15b51259b]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: सुभद्रा योजना के लिए क्या आधार कार्ड की जरूरत है\nAssistant: सुभद्रा के स्कूल, कॉलेज, विश्वविद्यालय, या अन्य संस्थान, आपके bonafide प्रमाण पत्र जारी करते हैं। जन सेवा आप आवेदन तैयार करने में मदद कर सकती है, लेकिन यह प्रमाण पत्र जारी नहीं करता है।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nKey Inquiries: सुभद्रा योजना के लिए क्या आधार कार्ड की जरूरत है",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "90e26b07-920a-4d1d-bab9-29d15b51259b",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 7,
+      "verified": true
+    }
+  },
+  {
+    "id": "14fc3b87-17f4-4c8d-9041-6fbecd379817",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 257,
+    "content": "Call Conversation Episode [Session fde2258c-7958-42b3-924e-f50299dab931]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: आधार कार्ड कैसे अप्लाई करें\nAssistant: You can get help with Aadhaar registration, update and download assistance. Customer Spoken Inquiry about aadhaar / apply Verified Resolution: First decide whether you need a new enrolment, a name or address update, a biometric update, or just a download. क्या आप नया नामांकन, अपडेट, डाउनलोड, या नज़दीकी केंद्र के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nAssistant: माफ़ कीजिए, आपकी आवाज़ साफ़ समझ नहीं आई। कृपया दोबारा बोलें।\nCaller: पैन कार्ड कैसे अप्लाई करें\nAssistant: जी हाँ, कृपया बताएं कि यह नया पैन कार्ड है, सुधार है, या फिर पुनर्मुद्रण है। इसके बाद, वर्तमान फॉर्म और प्रमाण पत्रों को अधिकृत पैन चैनल जैसे कि यू टी आई आई टी एस एल या आधिकारिक आयकर चैनल के माध्यम से जमा करें, फिर प्रमाणीकरण पूरा करें और अपनी स्वीकृति के साथ ट्रैक करें।\nKey Inquiries: आधार कार्ड कैसे अप्लाई करें, पैन कार्ड कैसे अप्लाई करें",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "fde2258c-7958-42b3-924e-f50299dab931",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 6,
+      "verified": true
+    }
+  },
+  {
     "id": "4d1728e4-9a40-4964-880d-c934050263e4",
     "document_id": "0e6ed0b6-93d1-43b3-b7b7-e0af2266c1c3",
     "document_title": "Complaint Status for Ticket CMP/0040/26-27 (Customer)",
@@ -4760,11 +4968,12 @@
     "chunk_index": 1,
     "content": "रे में लिंक खोलें। हमारे प्रमाणित अधिकारी 2 मिनट की वीडियो कॉल में आपके मूल पैन कार्ड की तस्वीर लेंगे और लाइव फेस मैच करेंगे।\n5. सत्यापन पूरा होने के 1 घंटे के भीतर खाता पूर्ण सक्रिय हो जाता है।\"\n\nAudio Prompt ID: IVR-PROMPT-KYC-02\nEnglish Guidance:\n\"Digital Video KYC and Identity Verification:\n- Purpose: Complete full identity verification to increase monthly transaction limits and enable international services.\n- Mandatory Prerequisites: Original physical PAN card, Aadhaar-linked registered mo",
     "meta": {
-      "ask_count": 5,
-      "last_asked_at": "2026-12-18T09:49:11.157845+00:00",
+      "ask_count": 7,
+      "last_asked_at": "2026-12-21T10:55:52.765350+00:00",
       "variants": [
         "पैन कार्ड कैसे अप्लाई करें",
-        "आवेदन कैसे करें पैन कार्ड के लिए"
+        "आवेदन कैसे करें पैन कार्ड के लिए",
+        "पैन कार्ड कसे अप्लाई करें"
       ]
     }
   },
@@ -5040,8 +5249,8 @@
       "topic": "contact_phone",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 13,
-      "last_asked_at": "2026-12-21T05:13:19.840376+00:00",
+      "ask_count": 14,
+      "last_asked_at": "2026-12-21T06:16:45.676009+00:00",
       "variants": [
         "Tell me about the Subhadai Scheme. Explain.",
         "What is Subhadr Scheme?",
@@ -5621,8 +5830,8 @@
       "topic": "subhadra_definition",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 13,
-      "last_asked_at": "2026-12-21T05:31:15.782212+00:00",
+      "ask_count": 18,
+      "last_asked_at": "2026-12-21T08:37:42.977432+00:00",
       "variants": [
         "सुभद्रा योजना क्या है"
       ]
@@ -5791,10 +6000,12 @@
       "source_version": "1.0",
       "verified": true,
       "effective_date": "2026-11-18",
-      "ask_count": 2,
-      "last_asked_at": "2026-12-11T08:46:27.774894+00:00",
+      "ask_count": 4,
+      "last_asked_at": "2026-12-21T10:07:08.215244+00:00",
       "variants": [
-        "We have a report from the police department,"
+        "We have a report from the police department,",
+        "आवेदन कैसे करे सुभद्रा योजना के लिए",
+        "सुभद्रा योजना के लिए क्या आधार कार्ड की जरूरत है"
       ]
     }
   },
@@ -7252,10 +7463,11 @@
       "topic": "residence_apply",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 11,
-      "last_asked_at": "2026-12-21T05:13:56.749723+00:00",
+      "ask_count": 12,
+      "last_asked_at": "2026-12-21T06:17:18.655389+00:00",
       "variants": [
-        "You can apply in this field."
+        "You can apply in this field.",
+        "How to apply?"
       ]
     }
   },

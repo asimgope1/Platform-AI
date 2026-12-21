@@ -56,6 +56,35 @@ def _translate_text(text: str, target_lang: str, retries: int = 2) -> str:
         f"Output ONLY the {lang_name} translation with no extra commentary or markdown.\n\n"
         f"Text: {text}"
     )
+    or_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    if or_key:
+        or_base = os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1").rstrip("/")
+        or_model = os.getenv("OPENROUTER_MODEL", "openai/gpt-4o-mini")
+        for attempt in range(retries + 1):
+            try:
+                r = requests.post(
+                    f"{or_base}/chat/completions",
+                    headers={"Authorization": f"Bearer {or_key}", "Content-Type": "application/json"},
+                    json={
+                        "model": or_model,
+                        "temperature": 0.1,
+                        "max_tokens": 350,
+                        "messages": [{"role": "user", "content": prompt}],
+                    },
+                    timeout=20,
+                )
+                if r.status_code == 200:
+                    choices = r.json().get("choices") or []
+                    if choices:
+                        out = ((choices[0].get("message") or {}).get("content") or "").strip()
+                        out = re.sub(r"\*+|`+|#+\s*", "", out).strip()
+                        if out:
+                            return out
+            except Exception as exc:
+                if attempt == retries:
+                    raise exc
+                time.sleep(1.0)
+        return ""
     for attempt in range(retries + 1):
         try:
             r = requests.post(

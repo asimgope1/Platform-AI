@@ -539,6 +539,44 @@ def _apply_answer_grounding(
     """Task 21322 — force every factual reply through evidence validation / abstention."""
     from services.knowledge.answer_grounding import decision_from_retrieved, ground_answer
 
+    if (
+        source in (
+            "slm_curated_guide",
+            "slm_curated_guide_translated",
+            "slm_neural_e5_translated",
+            "slm_neural_e5_translated_multi",
+            "slm_multilingual_kb",
+            "off_topic",
+            "off_topic_translated",
+        )
+        and (draft or "").strip()
+    ):
+        _is_off = source.startswith("off_topic")
+        formatted = ivr_mini_brain.apply_sentiment_tone(
+            (draft or "").strip(),
+            active_emotion,
+            lang=language,
+            previous_attempts=previous_attempts,
+        )
+        return GeneratedResponse(
+            text=formatted,
+            source=source,
+            retrieval_eval=getattr(retrieved, "evaluation", None),
+            grounded=not _is_off,
+            used_fallback=_is_off,
+            latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
+            rag_context_text="",
+            cache_hit=bool(getattr(retrieved, "cache_hit", False)),
+            original_transcript=original_transcript,
+            normalized_transcript=normalized_transcript or query,
+            retrieval_query=query,
+            detected_topics=detected_topics,
+            normalization_reason=normalization_reason,
+            answerability=("insufficient" if _is_off else "answered"),
+            abstained=_is_off,
+            offer_transfer=_is_off,
+        )
+
     decision = decision_from_retrieved(query, retrieved)
     scored = list(getattr(retrieved, "scored_chunks", []) or [])
     result = ground_answer(
@@ -1707,10 +1745,10 @@ async def _collaborative_enrich(
         "Max 30 words. No story or fluff. No prefixes like 'Answer:'. Only use facts from the RAG context."
     )
     user_content = (
-        f"User question: {user_query}\n\n"
-        f"RAG knowledge:\n{rag_context[:500] if rag_context else 'No context available.'}\n\n"
-        f"Mini-model draft: {mini_reply}\n\n"
-        "Improved answer:"
+        f"Question: {user_query}\n\n"
+        f"Reference facts:\n{rag_context[:500] if rag_context else 'No context available.'}\n\n"
+        f"Draft answer: {mini_reply}\n\n"
+        "Spoken reply:"
     )
 
     from platform_core.contracts.requests import ChatMessage as CM, NormalizedChatRequest as NCR
@@ -1731,6 +1769,10 @@ async def _collaborative_enrich(
         )
         enriched = (res.choices[0].message.content or "").strip()
         if enriched and len(enriched) > 10:
+            _low_e = enriched.lower()
+            if any(m in _low_e for m in ("mini-model draft:", "caller:", "draft answer:", "reference facts:", "q intent=")):
+                logger.warning("[IVR] 🤝 Collab enrich rejected (leaked internal prompt markers).")
+                return mini_reply
             lang = (language or "en").lower().split("-")[0]
             if lang in ("hi", "or") and not reply_matches_language(enriched, language=lang):
                 logger.info("[IVR] 🤝 Collab enrich rejected (wrong script for session language).")
@@ -3022,21 +3064,33 @@ class RAGFirstResponseGenerator:
                     f"[SLM_TRAINED_ANSWER ({slm_ans.section})]\n{slm_ans.text}\n\n{grounded_evidence}"
                 ).strip()
 
-            # Prefer trained curated SLM immediately — skip slow Ollama when catalog already answered.
+            # Only bypass OpenRouter synthesis for explicit off-topic refusals (or when OpenRouter is not configured).
+            _use_openrouter_always = bool(os.getenv("OPENROUTER_API_KEY", "").strip())
             if (
                 not rag_reply
                 and slm_ans is not None
                 and slm_ans.text
-                and slm_ans.source == "slm_curated_guide"
+                and (
+                    slm_ans.source in ("off_topic", "off_topic_translated")
+                    or (
+                        not _use_openrouter_always
+                        and slm_ans.source in (
+                            "slm_curated_guide",
+                            "slm_curated_guide_translated",
+                            "slm_neural_e5_translated",
+                            "slm_neural_e5_translated_multi",
+                            "slm_multilingual_kb",
+                        )
+                    )
+                )
                 and float(slm_ans.confidence or 0) >= 0.55
             ):
                 rag_reply = slm_ans.text
                 response_source = slm_ans.source
-                logger.info("[IVR] ⚡ Using curated SLM (skipping Ollama for speed)")
+                logger.info("[IVR] ⚡ Using curated SLM (skipping LLM synthesis)")
 
-            # Try Ollama conversational synthesis first when we have grounded evidence
-            # (unless the guide gate explicitly scored this section high enough for RAG/SLM alone).
-            if not rag_reply and grounded_evidence and guide_gate_assist is not False:
+            # Try OpenRouter / Ollama conversational synthesis whenever we have grounded evidence.
+            if not rag_reply and grounded_evidence and (guide_gate_assist is not False or _use_openrouter_always):
                 try:
                     from platform_core.contracts.requests import ChatMessage as _CM, NormalizedChatRequest as _NCR
                     from services.knowledge.slm_mini_ivr_model import slm_mini_ivr as _slm_ref
