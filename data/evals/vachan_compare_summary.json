@@ -1,0 +1,132 @@
+{
+  "baseline_local": {
+    "overall": {
+      "count": 147,
+      "factual_accuracy_pct": 95.2,
+      "groundedness_pct": 98.0,
+      "hallucination_rate_pct": 2.0,
+      "language_consistency_pct": 100.0,
+      "correct_abstention_pct": 98.0,
+      "avg_latency_ms": 450.7,
+      "median_latency_ms": 16.77,
+      "p95_latency_ms": 3275.99,
+      "min_latency_ms": 0.0,
+      "max_latency_ms": 5714.5,
+      "avg_response_len_chars": 226.7
+    },
+    "by_language": {
+      "en": {
+        "count": 107,
+        "factual_accuracy_pct": 93.5,
+        "groundedness_pct": 97.2,
+        "hallucination_rate_pct": 2.8,
+        "language_consistency_pct": 100.0,
+        "correct_abstention_pct": 97.2,
+        "avg_latency_ms": 122.4,
+        "median_latency_ms": 16.03,
+        "p95_latency_ms": 1504.4,
+        "min_latency_ms": 0.0,
+        "max_latency_ms": 1800.5,
+        "avg_response_len_chars": 235.9
+      },
+      "hi": {
+        "count": 20,
+        "factual_accuracy_pct": 100.0,
+        "groundedness_pct": 100.0,
+        "hallucination_rate_pct": 0.0,
+        "language_consistency_pct": 100.0,
+        "correct_abstention_pct": 100.0,
+        "avg_latency_ms": 708.0,
+        "median_latency_ms": 19.98,
+        "p95_latency_ms": 3655.37,
+        "min_latency_ms": 16.3,
+        "max_latency_ms": 4108.2,
+        "avg_response_len_chars": 210.4
+      },
+      "or": {
+        "count": 20,
+        "factual_accuracy_pct": 100.0,
+        "groundedness_pct": 100.0,
+        "hallucination_rate_pct": 0.0,
+        "language_consistency_pct": 100.0,
+        "correct_abstention_pct": 100.0,
+        "avg_latency_ms": 1950.2,
+        "median_latency_ms": 1277.4,
+        "p95_latency_ms": 5322.86,
+        "min_latency_ms": 17.7,
+        "max_latency_ms": 5714.5,
+        "avg_response_len_chars": 193.8
+      }
+    },
+    "total_tokens": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "openai/gpt-4o-mini": {
+    "overall": {
+      "count": 147,
+      "factual_accuracy_pct": 95.2,
+      "groundedness_pct": 99.3,
+      "hallucination_rate_pct": 0.7,
+      "language_consistency_pct": 100.0,
+      "correct_abstention_pct": 91.2,
+      "avg_latency_ms": 1647.8,
+      "median_latency_ms": 1545.99,
+      "p95_latency_ms": 2435.4,
+      "min_latency_ms": 1102.4,
+      "max_latency_ms": 3585.9,
+      "avg_response_len_chars": 181.3
+    },
+    "by_language": {
+      "en": {
+        "count": 107,
+        "factual_accuracy_pct": 93.5,
+        "groundedness_pct": 99.1,
+        "hallucination_rate_pct": 0.9,
+        "language_consistency_pct": 100.0,
+        "correct_abstention_pct": 87.9,
+        "avg_latency_ms": 1563.2,
+        "median_latency_ms": 1534.45,
+        "p95_latency_ms": 1864.52,
+        "min_latency_ms": 1127.4,
+        "max_latency_ms": 3585.9,
+        "avg_response_len_chars": 200.0
+      },
+      "hi": {
+        "count": 20,
+        "factual_accuracy_pct": 100.0,
+        "groundedness_pct": 100.0,
+        "hallucination_rate_pct": 0.0,
+        "language_consistency_pct": 100.0,
+        "correct_abstention_pct": 100.0,
+        "avg_latency_ms": 1502.9,
+        "median_latency_ms": 1532.51,
+        "p95_latency_ms": 1846.07,
+        "min_latency_ms": 1102.4,
+        "max_latency_ms": 1942.8,
+        "avg_response_len_chars": 141.5
+      },
+      "or": {
+        "count": 20,
+        "factual_accuracy_pct": 100.0,
+        "groundedness_pct": 100.0,
+        "hallucination_rate_pct": 0.0,
+        "language_consistency_pct": 100.0,
+        "correct_abstention_pct": 100.0,
+        "avg_latency_ms": 2245.7,
+        "median_latency_ms": 2149.36,
+        "p95_latency_ms": 2856.09,
+        "min_latency_ms": 1635.0,
+        "max_latency_ms": 3195.0,
+        "avg_response_len_chars": 121.5
+      }
+    },
+    "total_tokens": {
+      "prompt_tokens": 33994,
+      "completion_tokens": 7443,
+      "total_tokens": 41437
+    }
+  }
+}

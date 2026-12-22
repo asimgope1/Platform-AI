@@ -2150,6 +2150,7 @@ class RAGFirstResponseGenerator:
             )
 
         # Bare greeting ("hello", "hi", "namaste", etc.) — never run RAG on a greeting
+        from types import SimpleNamespace
         _greet_clean = re.sub(r"[^\w\s]", "", (user_message or "").lower()).strip()
         if _greet_clean in ("hello", "hi", "hey", "namaste", "namaskar", "good morning", "good afternoon", "good evening", "हेलो", "नमस्ते", "ନମସ୍କାର"):
             _greet_replies = {
@@ -2158,9 +2159,10 @@ class RAGFirstResponseGenerator:
                 "or": "ନମସ୍କାର! କୁହନ୍ତୁ, ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?",
             }
             _lang_key = (language or "en").lower().split("-")[0]
-            return RAGResponse(
+            return GeneratedResponse(
                 text=_greet_replies.get(_lang_key, _greet_replies["en"]),
                 source="greeting",
+                retrieval_eval=SimpleNamespace(tier=SimpleNamespace(value="strong")),
                 grounded=True,
                 used_fallback=False,
                 latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
@@ -2175,9 +2177,10 @@ class RAGFirstResponseGenerator:
                 "or": "ନିଶ୍ଚିତ! ମୁଁ ଜ୍ଞାନ ଆଧାରରୁ ସହାୟତା ପ୍ରଶ୍ନ, ଅଭିଯୋଗ ପଞ୍ଜୀକରଣ, କିମ୍ବା ଅଭିଯୋଗ ସ୍ଥିତି ଯାଞ୍ଚରେ ସାହାଯ୍ୟ କରିପାରିବି। ଦୟାକରି କୁହନ୍ତୁ ମୁଁ କିପରି ସାହାଯ୍ୟ କରିବି, କିମ୍ବା ପ୍ରତିନିଧି ପାଇଁ 9 ଦବାନ୍ତୁ।",
             }
             _lang_key = (language or "en").lower().split("-")[0]
-            return RAGResponse(
+            return GeneratedResponse(
                 text=_nav_replies.get(_lang_key, _nav_replies["en"]),
                 source="menu_navigation",
+                retrieval_eval=SimpleNamespace(tier=SimpleNamespace(value="strong")),
                 grounded=True,
                 used_fallback=False,
                 latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),

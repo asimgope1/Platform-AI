@@ -1,6 +1,6 @@
 {
  "Cover / Service Directory": {
-  "score": 8.0,
+  "score": 10.0,
   "issues": []
  },
  "Call Conversation Episode [Session d1a227a0-c114-47a5-8281-b": {
@@ -15,12 +15,12 @@
   "score": 8.0,
   "issues": []
  },
- "Call Conversation Episode [Session 71e94330-2279-4383-ac82-e": {
-  "score": 10.0,
-  "issues": []
- },
  "1. Scope and how to use this guide — Service list at a glance": {
   "score": 5.0,
+  "issues": []
+ },
+ "Call Conversation Episode [Session 71e94330-2279-4383-ac82-e": {
+  "score": 8.0,
   "issues": []
  },
  "Call Conversation Episode [Session d07b5898-6b94-4122-95fd-b": {
@@ -31,28 +31,28 @@
   "score": 6.0,
   "issues": []
  },
- "Call Conversation Episode [Session f0afa639-6463-4585-8ca7-c": {
-  "score": 6.0,
-  "issues": []
- },
  "2. Subhadra Scheme — Important notes": {
   "score": 3.0,
   "issues": []
  },
- "3. Legal Documents — Eligibility / who may apply": {
+ "Call Conversation Episode [Session f0afa639-6463-4585-8ca7-c": {
   "score": 6.0,
   "issues": []
  },
+ "3. Legal Documents — Eligibility / who may apply": {
+  "score": 7.0,
+  "issues": []
+ },
  "Call Conversation Episode [Session 5681606b-dc49-4160-8eef-3": {
+  "score": 6.0,
+  "issues": []
+ },
+ "Call Conversation Episode [Session 90202d47-025b-4cfd-ad5b-a": {
   "score": 5.0,
   "issues": []
  },
  "3. Legal Documents — Typical application steps": {
   "score": 3.0,
-  "issues": []
- },
- "Call Conversation Episode [Session 90202d47-025b-4cfd-ad5b-a": {
-  "score": 5.0,
   "issues": []
  },
  "4. Caste Certificate — Eligibility / who may apply": {
@@ -68,7 +68,7 @@
   "issues": []
  },
  "Call Conversation Episode [Session c2f72363-1e57-4c4e-b031-f": {
-  "score": 7.0,
+  "score": 6.0,
   "issues": []
  },
  "5. Income Certificate — Eligibility / who may apply": {
@@ -76,10 +76,6 @@
   "issues": []
  },
  "Call Conversation Episode [Session 1e41dffe-6e7d-43c1-9f43-4": {
-  "score": 5.0,
-  "issues": []
- },
- "Call Conversation Episode [Session 54b4b242-770e-497d-b5ba-e": {
   "score": 6.0,
   "issues": []
  },
@@ -87,20 +83,24 @@
   "score": 6.0,
   "issues": []
  },
+ "Call Conversation Episode [Session 54b4b242-770e-497d-b5ba-e": {
+  "score": 6.0,
+  "issues": []
+ },
  "6. Aadhaar Card Services — Typical application steps": {
-  "score": 5.0,
+  "score": 3.0,
   "issues": []
  },
  "Call Conversation Episode [Session 910af3cb-22d9-491f-bbcb-4": {
   "score": 10.0,
   "issues": []
  },
- "7. PAN Card Services — Eligibility / who may apply": {
-  "score": 6.0,
-  "issues": []
- },
  "Call Conversation Episode [Session 0d46154e-eee0-47a5-864e-2": {
   "score": 5.0,
+  "issues": []
+ },
+ "7. PAN Card Services — Eligibility / who may apply": {
+  "score": 6.0,
   "issues": []
  },
  "7. PAN Card Services — Important notes": {
@@ -116,15 +116,15 @@
   "issues": []
  },
  "8. Bonafide Certificate — Eligibility / who may apply": {
-  "score": 7.0,
-  "issues": []
- },
- "Call Conversation Episode [Session 2bd1ae9e-1117-4762-93f8-2": {
   "score": 6.0,
   "issues": []
  },
  "8. Bonafide Certificate — Important notes": {
   "score": 2.0,
+  "issues": []
+ },
+ "Call Conversation Episode [Session 2bd1ae9e-1117-4762-93f8-2": {
+  "score": 6.0,
   "issues": []
  },
  "Call Conversation Episode [Session 6fdc8193-b76f-4f7e-8a36-0": {
@@ -144,7 +144,7 @@
   "issues": []
  },
  "Call Conversation Episode [Session 5a43ed8f-6e6b-48f7-8fca-8": {
-  "score": 6.0,
+  "score": 5.0,
   "issues": []
  },
  "10. Voter ID (EPIC) Services — Eligibility / who may apply": {
@@ -159,12 +159,12 @@
   "score": 5.0,
   "issues": []
  },
- "11. Additional services mentioned in site navigation": {
-  "score": 7.0,
-  "issues": []
- },
  "Call Conversation Episode [Session d2248ea9-c752-4e7a-8438-d": {
   "score": 5.0,
+  "issues": []
+ },
+ "11. Additional services mentioned in site navigation": {
+  "score": 7.0,
   "issues": []
  },
  "12. Common citizen preparation checklist": {
@@ -175,12 +175,12 @@
   "score": 8.0,
   "issues": []
  },
- "Call Conversation Episode [Session d7ae5259-e9c9-4adb-8efa-4": {
-  "score": 10.0,
-  "issues": []
- },
  "Contact details and source notes (page 12)": {
   "score": 7.0,
+  "issues": []
+ },
+ "Call Conversation Episode [Session d7ae5259-e9c9-4adb-8efa-4": {
+  "score": 10.0,
   "issues": []
  },
  "End of guide": {

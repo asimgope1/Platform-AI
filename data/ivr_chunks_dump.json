@@ -1192,22 +1192,6 @@
     }
   },
   {
-    "id": "78de655a-882e-4682-8686-7673743c635d",
-    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
-    "document_title": "Continuous Voice Call Learnings",
-    "source_type": "voice_call",
-    "chunk_index": 66,
-    "content": "Call Conversation Episode [Session ffb6f4d0-d72f-411c-8df2-9f13be7fdcee]:\nService Category: legal_documents\nLanguage: en\nDialogue Consultation Flow:\nCaller: Do all partanesh to be identified before?\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: Do all parties need to sign the document?\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: No, no, no. Host signature are required.\nAssistant: Answer: I'm sorry, I didn't fully understand. Could you explain that another way?\nCaller: Hosts, Regression, Al-Equide.\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: Okay, do all parties need to sign the document?\nAssistant: You'll usually need Aadhaar, a bank account in your name that is Aadhaar and D B T enabled, and ration-card or income proofs as asked. Income and residence certificates are often useful. Please confirm the latest checklist on the official Subhadra portal.\nCaller: This identity document are required.\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: A big question, please.\nAssistant: We can help with Aadhaar enrolment, updates, and download. Please use only an authorised Aadhaar centre and follow the current U I D A I process.\nCaller: Do I need to provide the names and address of all parties?\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: The\nAssistant: No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nCaller: I'm a candidate for the National Party.\nAssistant: No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nKey Inquiries: Do all partanesh to be identified before?, Do all parties need to sign the document?, No, no, no. Host signature are required., Hosts, Regression, Al-Equide.",
-    "meta": {
-      "type": "conversation_episode",
-      "call_uuid": "ffb6f4d0-d72f-411c-8df2-9f13be7fdcee",
-      "category": "legal_documents",
-      "language": "en",
-      "turn_count": 20,
-      "verified": true
-    }
-  },
-  {
     "id": "e38ac566-aa0c-4e31-8846-c09c85ad7bb7",
     "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
     "document_title": "Continuous Voice Call Learnings",
@@ -1220,6 +1204,22 @@
       "category": "bonafide_certificate",
       "language": "en",
       "turn_count": 7,
+      "verified": true
+    }
+  },
+  {
+    "id": "78de655a-882e-4682-8686-7673743c635d",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 66,
+    "content": "Call Conversation Episode [Session ffb6f4d0-d72f-411c-8df2-9f13be7fdcee]:\nService Category: legal_documents\nLanguage: en\nDialogue Consultation Flow:\nCaller: Do all partanesh to be identified before?\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: Do all parties need to sign the document?\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: No, no, no. Host signature are required.\nAssistant: Answer: I'm sorry, I didn't fully understand. Could you explain that another way?\nCaller: Hosts, Regression, Al-Equide.\nAssistant: Yes — we can help you prepare things like affidavits, agreements, powers of attorney, wills, and notarisation, depending on what you need.\nCaller: Okay, do all parties need to sign the document?\nAssistant: You'll usually need Aadhaar, a bank account in your name that is Aadhaar and D B T enabled, and ration-card or income proofs as asked. Income and residence certificates are often useful. Please confirm the latest checklist on the official Subhadra portal.\nCaller: This identity document are required.\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: A big question, please.\nAssistant: We can help with Aadhaar enrolment, updates, and download. Please use only an authorised Aadhaar centre and follow the current U I D A I process.\nCaller: Do I need to provide the names and address of all parties?\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nCaller: The\nAssistant: No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nCaller: I'm a candidate for the National Party.\nAssistant: No. Aadhaar is required for Subhadra, including age verification and benefit payment. If you do not have Aadhaar, complete Aadhaar enrolment first and then apply for Subhadra. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nKey Inquiries: Do all partanesh to be identified before?, Do all parties need to sign the document?, No, no, no. Host signature are required., Hosts, Regression, Al-Equide.",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "ffb6f4d0-d72f-411c-8df2-9f13be7fdcee",
+      "category": "legal_documents",
+      "language": "en",
+      "turn_count": 20,
       "verified": true
     }
   },
@@ -1240,22 +1240,6 @@
     }
   },
   {
-    "id": "d9f766bc-857a-4e4f-b138-354a5e3aec04",
-    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
-    "document_title": "Continuous Voice Call Learnings",
-    "source_type": "voice_call",
-    "chunk_index": 69,
-    "content": "Call Conversation Episode [Session f1f3aa2a-b1be-4dae-9a96-f5beecec1620]:\nService Category: bonafide_certificate\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Bonafide Certificate. Please ask your question, I'm listening.\nCaller: So, is the format different for school, education, loan, loan purpose?\nAssistant: Schools, colleges, or employers ask for it to confirm you're a student, staff, or member. Ask them which format they want.\nCaller: Can I use it for job applications?\nAssistant: Yes. If you are studying outside Odisha, ask the school, college, or university where you are enrolled; that institution can issue your bonafide certificate. Odisha residence is not what decides it—your current enrolment and the institution's records do.\nAssistant: Sorry, I could not hear that clearly. Could you please repeat?\nCaller: What is the application fees?\nAssistant: I don't have the exact fee amount with me right now. Please check with the issuing institution, and keep any official fee separate from a centre service charge. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Is there an urgent application facilities? Is there any urgent applications?\nKey Inquiries: So, is the format different for school, education, loan, loan purpose?, Can I use it for job applications?, What is the application fees?, Is there an urgent application facilities? Is there any urgent applications?",
-    "meta": {
-      "type": "conversation_episode",
-      "call_uuid": "f1f3aa2a-b1be-4dae-9a96-f5beecec1620",
-      "category": "bonafide_certificate",
-      "language": "en",
-      "turn_count": 11,
-      "verified": true
-    }
-  },
-  {
     "id": "c598e6fe-c820-46d8-a108-0075ebb5f567",
     "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
     "document_title": "Continuous Voice Call Learnings",
@@ -1268,6 +1252,22 @@
       "category": "legal_documents",
       "language": "en",
       "turn_count": 20,
+      "verified": true
+    }
+  },
+  {
+    "id": "d9f766bc-857a-4e4f-b138-354a5e3aec04",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 69,
+    "content": "Call Conversation Episode [Session f1f3aa2a-b1be-4dae-9a96-f5beecec1620]:\nService Category: bonafide_certificate\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Bonafide Certificate. Please ask your question, I'm listening.\nCaller: So, is the format different for school, education, loan, loan purpose?\nAssistant: Schools, colleges, or employers ask for it to confirm you're a student, staff, or member. Ask them which format they want.\nCaller: Can I use it for job applications?\nAssistant: Yes. If you are studying outside Odisha, ask the school, college, or university where you are enrolled; that institution can issue your bonafide certificate. Odisha residence is not what decides it—your current enrolment and the institution's records do.\nAssistant: Sorry, I could not hear that clearly. Could you please repeat?\nCaller: What is the application fees?\nAssistant: I don't have the exact fee amount with me right now. Please check with the issuing institution, and keep any official fee separate from a centre service charge. If you want, I can transfer your call to an agent for further information. Just say yes, or press 9.\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nAssistant: Sorry, I didn't catch a clear question. Could you please ask that again?\nCaller: Is there an urgent application facilities? Is there any urgent applications?\nKey Inquiries: So, is the format different for school, education, loan, loan purpose?, Can I use it for job applications?, What is the application fees?, Is there an urgent application facilities? Is there any urgent applications?",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "f1f3aa2a-b1be-4dae-9a96-f5beecec1620",
+      "category": "bonafide_certificate",
+      "language": "en",
+      "turn_count": 11,
       "verified": true
     }
   },
@@ -4264,6 +4264,54 @@
     }
   },
   {
+    "id": "c81764b4-473b-4add-a03a-35513c57d512",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 258,
+    "content": "Call Conversation Episode [Session a87cef61-4c3f-47a6-8884-1f57a4fbe3eb]:\nService Category: informational\nLanguage: hi\nDialogue Consultation Flow:\nAssistant: जी बिल्कुल, मैं आपकी जानकारी एवं सहायता (सुभद्रा योजना, प्रमाण पत्र, आधार, पैन, मतदाता पहचान) में मदद कर सकती हूँ। आप आवेदन कैसे करें, जरूरी दस्तावेज़, शुल्क या समय, या स्थिति के बारे में पूछ सकते हैं। आपको क्या चाहिए?\nCaller: आधार कार्ड क्या है\nAssistant: You can get help with Aadhaar registration, update and download assistance. Customer Spoken Inquiry about aadhaar / apply Verified Resolution: First decide whether you need a new enrolment, a name or address update, a biometric update, or just a download. क्या आप नया नामांकन, अपडेट, डाउनलोड, या नज़दीकी केंद्र के बारे में भी जानना चाहेंगे? या आपका कोई और प्रश्न है?\nAssistant: माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।\nAssistant: माफ़ कीजिए, आपकी आवाज़ साफ़ समझ नहीं आई। कृपया दोबारा बोलें।\nKey Inquiries: आधार कार्ड क्या है",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "a87cef61-4c3f-47a6-8884-1f57a4fbe3eb",
+      "category": "informational",
+      "language": "hi",
+      "turn_count": 5,
+      "verified": true
+    }
+  },
+  {
+    "id": "19d4fbc8-71d1-484e-938c-e5283c0970fb",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 259,
+    "content": "Call Conversation Episode [Session 568e325d-4716-45a6-a8b9-b9c328d96bcd]:\nService Category: citizen_services\nLanguage: en\nDialogue Consultation Flow:\nCaller: Thank you\nAssistant: You're welcome! Can I help you with any other queries?\nKey Inquiries: Thank you",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "568e325d-4716-45a6-a8b9-b9c328d96bcd",
+      "category": "citizen_services",
+      "language": "en",
+      "turn_count": 2,
+      "verified": true
+    }
+  },
+  {
+    "id": "7f584e75-e247-446c-8315-05483e15b0c4",
+    "document_id": "07d6f8d5-f03f-40bd-b80d-8107ee19922b",
+    "document_title": "Continuous Voice Call Learnings",
+    "source_type": "voice_call",
+    "chunk_index": 260,
+    "content": "Call Conversation Episode [Session a9011217-74e8-4130-8d1b-de21beba9237]:\nService Category: informational\nLanguage: en\nDialogue Consultation Flow:\nAssistant: Sure, I can help you with Informational Support (Subhadra Scheme, Certificates, Aadhaar, PAN, Voter ID). You can ask about how to apply, required documents, fees or timeline, or status. For the previous menu, press 0. What do you need?\nCaller: What is Subhadra Scheme\nAssistant: Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme.\nCaller: I need a certificate for my son\nAssistant: For an urgent bonafide, go directly to your school, college, or office with a request letter, identity proof, and enrolment or employment record, and ask about their fastest process. Only they can issue it; Jana Seva cannot issue or guarantee same-day delivery.\nCaller: Can I get a PAN Card in two hours guaranteed\nAssistant: No, Jana Seva cannot guarantee approval. The concerned government authority decides after checking eligibility and documents. Submit accurate papers and track the status.\nCaller: What is the weather in Bhubneswar today\nAssistant: I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\nKey Inquiries: What is Subhadra Scheme, I need a certificate for my son, Can I get a PAN Card in two hours guaranteed, What is the weather in Bhubneswar today",
+    "meta": {
+      "type": "conversation_episode",
+      "call_uuid": "a9011217-74e8-4130-8d1b-de21beba9237",
+      "category": "informational",
+      "language": "en",
+      "turn_count": 9,
+      "verified": true
+    }
+  },
+  {
     "id": "4d1728e4-9a40-4964-880d-c934050263e4",
     "document_id": "0e6ed0b6-93d1-43b3-b7b7-e0af2266c1c3",
     "document_title": "Complaint Status for Ticket CMP/0040/26-27 (Customer)",
@@ -4968,12 +5016,13 @@
     "chunk_index": 1,
     "content": "रे में लिंक खोलें। हमारे प्रमाणित अधिकारी 2 मिनट की वीडियो कॉल में आपके मूल पैन कार्ड की तस्वीर लेंगे और लाइव फेस मैच करेंगे।\n5. सत्यापन पूरा होने के 1 घंटे के भीतर खाता पूर्ण सक्रिय हो जाता है।\"\n\nAudio Prompt ID: IVR-PROMPT-KYC-02\nEnglish Guidance:\n\"Digital Video KYC and Identity Verification:\n- Purpose: Complete full identity verification to increase monthly transaction limits and enable international services.\n- Mandatory Prerequisites: Original physical PAN card, Aadhaar-linked registered mo",
     "meta": {
-      "ask_count": 7,
-      "last_asked_at": "2026-12-21T10:55:52.765350+00:00",
+      "ask_count": 8,
+      "last_asked_at": "2026-12-22T05:31:20.509004+00:00",
       "variants": [
         "पैन कार्ड कैसे अप्लाई करें",
         "आवेदन कैसे करें पैन कार्ड के लिए",
-        "पैन कार्ड कसे अप्लाई करें"
+        "पैन कार्ड कसे अप्लाई करें",
+        "Can I get a PAN Card in two hours guaranteed?"
       ]
     }
   },
@@ -5249,8 +5298,8 @@
       "topic": "contact_phone",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 14,
-      "last_asked_at": "2026-12-21T06:16:45.676009+00:00",
+      "ask_count": 15,
+      "last_asked_at": "2026-12-22T05:29:32.068309+00:00",
       "variants": [
         "Tell me about the Subhadai Scheme. Explain.",
         "What is Subhadr Scheme?",
@@ -7340,6 +7389,25 @@
     }
   },
   {
+    "id": "9a8dedb5-5c6e-4e13-bcc0-56ec7278e316",
+    "document_id": "b095dbc6-306a-45b8-818d-191d06e0b549",
+    "document_title": "Unanswered Knowledge Candidates (Pending Review)",
+    "source_type": "candidate_draft",
+    "chunk_index": 15,
+    "content": "[CANDIDATE - PENDING REVIEW]\nUnanswered Caller Question: \"What is the weather in Bhubneswar today?\"\nProvisional Assistant Reply: \"I'm sorry, I don't have that information with me. If you'd like, I can transfer you to an agent who may be able to help — just say yes, or press 9.\"\nCall UUID: a9011217-74e8-4130-8d1b-de21beba9237",
+    "meta": {
+      "type": "unanswered_candidate",
+      "verified": false,
+      "status": "pending_review",
+      "caller_query": "What is the weather in Bhubneswar today?",
+      "variants": [
+        "What is the weather in Bhubneswar today?"
+      ],
+      "ask_count": 1,
+      "call_uuid": "a9011217-74e8-4130-8d1b-de21beba9237"
+    }
+  },
+  {
     "id": "895ee5b8-0733-4bf6-a78e-1062c35cc9aa",
     "document_id": "b09d3fa5-d12a-46ad-84c1-f9a64fe86412",
     "document_title": "Complaint Status for Ticket CMP/0046/26-27 (Customer)",
@@ -8453,10 +8521,11 @@
       "topic": "caste_definition",
       "source": "jana_seva_structured_kb",
       "verified": true,
-      "ask_count": 11,
-      "last_asked_at": "2026-12-10T14:13:52.712225+00:00",
+      "ask_count": 12,
+      "last_asked_at": "2026-12-22T05:30:33.737525+00:00",
       "variants": [
-        "But he don't know what is my caste because I am a transgender."
+        "But he don't know what is my caste because I am a transgender.",
+        "I need a certificate for my son."
       ]
     }
   },
