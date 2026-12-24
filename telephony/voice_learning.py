@@ -148,6 +148,14 @@ def is_non_informative_transcript(text: str) -> bool:
     if len(uniq) == 1:
         return words[0] not in _SERVICE_ONE_WORD and words[0] not in _DIALOGUE_ONE_WORD
     joined = " ".join(words)
+    # Clear Hindi / Odia confirmations, transfer requests, and service asks are always informative
+    if re.search(
+        r"(?:हाँ|हां|जी\s*(?:हाँ|जोड़|बता)|जोड़\s*दीजिए|कनेक्ट|एजेंट|प्रतिनिधि|"
+        r"आवेदन|प्रक्रिया|दस्तावे[जज़]|पात्र|बेनिफिट|लाभ|शुल्क|फीस|सुभद्रा|योजना|पैन|आधार|जाति|आय|निवास|वोटर|"
+        r"ହଁ|ଯୋଡ଼|ଏଜେଣ୍ଟ|ଆବେଦନ|ପ୍ରକ୍ରିୟା|ଡକ୍ୟୁମେଣ୍ଟ|ଯୋଗ୍ୟ|ଲାଭ|ଟଙ୍କା|ସୁଭଦ୍ରା|ଯୋଜନା)",
+        raw,
+    ):
+        return False
     # Meta filler that is not a service ask
     if re.fullmatch(r"(?:a|an|the)?\s*big\s+question(?:\s+please)?", joined) or re.fullmatch(
         r"question(?:\s+please)?", joined
