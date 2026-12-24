@@ -102,17 +102,17 @@ _ANSWER_I18N: Dict[str, Dict[str, str]] = {
     },
     "subhadra_def": {
         "en": "Subhadra is Odisha's financial support scheme for women — up to fifty thousand rupees over five years. Would you like to know about eligibility or how to apply?",
-        "hi": "सुभद्रा ओडिशा की महिलाओं के लिए आर्थिक सहायता योजना है — पाँच साल में पचास हज़ार रुपये तक मिलते हैं। क्या आप पात्रता या आवेदन प्रक्रिया जानना चाहेंगी?",
+        "hi": "सुभद्रा ओडिशा की महिलाओं के लिए आर्थिक सहायता योजना है — पाँच साल में पचास हज़ार रुपये तक मिलते हैं। क्या आप पात्रता या आवेदन प्रक्रिया जानना चाहेंगे?",
         "or": "ସୁଭଦ୍ରା ଓଡ଼ିଶାର ମହିଳାଙ୍କ ଆର୍ଥିକ ସହାୟତା ଯୋଜନା — ପାଞ୍ଚ ବର୍ଷରେ ପଚାଶ ହଜାର ଟଙ୍କା ପର୍ଯ୍ୟନ୍ତ ମିଳେ। ଯୋଗ୍ୟତା ନା ଆବେଦନ ପ୍ରକ୍ରିୟା ଜାଣିବାକୁ ଚାହାଁନ୍ତି?",
     },
     "subhadra_elig": {
         "en": "Odisha women aged twenty-one to below sixty with an NFSA/SFSS ration card — or family income up to two point five lakh — can apply. Would you like the document list?",
-        "hi": "ओडिशा की इक्कीस से साठ साल की निवासी महिलाएँ, जिनका राशन कार्ड है या पारिवारिक आय ढाई लाख तक है, आवेदन कर सकती हैं। क्या आप दस्तावेज़ जानना चाहेंगी?",
+        "hi": "ओडिशा की इक्कीस से साठ साल की निवासी महिलाएँ, जिनका राशन कार्ड है या पारिवारिक आय ढाई लाख तक है, आवेदन कर सकती हैं। क्या आप दस्तावेज़ जानना चाहेंगे?",
         "or": "ଓଡ଼ିଶାର ଏକୋଇଶରୁ ଷାଠିଏ ବର୍ଷର ବାସିନ୍ଦା ମହିଳା, ଯାହାଙ୍କର ରେସନ୍ କାର୍ଡ ଅଛି ବା ଆୟ ଅଢ଼େଇ ଲକ୍ଷ ପର୍ଯ୍ୟନ୍ତ, ଆବେଦନ କରିପାରିବେ। ଡକ୍ୟୁମେଣ୍ଟ ଜାଣିବାକୁ ଚାହାଁନ୍ତି କି?",
     },
     "subhadra_apply": {
         "en": "You can apply at subhadra.odisha.gov.in or your nearest Mo Seva Kendra or Anganwadi Centre. Would you like to know the documents needed?",
-        "hi": "आप subhadra.odisha.gov.in पर या अपने नज़दीकी मो सेवा केंद्र या आंगनवाड़ी केंद्र में आवेदन कर सकती हैं। क्या आप ज़रूरी दस्तावेज़ जानना चाहेंगी?",
+        "hi": "आप subhadra.odisha.gov.in पर या अपने नज़दीकी मो सेवा केंद्र या आंगनवाड़ी केंद्र में आवेदन कर सकते हैं। क्या आप ज़रूरी दस्तावेज़ जानना चाहेंगे?",
         "or": "ଆପଣ subhadra.odisha.gov.in କିମ୍ବା ନିକଟତମ ମୋ ସେବା କେନ୍ଦ୍ରରେ ଆବେଦନ କରିପାରିବେ। କଣ ଦରକାରୀ ଡକ୍ୟୁମେଣ୍ଟ ଜାଣିବାକୁ ଚାହାଁନ୍ତି?",
     },
     "subhadra_docs": {
@@ -122,7 +122,7 @@ _ANSWER_I18N: Dict[str, Dict[str, str]] = {
     },
     "subhadra_benefits": {
         "en": "Eligible women get ten thousand rupees a year — up to fifty thousand over five years — directly to their bank account. Would you like to check eligibility?",
-        "hi": "पात्र महिलाओं को हर साल दस हज़ार रुपये — पाँच साल में पचास हज़ार — सीधे बैंक खाते में मिलते हैं। क्या आप पात्रता जानना चाहेंगी?",
+        "hi": "पात्र महिलाओं को हर साल दस हज़ार रुपये — पाँच साल में पचास हज़ार — सीधे बैंक खाते में मिलते हैं। क्या आप पात्रता जानना चाहेंगे?",
         "or": "ଯୋଗ୍ୟ ମହିଳାଙ୍କୁ ବର୍ଷକୁ ଦଶ ହଜାର — ପାଞ୍ଚ ବର୍ଷରେ ପଚାଶ ହଜାର ଟଙ୍କା — ସିଧା ବ୍ୟାଙ୍କ ଖାତାରେ ମିଳେ। ଯୋଗ୍ୟତା ଜାଣିବାକୁ ଚାହାଁନ୍ତି କି?",
     },
     "fee": {

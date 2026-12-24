@@ -2348,7 +2348,7 @@ class IVRCallSession:
                     )
                     if _out_of_scope:
                         clarify = {
-                            "hi": "माफ़ कीजिए, मैं मौसम या बाहरी जानकारी नहीं दे सकती — मैं सिर्फ़ सरकारी योजनाओं और सर्टिफ़िकेट में मदद कर सकती हूँ। कोई योजना पूछना चाहेंगी?",
+                            "hi": "माफ़ कीजिए, मैं मौसम या बाहरी जानकारी नहीं दे सकती — मैं सिर्फ़ सरकारी योजनाओं और सर्टिफ़िकेट में मदद कर सकती हूँ। कोई योजना पूछना चाहेंगे?",
                             "or": "କ୍ଷମା କରିବେ, ମୁଁ ପାଗ ବା ବାହ୍ୟ ସୂଚନା ଦେଇପାରିବି ନାହିଁ — ମୁଁ କେବଳ ସରକାରୀ ଯୋଜନା ଓ ସାର୍ଟିଫିକେଟ୍ ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି।",
                             "en": "I'm sorry, I can only help with government schemes and certificates — not weather or general topics. Would you like to ask about a scheme?",
                         }.get(self.selected_language or self._language or "en")
