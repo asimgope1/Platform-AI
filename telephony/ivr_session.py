@@ -3815,7 +3815,7 @@ class IVRCallSession:
 
                 # PREBUFFERING: Send initial burst of 3 frames (60 ms) immediately to fill
                 # Asterisk/MizoDroid jitter buffer smoothly without packet drop or glitchy startup.
-                PREBUFFER_FRAMES = min(3, total_chunks)
+                PREBUFFER_FRAMES = min(int(os.getenv("IVR_AUDIO_PREBUFFER_FRAMES", "10")), total_chunks)
                 _pb_id = getattr(self.conv_state, "reply_seq", 0)
                 _send_durations_ms: list[float] = []
                 _send_intervals_ms: list[float] = []
