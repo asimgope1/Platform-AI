@@ -48,7 +48,7 @@ async def correct_transcript_with_topic(
     language: str = "hi",
     active_topic: Optional[str] = None,
     last_bot_reply: Optional[str] = None,
-    model: str = "openai/gpt-4o-mini",
+    model: str = "meta-llama/llama-3.1-8b-instruct",
 ) -> str:
     """Correct likely phonetic STT errors using active IVR topic context.
 
