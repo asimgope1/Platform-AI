@@ -755,6 +755,19 @@ class IVRCallSession:
                 return pcm
         except Exception as _fexc:
             logger.debug(f"[IVR] Wait filler Sarvam TTS skipped: {_fexc}")
+        try:
+            tts_bytes = await self._audio_service.synthesize(
+                text=phrase,
+                model="tts-1",
+                voice="alloy",
+                response_format="wav",
+            )
+            pcm = await asyncio.to_thread(_tts_output_to_pcm8k, tts_bytes)
+            if pcm and len(pcm) > 500:
+                store_cached_prompt_pcm(phrase, pcm)
+            return pcm
+        except Exception as _fexc2:
+            logger.debug(f"[IVR] Wait filler Edge-TTS skipped: {_fexc2}")
         return None
 
     async def _processing_sound_loop(self) -> None:
