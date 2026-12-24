@@ -101,14 +101,29 @@ _ANSWER_I18N: Dict[str, Dict[str, str]] = {
         "or": "ଜାତି ପ୍ରମାଣପତ୍ର ଆପଣଙ୍କ ଜାତି ଦେଖାଏ — ସ୍କୁଲ୍, ଚାକିରି ଓ ଯୋଜନାରେ ପ୍ରାୟତଃ ମାଗାଯାଏ। ବର୍ଗ ଏସସି, ଏସଟି, ଓବିସି କିମ୍ବା ଏସଇବିସି ହୋଇପାରେ, କିନ୍ତୁ ରାଜସ୍ୱ ଅଫିସ୍ ଆପଣଙ୍କ ରେକର୍ଡ ଦେଖିବା ପରେ ନିଷ୍ପତ୍ତି ନିଏ।",
     },
     "subhadra_def": {
-        "en": "Sure — Subhadra is Odisha's flagship scheme for women's financial support. Eligible women can get up to fifty thousand rupees over five years — ten thousand a year — but only if they meet the rules every year. It is not a maternity or pregnant-women scheme.",
-        "hi": "जी — सुभद्रा ओडिशा की महिलाओं के लिए फ्लैगशिप आर्थिक सहायता योजना है। पात्र महिलाओं को पाँच साल में पचास हज़ार रुपये तक — साल में दस हज़ार — मिल सकते हैं, अगर हर साल नियम पूरे हों। ये गर्भावस्था या सिर्फ प्रेग्नेंट महिलाओं की योजना नहीं है।",
-        "or": "ହଁ — ସୁଭଦ୍ରା ଓଡ଼ିଶାର ମହିଳାଙ୍କ ଆର୍ଥିକ ସହାୟତା ପାଇଁ ଫ୍ଲାଗସିପ୍ ଯୋଜନା। ଯୋଗ୍ୟ ମହିଳା ପାଞ୍ଚ ବର୍ଷରେ ପଚାଶ ହଜାର ଟଙ୍କା ପର୍ଯ୍ୟନ୍ତ — ବର୍ଷକୁ ଦଶ ହଜାର — ପାଇପାରନ୍ତି, ଯଦି ପ୍ରତିବର୍ଷ ନିୟମ ପୂରଣ ହୁଏ। ଏହା ଗର୍ଭାବସ୍ଥା କିମ୍ବା କେବଳ ଗର୍ଭବତୀ ମହିଳାଙ୍କ ଯୋଜନା ନୁହେଁ।",
+        "en": "Subhadra is Odisha's financial support scheme for women — up to fifty thousand rupees over five years. Would you like to know about eligibility or how to apply?",
+        "hi": "सुभद्रा ओडिशा की महिलाओं के लिए आर्थिक सहायता योजना है — पाँच साल में पचास हज़ार रुपये तक मिलते हैं। क्या आप पात्रता या आवेदन प्रक्रिया जानना चाहेंगी?",
+        "or": "ସୁଭଦ୍ରା ଓଡ଼ିଶାର ମହିଳାଙ୍କ ଆର୍ଥିକ ସହାୟତା ଯୋଜନା — ପାଞ୍ଚ ବର୍ଷରେ ପଚାଶ ହଜାର ଟଙ୍କା ପର୍ଯ୍ୟନ୍ତ ମିଳେ। ଯୋଗ୍ୟତା ନା ଆବେଦନ ପ୍ରକ୍ରିୟା ଜାଣିବାକୁ ଚାହାଁନ୍ତି?",
     },
     "subhadra_elig": {
-        "en": "In simple terms: you should be a woman resident of Odisha, age twenty-one or more and below sixty on the cut-off date, with Aadhaar date of birth used for age. You should be on an N F S A or S F S S ration card, or if not, family income should not be more than two lakh fifty thousand rupees a year. Rules and ineligibility lists can change, so please confirm on subhadra.odisha.gov.in or helpline one four six seven eight.",
-        "hi": "सीधे शब्दों में: आप ओडिशा की निवासी महिला हों, कट-ऑफ तारीख पर उम्र इक्कीस या उससे ज़्यादा और साठ से कम हो — उम्र आधार के जन्मदिन से गिनी जाती है। एनएफएसए या एसएफएसएस राशन कार्ड होना चाहिए, नहीं तो पारिवारिक आय ढाई लाख रुपये सालाना से ज़्यादा नहीं होनी चाहिए। नियम बदल सकते हैं, इसलिए subhadra.odisha.gov.in या हेल्पलाइन 14678 पर कन्फर्म करें।",
-        "or": "ସହଜରେ: ଆପଣ ଓଡ଼ିଶାର ବାସିନ୍ଦା ମହିଳା ହେବା ଉଚିତ, କଟ୍-ଅଫ୍ ତାରିଖରେ ବୟସ ଏକୋଇଶ ବା ଅଧିକ ଏବଂ ଷାଠିଏରୁ କମ୍ — ବୟସ ଆଧାରର ଜନ୍ମତାରିଖରୁ ଗଣାଯାଏ। ଏନଏଫଏସଏ କିମ୍ବା ଏସଏଫଏସଏସ ରେସନ୍ କାର୍ଡ ଥିବା ଉଚିତ; ନଥିଲେ ପାରିବାରିକ ଆୟ ବାର୍ଷିକ ଦୁଇ ଲକ୍ଷ ପଚାଶ ହଜାର ଟଙ୍କାରୁ ଅଧିକ ନୁହେଁ। ନିୟମ ବଦଳିପାରେ, ତେଣୁ subhadra.odisha.gov.in କିମ୍ବା ହେଲ୍ପଲାଇନ 14678ରେ ନିଶ୍ଚିତ କରନ୍ତୁ।",
+        "en": "Odisha women aged twenty-one to below sixty with an NFSA/SFSS ration card — or family income up to two point five lakh — can apply. Would you like the document list?",
+        "hi": "ओडिशा की इक्कीस से साठ साल की निवासी महिलाएँ, जिनका राशन कार्ड है या पारिवारिक आय ढाई लाख तक है, आवेदन कर सकती हैं। क्या आप दस्तावेज़ जानना चाहेंगी?",
+        "or": "ଓଡ଼ିଶାର ଏକୋଇଶରୁ ଷାଠିଏ ବର୍ଷର ବାସିନ୍ଦା ମହିଳା, ଯାହାଙ୍କର ରେସନ୍ କାର୍ଡ ଅଛି ବା ଆୟ ଅଢ଼େଇ ଲକ୍ଷ ପର୍ଯ୍ୟନ୍ତ, ଆବେଦନ କରିପାରିବେ। ଡକ୍ୟୁମେଣ୍ଟ ଜାଣିବାକୁ ଚାହାଁନ୍ତି କି?",
+    },
+    "subhadra_apply": {
+        "en": "You can apply at subhadra.odisha.gov.in or your nearest Mo Seva Kendra or Anganwadi Centre. Would you like to know the documents needed?",
+        "hi": "आप subhadra.odisha.gov.in पर या अपने नज़दीकी मो सेवा केंद्र या आंगनवाड़ी केंद्र में आवेदन कर सकती हैं। क्या आप ज़रूरी दस्तावेज़ जानना चाहेंगी?",
+        "or": "ଆପଣ subhadra.odisha.gov.in କିମ୍ବା ନିକଟତମ ମୋ ସେବା କେନ୍ଦ୍ରରେ ଆବେଦନ କରିପାରିବେ। କଣ ଦରକାରୀ ଡକ୍ୟୁମେଣ୍ଟ ଜାଣିବାକୁ ଚାହାଁନ୍ତି?",
+    },
+    "subhadra_docs": {
+        "en": "You need your Aadhaar card, Aadhaar-linked mobile number, an active bank account for DBT, and your ration card if available. Shall I explain how to apply?",
+        "hi": "इसके लिए आधार कार्ड, आधार से लिंक मोबाइल नंबर, डीबीटी वाला बैंक खाता और राशन कार्ड चाहिए। क्या मैं आवेदन प्रक्रिया बताऊँ?",
+        "or": "ଏଥିପାଇଁ ଆଧାର କାର୍ଡ, ଲିଙ୍କ୍ ମୋବାଇଲ୍ ନମ୍ବର, ଡିବିଟି ବ୍ୟାଙ୍କ ଖାତା ଏବଂ ଥିଲେ ରେସନ୍ କାର୍ଡ ଦରକାର। ଆବେଦନ ପ୍ରକ୍ରିୟା କହିବି କି?",
+    },
+    "subhadra_benefits": {
+        "en": "Eligible women get ten thousand rupees a year — up to fifty thousand over five years — directly to their bank account. Would you like to check eligibility?",
+        "hi": "पात्र महिलाओं को हर साल दस हज़ार रुपये — पाँच साल में पचास हज़ार — सीधे बैंक खाते में मिलते हैं। क्या आप पात्रता जानना चाहेंगी?",
+        "or": "ଯୋଗ୍ୟ ମହିଳାଙ୍କୁ ବର୍ଷକୁ ଦଶ ହଜାର — ପାଞ୍ଚ ବର୍ଷରେ ପଚାଶ ହଜାର ଟଙ୍କା — ସିଧା ବ୍ୟାଙ୍କ ଖାତାରେ ମିଳେ। ଯୋଗ୍ୟତା ଜାଣିବାକୁ ଚାହାଁନ୍ତି କି?",
     },
     "fee": {
         "en": "I don't have the exact fee amount with me right now. Please check with the office or official portal, and keep the government fee separate from any service charge. If you'd like, I can transfer you to an agent — just say yes, or press 9.",
@@ -267,17 +282,29 @@ _SPECIFIC_INTENT_CUES = re.compile(
 
 
 def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]:
-    """Return a native hi/or curated overview when the query clearly names a known topic
-    and does NOT ask a specific sub-question (apply, eligibility, docs, benefits, fee, etc.)."""
+    """Return a native hi/or curated answer matching the exact topic & intent."""
     lang = (language or "en").lower().split("-")[0]
     if lang not in ("hi", "or"):
         return None
     q = query or ""
     qlow = q.lower()
+    # Check Subhadra sub-intents first (never fall through to SLM/English leak)
+    has_subhadra = "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow
+    has_other_topic = any(k in qlow for k in ("caste", "income", "residence", "pan", "voter", "bonafide")) or any(
+        k in q for k in ("जाति", "आय", "निवास", "पैन", "वोटर", "बोनाफाइड", "ଜାତି", "ଆୟ", "ବସତି", "ପ୍ୟାନ", "ଭୋଟର", "ବୋନାଫାଇଡ")
+    )
+    if re.search(r"दस्तावे[जज़]|डॉक्यूमेंट|ଡକ୍ୟୁମେଣ୍ଟ|\b(?:document|documents|checklist)\b", qlow) and not has_other_topic:
+        return (_ANSWER_I18N.get("subhadra_docs") or {}).get(lang)
+    if re.search(r"पात्र|एलिजिबल|योग्य|योग्यता|कौन\s+आवेदन|कौन\s+कर|ଯୋଗ୍ୟ|କିଏ\s+ଆବେଦନ|\b(?:eligib|who can|who may)\b", qlow) and not has_other_topic:
+        return (_ANSWER_I18N.get("subhadra_elig") or {}).get(lang)
+    if re.search(r"बेनिफिट|लाभ|फायद|ପଇସା|ଟଙ୍କା|ଲାଭ|\b(?:benefit|benefits|amount|how much)\b", qlow) and not has_other_topic:
+        return (_ANSWER_I18N.get("subhadra_benefits") or {}).get(lang)
+    if re.search(r"आवेदन|अप्लाई|फॉर्म|ଆବେଦନ|ଫର୍ମ|\b(?:apply|application|form)\b", qlow) and not has_other_topic:
+        return (_ANSWER_I18N.get("subhadra_apply") or {}).get(lang)
     if _SPECIFIC_INTENT_CUES.search(q):
         return None
     key = None
-    if "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow:
+    if has_subhadra:
         key = "subhadra_def"
     elif "जाति" in q or "ଜାତି" in q or "caste" in qlow:
         key = "caste_def"

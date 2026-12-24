@@ -715,28 +715,73 @@ class IVRCallSession:
         self._active_playback_reply_seq = seq
         return seq
 
+    _WAIT_FILLERS = {
+        "en": [
+            "Just a moment, let me check the latest details for you.",
+            "One second, I am pulling up that information now.",
+            "Sure, please stay with me while I look that up.",
+        ],
+        "hi": [
+            "एक मिनट, मैं अभी ताज़ा जानकारी देख रही हूँ।",
+            "बस एक सेकंड, मैं चेक कर रही हूँ।",
+            "जी, थोड़ी देर लाइन पर रहिए, मैं अभी बता रही हूँ।",
+        ],
+        "or": [
+            "ଏକ ମିନିଟ୍, ମୁଁ ଏବେ ସଦ୍ୟତମ ସୂଚନା ଦେଖୁଛି।",
+            "ଦୟାକରି ଗୋଟିଏ ସେକେଣ୍ଡ ଅପେକ୍ଷା କରନ୍ତୁ।",
+        ],
+    }
+
+    async def _get_wait_filler_pcm(self, lang: str) -> Optional[bytes]:
+        lang_key = (lang or "en").lower().split("-")[0]
+        if lang_key not in self._WAIT_FILLERS:
+            lang_key = "en"
+        phrases = self._WAIT_FILLERS[lang_key]
+        idx = getattr(self, "_wait_filler_idx", 0)
+        self._wait_filler_idx = idx + 1
+        phrase = phrases[idx % len(phrases)]
+        cached = get_cached_prompt_pcm(phrase)
+        if cached:
+            return cached
+        try:
+            from providers.text_to_speech.sarvam_tts import SarvamTTSAdapter, is_sarvam_tts_enabled
+            if is_sarvam_tts_enabled():
+                if not hasattr(self, "_sarvam_tts_adapter") or self._sarvam_tts_adapter is None:
+                    self._sarvam_tts_adapter = SarvamTTSAdapter()
+                res = await self._sarvam_tts_adapter.synthesize(phrase, language=lang_key)
+                pcm = res["pcm16"]
+                if pcm and len(pcm) > 500:
+                    store_cached_prompt_pcm(phrase, pcm)
+                return pcm
+        except Exception as _fexc:
+            logger.debug(f"[IVR] Wait filler Sarvam TTS skipped: {_fexc}")
+        return None
+
     async def _processing_sound_loop(self) -> None:
-        """Play a soothing soft melody while STT -> AI -> TTS is in flight."""
+        """Speak a natural human filler ('One moment, checking...') instead of an old-school hold tune."""
         owned_seq = -1
         try:
             await asyncio.sleep(max(0.0, PROCESSING_SOUND_INITIAL_DELAY_SECONDS))
-            # Soft but handset-audible; melody itself is gentle (not a sharp beep).
-            pulse_pcm = generate_processing_pulse_pcm(peak_amplitude=4800.0)
-            first_pulse = True
-            while (
-                self.menu_machine.state in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK, IVRState.ESCALATED)
-                and not self._is_playing
+            if (
+                self.menu_machine.state not in (IVRState.AI_CONVERSATION, IVRState.FEEDBACK, IVRState.ESCALATED)
+                or self._is_playing
             ):
+                return
+            lang = getattr(self, "_language", "en") or "en"
+            filler_pcm = await self._get_wait_filler_pcm(lang)
+            if filler_pcm:
                 owned_seq = self._claim_processing_playback()
-                if first_pulse:
-                    logger.info(f"[IVR] 🎵 Playing soothing waiting tune (uuid={self.call_uuid})...")
-                    first_pulse = False
-                await self._stream_pcm_frames(pulse_pcm, verbose_logs=False)
-                await asyncio.sleep(max(0.05, PROCESSING_SOUND_INTERVAL_SECONDS))
+                logger.info(f"[IVR] 💬 Speaking natural wait filler (lang={lang}, uuid={self.call_uuid})...")
+                await self._stream_pcm_frames(filler_pcm, verbose_logs=False)
+                return
+            # Fallback to soft pulse only if filler TTS unavailable
+            pulse_pcm = generate_processing_pulse_pcm(peak_amplitude=3600.0)
+            owned_seq = self._claim_processing_playback()
+            await self._stream_pcm_frames(pulse_pcm, verbose_logs=False)
         except asyncio.CancelledError:
             raise
         except Exception as exc:
-            logger.debug(f"[IVR] Processing sound loop ended: {exc}")
+            logger.debug(f"[IVR] Processing filler loop ended: {exc}")
         finally:
             if owned_seq >= 0 and self._active_playback_reply_seq == owned_seq:
                 self._active_playback_reply_seq = -1
@@ -2256,11 +2301,22 @@ class IVRCallSession:
                     and not is_hard_farewell(norm_user_text.lower())
                     and not any(p in norm_user_text.lower() for p in ("previous menu", "main menu", "man menu", "go back", "back to menu"))
                 ):
-                    clarify = {
-                        "hi": "माफ़ कीजिए, आपकी बात साफ़ समझ नहीं आई। कृपया अपना सवाल दोबारा बोलें।",
-                        "or": "କ୍ଷମା କରିବେ, ଆପଣଙ୍କ କଥା ସ୍ପଷ୍ଟ ହେଲା ନାହିଁ। ଦୟାକରି ପ୍ରଶ୍ନ ପୁଣି କୁହନ୍ତୁ।",
-                        "en": "Sorry, I didn't catch a clear question. Could you please ask that again?",
-                    }.get(self.selected_language or self._language or "en")
+                    _out_of_scope = any(
+                        w in norm_user_text.lower()
+                        for w in ("मौसम", "बारिश", "क्रिकेट", "गाना", "जोक", "ପାଗ", "weather", "cricket", "movie", "joke")
+                    )
+                    if _out_of_scope:
+                        clarify = {
+                            "hi": "माफ़ कीजिए, मैं मौसम या बाहरी जानकारी नहीं दे सकती — मैं सिर्फ़ सरकारी योजनाओं और सर्टिफ़िकेट में मदद कर सकती हूँ। कोई योजना पूछना चाहेंगी?",
+                            "or": "କ୍ଷମା କରିବେ, ମୁଁ ପାଗ ବା ବାହ୍ୟ ସୂଚନା ଦେଇପାରିବି ନାହିଁ — ମୁଁ କେବଳ ସରକାରୀ ଯୋଜନା ଓ ସାର୍ଟିଫିକେଟ୍ ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି।",
+                            "en": "I'm sorry, I can only help with government schemes and certificates — not weather or general topics. Would you like to ask about a scheme?",
+                        }.get(self.selected_language or self._language or "en")
+                    else:
+                        clarify = {
+                            "hi": "माफ़ कीजिए, मैं साफ़ सुन नहीं पाई। कृपया थोड़ा धीरे दोबारा बोलिए।",
+                            "or": "କ୍ଷମା କରିବେ, ମୁଁ ସ୍ପଷ୍ଟ ଶୁଣିପାରିଲି ନାହିଁ। ଦୟାକରି ପୁଣିଥରେ କୁହନ୍ତୁ।",
+                            "en": "Sorry, I didn't catch that clearly. Could you please say it once more?",
+                        }.get(self.selected_language or self._language or "en")
                     logger.info(
                         f"[IVR] 🔇 Non-informative transcript '{mask_sensitive_text(norm_user_text)}' "
                         f"— prompting clarify (uuid={self.call_uuid})."
@@ -3339,16 +3395,37 @@ class IVRCallSession:
                             raise asyncio.CancelledError()
                         await self._stream_pcm_frames(pcm)
 
+                    async def _synth_sent(s: str) -> bytes:
+                        from providers.text_to_speech.sarvam_tts import SarvamTTSAdapter, is_sarvam_tts_enabled
+                        if is_sarvam_tts_enabled():
+                            try:
+                                if not hasattr(self, "_sarvam_tts_adapter") or self._sarvam_tts_adapter is None:
+                                    self._sarvam_tts_adapter = SarvamTTSAdapter()
+                                _r = await self._sarvam_tts_adapter.synthesize(
+                                    s,
+                                    language=self._language or "hi",
+                                )
+                                if self._current_turn_metrics is not None:
+                                    self._current_turn_metrics.tts_provider = "sarvam_tts"
+                                logger.info(
+                                    f"[IVR] ⚡ Sarvam TTS seg ({_r['language']}) {_r['latency_ms']}ms "
+                                    f"({len(_r['pcm16'])}B pcm16 @ 8kHz)"
+                                )
+                                return _r["wav_bytes"]
+                            except Exception as _se:
+                                logger.warning(f"[IVR] Sarvam TTS seg fallback to local: {_se}")
+                        return await self._audio_service.synthesize(
+                            text=s,
+                            model="tts-1",
+                            voice="alloy",
+                            response_format="wav",
+                            emotion=active_emotion,
+                        )
+
                     try:
                         metrics = await stream_tts_sentences(
                             text=spoken_reply,
-                            synthesize_fn=lambda s: self._audio_service.synthesize(
-                                text=s,
-                                model="tts-1",
-                                voice="alloy",
-                                response_format="wav",
-                                emotion=active_emotion,
-                            ),
+                            synthesize_fn=_synth_sent,
                             to_pcm8k_fn=_tts_output_to_pcm8k,
                             send_pcm_fn=_gated_send,
                             cache_get_fn=get_cached_prompt_pcm,

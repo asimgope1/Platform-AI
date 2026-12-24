@@ -54,11 +54,13 @@ class SarvamTTSAdapter:
         self,
         api_key: Optional[str] = None,
         model: str = "bulbul:v3",
+        speaker: Optional[str] = None,
         sample_rate: int = 8000,
         timeout_s: float = 15.0,
     ) -> None:
         self.api_key = api_key or os.getenv("SARVAM_API_KEY", "")
         self.model = model
+        self.speaker = speaker or os.getenv("SARVAM_TTS_SPEAKER", "priya")
         self.sample_rate = sample_rate
         self.timeout_s = timeout_s
         self._client: Optional[httpx.AsyncClient] = None
@@ -93,8 +95,9 @@ class SarvamTTSAdapter:
             "model": self.model,
             "speech_sample_rate": self.sample_rate,
         }
-        if speaker:
-            payload["speaker"] = speaker
+        chosen_speaker = speaker or self.speaker
+        if chosen_speaker:
+            payload["speaker"] = chosen_speaker
 
         client = self._get_client()
         t0 = time.perf_counter()
