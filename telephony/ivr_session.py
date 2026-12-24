@@ -2190,6 +2190,33 @@ class IVRCallSession:
                 except Exception:
                     pass
 
+            # Topic-aware OpenRouter phonetic STT correction (only when direct curated lookup misses)
+            if user_text and not expecting_short_reply:
+                try:
+                    from services.conversation.multilang_ivr import curated_i18n_for_query
+                    from services.conversation.stt_topic_corrector import (
+                        correct_transcript_with_topic,
+                        is_stt_topic_corrector_enabled,
+                    )
+                    _lang_c = (self.selected_language or self._language or "hi").lower().split("-")[0]
+                    if is_stt_topic_corrector_enabled() and curated_i18n_for_query(user_text, language=_lang_c) is None:
+                        _active_t = getattr(getattr(self, "conv_state", None), "active_topic", None)
+                        _prev_bot = ""
+                        for _m in reversed(getattr(self, "_conversation_history", []) or []):
+                            if isinstance(_m, dict) and _m.get("role") == "assistant":
+                                _prev_bot = str(_m.get("content") or "")
+                                break
+                        _fixed_text = await correct_transcript_with_topic(
+                            user_text,
+                            language=_lang_c,
+                            active_topic=_active_t,
+                            last_bot_reply=_prev_bot,
+                        )
+                        if _fixed_text and _fixed_text != user_text:
+                            user_text = _fixed_text
+                except Exception as _cexc:
+                    logger.debug(f"[IVR] STT topic corrector skipped: {_cexc}")
+
             if user_text and not expecting_short_reply:
                 norm_utt = re.sub(r"[^a-z0-9\s]", "", user_text.lower()).strip()
                 if norm_utt in {"hmm", "hm", "mm", "mhm", "uh", "um", "ah", "oh", "huh", "er"}:
