@@ -16,10 +16,19 @@ CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "ivr_audio_cache"
 _PROMPT_PCM_CACHE: Dict[str, bytes] = {}
 
 
+def _cache_prefix() -> str:
+    import os
+    if os.getenv("SARVAM_TTS_ENABLED", "false").strip().lower() in ("1", "true", "yes"):
+        sp = os.getenv("SARVAM_TTS_SPEAKER", "priya").strip().lower()
+        return f"sarvam_{sp}_"
+    return "prompt_"
+
+
 def _get_cache_path(text: str) -> Path:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    h = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
-    return CACHE_DIR / f"prompt_{h}.pcm"
+    pfx = _cache_prefix()
+    h = hashlib.sha256(f"{pfx}{text}".encode("utf-8")).hexdigest()[:16]
+    return CACHE_DIR / f"{pfx}{h}.pcm"
 
 
 def get_cached_prompt_pcm(text: str) -> Optional[bytes]:

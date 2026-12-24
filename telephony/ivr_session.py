@@ -1689,12 +1689,26 @@ class IVRCallSession:
                 logger.info(f"[IVR] ⚡ Instant prompt from cache ({len(pcm_reply)} bytes PCM, 0ms latency)")
             else:
                 logger.info(f"[IVR] 🔊 Cache miss, synthesizing prompt ({len(text)} chars): '{text[:60]}...'")
-                tts_bytes = await self._audio_service.synthesize(
-                    text=text,
-                    model="tts-1",
-                    voice="alloy",
-                    response_format="wav",
-                )
+                from providers.text_to_speech.sarvam_tts import SarvamTTSAdapter, is_sarvam_tts_enabled
+                tts_bytes = None
+                if is_sarvam_tts_enabled():
+                    try:
+                        if not hasattr(self, "_sarvam_tts_adapter") or self._sarvam_tts_adapter is None:
+                            self._sarvam_tts_adapter = SarvamTTSAdapter()
+                        _lang_p = getattr(self, "selected_language", None) or getattr(self, "_language", "en") or "en"
+                        _st = await self._sarvam_tts_adapter.synthesize(text, language=_lang_p)
+                        tts_bytes = _st["wav_bytes"]
+                        logger.info(f"[IVR] ⚡ Sarvam prompt TTS ({_st['language']}, {self._sarvam_tts_adapter.speaker}) {_st['latency_ms']}ms")
+                    except Exception as _pe:
+                        logger.warning(f"[IVR] Sarvam prompt TTS fallback to local: {_pe}")
+                        tts_bytes = None
+                if tts_bytes is None:
+                    tts_bytes = await self._audio_service.synthesize(
+                        text=text,
+                        model="tts-1",
+                        voice="alloy",
+                        response_format="wav",
+                    )
                 pcm_reply = await asyncio.to_thread(_tts_output_to_pcm8k, tts_bytes)
                 if pcm_reply:
                     store_cached_prompt_pcm(text, pcm_reply)
