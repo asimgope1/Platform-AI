@@ -39,6 +39,7 @@ class OpenAICompatibleChatAdapter(BaseChatAdapter):
         self.timeout = float(config.get("timeout_seconds", 60.0))
         self.reasoning_effort = config.get("reasoning_effort")
         self._last_offline_time = 0.0
+        self._http_client: Optional[httpx.AsyncClient] = None
         self.is_ollama = "ollama" in (provider_id or "").lower() or ":11434" in (self.base_url or "")
         # Ollama's OpenAI-compatible endpoint ignores num_ctx and silently truncates long prompts
         # to the server default (often 4096), so Ollama requests use the native /api/chat endpoint.
@@ -55,6 +56,13 @@ class OpenAICompatibleChatAdapter(BaseChatAdapter):
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
         return headers
+
+    def _get_http_client(self) -> httpx.AsyncClient:
+        if self._http_client is None or self._http_client.is_closed:
+            timeout_cfg = httpx.Timeout(self.timeout, connect=min(3.0, self.timeout))
+            limits = httpx.Limits(max_connections=100, max_keepalive_connections=50, keepalive_expiry=60.0)
+            self._http_client = httpx.AsyncClient(timeout=timeout_cfg, limits=limits)
+        return self._http_client
 
     async def chat_completion(
         self,
@@ -102,9 +110,8 @@ class OpenAICompatibleChatAdapter(BaseChatAdapter):
             payload["keep_alive"] = -1
 
         try:
-            timeout_cfg = httpx.Timeout(self.timeout, connect=min(3.0, self.timeout))
-            async with httpx.AsyncClient(timeout=timeout_cfg) as client:
-                res = await client.post(url, headers=self._get_headers(), json=payload)
+            client = self._get_http_client()
+            res = await client.post(url, headers=self._get_headers(), json=payload)
         except Exception as exc:
             self._last_offline_time = time.time()
             raise ProviderError(self.provider_id, f"Network connection failed: {type(exc).__name__}: {exc}")
@@ -347,44 +354,44 @@ class OpenAICompatibleChatAdapter(BaseChatAdapter):
         if request.tools:
             payload["tools"] = request.tools
 
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
-            async with client.stream("POST", url, headers=self._get_headers(), json=payload) as response:
-                if response.status_code >= 400:
-                    body = await response.aread()
-                    raise ProviderError(
-                        self.provider_id,
-                        f"Upstream returned HTTP {response.status_code}: {body.decode('utf-8', errors='ignore')}",
-                        status_code=response.status_code,
-                    )
+        client = self._get_http_client()
+        async with client.stream("POST", url, headers=self._get_headers(), json=payload) as response:
+            if response.status_code >= 400:
+                body = await response.aread()
+                raise ProviderError(
+                    self.provider_id,
+                    f"Upstream returned HTTP {response.status_code}: {body.decode('utf-8', errors='ignore')}",
+                    status_code=response.status_code,
+                )
 
-                async for line in response.aiter_lines():
-                    line = line.strip()
-                    if not line or not line.startswith("data: "):
-                        continue
-                    data_str = line[len("data: ") :].strip()
-                    if data_str == "[DONE]":
-                        break
-                    try:
-                        chunk_dict = json.loads(data_str)
-                        choices = []
-                        for c in chunk_dict.get("choices", []):
-                            delta_dict = c.get("delta", {})
-                            choices.append(
-                                StreamChoice(
-                                    index=c.get("index", 0),
-                                    delta=StreamDelta(
-                                        role=delta_dict.get("role"),
-                                        content=delta_dict.get("content"),
-                                        tool_calls=delta_dict.get("tool_calls"),
-                                    ),
-                                    finish_reason=c.get("finish_reason"),
-                                )
+            async for line in response.aiter_lines():
+                line = line.strip()
+                if not line or not line.startswith("data: "):
+                    continue
+                data_str = line[len("data: ") :].strip()
+                if data_str == "[DONE]":
+                    break
+                try:
+                    chunk_dict = json.loads(data_str)
+                    choices = []
+                    for c in chunk_dict.get("choices", []):
+                        delta_dict = c.get("delta", {})
+                        choices.append(
+                            StreamChoice(
+                                index=c.get("index", 0),
+                                delta=StreamDelta(
+                                    role=delta_dict.get("role"),
+                                    content=delta_dict.get("content"),
+                                    tool_calls=delta_dict.get("tool_calls"),
+                                ),
+                                finish_reason=c.get("finish_reason"),
                             )
-                        yield StreamChunk(
-                            id=chunk_dict.get("id", "chatcmpl-stream"),
-                            model=model_meta.alias,
-                            created=chunk_dict.get("created", 0),
-                            choices=choices,
                         )
-                    except json.JSONDecodeError:
-                        continue
+                    yield StreamChunk(
+                        id=chunk_dict.get("id", "chatcmpl-stream"),
+                        model=model_meta.alias,
+                        created=chunk_dict.get("created", 0),
+                        choices=choices,
+                    )
+                except json.JSONDecodeError:
+                    continue

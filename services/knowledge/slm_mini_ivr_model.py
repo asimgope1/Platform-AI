@@ -830,9 +830,19 @@ class SLMMiniIVRModel:
 
         if not hasattr(self, "_neural_model") or self._neural_model is None:
             try:
-                self._neural_model = SentenceTransformer("intfloat/multilingual-e5-base")
+                from providers.embeddings.sentence_transformers import SentenceTransformersEmbeddingAdapter
+                _model_key = "intfloat/multilingual-e5-base"
+                _shared = SentenceTransformersEmbeddingAdapter._GLOBAL_MODELS.get(_model_key)
+                if _shared is not None:
+                    self._neural_model = _shared
+                else:
+                    self._neural_model = SentenceTransformer(_model_key, device="cpu", local_files_only=True)
+                    SentenceTransformersEmbeddingAdapter._GLOBAL_MODELS[_model_key] = self._neural_model
             except Exception:
-                return None
+                try:
+                    self._neural_model = SentenceTransformer("intfloat/multilingual-e5-base", device="cpu")
+                except Exception:
+                    return None
 
         # Check language-specific multilingual_kb.json first for hi / or
         if language in ("hi", "or"):
@@ -1659,6 +1669,14 @@ class SLMMiniIVRModel:
         preferred_category: Optional[str] = None,
     ) -> Optional[SLMResponse]:
         """Answer a caller query conversationally from the trained SLM mini-model."""
+        # Normalize common Hindi/Odia STT spelling variants before lookup
+        if query:
+            query = (
+                query.replace("पेन कार्ड", "पैन कार्ड")
+                .replace("पेनकार्ड", "पैन कार्ड")
+                .replace("ସାର୍ଟିଫିକେଟ୍", "ସର୍ଟିଫିକେଟ୍")
+                .replace("ସାର୍ଟିଫିକେଟ", "ସର୍ଟିଫିକେଟ୍")
+            )
         meta = self.answer_meta(query, language=language, conversation_history=conversation_history)
         if meta is not None:
             return meta

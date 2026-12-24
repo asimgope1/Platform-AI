@@ -27,8 +27,24 @@ class IntelligenceEventHandler:
         self._worker_task: Optional[asyncio.Task] = None
 
     def __del__(self) -> None:
+        task = getattr(self, "_worker_task", None)
+        if task and not task.done():
+            try:
+                loop = task.get_loop()
+                if loop.is_running() and not loop.is_closed():
+                    loop.call_soon_threadsafe(task.cancel)
+            except Exception:
+                pass
+
+    async def shutdown(self) -> None:
+        """Cancel and await the background worker task cleanly."""
         if self._worker_task and not self._worker_task.done():
             self._worker_task.cancel()
+            try:
+                await self._worker_task
+            except asyncio.CancelledError:
+                pass
+        self._worker_task = None
 
     def _ensure_worker(self) -> None:
         try:
@@ -41,7 +57,11 @@ class IntelligenceEventHandler:
     async def _worker(self) -> None:
         try:
             while True:
-                job = await self._queue.get()
+                try:
+                    job = await asyncio.wait_for(self._queue.get(), timeout=30.0)
+                except asyncio.TimeoutError:
+                    # Exit cleanly when idle so completed calls never leak pending tasks
+                    break
                 try:
                     await job()
                 except asyncio.CancelledError:
@@ -52,6 +72,8 @@ class IntelligenceEventHandler:
                     self._queue.task_done()
         except asyncio.CancelledError:
             pass
+        finally:
+            self._worker_task = None
 
     def _enqueue(self, job_factory: Callable[[], Coroutine[Any, Any, None]]) -> None:
         self._ensure_worker()

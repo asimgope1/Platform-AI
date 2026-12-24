@@ -2186,6 +2186,31 @@ class RAGFirstResponseGenerator:
                 latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
             )
 
+        # Feature-flagged live ParallelVoiceOrchestrator (Tier 1 KB direct + clarification gates)
+        if os.getenv("ENABLE_PARALLEL_VOICE_ORCHESTRATOR", "true").lower() in ("1", "true", "yes"):
+            try:
+                from orchestration.voice_agents import ParallelVoiceOrchestrator
+                _pvo = getattr(self, "_parallel_voice_orch", None)
+                if _pvo is None:
+                    _pvo = ParallelVoiceOrchestrator()
+                    self._parallel_voice_orch = _pvo
+                _orch_res = await _pvo.orchestrate(user_message or "", language=language or "en")
+                if _orch_res.tier in ("tier1_kb_direct", "tier1_clarify") and _orch_res.text and _orch_res.script_ok:
+                    logger.info(
+                        "[IVR] ⚡ ParallelVoiceOrchestrator hit tier=%s src=%s cat=%s %.2fms",
+                        _orch_res.tier, _orch_res.source, _orch_res.response_category, _orch_res.total_ms,
+                    )
+                    return GeneratedResponse(
+                        text=_orch_res.text,
+                        source=_orch_res.source,
+                        retrieval_eval=SimpleNamespace(tier=SimpleNamespace(value="strong")),
+                        grounded=True,
+                        used_fallback=False,
+                        latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
+                    )
+            except Exception as _pvo_exc:
+                logger.debug("[IVR] ParallelVoiceOrchestrator skipped: %s", _pvo_exc)
+
         # Complaint cycle FIRST — before SLM meta soft-acks ("okay"/"thanks") which would
         # otherwise exit the "please describe the issue" wait and drop the registration.
         try:
@@ -2622,6 +2647,32 @@ class RAGFirstResponseGenerator:
             logger.info(f"[IVR] 🔗 Follow-up expanded call_uuid={call_uuid}: {user_message!r} -> {_expanded!r}")
             user_message = _expanded
             _retrieval_pref = _expanded
+
+            # Retrieval-first fast path: check ParallelVoiceOrchestrator on the expanded follow-up
+            # BEFORE running expensive duplicate pgvector cosine searches (~5.1s saved on direct hits).
+            if os.getenv("ENABLE_PARALLEL_VOICE_ORCHESTRATOR", "true").lower() in ("1", "true", "yes"):
+                try:
+                    from orchestration.voice_agents import ParallelVoiceOrchestrator
+                    _pvo = getattr(self, "_parallel_voice_orch", None)
+                    if _pvo is None:
+                        _pvo = ParallelVoiceOrchestrator()
+                        self._parallel_voice_orch = _pvo
+                    _orch_exp = await _pvo.orchestrate(user_message, language=language or "en")
+                    if _orch_exp.tier in ("tier1_kb_direct", "tier1_clarify") and _orch_exp.text and _orch_exp.script_ok:
+                        logger.info(
+                            "[IVR] ⚡ Retrieval-first expanded hit tier=%s src=%s %.2fms (pgvector skipped)",
+                            _orch_exp.tier, _orch_exp.source, _orch_exp.total_ms,
+                        )
+                        return GeneratedResponse(
+                            text=_orch_exp.text,
+                            source=_orch_exp.source,
+                            retrieval_eval=SimpleNamespace(tier=SimpleNamespace(value="strong")),
+                            grounded=True,
+                            used_fallback=False,
+                            latency_ms=round((time.perf_counter() - t_start) * 1000.0, 2),
+                        )
+                except Exception as _pvo_exp_exc:
+                    logger.debug("[IVR] Expanded ParallelVoiceOrchestrator skipped: %s", _pvo_exp_exc)
 
         _cache_key = f"{tenant_id}:{language}:{user_message.strip().lower()}"
         _cached = _SEMANTIC_CACHE.get(_cache_key)
@@ -3088,9 +3139,22 @@ class RAGFirstResponseGenerator:
                 )
                 and float(slm_ans.confidence or 0) >= 0.55
             ):
-                rag_reply = slm_ans.text
-                response_source = slm_ans.source
-                logger.info("[IVR] ⚡ Using curated SLM (skipping LLM synthesis)")
+                _dev_cnt = len(re.findall(r"[\u0900-\u097F]", slm_ans.text))
+                _odi_cnt = len(re.findall(r"[\u0B00-\u0B7F]", slm_ans.text))
+                _lat_cnt = len(re.findall(r"[A-Za-z]", slm_ans.text))
+                _script_ok = (
+                    (_dev_cnt >= 5 and _dev_cnt >= _lat_cnt * 0.5)
+                    if language == "hi"
+                    else (_odi_cnt >= 5 and _odi_cnt >= _lat_cnt * 0.5)
+                    if language == "or"
+                    else True
+                )
+                if _script_ok:
+                    rag_reply = slm_ans.text
+                    response_source = slm_ans.source
+                    logger.info("[IVR] ⚡ Using curated SLM (skipping LLM synthesis)")
+                else:
+                    logger.info("[IVR] 🌐 SLM reply language mismatch (lang=%s) — routing to OpenRouter synthesis", language)
 
             # Try OpenRouter / Ollama conversational synthesis whenever we have grounded evidence.
             if not rag_reply and grounded_evidence and (guide_gate_assist is not False or _use_openrouter_always):

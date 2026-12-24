@@ -587,6 +587,12 @@ class IVRCallSession:
                 "barge_in",
             )
             self._playback_task.cancel()
+        _stream_ev = getattr(self, "_stream_cancel_event", None)
+        if _stream_ev is not None:
+            _stream_ev.set()
+        _stream_task = getattr(self, "_stream_pipeline_task", None)
+        if _stream_task is not None and not _stream_task.done():
+            _stream_task.cancel()
         self._cancel_processing_sound()
         self._is_playing = False
         self._is_ducking = False
@@ -2053,7 +2059,25 @@ class IVRCallSession:
             wav_bytes = _raw_pcm_to_wav(stt_pcm, sample_rate=PBX_SAMPLE_RATE)
             try:
                 stt_lang = None if os.getenv("IVR_AUTO_LANG_SWITCH", "false").lower() in ("1", "true", "yes") else self._language
-                if stt_lang in ("hi", "or"):
+                from providers.speech_to_text.sarvam_stt import SarvamSTTAdapter, is_sarvam_stt_enabled
+                stt_result = None
+                if is_sarvam_stt_enabled():
+                    try:
+                        if not hasattr(self, "_sarvam_stt_adapter") or self._sarvam_stt_adapter is None:
+                            self._sarvam_stt_adapter = SarvamSTTAdapter()
+                        stt_result = await self._sarvam_stt_adapter.transcribe_wav_bytes(
+                            wav_bytes,
+                            language=stt_lang or self._language or "hi",
+                            filename="call_audio.wav",
+                        )
+                        logger.info(
+                            f"[IVR] ⚡ Sarvam STT ({stt_result.get('language')}) "
+                            f"{stt_result.get('latency_ms')}ms: '{stt_result.get('text')}'"
+                        )
+                    except Exception as _s_exc:
+                        logger.warning(f"[IVR] Sarvam STT failed, falling back to local: {_s_exc}")
+                        stt_result = None
+                if stt_result is None and stt_lang in ("hi", "or"):
                     from providers.speech_to_text.indic_conformer_onnx import IndicConformerONNXSpeechToTextAdapter
                     if not hasattr(self, "_indic_stt_adapter") or self._indic_stt_adapter is None:
                         self._indic_stt_adapter = IndicConformerONNXSpeechToTextAdapter()
@@ -2062,7 +2086,7 @@ class IVRCallSession:
                         filename="call_audio.wav",
                         language=stt_lang,
                     )
-                else:
+                elif stt_result is None:
                     stt_result = await self._audio_service.transcribe(
                         audio_bytes=wav_bytes,
                         filename="call_audio.wav",
@@ -3027,6 +3051,31 @@ class IVRCallSession:
                         f"(uuid={self.call_uuid})."
                     )
 
+        # Live Tier 2 streaming TTS hook (feature-flagged OFF by default).
+        # Bypasses direct KB, SLM, clarification, and abstention responses.
+        _gen_src = str(getattr(gen_res, "source", "") or "") if "gen_res" in locals() and gen_res is not None else ""
+        if (
+            os.getenv("ENABLE_STREAMING_TTS_PIPELINE", "false").lower() in ("1", "true", "yes")
+            and _gen_src in ("ollama_conversational", "openrouter", "llm")
+            and reply_text
+        ):
+            async def _reply_token_stream():
+                from types import SimpleNamespace as _SNS
+                for _tok in re.findall(r"\S+\s*", reply_text):
+                    yield _SNS(choices=[_SNS(delta=_SNS(content=_tok))])
+
+            async def _synth_sentence(sent: str) -> bytes:
+                return await self._audio_service.synthesize(
+                    text=sent,
+                    voice="hi-IN-SwaraNeural" if self.selected_language == "hi" else "en-IN-NeerjaNeural",
+                )
+
+            _stream_metrics = await self._try_streaming_llm_to_tts(_reply_token_stream(), _synth_sentence)
+            if _stream_metrics is not None and _stream_metrics.sentence_count >= 1:
+                self._history.append({"role": "user", "content": effective_user})
+                self._history.append({"role": "assistant", "content": reply_text})
+                return
+
         await self._finalize_and_speak(effective_user, reply_text)
 
     async def _emit_transfer_event(self, payload: dict[str, Any]) -> None:
@@ -3039,6 +3088,51 @@ class IVRCallSession:
             )
         except Exception as exc:
             logger.warning(f"[IVR] Failed to emit Asterisk transfer event (non-fatal): {exc}")
+
+    async def _try_streaming_llm_to_tts(
+        self,
+        token_stream: Any,
+        synthesize_fn: Any,
+    ) -> Optional[Any]:
+        """Feature-flagged sentence-level LLM->TTS->AudioSocket streaming (`ENABLE_STREAMING_TTS_PIPELINE=false`)."""
+        if os.getenv("ENABLE_STREAMING_TTS_PIPELINE", "false").lower() not in ("1", "true", "yes"):
+            return None
+        from orchestration.streaming_tts_pipeline import run_streaming_llm_to_tts
+
+        ev = asyncio.Event()
+        self._stream_cancel_event = ev
+        self._stream_pipeline_task = asyncio.current_task()
+        try:
+            metrics = await run_streaming_llm_to_tts(
+                token_stream=token_stream,
+                synthesize_fn=synthesize_fn,
+                play_fn=lambda pcm: self._stream_pcm_frames(pcm, verbose_logs=False),
+                cancel_event=ev,
+            )
+            logger.info(
+                "[IVR] ⚡ StreamTTS uuid=%s sents=%d fallback_allowed=%s ttft=%sms first_sent=%sms tts1=%sms play1=%sms total=%sms cancelled=%s",
+                self.call_uuid,
+                metrics.sentence_count,
+                metrics.sentence_count == 0,
+                metrics.llm_first_token_ms,
+                metrics.first_sentence_ms,
+                metrics.tts_first_audio_ms,
+                metrics.first_playback_ms,
+                metrics.total_ms,
+                metrics.cancelled,
+            )
+            return metrics
+        except asyncio.CancelledError:
+            logger.info("[IVR] ⚡ StreamTTS cancelled immediately (uuid=%s)", self.call_uuid)
+            return None
+        except Exception as exc:
+            logger.warning("[IVR] StreamTTS fallback to non-streaming path: %s", exc)
+            return None
+        finally:
+            if getattr(self, "_stream_cancel_event", None) is ev:
+                self._stream_cancel_event = None
+            if getattr(self, "_stream_pipeline_task", None) is asyncio.current_task():
+                self._stream_pipeline_task = None
 
     async def _finalize_and_speak(self, user_text: str, reply_text: str) -> None:
         """Sanitizes text, updates history, triggers learning, and streams PCM audio."""
@@ -3316,13 +3410,34 @@ class IVRCallSession:
                     )
                     if self._current_turn_metrics is not None:
                         self._current_turn_metrics.mark("tts_start")
-                    tts_bytes = await self._audio_service.synthesize(
-                        text=spoken_reply,
-                        model="tts-1",
-                        voice="alloy",
-                        response_format="wav",
-                        emotion=active_emotion,
-                    )
+                    from providers.text_to_speech.sarvam_tts import SarvamTTSAdapter, is_sarvam_tts_enabled
+                    tts_bytes = None
+                    if is_sarvam_tts_enabled():
+                        try:
+                            if not hasattr(self, "_sarvam_tts_adapter") or self._sarvam_tts_adapter is None:
+                                self._sarvam_tts_adapter = SarvamTTSAdapter()
+                            _stts = await self._sarvam_tts_adapter.synthesize(
+                                spoken_reply,
+                                language=self._language or "hi",
+                            )
+                            tts_bytes = _stts["wav_bytes"]
+                            if self._current_turn_metrics is not None:
+                                self._current_turn_metrics.tts_provider = "sarvam_tts"
+                            logger.info(
+                                f"[IVR] ⚡ Sarvam TTS ({_stts['language']}) {_stts['latency_ms']}ms "
+                                f"({len(_stts['pcm16'])}B pcm16 @ 8kHz)"
+                            )
+                        except Exception as _st_exc:
+                            logger.warning(f"[IVR] Sarvam TTS failed, falling back to local: {_st_exc}")
+                            tts_bytes = None
+                    if tts_bytes is None:
+                        tts_bytes = await self._audio_service.synthesize(
+                            text=spoken_reply,
+                            model="tts-1",
+                            voice="alloy",
+                            response_format="wav",
+                            emotion=active_emotion,
+                        )
                     if self._current_turn_metrics is not None:
                         self._current_turn_metrics.mark("tts_first_audio")
                     pcm_reply = await asyncio.to_thread(_tts_output_to_pcm8k, tts_bytes)

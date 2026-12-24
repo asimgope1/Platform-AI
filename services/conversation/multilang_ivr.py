@@ -36,8 +36,11 @@ _QUERY_REWRITES: Tuple[Tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)\b(subhadra\s+(documents?|papers|checklist)|subhadra\s+ke\s+liye\s+(kya|kaun\s+se)\s+document)\b"), "What documents are needed for Subhadra?"),
     (re.compile(r"(?i)\b(subhadra\s+(kab|release|milega|payment)|subhadra\s+benefit\s+kab)\b"), "When is the Subhadra benefit released?"),
     (re.compile(r"(?i)\b(subhadra\s+(kaise|apply|application)|subhadra\s+kaise\s+apply)\b"), "How do I apply for Subhadra?"),
+    (re.compile(r"सुभद्रा.{0,40}(आवेदन\s*कैसे|आवेदन\s*प्रक्रिया|अप्लाई\s*कैसे|फॉर्म\s*कैसे|आवेदन\s*कहाँ|कैसे\s*आवेदन|कैसे\s*अप्लाई)"), "How do I apply for Subhadra?"),
+    (re.compile(r"सुभद्रा.{0,40}(बेनिफिट्स?|लाभ|फायद[ेा])"), "What are the benefits of Subhadra Scheme?"),
+    (re.compile(r"सुभद्रा.{0,40}(दस्तावे[जज़]|डॉक्यूमेंट)"), "What documents are needed for Subhadra?"),
+    (re.compile(r"सुभद्रा.{0,40}(पात्रता|कौन\s*आवेदन|कौन\s*पात्र|एलिजिबल|योग्य)"), "Who can apply for Subhadra?"),
     (re.compile(r"सुभद्रा.{0,40}(के बारे|बारे में|बताइए|बताओ|क्या है|योजना)"), "What is Subhadra Scheme?"),
-    (re.compile(r"सुभद्रा.{0,40}(पात्रता|कौन|आवेदन)"), "Who can apply for Subhadra?"),
     (re.compile(r"ସୁଭଦ୍ରା.{0,40}(ବିଷୟ|କଣ|କୁହ|ଯୋଜନା)"), "What is Subhadra Scheme?"),
     # Income
     (re.compile(r"(?i)\b(income\s+(certificate\s+)?kya\s+hai|income\s+cert(ificate)?\s+ke\s+bare)\b"), "What is income certificate?"),
@@ -251,13 +254,28 @@ def reply_matches_language(text: str, *, language: str = "en") -> bool:
     return True
 
 
+_SPECIFIC_INTENT_CUES = re.compile(
+    r"(?i)(?:"
+    r"आवेदन|अप्लाई|फॉर्म|प्रक्रिया|पात्र|एलिजिबल|योग्य|कौन|दस्तावे[जज़]|डॉक्यूमेंट|"
+    r"बेनिफिट|लाभ|फायद|पैसे|राशि|कितन[ेा]|शुल्क|फीस|चार्ज|समय|दिन|कब|कहाँ|कहा|"
+    r"स्टेटस|स्थिति|हेल्पलाइन|"
+    r"ଆବେଦନ|ଫର୍ମ|ପ୍ରକ୍ରିୟା|ଯୋଗ୍ୟ|କିଏ|ଡକ୍ୟୁମେଣ୍ଟ|ଲାଭ|ଟଙ୍କା|କେତେ|ଫିସ୍|ସମୟ|କେବେ|କେଉଁଠି|ସ୍ଥିତି|"
+    r"\b(?:apply|application|form|process|procedure|steps|eligib|who can|document|checklist|"
+    r"benefit|amount|how much|fee|fees|charge|time|when|where|status|helpline)\b"
+    r")"
+)
+
+
 def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]:
-    """Return a native hi/or curated overview when the query clearly names a known topic."""
+    """Return a native hi/or curated overview when the query clearly names a known topic
+    and does NOT ask a specific sub-question (apply, eligibility, docs, benefits, fee, etc.)."""
     lang = (language or "en").lower().split("-")[0]
     if lang not in ("hi", "or"):
         return None
     q = query or ""
     qlow = q.lower()
+    if _SPECIFIC_INTENT_CUES.search(q):
+        return None
     key = None
     if "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow:
         key = "subhadra_def"

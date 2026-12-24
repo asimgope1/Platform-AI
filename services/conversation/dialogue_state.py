@@ -77,9 +77,9 @@ _OFFER_CONTINUE_RE = re.compile(
     re.I,
 )
 _TOPIC_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
-    # Whisper: Subhadras / Subhadraya / Subhadrai / Suvadra …
-    ("Subhadra Scheme", re.compile(r"subhadr[a-z]{0,4}|suvadr[a-z]{0,3}|suvadha", re.I)),
-    ("Legal Documents", re.compile(r"legal document|affidavit|notar", re.I)),
+    # Whisper: Subhadras / Subhadraya / Subhadrai / Suvadra … + Hindi / Odia
+    ("Subhadra Scheme", re.compile(r"subhadr[a-z]{0,4}|suvadr[a-z]{0,3}|suvadha|सुभद्रा|ସୁଭଦ୍ରା", re.I)),
+    ("Legal Documents", re.compile(r"legal document|affidavit|notar|लीगल|शपथ\s*पत्र|ଲିଗାଲ", re.I)),
     # Allow bare "caste" / "income" / "residence" in compounds: "caste and income certificate"
     (
         "Caste Certificate",
@@ -88,16 +88,17 @@ _TOPIC_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
             r"\bschedule[d]?\s+caste\b|"
             r"\bschedule[d]?\s+tribe\b|"
             r"\b(?:s\s*c|s\s*t|o\s*b\s*c|s\s*e\s*b\s*c|s\s*c\s*b\s*c)\s*certificate\b|"
-            r"\b(?:sc|st|obc|sebc|scbc)\b",
+            r"\b(?:sc|st|obc|sebc|scbc)\b|"
+            r"जाति(?:\s*प्रमाण)?|कास्ट\s*सर्टिफिकेट|ଜାତି(?:\s*ପ୍ରମାଣ)?",
             re.I,
         ),
     ),
-    ("Income Certificate", re.compile(r"\bincome(?:\s+certificate)?\b", re.I)),
-    ("Aadhaar Card", re.compile(r"aadhaar|aadhar", re.I)),
-    ("PAN Card", re.compile(r"\bpan\b(?!\s*[-–]?\s*aadhaar)", re.I)),
-    ("Bonafide Certificate", re.compile(r"bonafide|bona\s*fide", re.I)),
-    ("Residence Certificate", re.compile(r"\bresidence(?:\s+certificate)?\b|\bdomicile\b", re.I)),
-    ("Voter ID", re.compile(r"voter(?:\s+id)?|epic", re.I)),
+    ("Income Certificate", re.compile(r"\bincome(?:\s+certificate)?\b|आय\s*प्रमाण|इनकम\s*सर्टिफिकेट|ଆୟ\s*ପ୍ରମାଣ|ଇନକମ", re.I)),
+    ("Aadhaar Card", re.compile(r"aadhaar|aadhar|आधार|ଆଧାର", re.I)),
+    ("PAN Card", re.compile(r"\bpan\b(?!\s*[-–]?\s*aadhaar)|पैन\s*कार्ड|पेन\s*कार्ड|ପ୍ୟାନ|ପାନ", re.I)),
+    ("Bonafide Certificate", re.compile(r"bonafide|bona\s*fide|बोनाफाइड|ବୋନାଫାଇଡ", re.I)),
+    ("Residence Certificate", re.compile(r"\bresidence(?:\s+certificate)?\b|\bdomicile\b|निवास\s*प्रमाण|रेसिडेंस|ବସତି|ରେସିଡେନ୍ସ", re.I)),
+    ("Voter ID", re.compile(r"voter(?:\s+id)?|epic|वोटर|मतदाता|ଭୋଟର", re.I)),
     (
         "Madhu Babu Pension",
         re.compile(
@@ -351,7 +352,8 @@ def expand_short_followup(user_text: str, active_topic: Optional[str], last_user
             r"\bin (?:this|that)\b|"
             r"\bhow\s+(?:can|do|to)\s+i\s+apply\s+for\s+(?:the|this|that)\b|"
             r"\bwho\s+(?:may|can)\s+apply\s+(?:in|for)\s+(?:this|that|the)\b|"
-            r"\bhow\s+much\b.*\b(?:benefit|money|amount|rupees?|scheme|yojana)\b",
+            r"\bhow\s+much\b.*\b(?:benefit|money|amount|rupees?|scheme|yojana)\b|"
+            r"(?:इसके|इसमें|इसका|इसकी|इस\s+योजना\s+के|इस\s+योजना\s+में|इस\s+योजना\s+का|इस\s+योजना\s+की|इसके\s+लिए|इसमें\s+कौन|इसमें\s+कैसे)",
             lower,
         )
     )
@@ -411,6 +413,22 @@ def expand_short_followup(user_text: str, active_topic: Optional[str], last_user
         "refund",
         "job",
         "use it",
+        "बेनिफिट",
+        "बेनिफिट्स",
+        "लाभ",
+        "फायदे",
+        "फायदा",
+        "आवेदन",
+        "अप्लाई",
+        "पात्र",
+        "पात्रता",
+        "दस्तावेज़",
+        "दस्तावेज",
+        "डॉक्यूमेंट",
+        "शुल्क",
+        "फीस",
+        "प्रक्रिया",
+        "फॉर्म",
     )
     # Standalone shift/move statements still need topic binding even without markers above.
     shift_ask = bool(re.search(r"\b(?:shifted|moved|shifting|moving)\b", lower))
