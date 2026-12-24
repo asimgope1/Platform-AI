@@ -1,0 +1,24 @@
+services:
+  ai-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vachan-ai-platform
+    restart: unless-stopped
+    # Host network gives direct localhost access to:
+    #   - audio-ws-bridge (ws://127.0.0.1:9093)
+    #   - PostgreSQL/pgvector (127.0.0.1:5432)
+    #   - Ollama (127.0.0.1:11434)
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 45s
