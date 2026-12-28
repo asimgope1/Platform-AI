@@ -339,8 +339,12 @@ async def _ai_keepalive_heartbeat_loop(interval_seconds: int = 120):
                 pass
 
         except asyncio.CancelledError:
-            logger.info("[AI Warmup] Heartbeat loop cancelled.")
-            break
+            task = asyncio.current_task()
+            if task is None or task.cancelling() > 0:
+                logger.info("[AI Warmup] Heartbeat loop cancelled.")
+                break
+            logger.warning("[AI Warmup] Unexpected CancelledError while running; continuing loop.")
+            await asyncio.sleep(5)
         except Exception as loop_err:
             logger.warning(f"[AI Warmup] Heartbeat cycle error: {loop_err}")
             await asyncio.sleep(10)

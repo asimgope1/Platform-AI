@@ -327,8 +327,12 @@ async def _worker_loop(poll_interval: float = 3.0) -> None:
             for job_id in queued_ids:
                 await process_single_job(job_id)
         except asyncio.CancelledError:
-            logger.info("[IngestionWorker] Background ingestion worker loop stopped.")
-            break
+            task = asyncio.current_task()
+            if task is None or task.cancelling() > 0:
+                logger.info("[IngestionWorker] Background ingestion worker loop stopped.")
+                break
+            logger.warning("[IngestionWorker] Unexpected CancelledError while running; continuing loop.")
+            await asyncio.sleep(1.0)
         except Exception as exc:
             logger.warning(f"[IngestionWorker] Poll error: {exc}")
 
