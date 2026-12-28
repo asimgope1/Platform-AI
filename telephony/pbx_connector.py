@@ -79,12 +79,15 @@ class PBXConnector:
             return
 
         logger.info(f"[PBX] Connecting to {PBX_WS_URL} …")
-        # Ensure direct connection to PBX; disable websockets keepalive ping so it doesn't drop during long calls
+        # Ensure direct connection to PBX with generous keepalive ping so silent/half-open
+        # disconnects are detected and auto-reconnected without dropping during long calls.
         async with websockets.connect(
             PBX_WS_URL,
             proxy=None,
-            ping_interval=None,
+            ping_interval=20,
+            ping_timeout=45,
             open_timeout=10,
+            close_timeout=5,
         ) as ws:
             logger.info("[PBX] ✓ Connected to Asterisk PBX")
 
