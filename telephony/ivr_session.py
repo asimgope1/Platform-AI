@@ -3440,7 +3440,12 @@ class IVRCallSession:
                     self._cancelled_by_barge_in = False
                     self._playback_started_ts = time.monotonic()
                     self._barge_in_voice_frames = 0
-                    self._playback_task = asyncio.current_task()
+                    _cur_task = asyncio.current_task()
+                    self._playback_task = (
+                        None
+                        if (_cur_task is not None and _cur_task.get_name() == "pbx-connector")
+                        else _cur_task
+                    )
                     if self._current_turn_metrics is not None:
                         self._current_turn_metrics.mark("tts_start")
 
