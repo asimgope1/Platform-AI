@@ -68,7 +68,7 @@ _QUERY_REWRITES: Tuple[Tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"(?i)\b(kitna\s+(fee|fees|charge|cost)|fee\s+kitna|fees\s+kitna|kharcha\s+kitna)\b"), "What is the exact fee?"),
     (re.compile(r"(?i)\b(kitne\s+din|kab\s+tak|kitna\s+time|processing\s+time|kitne\s+din\s+me)\b"), "What is the processing time?"),
     # Devanagari shortcuts
-    (re.compile(r"आय\s*प्रमाण|इनकम\s*सर्टिफिकेट"), "What is income certificate?"),
+    (re.compile(r"आय(?:\s*प्रमाण)?|इनकम(?:\s+टैक्स)?\s*सर्टिफिकेट|(?<!\S)आए[।.,!?]?(?!\S)"), "What is income certificate?"),
     (re.compile(r"जाति\s*प्रमाण|कास्ट\s*सर्टिफिकेट"), "What is a caste certificate?"),
     (re.compile(r"सुभद्रा"), "What is Subhadra Scheme?"),
     (re.compile(r"आधार.{0,40}(दस्तावेज|डॉक्यूमेंट|अपडेट|सुधार)"), "How do I update Aadhaar?"),

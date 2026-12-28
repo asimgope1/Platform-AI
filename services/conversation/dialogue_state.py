@@ -93,7 +93,7 @@ _TOPIC_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
             re.I,
         ),
     ),
-    ("Income Certificate", re.compile(r"\bincome(?:\s+certificate)?\b|आय\s*प्रमाण|इनकम\s*सर्टिफिकेट|ଆୟ\s*ପ୍ରମାଣ|ଇନକମ", re.I)),
+    ("Income Certificate", re.compile(r"\bincome(?:\s+certificate)?\b|आय(?:\s*प्रमाण)?|इनकम(?:\s+टैक्स)?(?:\s*सर्टिफिकेट)?|(?<!\S)आए[।.,!?]?(?!\S)|ଆୟ\s*ପ୍ରମାଣ|ଇନକମ", re.I)),
     ("Aadhaar Card", re.compile(r"aadhaar|aadhar|आधार|ଆଧାର", re.I)),
     ("PAN Card", re.compile(r"\bpan\b(?!\s*[-–]?\s*aadhaar)|पैन\s*कार्ड|पेन\s*कार्ड|ପ୍ୟାନ|ପାନ", re.I)),
     ("Bonafide Certificate", re.compile(r"bonafide|bona\s*fide|बोनाफाइड|ବୋନାଫାଇଡ", re.I)),
