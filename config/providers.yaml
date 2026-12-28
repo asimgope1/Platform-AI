@@ -38,16 +38,16 @@ model_aliases:
 
   gemma2:
     provider: windows_ollama
-    model: openai/gpt-4o-mini
-    description: "Fast OpenRouter gpt-4o-mini model for low-latency IVR synthesis"
+    model: meta-llama/llama-3.1-8b-instruct
+    description: "Fast OpenRouter Llama 3.1 8B model for low-latency IVR synthesis"
     capabilities:
       - chat
       - streaming
 
   gemma-guide:
     provider: ollama_guide
-    model: openai/gpt-4o-mini
-    description: "OpenRouter gpt-4o-mini for full-guide / section-context IVR answers"
+    model: meta-llama/llama-3.1-8b-instruct
+    description: "OpenRouter Llama 3.1 8B for fast full-guide / section-context IVR answers"
     capabilities:
       - chat
       - streaming
