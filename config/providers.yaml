@@ -98,7 +98,7 @@ providers:
     type: openai_compatible
     base_url_env: OLLAMA_BASE_URL
     api_key_env: OPENROUTER_API_KEY
-    base_url: http://192.168.1.141:11434/v1
+    base_url: https://openrouter.ai/api/v1
     api_key: ollama
     timeout_seconds: 120.0
     reasoning_effort: none
@@ -107,10 +107,10 @@ providers:
 
   ollama_guide:
     type: openai_compatible
-    # Dedicated Ollama instance/slot for guide traffic; falls back to the main Ollama server.
+    # Dedicated OpenRouter/Ollama endpoint for guide traffic.
     base_url_env: IVR_GUIDE_OLLAMA_BASE_URL,OLLAMA_BASE_URL
     api_key_env: OPENROUTER_API_KEY
-    base_url: http://192.168.1.141:11434/v1
+    base_url: https://openrouter.ai/api/v1
     api_key: ollama
     timeout_seconds: 120.0
     reasoning_effort: none
