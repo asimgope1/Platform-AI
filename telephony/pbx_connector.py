@@ -63,7 +63,10 @@ class PBXConnector:
                 await self._connect_and_serve()
                 delay = RECONNECT_MIN  # successful session → reset backoff
             except asyncio.CancelledError:
-                break
+                if not self._running:
+                    break
+                logger.warning("[PBX] Connector task cancelled while still running; reconnecting in 1 s…")
+                await asyncio.sleep(1.0)
             except Exception as exc:
                 logger.warning(f"[PBX] Connection lost ({exc}); retrying in {delay:.0f} s…")
                 await asyncio.sleep(delay)
