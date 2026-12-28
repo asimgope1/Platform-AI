@@ -3293,7 +3293,24 @@ class IVRCallSession:
         )
         if reply_text:
             reply_text = re.sub(r"\*+|`+|#+\s*", "", reply_text)
+            # Strip any leaked internal prompt/draft markers before logging or speaking.
+            reply_text = re.sub(
+                r"(?is)\b(?:caller|customer spoken inquiry|mini-model draft|draft answer|reference facts|verified resolution)\s*:.*?(?=(?:[\u0900-\u097F\u0B00-\u0B7F]|$))",
+                "",
+                reply_text,
+            )
             reply_text = re.sub(r"\s{2,}", " ", reply_text).strip()
+            if not reply_text:
+                _fb_lang = (self._language or "hi").lower().split("-")[0]
+                reply_text = (
+                    "माफ़ कीजिए, कृपया अपना सवाल थोड़ा साफ़ तरीके से दोबारा बोलिए।"
+                    if _fb_lang == "hi"
+                    else (
+                        "କ୍ଷମା କରିବେ, ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ପୁଣିଥରେ କୁହନ୍ତୁ।"
+                        if _fb_lang == "or"
+                        else "Sorry, could you please repeat your question clearly?"
+                    )
+                )
         logger.info(f"[IVR] AI reply (emotion={active_emotion}, trend={active_trend}): '{reply_text}'")
 
         # Keep rolling history
