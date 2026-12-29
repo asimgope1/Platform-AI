@@ -346,8 +346,8 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
         return None
     # Check Subhadra sub-intents first (never fall through to SLM/English leak)
     has_subhadra = "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow
-    has_other_topic = any(k in qlow for k in ("caste", "income", "residence", "pan", "voter", "bonafide")) or any(
-        k in q for k in ("जाति", "आय", "निवास", "पैन", "वोटर", "बोनाफाइड", "ଜାତି", "ଆୟ", "ବସତି", "ପ୍ୟାନ", "ଭୋଟର", "ବୋନାଫାଇଡ")
+    has_other_topic = any(k in qlow for k in ("caste", "income", "residence", "pan", "voter", "bonafide", "aadhaar", "aadhar")) or any(
+        k in q for k in ("जाति", "आय", "निवास", "पैन", "वोटर", "बोनाफाइड", "आधार", "ଜାତି", "ଆୟ", "ବସତି", "ପ୍ୟାନ", "ଭୋଟର", "ବୋନାଫାଇଡ", "ଆଧାର")
     )
     if re.search(r"दस्तावे[जज़]|डॉक्यूमेंट|ଡକ୍ୟୁମେଣ୍ଟ|\b(?:document|documents|checklist)\b", qlow) and not has_other_topic:
         return (_ANSWER_I18N.get("subhadra_docs") or {}).get(lang)
