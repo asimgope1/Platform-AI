@@ -442,3 +442,60 @@ def pick_curated_answer(entry: dict, *, language: str = "en") -> str:
             if v:
                 return v
     return str(entry.get("answer") or "").strip()
+
+
+_RETRIEVAL_XLAT_CLIENT = None
+
+
+async def translate_query_for_retrieval(query: str, *, language: str = "en") -> str:
+    """Translate nuanced Odia/Hindi queries to concise English for vector KB retrieval only.
+
+    Returns the original query unchanged for English, missing API keys, or any error/timeout.
+    Caller-facing replies must still be generated strictly in `language`.
+    """
+    raw = (query or "").strip()
+    if not raw or not (_ODIA.search(raw) or _DEVANAGARI.search(raw)):
+        return raw
+    import os
+    import httpx
+
+    api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    if not api_key:
+        return raw
+
+    global _RETRIEVAL_XLAT_CLIENT
+    if _RETRIEVAL_XLAT_CLIENT is None or _RETRIEVAL_XLAT_CLIENT.is_closed:
+        _RETRIEVAL_XLAT_CLIENT = httpx.AsyncClient(
+            timeout=1.8,
+            limits=httpx.Limits(max_connections=20, max_keepalive_connections=10),
+        )
+
+    try:
+        resp = await _RETRIEVAL_XLAT_CLIENT.post(
+            "https://openrouter.ai/api/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": "google/gemini-2.5-flash-lite",
+                "temperature": 0.0,
+                "max_tokens": 48,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": (
+                            "Translate the caller's question into one concise English search query. "
+                            "Preserve all details (age, income, lost/missing doc, mismatch, verification). "
+                            "Return ONLY the English query, no explanation."
+                        ),
+                    },
+                    {"role": "user", "content": raw},
+                ],
+            },
+        )
+        resp.raise_for_status()
+        out = (resp.json()["choices"][0]["message"]["content"] or "").strip()
+        return out if out and len(out) >= 4 else raw
+    except Exception:
+        return raw
