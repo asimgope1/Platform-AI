@@ -221,6 +221,8 @@ def normalize_multilang_query(text: str) -> Tuple[str, str]:
     raw = " ".join((text or "").split()).strip()
     if not raw:
         return raw, ""
+    if _NUANCED_INTENT_RE.search(raw):
+        return raw, ""
     for pat, eng in _QUERY_REWRITES:
         if pat.search(raw):
             return eng, "multilang_query_rewrite"
