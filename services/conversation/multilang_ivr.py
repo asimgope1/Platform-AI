@@ -353,6 +353,8 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
                 f"ନା, {_age} ବର୍ଷ ବୟସରେ ଆପଣ ସୁଭଦ୍ରା ଯୋଜନା ପାଇଁ ଯୋଗ୍ୟ ନୁହଁନ୍ତି। "
                 "ଏହି ଯୋଜନା କେବଳ 21 ରୁ 60 ବର୍ଷରୁ କମ୍ ବୟସର ଓଡ଼ିଶାର ଯୋଗ୍ୟ ମହିଳାଙ୍କ ପାଇଁ।"
             )
+        if _age is None and re.search(r"ସୀମା|सीमा|\blimit\b|କେତେ|कितन|what", qlow):
+            return (_ANSWER_I18N.get("subhadra_elig") or {}).get(lang)
     # Let Gemini/RAG answer other nuanced edge-case or conditional questions directly.
     if _NUANCED_INTENT_RE.search(qlow):
         return None
