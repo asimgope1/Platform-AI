@@ -361,6 +361,19 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
             )
         if _age is None and re.search(r"ସୀମା|सीमा|\blimit\b|କେତେ|कितन|what", qlow):
             return (_ANSWER_I18N.get("subhadra_elig") or {}).get(lang)
+    # Fast exact answer for Subhadra without Aadhaar (HI / OR).
+    _has_without = bool(re.search(r"बिना|ବିନା|\bwithout\b", qlow))
+    _has_aadhaar = bool(re.search(r"आधार|ଆଧାର|\baadhaar\b|\baadhar\b", qlow))
+    if has_subhadra and _has_without and _has_aadhaar:
+        if lang == "hi":
+            return (
+                "नहीं, आधार कार्ड के बिना सुभद्रा योजना के लिए आवेदन नहीं कर सकते। "
+                "आवेदन के लिए आधार कार्ड, आधार से लिंक मोबाइल नंबर और डीबीटी वाला बैंक खाता ज़रूरी है।"
+            )
+        return (
+            "ନା, ଆଧାର କାର୍ଡ ବିନା ସୁଭଦ୍ରା ଯୋଜନା ପାଇଁ ଆବେଦନ କରିପାରିବେ ନାହିଁ। "
+            "ଆବେଦନ ପାଇଁ ଆଧାର କାର୍ଡ, ଲିଙ୍କ୍ ମୋବାଇଲ୍ ନମ୍ବର ଏବଂ ଡିବିଟି ବ୍ୟାଙ୍କ ଖାତା ଦରକାର।"
+        )
     # Let Gemini/RAG answer other nuanced edge-case or conditional questions directly.
     if _NUANCED_INTENT_RE.search(qlow):
         return None
