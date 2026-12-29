@@ -89,37 +89,44 @@ async def warmup_all_ai_components(force: bool = False) -> Dict[str, Any]:
         stats["tts_prompts"] = f"notice: {e}"
         logger.warning(f"[AI Warmup] TTS prompt warm-up notice: {e}")
 
-    # 3. Ollama LLM Warmup (Gemma) with keep_alive: -1 (Never Unload)
-    ollama_url = os.getenv("OLLAMA_BASE_URL", "http://192.168.1.108:11434/v1")
-    ollama_host = ollama_url.replace("/v1", "").rstrip("/")
-    target_model = os.getenv("OLLAMA_GEMMA_MODEL", "gemma4:latest")
+    # 3. Ollama LLM Warmup (optional; disabled by default when using OpenRouter)
+    ollama_warmup_enabled = os.getenv("OLLAMA_WARMUP_ENABLED", "false").strip().lower() in (
+        "1", "true", "yes", "on",
+    )
+    if ollama_warmup_enabled:
+        ollama_url = os.getenv("OLLAMA_BASE_URL", "http://192.168.1.108:11434/v1")
+        ollama_host = ollama_url.replace("/v1", "").rstrip("/")
+        target_model = os.getenv("OLLAMA_GEMMA_MODEL", "gemma4:latest")
 
-    async def _ping_ollama():
-        def _do_req():
-            endpoint = f"{ollama_host}/api/generate"
-            payload = json.dumps({
-                "model": target_model,
-                "prompt": "",
-                "keep_alive": -1,
-                "options": {"num_ctx": ollama_num_ctx()},
-            }).encode("utf-8")
-            req = urllib.request.Request(
-                endpoint,
-                data=payload,
-                headers={"Content-Type": "application/json"},
-            )
-            with urllib.request.urlopen(req, timeout=30.0) as resp:
-                return json.loads(resp.read().decode("utf-8"))
+        async def _ping_ollama():
+            def _do_req():
+                endpoint = f"{ollama_host}/api/generate"
+                payload = json.dumps({
+                    "model": target_model,
+                    "prompt": "",
+                    "keep_alive": -1,
+                    "options": {"num_ctx": ollama_num_ctx()},
+                }).encode("utf-8")
+                req = urllib.request.Request(
+                    endpoint,
+                    data=payload,
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=30.0) as resp:
+                    return json.loads(resp.read().decode("utf-8"))
 
-        try:
-            res = await asyncio.to_thread(_do_req)
-            stats["ollama_llm"] = f"online ({target_model}, keep_alive=-1)"
-            logger.info(f"[AI Warmup] ✓ Ollama LLM '{target_model}' pinned indefinitely in memory.")
-        except Exception as e:
-            stats["ollama_llm"] = f"notice: {e}"
-            logger.warning(f"[AI Warmup] Ollama warm-up notice ({target_model}): {e}")
+            try:
+                res = await asyncio.to_thread(_do_req)
+                stats["ollama_llm"] = f"online ({target_model}, keep_alive=-1)"
+                logger.info(f"[AI Warmup] ✓ Ollama LLM '{target_model}' pinned indefinitely in memory.")
+            except Exception as e:
+                stats["ollama_llm"] = f"notice: {e}"
+                logger.warning(f"[AI Warmup] Ollama warm-up notice ({target_model}): {e}")
 
-    asyncio.create_task(_ping_ollama())
+        asyncio.create_task(_ping_ollama())
+    else:
+        stats["ollama_llm"] = "skipped (OLLAMA_WARMUP_ENABLED=false)"
+        logger.info("[AI Warmup] Skipping Ollama LLM warmup (OLLAMA_WARMUP_ENABLED=false).")
 
     # 4. Semantic Embedding Model Warmup
     try:
@@ -295,28 +302,29 @@ async def _ai_keepalive_heartbeat_loop(interval_seconds: int = 120):
         try:
             await asyncio.sleep(interval_seconds)
 
-            # 1. Keep Ollama LLM alive indefinitely
-            def _ping_ollama():
-                endpoint = f"{ollama_host}/api/generate"
-                payload = json.dumps({
-                    "model": target_model,
-                    "prompt": "",
-                    "keep_alive": -1,
-                    "options": {"num_ctx": ollama_num_ctx()},
-                }).encode("utf-8")
-                req = urllib.request.Request(
-                    endpoint,
-                    data=payload,
-                    headers={"Content-Type": "application/json"},
-                )
-                with urllib.request.urlopen(req, timeout=5.0) as resp:
-                    return resp.status
+            # 1. Keep Ollama LLM alive indefinitely (only when explicitly enabled)
+            if os.getenv("OLLAMA_WARMUP_ENABLED", "false").strip().lower() in ("1", "true", "yes", "on"):
+                def _ping_ollama():
+                    endpoint = f"{ollama_host}/api/generate"
+                    payload = json.dumps({
+                        "model": target_model,
+                        "prompt": "",
+                        "keep_alive": -1,
+                        "options": {"num_ctx": ollama_num_ctx()},
+                    }).encode("utf-8")
+                    req = urllib.request.Request(
+                        endpoint,
+                        data=payload,
+                        headers={"Content-Type": "application/json"},
+                    )
+                    with urllib.request.urlopen(req, timeout=5.0) as resp:
+                        return resp.status
 
-            try:
-                status = await asyncio.to_thread(_ping_ollama)
-                logger.debug(f"[AI Warmup] 💓 Ollama keep-alive heartbeat acknowledged (HTTP {status}).")
-            except Exception as e:
-                logger.debug(f"[AI Warmup] Ollama keep-alive ping note: {e}")
+                try:
+                    status = await asyncio.to_thread(_ping_ollama)
+                    logger.debug(f"[AI Warmup] 💓 Ollama keep-alive heartbeat acknowledged (HTTP {status}).")
+                except Exception as e:
+                    logger.debug(f"[AI Warmup] Ollama keep-alive ping note: {e}")
 
             # 2. Touch local database pool
             try:
