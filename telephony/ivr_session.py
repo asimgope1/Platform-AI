@@ -2782,9 +2782,14 @@ class IVRCallSession:
             "fed up", "useless", "waste of time", "ridiculous", "frustrated", "stop repeating",
             "terrible", "horrible", "screw", "angry", "hate this", "damn", "worst", "pathetic",
             "not helping", "annoying", "irritating", "has been pending", "pending for",
+            "sick of", "no one helps", "nobody helps", "disappointed", "unacceptable",
+            "nothing is working", "you don't understand", "running around", "so stressed",
+            "bahut pareshan", "thak gaya", "koi sun nahi raha", "bakwas", "dimag kharab",
             "बकवास", "बेकार", "परेशान हो गया", "परेशान", "दिमाग खराब", "पागल बना रहे हो", "गुस्सा", "फालतू",
             "टाइम खराब", "मज़ाक बना रखा है", "चुप करो",
+            "थक गया", "थक गई", "तंग आ गया", "कोई मदद नहीं", "कोई नहीं सुनता", "बहुत दिक्कत", "चक्कर काट", "समझ नहीं रही",
             "ବେକାର", "ବକବାସ", "ରାଗ ଲାଗୁଛି", "ସମୟ ନଷ୍ଟ", "କିଛି ବୁଝୁନ", "ଅସୁବିଧା ହେଉଛି", "କଣ ମଜାକ କରୁଛ",
+            "ବହୁତ ହଇରାଣ", "କେହି ଶୁଣୁନାହାନ୍ତି", "ଥକି ଗଲି", "କିଛି କାମ କରୁନି",
         )
         is_explicit_agent = is_explicit_agent_request(lower_user)
         # Soft confirmations after we offered transfer on a fallback/abstention turn
