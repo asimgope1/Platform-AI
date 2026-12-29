@@ -141,6 +141,7 @@ class DocumentRepository:
         query_embedding: List[float],
         top_k: int = 5,
         include_episodes: bool = False,
+        domain_id: Optional[str] = None,
     ) -> List[Tuple[DocumentChunk, float]]:
         # Native pgvector cosine distance on PostgreSQL
         from services.conversation.guide_context import NON_GUIDE_SOURCE_TYPES
@@ -154,6 +155,8 @@ class DocumentRepository:
             try:
                 distance_expr = target_col.cosine_distance(query_embedding)
                 filters = [DocumentChunk.tenant_id == tenant_id, target_col != None]
+                if domain_id is not None:
+                    filters.append(Document.domain_id == domain_id)
                 if not include_episodes:
                     # Primary isolation: exclude non-guide document source types.
                     filters.append(Document.source_type.notin_(NON_GUIDE_SOURCE_TYPES))
@@ -178,10 +181,13 @@ class DocumentRepository:
                 logger.warning(f"Native pgvector search failed ({e}), falling back to in-memory cosine search.")
 
         # In-memory cosine similarity fallback (for SQLite unit tests)
+        fallback_filters = [DocumentChunk.tenant_id == tenant_id]
+        if domain_id is not None:
+            fallback_filters.append(Document.domain_id == domain_id)
         stmt = (
             select(DocumentChunk, Document.source_type)
             .join(Document, Document.id == DocumentChunk.document_id)
-            .where(DocumentChunk.tenant_id == tenant_id)
+            .where(*fallback_filters)
         )
         result = await self.session.execute(stmt)
         rows = list(result.all())

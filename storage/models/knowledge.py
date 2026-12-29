@@ -11,6 +11,7 @@ class KnowledgeCategory(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False, index=True)
+    domain_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("domains.id", ondelete="SET NULL"), nullable=True, index=True)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     slug: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
     domain: Mapped[str] = mapped_column(String(80), nullable=False, default="citizen_services")
@@ -28,6 +29,8 @@ class KnowledgeIngestionJob(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False, index=True)
+    domain_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("domains.id", ondelete="SET NULL"), nullable=True, index=True)
+    source_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("knowledge_sources.id", ondelete="SET NULL"), nullable=True, index=True)
     document_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("documents.id", ondelete="SET NULL"), nullable=True, index=True)
     category_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("knowledge_categories.id", ondelete="SET NULL"), nullable=True, index=True)
     filename: Mapped[str] = mapped_column(String(255), nullable=False)

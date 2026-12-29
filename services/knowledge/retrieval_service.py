@@ -214,6 +214,7 @@ class HybridRetrievalService:
         partial_threshold: Optional[float] = None,
         use_cache: bool = True,
         session_factory: Optional[Any] = None,
+        domain_id: Optional[str] = None,
     ) -> RetrievedContext:
         clean_query = self._normalize_acoustic_phonetics((query or "").strip(), tenant_id)
         clean_query = domain_packs.apply_query_expansions(clean_query, tenant_id)
@@ -231,8 +232,9 @@ class HybridRetrievalService:
             or any(kw in clean_query.lower() for kw in ("complaint", "ticket", "status", "cmp/", "ord-", "order", "status of"))
         )
 
+        cache_scope = f"{tenant_id}:{domain_id}" if domain_id is not None else tenant_id
         if use_cache and not is_live_crm_query:
-            cached_texts = get_fast_rag_chunks(tenant_id, clean_query)
+            cached_texts = get_fast_rag_chunks(cache_scope, clean_query)
             if cached_texts:
                 synthetic_scored = [
                     (SimpleNamespace(content=t, meta_json=json.dumps({"verified": True, "cached": True})), 0.92)
@@ -265,6 +267,7 @@ class HybridRetrievalService:
                     tenant_id=tenant_id,
                     query=search_query,
                     top_k=pool_size,
+                    domain_id=domain_id,
                 )
                 for c, s in aug_results:
                     c_id = getattr(c, "id", None) or str(getattr(c, "content", ""))[:64]
@@ -276,6 +279,7 @@ class HybridRetrievalService:
                         tenant_id=tenant_id,
                         query=clean_query,
                         top_k=pool_size,
+                        domain_id=domain_id,
                     )
                     for c, s in raw_direct:
                         c_id = getattr(c, "id", None) or str(getattr(c, "content", ""))[:64]
@@ -298,6 +302,7 @@ class HybridRetrievalService:
                                 tenant_id=tenant_id,
                                 query=translated_q,
                                 top_k=pool_size,
+                                domain_id=domain_id,
                             )
                             for c, s in xlat_hits:
                                 c_id = getattr(c, "id", None) or str(getattr(c, "content", ""))[:64]
@@ -327,6 +332,7 @@ class HybridRetrievalService:
                             tenant_id=tenant_id,
                             query=sub_aug,
                             top_k=max(top_k, 6),
+                            domain_id=domain_id,
                         )
                         for c, s in sub_hits:
                             c_id = getattr(c, "id", None) or str(getattr(c, "content", ""))[:64]
@@ -370,7 +376,7 @@ class HybridRetrievalService:
         chunk_texts = [getattr(c, "content", "") for c in chunk_objs if getattr(c, "content", "")]
 
         if use_cache and not is_live_crm_query and chunk_texts and eval_res.tier == RetrievalConfidenceTier.STRONG:
-            cache_rag_chunks(tenant_id, clean_query, chunk_texts)
+            cache_rag_chunks(cache_scope, clean_query, chunk_texts)
 
         # Evidence decision for later answer-generation abstention (Task 21321+).
         evidence = None

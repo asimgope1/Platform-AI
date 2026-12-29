@@ -13,6 +13,8 @@ class Document(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     tenant_id: Mapped[str] = mapped_column(String(36), ForeignKey("tenants.id", ondelete="CASCADE"), nullable=False, index=True)
+    domain_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("domains.id", ondelete="SET NULL"), nullable=True, index=True)
+    source_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("knowledge_sources.id", ondelete="SET NULL"), nullable=True, index=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     source_type: Mapped[str] = mapped_column(String(50), default="text")
     total_chunks: Mapped[int] = mapped_column(Integer, default=0)
