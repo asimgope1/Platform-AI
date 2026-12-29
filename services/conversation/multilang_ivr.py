@@ -75,7 +75,7 @@ _QUERY_REWRITES: Tuple[Tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"आधार"), "What Aadhaar services do you provide?"),
     (re.compile(r"पैन\s*कार्ड|पैन"), "What is PAN card?"),
     (re.compile(r"निवास\s*प्रमाण|रेसिडेंस"), "What is a residence certificate?"),
-    (re.compile(r"बोनाफाइड"), "What is a bonafide certificate?"),
+    (re.compile(r"बोनाफाइड|बोनाफाइट|बोनाफायर"), "What is a bonafide certificate?"),
     (re.compile(r"वोटर|मतदाता"), "Tell me about voter ID or EPIC services."),
     # Odia script shortcuts
     (re.compile(r"ଆୟ\s*ପ୍ରମାଣ|ଇନକମ"), "What is income certificate?"),
@@ -381,7 +381,7 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
     has_subhadra = "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow
     has_other_topic = any(k in qlow for k in ("caste", "income", "residence", "pan", "voter", "bonafide", "aadhaar", "aadhar")) or any(
         k in q for k in (
-            "जाति", "कास्ट", "आय", "इनकम", "निवास", "रेसिडेंस", "पैन", "वोटर", "बोनाफाइड", "आधार",
+            "जाति", "कास्ट", "आय", "इनकम", "निवास", "रेसिडेंस", "पैन", "वोटर", "बोनाफाइड", "बोनाफाइट", "बोनाफायर", "आधार",
             "ଜାତି", "ଆୟ", "ବସତି", "ରେସିଡେନ୍ସ", "ପ୍ୟାନ", "ଭୋଟର", "ବୋନାଫାଇଡ", "ଆଧାର",
         )
     )
