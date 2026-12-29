@@ -3295,7 +3295,7 @@ class IVRCallSession:
             reply_text = re.sub(r"\*+|`+|#+\s*", "", reply_text)
             # Strip any leaked internal prompt/draft markers before logging or speaking.
             reply_text = re.sub(
-                r"(?is)\b(?:caller|customer spoken inquiry|mini-model draft|draft answer|reference facts|verified resolution)\s*:.*?(?=(?:[\u0900-\u097F\u0B00-\u0B7F]|$))",
+                r"(?is)\b(?:caller|customer spoken inquiry(?:\s+about)?|mini-model draft|draft answer|reference facts|verified resolution)\s*[:\-]?\s*.*?(?=(?:[\u0900-\u097F\u0B00-\u0B7F]|$))",
                 "",
                 reply_text,
             )

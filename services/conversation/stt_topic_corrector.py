@@ -79,6 +79,7 @@ async def correct_transcript_with_topic(
         "or known services (for example in Hindi: 'बात आपके बारे में' -> 'पात्रता के बारे में', "
         "'पेन कार्ड' -> 'पैन कार्ड', 'सुभद्र' -> 'सुभद्रा').\n"
         "If the utterance is already clear or unrelated (like weather/cricket), return it UNCHANGED.\n"
+        "NEVER introduce unrelated words like 'cricket'/'क्रिकेट', 'weather'/'मौसम', or 'sports'.\n"
         "NEVER answer the question or add new facts, advice, or extra sentences.\n"
         "If the caller asked a question, the output MUST remain a question.\n"
         "Return ONLY the corrected single line in the same script/language. No explanation."
@@ -107,6 +108,8 @@ async def correct_transcript_with_topic(
         if not corrected or len(corrected) > max(60, int(len(raw) * 1.45) + 12):
             return raw
         if raw.endswith("?") and not corrected.endswith("?"):
+            return raw
+        if any(w in corrected.lower() and w not in raw.lower() for w in ("cricket", "क्रिकेट", "weather", "मौसम")):
             return raw
         if corrected != raw:
             logger.info("[STT-Correct] '%s' -> '%s' (topic=%s)", raw, corrected, active_topic)
