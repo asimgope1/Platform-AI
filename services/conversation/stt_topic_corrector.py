@@ -57,6 +57,14 @@ async def correct_transcript_with_topic(
     raw = (transcript or "").strip()
     if not raw or len(raw) < 6 or not is_stt_topic_corrector_enabled():
         return raw
+    _low = raw.lower().strip("।.,!? ")
+    if _low in {
+        "thank you", "thanks", "thank you so much", "no thanks", "bye", "goodbye",
+        "hello", "hi", "hey", "okay", "ok", "yes", "no", "right", "alright", "actually",
+        "धन्यवाद", "जी धन्यवाद", "जी नहीं धन्यवाद", "जी नहीं, धन्यवाद", "नहीं धन्यवाद",
+        "ठीक है", "अच्छा", "नमस्ते", "अलविदा", "ଧନ୍ୟବାଦ", "ନମସ୍କାର", "ଠିକ ଅଛି",
+    }:
+        return raw
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
     if not api_key:
         return raw

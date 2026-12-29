@@ -734,6 +734,8 @@ def _slm_translate(text: str, src_lang: str, dst_lang: str) -> str:
             logger.debug("[SLM Translate/OpenRouter] %s->%s failed: %s", src_lang, dst_lang, exc)
 
     base = os.getenv("OLLAMA_BASE_URL", "http://192.168.1.102:11434/v1").rstrip("/")
+    if "openrouter.ai" in base.lower():
+        return text
     chat_url = base[:-3] + "/api/chat" if base.endswith("/v1") else base + "/api/chat"
     model = os.getenv("OLLAMA_GEMMA_MODEL", "gemma2:2b")
     try:
