@@ -130,7 +130,7 @@ FOLLOWUP_LISTEN_GAP_SECONDS = float(os.getenv("IVR_FOLLOWUP_LISTEN_GAP_SECONDS",
 # Soothing waiting melody while STT / RAG / LLM / TTS runs (starts ASAP after a brief settle)
 PROCESSING_SOUND_ENABLED = os.getenv("IVR_PROCESSING_SOUND_ENABLED", "true").lower() in ("1", "true", "yes")
 # ~0.35s: skip tune on instant replies; still start before typical Whisper/AI latency (~1–3s)
-PROCESSING_SOUND_INITIAL_DELAY_SECONDS = float(os.getenv("IVR_PROCESSING_SOUND_DELAY_SECONDS", "0.35"))
+PROCESSING_SOUND_INITIAL_DELAY_SECONDS = float(os.getenv("IVR_PROCESSING_SOUND_DELAY_SECONDS", "0.08"))
 # Near-continuous soft loop (phrase is ~1.8s; tiny gap only)
 PROCESSING_SOUND_INTERVAL_SECONDS = float(os.getenv("IVR_PROCESSING_SOUND_INTERVAL_SECONDS", "0.12"))
 TRANSFER_HOLD_TUNE_SECONDS = float(os.getenv("IVR_TRANSFER_HOLD_TUNE_SECONDS", "8.0"))
@@ -717,18 +717,21 @@ class IVRCallSession:
 
     _WAIT_FILLERS = {
         "en": [
-            "Just a moment, let me check the latest details for you.",
-            "One second, I am pulling up that information now.",
-            "Sure, please stay with me while I look that up.",
+            "Sure, one moment.",
+            "Let me check that for you.",
+            "Okay, just a second.",
+            "Hmm, checking that now.",
         ],
         "hi": [
-            "एक मिनट, मैं अभी ताज़ा जानकारी देख रही हूँ।",
-            "बस एक सेकंड, मैं चेक कर रही हूँ।",
-            "जी, थोड़ी देर लाइन पर रहिए, मैं अभी बता रही हूँ।",
+            "जी, एक सेकंड।",
+            "अच्छा, देख रही हूँ।",
+            "जी, अभी बता रही हूँ।",
+            "बस एक पल।",
         ],
         "or": [
-            "ଏକ ମିନିଟ୍, ମୁଁ ଏବେ ସଦ୍ୟତମ ସୂଚନା ଦେଖୁଛି।",
-            "ଦୟାକରି ଗୋଟିଏ ସେକେଣ୍ଡ ଅପେକ୍ଷା କରନ୍ତୁ।",
+            "ହଁ, ଗୋଟିଏ ସେକେଣ୍ଡ।",
+            "ମୁଁ ଏବେ ଦେଖୁଛି।",
+            "ଠିକ୍ ଅଛି, ଟିକେ ଅପେକ୍ଷା କରନ୍ତୁ।",
         ],
     }
 
