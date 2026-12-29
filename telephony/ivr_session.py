@@ -110,7 +110,7 @@ load_dotenv(find_dotenv(usecwd=True))
 # In telephony over Asterisk/SIP without hardware acoustic echo cancellation (AEC), voice barge-in
 # can pick up speaker/mic bleed and cut off bot voice. Default to false so bot speech is NEVER cut off!
 # DTMF keypad barge-in (pressing 1, 2, 3...) is ALWAYS enabled and 100% reliable.
-VOICE_BARGE_IN_ENABLED = os.getenv("IVR_VOICE_BARGE_IN_ENABLED", "true").lower() in ("1", "true", "yes")
+VOICE_BARGE_IN_ENABLED = os.getenv("IVR_VOICE_BARGE_IN_ENABLED", "false").lower() in ("1", "true", "yes")
 BARGE_IN_COOLDOWN_SECONDS = float(os.getenv("IVR_BARGE_IN_COOLDOWN_SECONDS", "0.25"))
 BARGE_IN_DUCK_RMS_THRESHOLD = float(os.getenv("IVR_BARGE_IN_DUCK_RMS_THRESHOLD", "520.0"))
 BARGE_IN_RMS_THRESHOLD = float(os.getenv("IVR_BARGE_IN_RMS_THRESHOLD", "900.0"))
