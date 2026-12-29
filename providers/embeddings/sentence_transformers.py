@@ -45,13 +45,27 @@ class SentenceTransformersEmbeddingAdapter(BaseEmbeddingAdapter):
             pass
 
     def _encode_sync(self, texts: List[str]) -> List[List[float]]:
+        if not hasattr(self, "_embed_cache"):
+            self._embed_cache = {}
+        # Fast-path: cache single repeated queries to avoid CPU/GIL contention during live calls
+        if len(texts) == 1:
+            key = texts[0]
+            cached = self._embed_cache.get(key)
+            if cached is not None:
+                return [cached]
         model = self._get_model()
         vectors = model.encode(
             texts,
             convert_to_numpy=True,
             normalize_embeddings=True,
+            show_progress_bar=False,
         )
-        return vectors.tolist()
+        result = vectors.tolist()
+        if len(texts) == 1:
+            if len(self._embed_cache) > 512:
+                self._embed_cache.clear()
+            self._embed_cache[texts[0]] = result[0]
+        return result
 
     async def generate_embeddings(self, texts: List[str], model: str = "") -> List[List[float]]:
         if not texts:
