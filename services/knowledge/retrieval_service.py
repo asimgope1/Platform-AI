@@ -282,6 +282,30 @@ class HybridRetrievalService:
                         if c_id not in raw_results_map or float(s) > raw_results_map[c_id][1]:
                             raw_results_map[c_id] = (c, float(s))
 
+                # 3. Optional cross-lingual query translation (feature-flagged; Odia/Hindi only)
+                rerank_query = clean_query
+                xlat_enabled = os.getenv("RETRIEVAL_QUERY_TRANSLATION_ENABLED", "false").strip().lower() in (
+                    "1", "true", "yes", "on",
+                )
+                if xlat_enabled:
+                    try:
+                        from services.conversation.multilang_ivr import translate_query_for_retrieval
+
+                        translated_q = await translate_query_for_retrieval(clean_query)
+                        if translated_q and translated_q != clean_query:
+                            rerank_query = translated_q
+                            xlat_hits = await search_service.search(
+                                tenant_id=tenant_id,
+                                query=translated_q,
+                                top_k=pool_size,
+                            )
+                            for c, s in xlat_hits:
+                                c_id = getattr(c, "id", None) or str(getattr(c, "content", ""))[:64]
+                                if c_id not in raw_results_map or float(s) > raw_results_map[c_id][1]:
+                                    raw_results_map[c_id] = (c, float(s))
+                    except Exception as xlat_exc:
+                        logger.debug(f"[HybridRetrieval] query translation skipped: {xlat_exc}")
+
                 combined_raw = list(raw_results_map.values())
 
                 # Compound coverage: independently retrieve for each detected service topic
@@ -310,12 +334,33 @@ class HybridRetrievalService:
                                 raw_results_map[c_id] = (c, float(s))
                     combined_raw = list(raw_results_map.values())
 
-                scored_chunks = self.hybrid_rerank(
+                local_scored = self.hybrid_rerank(
                     query=clean_query,
                     raw_results=combined_raw,
                     preferred_category=preferred_category,
                     top_k=top_k,
                 )
+
+                # Optional OpenRouter second-stage reranking (feature-flagged, falls back cleanly)
+                scored_chunks = local_scored
+                if combined_raw:
+                    try:
+                        from services.knowledge.openrouter_reranker import (
+                            is_openrouter_rerank_enabled,
+                            rerank_candidates_openrouter,
+                        )
+
+                        if is_openrouter_rerank_enabled():
+                            candidate_pool = sorted(combined_raw, key=lambda item: item[1], reverse=True)[:pool_size]
+                            or_reranked = await rerank_candidates_openrouter(
+                                rerank_query,
+                                candidate_pool,
+                                top_k=top_k,
+                            )
+                            if or_reranked:
+                                scored_chunks = or_reranked
+                    except Exception as rerank_exc:
+                        logger.debug(f"[HybridRetrieval] OpenRouter rerank skipped: {rerank_exc}")
         except Exception as exc:
             logger.debug(f"[HybridRetrieval] DB/pgvector search skipped cleanly: {exc}")
             scored_chunks = []
