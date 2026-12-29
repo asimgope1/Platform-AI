@@ -37,10 +37,36 @@ class SentenceTransformersEmbeddingAdapter(BaseEmbeddingAdapter):
         return self._GLOBAL_MODELS[self.model_name]
 
     def warmup(self):
-        """Pre-load model weights into RAM so first query takes 0.01s instead of 8s."""
+        """Pre-load model weights and warm common helpline queries into RAM cache."""
         try:
             model = self._get_model()
-            model.encode(["warmup"], convert_to_numpy=True)
+            common_queries = [
+                "warmup",
+                "Subhadra Yojana eligibility",
+                "Subhadra Yojana documents",
+                "Subhadra Yojana apply",
+                "Subhadra Yojana benefit amount",
+                "PAN card apply",
+                "PAN card address change",
+                "Aadhaar card lost",
+                "Income certificate apply",
+                "Bonafide certificate apply",
+                "सुभद्रा योजना पात्रता",
+                "सुभद्रा योजना दस्तावेज़",
+                "सुभद्रा योजना आवेदन",
+                "पैन कार्ड आवेदन",
+                "इनकम सर्टिफिकेट",
+            ]
+            vectors = model.encode(
+                common_queries,
+                convert_to_numpy=True,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            ).tolist()
+            if not hasattr(self, "_embed_cache"):
+                self._embed_cache = {}
+            for q, v in zip(common_queries, vectors):
+                self._embed_cache[q] = v
         except Exception:
             pass
 

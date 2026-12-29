@@ -69,6 +69,20 @@ async def correct_transcript_with_topic(
     if not api_key:
         return raw
 
+    # Fast-path: skip LLM corrector (~250-300ms saved) when transcript is already clean with a known topic + intent.
+    _known_topic_hits = (
+        "subhadra", "सुभद्रा", "ସୁଭଦ୍ରା", "pan card", "पैन कार्ड", "aadhaar", "आधार",
+        "income certificate", "आय प्रमाण", "इनकम सर्टिफिकेट", "caste certificate", "जाति प्रमाण",
+        "residence certificate", "निवास प्रमाण", "bonafide", "बोनाफाइड", "voter id", "वोटर आईडी",
+    )
+    _known_intent_hits = (
+        "apply", "अप्लाई", "आवेदन", "document", "दस्तावेज़", "दस्तावेज", "eligib", "पात्र",
+        "benefit", "लाभ", "fee", "शुल्क", "status", "स्थिति", "address", "एड्रेस", "पता",
+        "change", "चेंज", "update", "अपडेट", "lost", "खो", "उम्र", "साल", "age", "year",
+    )
+    if any(t in _low for t in _known_topic_hits) and any(i in _low for i in _known_intent_hits):
+        return raw
+
     prompt = (
         "You are an STT error corrector for an Odisha Jana Seva phone helpline (EN/HI/OR).\n"
         f"Known services: {_KNOWN_TOPICS}\n"
