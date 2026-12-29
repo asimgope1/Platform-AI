@@ -312,7 +312,36 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
         return None
     q = query or ""
     qlow = q.lower()
-    # Let Gemini/RAG answer nuanced edge-case or conditional questions directly instead of generic templates.
+    # Fast exact answer for Subhadra age eligibility questions (e.g., "मेरी उम्र 10 साल है...").
+    has_subhadra = "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow
+    if has_subhadra and re.search(r"\b(?:age|years?|old|umar|umr|saal)\b|उम्र|साल|वर्ष|ବୟସ|ବର୍ଷ", qlow):
+        _num_map = {
+            "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पांच": 5, "पाँच": 5,
+            "छह": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10, "ग्यारह": 11,
+            "बारह": 12, "तेरह": 13, "चौदह": 14, "पंद्रह": 15, "सोलह": 16,
+            "सत्रह": 17, "अठारह": 18, "उन्नीस": 19, "बीस": 20, "पच्चीस": 25,
+            "तीस": 30, "चालीस": 40, "पचास": 50, "साठ": 60, "पैंसठ": 65, "सत्तर": 70,
+        }
+        _age = None
+        _m = re.search(r"\b(\d{1,3})\b", qlow)
+        if _m:
+            _age = int(_m.group(1))
+        else:
+            for _w, _v in _num_map.items():
+                if _w in q:
+                    _age = _v
+                    break
+        if _age is not None and (_age < 21 or _age >= 60):
+            if lang == "hi":
+                return (
+                    f"नहीं, {_age} साल की उम्र में आप सुभद्रा योजना के लिए पात्र नहीं हैं। "
+                    "यह योजना केवल 21 से 60 वर्ष से कम उम्र की ओडिशा की पात्र महिलाओं के लिए है।"
+                )
+            return (
+                f"ନା, {_age} ବର୍ଷ ବୟସରେ ଆପଣ ସୁଭଦ୍ରା ଯୋଜନା ପାଇଁ ଯୋଗ୍ୟ ନୁହଁନ୍ତି। "
+                "ଏହି ଯୋଜନା କେବଳ 21 ରୁ 60 ବର୍ଷରୁ କମ୍ ବୟସର ଓଡ଼ିଶାର ଯୋଗ୍ୟ ମହିଳାଙ୍କ ପାଇଁ।"
+            )
+    # Let Gemini/RAG answer other nuanced edge-case or conditional questions directly.
     if _NUANCED_INTENT_RE.search(qlow):
         return None
     # Check Subhadra sub-intents first (never fall through to SLM/English leak)
