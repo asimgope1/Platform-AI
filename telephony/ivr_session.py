@@ -1754,7 +1754,7 @@ class IVRCallSession:
         if not data or len(data) < 4:
             return
         try:
-            samples = np.frombuffer(data, dtype="<i2").astype(np.float32)
+            samples = np.frombuffer(data[: len(data) - (len(data) % 2)], dtype="<i2").astype(np.float32)
             rms = float(np.sqrt(np.mean(samples ** 2))) if len(samples) else 0.0
         except Exception:
             rms = 0.0
@@ -1850,7 +1850,7 @@ class IVRCallSession:
                 len(data) >= 4
                 and (time.monotonic() - self._playback_started_ts) >= BARGE_IN_COOLDOWN_SECONDS
             ):
-                samples = np.frombuffer(data, dtype="<i2").astype(np.float32)
+                samples = np.frombuffer(data[: len(data) - (len(data) % 2)], dtype="<i2").astype(np.float32)
                 rms = float(np.sqrt(np.mean(samples ** 2)))
                 if rms > duck_rms:
                     self._barge_in_duck_frames += 1
@@ -4022,7 +4022,7 @@ def _scale_pcm_frame(frame: bytes, gain: float) -> bytes:
     """Scale 16-bit signed little-endian PCM frame amplitude cleanly without overflow."""
     if not frame or len(frame) < 2 or gain >= 0.999:
         return frame
-    samples = np.frombuffer(frame, dtype="<i2").astype(np.float32) * max(0.0, gain)
+    samples = np.frombuffer(frame[: len(frame) - (len(frame) % 2)], dtype="<i2").astype(np.float32) * max(0.0, gain)
     return np.clip(samples, -32768.0, 32767.0).astype("<i2").tobytes()
 
 
