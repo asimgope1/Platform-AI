@@ -288,6 +288,12 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
         return None
     q = query or ""
     qlow = q.lower()
+    # Let Gemini/RAG answer nuanced edge-case or conditional questions directly instead of generic templates.
+    if re.search(
+        r"\b(?:age|years?|without|lost|address|change|update|correction)\b|उम्र|साल|वर्ष|बिना|खो\s*गया|गुम|एड्रेस|पता|चेंज|बदल|सुधार",
+        qlow,
+    ):
+        return None
     # Check Subhadra sub-intents first (never fall through to SLM/English leak)
     has_subhadra = "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow
     has_other_topic = any(k in qlow for k in ("caste", "income", "residence", "pan", "voter", "bonafide")) or any(
