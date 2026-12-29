@@ -2825,10 +2825,12 @@ class IVRCallSession:
 
         has_explicit_frust_kw = any(kw in lower_user for kw in frustration_keywords)
         is_appreciation_turn = str(getattr(self.conv_state, "intent", "") or "").lower() == "appreciation"
+        _emo_trend = str(getattr(self.conv_state, "emotion_trend", "") or "").lower()
         is_high_frustration = (
             not (is_appreciation_turn and not has_explicit_frust_kw)
             and (
                 fused_emo in ("frustration", "anger", "angry", "frustrated", "distressed")
+                or (fused_emo in ("concerned", "worried", "confused") and (_emo_trend == "worsening" or self.conv_state.failed_attempts >= 1))
                 or has_explicit_frust_kw
                 or (not is_in_complaint_flow and self.conv_state.failed_attempts >= 2 and fused_emo != "neutral")
             )
@@ -2856,12 +2858,12 @@ class IVRCallSession:
             self.conv_state.awaiting_transfer_confirmation = True
             self.conv_state.transfer_reason = "sentiment_high_frustration"
             offer_prompt = {
-                "en": "I understand this has been frustrating. Would you like me to connect you to a human agent?",
-                "hi": "मैं आपकी परेशानी समझती हूँ। क्या आप चाहेंगे कि मैं आपको एक मानव प्रतिनिधि से जोड़ दूँ?",
-                "or": "ମୁଁ ଆପଣଙ୍କ ଅସୁବିଧା ବୁଝିପାରୁଛି। ଆପଣ ଚାହୁଁଛନ୍ତି କି ମୁଁ ଆପଣଙ୍କୁ ଜଣେ ମାନବ ପ୍ରତିନିଧିଙ୍କ ସହିତ ସଂଯୋଗ କରିଦେବି?",
+                "en": "I hear you — I'm sorry this has been frustrating. Would you like me to connect you to one of our agents? Just say yes or press 9.",
+                "hi": "मैं आपकी परेशानी समझ रही हूँ। चाहें तो मैं अभी आपको हमारे एजेंट से जोड़ देती हूँ — बस हाँ बोलिए या 9 दबा दीजिए।",
+                "or": "ମୁଁ ଆପଣଙ୍କ ଅସୁବିଧା ବୁଝିପାରୁଛି। ଚାହିଁଲେ ମୁଁ ଏବେ ଆପଣଙ୍କୁ ଆମ ଏଜେଣ୍ଟଙ୍କ ସହ ଯୋଡ଼ିଦେବି — ହଁ କୁହନ୍ତୁ କିମ୍ବା 9 ଦବାନ୍ତୁ।",
             }.get(
                 self.selected_language,
-                "I understand this has been frustrating. Would you like me to connect you to a human agent?",
+                "I hear you — I'm sorry this has been frustrating. Would you like me to connect you to one of our agents? Just say yes or press 9.",
             )
             logger.info(
                 f"[IVR] 🤝 Offering agent transfer due to voice/text frustration (emotion={fused_emo}): '{offer_prompt}'"
