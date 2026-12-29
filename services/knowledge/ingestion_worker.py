@@ -44,15 +44,26 @@ _embedder_model = None
 def _get_embedder():
     global _embedder_model
     if _embedder_model is None:
-        from sentence_transformers import SentenceTransformer
+        from providers.embeddings.sentence_transformers import SentenceTransformersEmbeddingAdapter
 
-        _embedder_model = SentenceTransformer("intfloat/multilingual-e5-base")
+        model_key = "intfloat/multilingual-e5-base"
+        with SentenceTransformersEmbeddingAdapter._GLOBAL_LOCK:
+            shared = SentenceTransformersEmbeddingAdapter._GLOBAL_MODELS.get(model_key)
+            if shared is None:
+                from sentence_transformers import SentenceTransformer
+
+                try:
+                    shared = SentenceTransformer(model_key, device="cpu", local_files_only=True)
+                except Exception:
+                    shared = SentenceTransformer(model_key, device="cpu")
+                SentenceTransformersEmbeddingAdapter._GLOBAL_MODELS[model_key] = shared
+            _embedder_model = shared
     return _embedder_model
 
 
 def _embed_passages(passages: list[str]) -> list[list[float]]:
     model = _get_embedder()
-    vectors = model.encode(passages, normalize_embeddings=True)
+    vectors = model.encode(passages, normalize_embeddings=True, show_progress_bar=False)
     return [v.tolist() for v in vectors]
 
 
