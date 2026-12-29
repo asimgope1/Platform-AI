@@ -298,7 +298,7 @@ _NUANCED_INTENT_RE = re.compile(
     r"|एड्रेस|पता|चेंज|बदल|सुधार|अपडेट|लिंक|गलत|अलग|दिक्कत|जन्म\s*तिथि|ଠିକଣା|ପରିବର୍ତ୍ତନ|ସୁଧାର|ଅପଡେଟ|ଲିଙ୍କ|ଭୁଲ"
     # Status / delay / rejection / grievance
     r"|\b(?:status|track|pending|delay|late|reject|rejected|failed|complaint|stuck|urgent|nahi\s+aaya|nahi\s+mila)\b"
-    r"|नहीं\s+आया|नहीं\s+मिला|रिजेक्ट|लंबित|देरी|शिकायत|समस्या|जल्दी|ସ୍ଥିତି|ରିଜେକ୍ଟ|ଅଭିଯୋଗ|ସମସ୍ୟା"
+    r"|नहीं\s+आया|नहीं\s+मिला|रिजेक्ट|लंबित|देरी|शिकायत|समस्या|जल्दी|अर्जेंट|ସ୍ଥିତି|ରିଜେକ୍ଟ|ଅଭିଯୋଗ|ସମସ୍ୟା"
     # Conditional / exception / family / job / field verification / proxy nuances
     r"|\b(?:what\s+if|instead|alternate|already|second|another|widow|student|government\s+job|behalf|my\s+wife|kya\s+main|agar|home\s+visit|come\s+to\s+my\s+house|field\s+verif\w*|physical\s+verif\w*|officer\s+check)\b"
     r"|अगर|दूसरा|पहले\s+से|विधवा|छात्र|सरकारी\s+नौकरी|पेंशन|सालाना|कमाई|घर\s+आएंगे|वेरिफिकेशन|जांच|କଣ\s+ମୁଁ|ଯଦି"
@@ -366,7 +366,7 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
     )
     if re.search(r"दस्तावे[जज़]|डॉक्यूमेंट|ଡକ୍ୟୁମେଣ୍ଟ|\b(?:document|documents|checklist)\b", qlow) and not has_other_topic:
         return (_ANSWER_I18N.get("subhadra_docs") or {}).get(lang)
-    if re.search(r"पात्र|एलिजिबल|योग्य|योग्यता|कौन\s+आवेदन|कौन\s+कर|ଯୋଗ୍ୟ|କିଏ\s+ଆବେଦନ|\b(?:eligib|who can|who may)\b", qlow) and not has_other_topic:
+    if re.search(r"पात्र|एलिजिबल|एलिजिबिलिटी|योग्य|योग्यता|कौन\s+आवेदन|कौन\s+कर|ଯୋଗ୍ୟ|କିଏ\s+ଆବେଦନ|\b(?:eligib|who can|who may)\b", qlow) and not has_other_topic:
         return (_ANSWER_I18N.get("subhadra_elig") or {}).get(lang)
     if re.search(r"बेनिफिट|लाभ|फायद|ପଇସା|ଟଙ୍କା|ଲାଭ|\b(?:benefit|benefits|amount|how much)\b", qlow) and not has_other_topic:
         return (_ANSWER_I18N.get("subhadra_benefits") or {}).get(lang)
