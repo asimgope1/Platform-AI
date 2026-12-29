@@ -14,7 +14,7 @@ _HINGLISH_CUES = re.compile(
     r"(?i)\b("
     r"kya|hai|hain|hoon|kaise|kaisa|kahan|kab|kitna|kitne|chahiye|batao|bataiye|bataiye|"
     r"mujhe|meri|mera|aap|hum|karna|kare|karo|milega|milenge|lagta|sakte|sakta|"
-    r"yojana|yojna|ke\s+bare|bare\s+me|baare\s+mein|ke\s+liye|se\s+baat|agent\s+se|"
+    r"ke\s+bare|bare\s+me|baare\s+mein|ke\s+liye|se\s+baat|agent\s+se|"
     r"kya\s+hai|kaise\s+apply|kab\s+milega|kitna\s+fee|"
     r"କଣ|କେମିତି|କେଉଁଠି|କେବେ|କେତେ|ଚାହିଁ|କୁହନ୍ତୁ"
     r")\b"
