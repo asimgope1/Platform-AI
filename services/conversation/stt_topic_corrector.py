@@ -55,7 +55,7 @@ async def correct_transcript_with_topic(
     Returns the corrected text if confident, otherwise returns the original transcript.
     """
     raw = (transcript or "").strip()
-    if not raw or len(raw) < 6 or not is_stt_topic_corrector_enabled():
+    if not raw or len(raw) < 6 or not active_topic or not is_stt_topic_corrector_enabled():
         return raw
     _low = raw.lower().strip("।.,!? ")
     if _low in {
