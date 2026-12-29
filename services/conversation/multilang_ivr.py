@@ -346,7 +346,7 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
             _age = int(_m.group(1))
         else:
             for _w, _v in _num_map.items():
-                if _w in q:
+                if re.search(rf"(?<!\S){re.escape(_w)}(?:[.,!?।]|\s|$)", q):
                     _age = _v
                     break
         if _age is not None and (_age < 21 or _age >= 60):
