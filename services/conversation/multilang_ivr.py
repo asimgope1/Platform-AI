@@ -385,13 +385,13 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
             "ଜାତି", "ଆୟ", "ବସତି", "ରେସିଡେନ୍ସ", "ପ୍ୟାନ", "ଭୋଟର", "ବୋନାଫାଇଡ", "ଆଧାର",
         )
     )
-    if re.search(r"दस्तावे[जज़]|डॉक्यूमेंट|ଡକ୍ୟୁମେଣ୍ଟ|\b(?:document|documents|checklist)\b", qlow) and not has_other_topic:
+    if has_subhadra and re.search(r"दस्तावे[जज़]|डॉक्यूमेंट|ଡକ୍ୟୁମେଣ୍ଟ|\b(?:document|documents|checklist)\b", qlow) and not has_other_topic:
         return (_ANSWER_I18N.get("subhadra_docs") or {}).get(lang)
-    if re.search(r"पात्र|एलिजिबल|एलिजिबिलिटी|योग्य|योग्यता|कौन\s+आवेदन|कौन\s+कर|ଯୋଗ୍ୟ|କିଏ\s+ଆବେଦନ|\b(?:eligib|who can|who may)\b", qlow) and not has_other_topic:
+    if has_subhadra and re.search(r"पात्र|एलिजिबल|एलिजिबिलिटी|योग्य|योग्यता|कौन\s+आवेदन|कौन\s+कर|ଯୋଗ୍ୟ|କିଏ\s+ଆବେଦନ|\b(?:eligib|who can|who may)\b", qlow) and not has_other_topic:
         return (_ANSWER_I18N.get("subhadra_elig") or {}).get(lang)
-    if re.search(r"बेनिफिट|लाभ|फायद|ପଇସା|ଟଙ୍କା|ଲାଭ|\b(?:benefit|benefits|amount|how much)\b", qlow) and not has_other_topic:
+    if has_subhadra and re.search(r"बेनिफिट|लाभ|फायद|ପଇସା|ଟଙ୍କା|ଲାଭ|\b(?:benefit|benefits|amount|how much)\b", qlow) and not has_other_topic:
         return (_ANSWER_I18N.get("subhadra_benefits") or {}).get(lang)
-    if re.search(r"आवेदन|अप्लाई|फॉर्म|ଆବେଦନ|ଫର୍ମ|\b(?:apply|application|form)\b", qlow) and not has_other_topic:
+    if has_subhadra and re.search(r"आवेदन|अप्लाई|फॉर्म|ଆବେଦନ|ଫର୍ମ|\b(?:apply|application|form)\b", qlow) and not has_other_topic:
         return (_ANSWER_I18N.get("subhadra_apply") or {}).get(lang)
     if _SPECIFIC_INTENT_CUES.search(q):
         return None
