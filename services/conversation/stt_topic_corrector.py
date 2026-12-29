@@ -88,7 +88,7 @@ async def correct_transcript_with_topic(
         "benefit", "लाभ", "fee", "शुल्क", "status", "स्थिति", "address", "एड्रेस", "पता",
         "change", "चेंज", "update", "अपडेट", "lost", "खो", "उम्र", "साल", "age", "year",
     )
-    if any(t in _low for t in _known_topic_hits) and any(i in _low for i in _known_intent_hits):
+    if any(i in _low for i in _known_intent_hits):
         return raw
 
     prompt = (
