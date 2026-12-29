@@ -281,6 +281,30 @@ _SPECIFIC_INTENT_CUES = re.compile(
 )
 
 
+# Nuanced / conditional / edge-case intent dictionary (EN / HI / Hinglish / OR).
+# When matched, skip generic curated overview templates so Gemini + RAG answer the exact question.
+_NUANCED_INTENT_RE = re.compile(
+    r"(?:"
+    # Age / eligibility edge cases
+    r"\b(?:age|years?|old|minor|underage|above|below|limit|umar|umr|saal|varsh)\b"
+    r"|उम्र|साल|वर्ष|नाबालिग|ବୟସ|ବର୍ଷ"
+    # Missing / lost / damaged / expired documents
+    r"|\b(?:without|lost|missing|damaged|broken|stolen|duplicate|reprint|expired|bina|kho|gum|chori)\b"
+    r"|बिना|खो\s*गया|गुम|चोरी|खराब|पुराना|डुप्लीकेट|ବିନା|ହଜି|ଚୋରି|ନଷ୍ଟ|ପୁରୁଣା"
+    # Updates / corrections / linking / mismatch
+    r"|\b(?:address|change|update|correct|correction|modify|edit|link|unlink|mismatch|wrong|spelling|dob|pata|badal|sudhar|galat)\b"
+    r"|एड्रेस|पता|चेंज|बदल|सुधार|अपडेट|लिंक|गलत|जन्म\s*तिथि|ଠିକଣା|ପରିବର୍ତ୍ତନ|ସୁଧାର|ଅପଡେଟ|ଲିଙ୍କ|ଭୁଲ"
+    # Status / delay / rejection / grievance
+    r"|\b(?:status|track|pending|delay|late|reject|rejected|failed|complaint|stuck|nahi\s+aaya|nahi\s+mila)\b"
+    r"|नहीं\s+आया|नहीं\s+मिला|रिजेक्ट|लंबित|देरी|शिकायत|समस्या|ସ୍ଥିତି|ରିଜେକ୍ଟ|ଅଭିଯୋଗ|ସମସ୍ୟା"
+    # Conditional / exception / family / job nuances
+    r"|\b(?:what\s+if|instead|alternate|already|second|another|widow|student|government\s+job|kya\s+main|agar)\b"
+    r"|अगर|दूसरा|पहले\s+से|विधवा|छात्र|सरकारी\s+नौकरी|କଣ\s+ମୁଁ|ଯଦି"
+    r")",
+    re.IGNORECASE,
+)
+
+
 def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]:
     """Return a native hi/or curated answer matching the exact topic & intent."""
     lang = (language or "en").lower().split("-")[0]
@@ -289,10 +313,7 @@ def curated_i18n_for_query(query: str, *, language: str = "en") -> Optional[str]
     q = query or ""
     qlow = q.lower()
     # Let Gemini/RAG answer nuanced edge-case or conditional questions directly instead of generic templates.
-    if re.search(
-        r"\b(?:age|years?|without|lost|address|change|update|correction)\b|उम्र|साल|वर्ष|बिना|खो\s*गया|गुम|एड्रेस|पता|चेंज|बदल|सुधार",
-        qlow,
-    ):
+    if _NUANCED_INTENT_RE.search(qlow):
         return None
     # Check Subhadra sub-intents first (never fall through to SLM/English leak)
     has_subhadra = "सुभद्रा" in q or "ସୁଭଦ୍ରା" in q or "subhadra" in qlow
