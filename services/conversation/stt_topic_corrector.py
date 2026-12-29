@@ -57,6 +57,10 @@ async def correct_transcript_with_topic(
     raw = (transcript or "").strip()
     if not raw or len(raw) < 6 or not active_topic or not is_stt_topic_corrector_enabled():
         return raw
+    # Skip rewriting long, already-clear English questions (avoids hijacking topics like CMRF -> Subhadra).
+    _ascii_ratio = sum(1 for ch in raw if ord(ch) < 128) / max(1, len(raw))
+    if _ascii_ratio >= 0.95 and len(raw.split()) >= 6:
+        return raw
     _low = raw.lower().strip("।.,!? ")
     if _low in {
         "thank you", "thanks", "thank you so much", "no thanks", "bye", "goodbye",
