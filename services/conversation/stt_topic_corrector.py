@@ -61,8 +61,11 @@ async def correct_transcript_with_topic(
     if _low in {
         "thank you", "thanks", "thank you so much", "no thanks", "bye", "goodbye",
         "hello", "hi", "hey", "okay", "ok", "yes", "no", "right", "alright", "actually",
+        "yes please", "yes tell me", "tell me", "go ahead", "please tell me", "sure",
         "धन्यवाद", "जी धन्यवाद", "जी नहीं धन्यवाद", "जी नहीं, धन्यवाद", "नहीं धन्यवाद",
-        "ठीक है", "अच्छा", "नमस्ते", "अलविदा", "ଧନ୍ୟବାଦ", "ନମସ୍କାର", "ଠିକ ଅଛି",
+        "ठीक है", "अच्छा", "नमस्ते", "अलविदा", "हाँ", "हां", "जी हाँ", "हाँ हाँ",
+        "हाँ बताओ", "हां बताओ", "हाँ हाँ बताओ", "हां हां बताओ", "हाँ बताइए", "जी बताओ",
+        "जी बताइए", "बताओ", "बताइए", "ଧନ୍ୟବାଦ", "ନମସ୍କାର", "ଠିକ ଅଛି", "ହଁ କୁହନ୍ତୁ",
     }:
         return raw
     api_key = os.getenv("OPENROUTER_API_KEY", "").strip()
