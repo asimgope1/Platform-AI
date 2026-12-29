@@ -34,7 +34,40 @@ def _collect_static_prompts() -> List[Tuple[str, str]]:
             text = prompt_dict.get(lang, "").strip()
             if text:
                 items.append((lang, text))
-    return items
+
+    # Reuse actual wait fillers (no duplicated strings)
+    try:
+        from telephony.ivr_session import IVRCallSession
+
+        for lang in ("en", "hi", "or"):
+            for text in IVRCallSession._WAIT_FILLERS.get(lang, ()):
+                t = (text or "").strip()
+                if t:
+                    items.append((lang, t))
+    except Exception:
+        pass
+
+    # Reuse actual curated i18n response definitions (Subhadra, caste/income, fee, processing, nocov)
+    try:
+        from services.conversation.multilang_ivr import _ANSWER_I18N
+
+        for _key, lang_map in _ANSWER_I18N.items():
+            for lang in ("en", "hi", "or"):
+                t = (lang_map.get(lang) or "").strip()
+                if t:
+                    items.append((lang, t))
+    except Exception:
+        pass
+
+    # Deduplicate while preserving order
+    seen: set[Tuple[str, str]] = set()
+    deduped: List[Tuple[str, str]] = []
+    for lang, text in items:
+        k = (lang, text)
+        if k not in seen:
+            seen.add(k)
+            deduped.append(k)
+    return deduped
 
 
 async def prewarm_static_ivr_prompts() -> dict:
