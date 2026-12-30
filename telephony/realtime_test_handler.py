@@ -437,7 +437,13 @@ class RealtimePBXSession:
             from storage.database import async_session
             from storage.models.document import Document
 
-            stmt = select(Document.title).where(Document.tenant_id == self.context.tenant_id)
+            stmt = (
+                select(Document.title)
+                .where(
+                    Document.tenant_id == self.context.tenant_id,
+                    Document.source_type.in_(("structured_web_kb", "guide_pdf", "pdf", "guide")),
+                )
+            )
             if self.context.domain_id is not None:
                 stmt = stmt.where(Document.domain_id == self.context.domain_id)
             stmt = stmt.distinct().limit(limit)
