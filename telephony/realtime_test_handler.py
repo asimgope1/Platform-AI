@@ -218,12 +218,14 @@ class RealtimePBXSession:
 
         self._idle_task = loop.create_task(_idle_watchdog())
 
+        import os as _os
         self._rt_session = RealtimeVoiceSession(
             context=self.context,
             provider=OpenRouterRealtimeAdapter(),
             knowledge_gateway=KnowledgeGateway(),
             on_outbound_audio=_send_outbound,
             on_interrupt=_flush_play_queue,
+            require_response_gate=_os.getenv("REALTIME_RESPONSE_GATE_ENABLED", "true").strip().lower() in ("1", "true", "yes", "on"),
             telephony_rate=8000,
             provider_rate=24000,
             max_queue_frames=20,
@@ -303,6 +305,9 @@ class RealtimePBXSession:
             # Wait briefly for session.updated before sending auto-greeting (Gemini Live requirement)
             await asyncio.sleep(0.6)
             try:
+                from services.voice.realtime.realtime_session import ResponseState
+                # Allow the one-time Hindi welcome greeting; response_done resets back to IDLE.
+                self._rt_session.response_state = ResponseState.APPROVED
                 await self._rt_session.provider._send_json({
                     "type": "conversation.item.create",
                     "item": {
