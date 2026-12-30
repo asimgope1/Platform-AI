@@ -97,6 +97,9 @@ class OpenRouterRealtimeAdapter(RealtimeVoiceProvider):
         await self._send_json({"type": "input_audio_buffer.commit"})
 
     async def cancel_response(self, response_id: Optional[int] = None) -> None:
+        if self._model.startswith("google/gemini-live"):
+            # Gemini Live handles interruptions automatically and rejects response.cancel
+            return
         await self._send_json({"type": "response.cancel"})
 
     async def send_context(self, context: Dict[str, Any]) -> None:
