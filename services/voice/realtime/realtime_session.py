@@ -24,6 +24,14 @@ from services.voice.session.session_context import SessionState, VoiceSessionCon
 logger = logging.getLogger(__name__)
 
 
+_OFF_TOPIC_CUES = (
+    "swiggy", "zomato", "biryani", "train", "railway", "flight", "airport",
+    "weather", "cricket", "movie", "joke", "petrol", "diesel", "python script",
+    "स्विगी", "जोमैटो", "ट्रेन", "रेलवे", "फ्लाइट", "एयरपोर्ट", "मौसम", "जोक", "क्रिकेट",
+    "ଟ୍ରେନ୍", "ରେଳ", "ପାଗ", "ବିମାନ", "ଜୋକ୍",
+)
+
+
 class ResponseState(str, Enum):
     """Authoritative turn-level playback gate state."""
 
@@ -202,6 +210,18 @@ class RealtimeVoiceSession:
 
         if etype == "transcript":
             text = str(event.payload.get("text", "")).strip().lower()
+            if text and any(cue in text for cue in _OFF_TOPIC_CUES):
+                logger.info("[RealtimeSession] 🛑 Off-topic transcript intercepted: %r", text[:80])
+                self.response_state = ResponseState.REFUSED if self.require_response_gate else ResponseState.APPROVED
+                self.interruption.cancel_active()
+                self._flush_outbound()
+                if self.on_interrupt is not None:
+                    try:
+                        self.on_interrupt()
+                    except Exception:
+                        pass
+                self.interruption.start_response()
+                return
             if self.require_response_gate and any(
                 kw in text for kw in ("hindi", "english", "odia", "oriya", "हिंदी", "हिन्दी", "अंग्रेजी", "अंग्रेज़ी", "उड़िया", "ଓଡ଼ିଆ")
             ):
