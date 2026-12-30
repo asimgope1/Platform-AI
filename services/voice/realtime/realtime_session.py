@@ -207,6 +207,16 @@ class RealtimeVoiceSession:
             except Exception:
                 args = {}
             result = await self._tool_gateway.execute(self.context, name, args)
+            if result.get("status") == "not_found":
+                # Cut off any speculative off-topic speech started before the tool returned
+                self.interruption.cancel_active()
+                self._flush_outbound()
+                if self.on_interrupt is not None:
+                    try:
+                        self.on_interrupt()
+                    except Exception:
+                        pass
+                self.interruption.start_response()
             await self.provider.send_tool_result(call_id, result)
             return
 
