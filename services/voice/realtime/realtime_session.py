@@ -46,6 +46,7 @@ class RealtimeVoiceSession:
         provider: RealtimeVoiceProvider,
         knowledge_gateway: KnowledgeGateway,
         on_outbound_audio: Optional[Callable[[bytes], Any]] = None,
+        on_interrupt: Optional[Callable[[], Any]] = None,
         telephony_rate: int = 8000,
         provider_rate: int = 24000,
         max_queue_frames: int = 20,  # ~400 ms at 20 ms/frame
@@ -54,6 +55,7 @@ class RealtimeVoiceSession:
         self.provider = provider
         self.knowledge_gateway = knowledge_gateway
         self.on_outbound_audio = on_outbound_audio
+        self.on_interrupt = on_interrupt
         self.interruption = InterruptionManager()
         self.in_resampler = PCM16Resampler(telephony_rate, provider_rate)
         self.out_resampler = PCM16Resampler(provider_rate, telephony_rate)
@@ -144,6 +146,11 @@ class RealtimeVoiceSession:
             self._tool_calls_this_turn = 0
             cancelled_id = self.interruption.cancel_active()
             self._flush_outbound()
+            if self.on_interrupt is not None:
+                try:
+                    self.on_interrupt()
+                except Exception:
+                    pass
             self.context.transition(SessionState.INTERRUPTED)
             try:
                 await self.provider.cancel_response(cancelled_id)

@@ -113,7 +113,7 @@ async def test_realtime_session_end_to_end_mocked():
         query="subhadra eligibility",
         tenant_id="tenant-a",
         domain_id="dom-a1",
-        top_k=4,
+        top_k=2,
     )
     # Tool schema never exposes tenant_id/domain_id
     sent_tools = ws.sent[0]["session"]["tools"]

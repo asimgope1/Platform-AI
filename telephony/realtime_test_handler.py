@@ -87,3 +87,328 @@ async def run_realtime_audiosocket_session(
         except asyncio.CancelledError:
             pass
     return session
+
+
+class RealtimePBXSession:
+    """Drop-in IVRCallSession-compatible wrapper for local Gemini Live testing.
+
+    Used ONLY when VACHAN_REALTIME_ENABLED, REALTIME_PROVIDER_ENABLED, and
+    REALTIME_TEST_EXTENSION_ENABLED are all explicitly set to true.
+    """
+
+    def __init__(
+        self,
+        *,
+        ws: Any,
+        tenant_id: str,
+        domain_id: Optional[str] = None,
+        language: str = "en",
+        instructions: str = (
+            "You are Vachan AI, a warm, helpful Odisha Jana Seva voice assistant. "
+            "1. Call search_domain_knowledge for factual questions about schemes, certificates, or procedures. "
+            "2. Stay strictly accurate to the retrieved facts—never invent rules, fees, or dates. "
+            "3. Explain answers naturally in your own words: crisp, clear, and concise (1-2 short sentences max to keep responses fast and cost-effective). "
+            "4. If information is missing, the caller sounds frustrated, or asks for a human agent, call request_human_agent. "
+            "5. If no agent is immediately available, politely explain why and ask them to wait briefly or call back shortly. "
+            "6. Politely redirect off-topic questions back to Odisha Jana Seva services. "
+            "7. Speak in a natural Indian accent matching the caller's language (English, Hindi, or Odia)."
+        ),
+    ) -> None:
+        self.ws = ws
+        self.context = VoiceSessionContext(
+            tenant_id=tenant_id,
+            domain_id=domain_id,
+            language=language,
+            mode="realtime",
+        )
+        self.instructions = instructions
+        self._rt_session: Optional[RealtimeVoiceSession] = None
+        self._event_task: Optional[asyncio.Task[Any]] = None
+        self._start_task: Optional[asyncio.Task[Any]] = None
+        self._play_task: Optional[asyncio.Task[Any]] = None
+        self._play_queue: asyncio.Queue[bytes] = asyncio.Queue(maxsize=400)
+        self._loop: Optional[asyncio.AbstractEventLoop] = None
+        self._ready = False
+        self._booting = False
+        self._closed = False
+        self._pending_pcm_byte = b""
+        self._logged_first_in = False
+        self._recording_file: Optional[str] = None
+
+    def on_call_start(self, event: dict) -> None:
+        if self._booting or self._ready or self._closed:
+            return
+        uid = event.get("uuid")
+        if uid:
+            self.context.call_uuid = str(uid)
+        if event.get("recording_file"):
+            self._recording_file = str(event.get("recording_file"))
+        try:
+            self._loop = asyncio.get_running_loop()
+            self._booting = True
+            self._start_task = self._loop.create_task(self._boot())
+        except RuntimeError:
+            pass
+
+    async def _boot(self) -> None:
+        loop = asyncio.get_running_loop()
+
+        async def _playback_loop() -> None:
+            buf = bytearray()
+            frame_bytes = 320  # 20 ms @ 8 kHz mono PCM16
+            frame_s = 0.02
+            next_ts = 0.0
+            while not self._closed:
+                if len(buf) < frame_bytes:
+                    pcm_8k = await self._play_queue.get()
+                    if self._closed:
+                        break
+                    if pcm_8k:
+                        buf.extend(pcm_8k)
+                    continue
+                frame = bytes(buf[:frame_bytes])
+                del buf[:frame_bytes]
+                now = loop.time()
+                if next_ts < now - 0.1:
+                    next_ts = now
+                try:
+                    await self.ws.send_bytes(frame)
+                except Exception:
+                    break
+                next_ts += frame_s
+                delay = next_ts - loop.time()
+                if delay > 0:
+                    await asyncio.sleep(delay)
+
+        def _send_outbound(pcm_8k: bytes) -> None:
+            if not pcm_8k or self._closed:
+                return
+            if self._play_queue.full():
+                try:
+                    self._play_queue.get_nowait()
+                except asyncio.QueueEmpty:
+                    pass
+            try:
+                self._play_queue.put_nowait(pcm_8k)
+            except asyncio.QueueFull:
+                pass
+
+        def _flush_play_queue() -> None:
+            while not self._play_queue.empty():
+                try:
+                    self._play_queue.get_nowait()
+                except asyncio.QueueEmpty:
+                    break
+            logger.info("[RealtimePBX] ✋ Voice barge-in: flushed outbound playback queue uuid=%s", self.context.call_uuid)
+
+        self._play_task = loop.create_task(_playback_loop())
+
+        self._rt_session = RealtimeVoiceSession(
+            context=self.context,
+            provider=OpenRouterRealtimeAdapter(),
+            knowledge_gateway=KnowledgeGateway(),
+            on_outbound_audio=_send_outbound,
+            on_interrupt=_flush_play_queue,
+            telephony_rate=8000,
+            provider_rate=24000,
+            max_queue_frames=20,
+        )
+
+        # Register controlled human-agent transfer tool reusing existing Asterisk agent_dispatcher
+        import json as _json
+        from services.voice.orchestration.tool_gateway import ToolDefinition
+
+        async def _transfer_handler(ctx: VoiceSessionContext, args: dict) -> dict:
+            reason = str(args.get("reason", "caller_request"))[:120]
+            try:
+                from telephony.agent_dispatcher import agent_dispatcher
+
+                ext = agent_dispatcher.select_available_extension() if hasattr(agent_dispatcher, "select_available_extension") else None
+                if not ext and getattr(agent_dispatcher, "_extensions", None):
+                    ext = agent_dispatcher._extensions[0]
+                if not ext:
+                    return {
+                        "status": "unavailable",
+                        "message": "All agents are currently busy or offline. Please wait briefly or try calling back in a few minutes.",
+                        "reason": "no_asterisk_agent_available",
+                    }
+                payload = agent_dispatcher.build_transfer_payload(
+                    call_uuid=ctx.call_uuid or "",
+                    target_extension=ext,
+                    reason=reason,
+                )
+                await self.ws.send_text(_json.dumps(payload))
+                logger.info("[RealtimePBX] 🤝 Dispatched Asterisk transfer uuid=%s -> ext=%s reason=%r", ctx.call_uuid, ext, reason)
+                return {
+                    "status": "transferring",
+                    "extension": ext,
+                    "message": f"Connecting you to an available agent (extension {ext}). Please hold for up to 15 seconds.",
+                }
+            except Exception as exc:
+                logger.warning("[RealtimePBX] Asterisk transfer dispatch failed: %s", exc)
+                return {
+                    "status": "unavailable",
+                    "message": "All agents are busy right now. Please try calling back shortly.",
+                    "reason": "transfer_failed",
+                }
+
+        self.context.permissions.append("call:transfer")
+        self._rt_session._tool_gateway.register(
+            ToolDefinition(
+                name="request_human_agent",
+                description="Connect a frustrated caller or explicit transfer request to an available human agent extension.",
+                input_schema={
+                    "type": "object",
+                    "properties": {"reason": {"type": "string"}},
+                },
+                permission="call:transfer",
+                handler=_transfer_handler,
+                timeout_seconds=16.0,
+            )
+        )
+        try:
+            await self._rt_session.start(instructions=self.instructions)
+            self._ready = True
+            logger.info(
+                "[RealtimePBX] ✓ Gemini Live session READY uuid=%s session=%s",
+                self.context.call_uuid,
+                self.context.session_id,
+            )
+            self._event_task = asyncio.create_task(self._rt_session.run_event_loop())
+            # Wait briefly for session.updated before sending auto-greeting (Gemini Live requirement)
+            await asyncio.sleep(0.6)
+            try:
+                await self._rt_session.provider._send_json({
+                    "type": "conversation.item.create",
+                    "item": {
+                        "type": "message",
+                        "role": "user",
+                        "content": [{
+                            "type": "input_text",
+                            "text": "Say: Namaste, welcome to Odisha Jana Seva. How can I help you in English, Hindi, or Odia?",
+                        }],
+                    },
+                })
+                await self._rt_session.provider._send_json({"type": "response.create"})
+            except Exception as greet_exc:
+                logger.warning("[RealtimePBX] auto-greeting skipped: %s", greet_exc)
+        except Exception as exc:
+            logger.error("[RealtimePBX] failed to start Gemini Live session: %s", exc)
+            await self.on_hangup()
+
+    async def on_pcm_frame(self, pcm_bytes: bytes) -> None:
+        await self.on_audio_chunk(pcm_bytes)
+
+    async def on_audio_chunk(self, pcm_bytes: bytes) -> None:
+        if self._closed or not pcm_bytes or not self._ready or self._rt_session is None:
+            return
+        if self._pending_pcm_byte:
+            pcm_bytes = self._pending_pcm_byte + pcm_bytes
+            self._pending_pcm_byte = b""
+        if len(pcm_bytes) % 2:
+            self._pending_pcm_byte = pcm_bytes[-1:]
+            pcm_bytes = pcm_bytes[:-1]
+        if pcm_bytes:
+            if not self._logged_first_in:
+                self._logged_first_in = True
+                logger.info("[RealtimePBX] 🎤 Caller audio streaming to Gemini Live (%d bytes)", len(pcm_bytes))
+            await self._rt_session.push_telephony_audio(pcm_bytes)
+
+    async def on_transcript(self, event: dict) -> None:
+        return  # Gemini Live handles speech-to-speech directly
+
+    async def on_dtmf(self, digit: str) -> None:
+        logger.info("[RealtimePBX] 🔢 DTMF '%s' received (flushing playback queue)", digit)
+        while not self._play_queue.empty():
+            try:
+                self._play_queue.get_nowait()
+            except asyncio.QueueEmpty:
+                break
+        if self._rt_session is not None and not self._closed:
+            lang_map = {
+                "1": (
+                    "Switch to English. Briefly tell the caller in one short sentence that you can help "
+                    "with Odisha Jana Seva topics like Subhadra Yojana, Caste, Income, Residence, and Bonafide "
+                    "certificates, Voter ID, PAN, and Aadhaar, then ask how you can help."
+                ),
+                "2": (
+                    "अब से केवल हिंदी में बात करें। एक छोटे वाक्य में बताएं कि आप ओडिशा जन सेवा के विषयों "
+                    "जैसे सुभद्रा योजना, जाति, आय, निवास, बोनाफाइड प्रमाण पत्र, वोटर आईडी, पैन और आधार में "
+                    "मदद कर सकते हैं, फिर पूछें कि कैसे मदद करें।"
+                ),
+                "3": (
+                    "ବର୍ତ୍ତମାନଠାରୁ କେବଳ ଓଡ଼ିଆରେ କଥା ହୁଅନ୍ତୁ। ଗୋଟିଏ ଛୋଟ ବାକ୍ୟରେ କୁହନ୍ତୁ ଯେ ଆପଣ ଓଡ଼ିଶା ଜନ ସେବା "
+                    "ବିଷୟ ଯଥା ସୁଭଦ୍ରା ଯୋଜନା, ଜାତି, ଆୟ, ବାସସ୍ଥାନ, ବୋନାଫାଇଡ୍ ପ୍ରମାଣପତ୍ର, ଭୋଟର ଆଇଡି, ପ୍ୟାନ୍ "
+                    "ଏବଂ ଆଧାର ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବେ, ତାପରେ ପଚାରନ୍ତୁ କିପରି ସାହାଯ୍ୟ କରିବେ।"
+                ),
+            }
+            prompt = lang_map.get(str(digit).strip())
+            if prompt:
+                try:
+                    await self._rt_session.provider._send_json({
+                        "type": "conversation.item.create",
+                        "item": {
+                            "type": "message",
+                            "role": "user",
+                            "content": [{"type": "input_text", "text": prompt}],
+                        },
+                    })
+                    await self._rt_session.provider._send_json({"type": "response.create"})
+                except Exception:
+                    pass
+
+    async def _persist_cdr_summary(self) -> None:
+        if not self.context.call_uuid or self._rt_session is None:
+            return
+        try:
+            from storage.database import async_session
+            from storage.models.call_intelligence import CallIntelligence
+
+            m = self._rt_session.metrics
+            record = CallIntelligence(
+                tenant_id=self.context.tenant_id,
+                call_uuid=self.context.call_uuid,
+                turn_number=1,
+                intent="realtime_rag_inquiry" if m.tool_calls > 0 else "realtime_general",
+                text_emotion="neutral",
+                emotion_trend="stable",
+                resolution_status="resolved" if m.outbound_frames > 0 else "incomplete",
+                analysis={
+                    "mode": "realtime",
+                    "session_id": self.context.session_id,
+                    "domain_id": self.context.domain_id,
+                    "language": self.context.language,
+                    "recording_file": self._recording_file,
+                    "inbound_frames": m.inbound_frames,
+                    "outbound_frames": m.outbound_frames,
+                    "dropped_outbound_frames": m.dropped_outbound_frames,
+                    "interruptions": m.interruptions,
+                    "tool_calls": m.tool_calls,
+                    "tool_latency_ms": [round(x, 1) for x in m.tool_latency_ms],
+                    "first_audio_ms": round(m.first_audio_ms, 1) if m.first_audio_ms else None,
+                },
+            )
+            async with async_session() as db:
+                db.add(record)
+                await db.commit()
+            logger.info("[RealtimePBX] ✓ CDR intelligence saved uuid=%s recording=%s", self.context.call_uuid, self._recording_file)
+        except Exception as exc:
+            logger.warning("[RealtimePBX] CDR intelligence save skipped: %s", exc)
+
+    async def on_call_end(self, *args: Any, **kwargs: Any) -> None:
+        await self.on_hangup(*args, **kwargs)
+
+    async def on_hangup(self, *args: Any, **kwargs: Any) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        self._ready = False
+        self._booting = False
+        self._pending_pcm_byte = b""
+        await self._persist_cdr_summary()
+        if self._rt_session is not None:
+            await self._rt_session.close()
+        for t in (self._start_task, self._event_task, self._play_task):
+            if t is not None and not t.done():
+                t.cancel()
+        logger.info("[RealtimePBX] 📵 Session closed uuid=%s", self.context.call_uuid)

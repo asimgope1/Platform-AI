@@ -203,13 +203,20 @@ class PBXConnector:
                     if uid:
                         call_ws = PBXWebSocketAdapter(ws)
                         call_ws.set_call_uuid(uid)
-                        session = IVRCallSession(
-                            ws=call_ws,
-                            orchestrator=orchestrator,
-                            audio_service=audio_service,
-                            chat_model=IVR_CHAT_MODEL,
-                            language=IVR_LANGUAGE,
-                        )
+                        from telephony.realtime_test_handler import RealtimePBXSession, should_use_realtime_test_extension
+                        _ext = str(event.get("extension") or event.get("exten") or os.getenv("REALTIME_TEST_EXTENSION", "")).strip()
+                        if should_use_realtime_test_extension(_ext):
+                            _tenant = os.getenv("DEFAULT_TENANT_ID", "879e9bda-8049-4824-9aa0-fc5e9f0012d9")
+                            logger.info(f"[PBX] ⚡ Routing call uuid={uid} ext={_ext} to Gemini Live RealtimePBXSession")
+                            session = RealtimePBXSession(ws=call_ws, tenant_id=_tenant)
+                        else:
+                            session = IVRCallSession(
+                                ws=call_ws,
+                                orchestrator=orchestrator,
+                                audio_service=audio_service,
+                                chat_model=IVR_CHAT_MODEL,
+                                language=IVR_LANGUAGE,
+                            )
                         if not hasattr(adapted_ws, "_ivr_sessions"):
                             adapted_ws._ivr_sessions = {}
                         adapted_ws._ivr_sessions[uid] = session
