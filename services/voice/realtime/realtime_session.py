@@ -63,6 +63,7 @@ class RealtimeVoiceSession:
         self.metrics = RealtimeSessionMetrics(session_id=context.session_id)
         self._closed = False
         self._seen_call_ids: set[str] = set()
+        self._rag_cache: Dict[str, Dict[str, Any]] = {}
         self._tool_calls_this_turn: int = 0
         self._max_tool_calls_per_turn: int = 2
         self._tool_gateway = ToolGateway()
@@ -70,13 +71,19 @@ class RealtimeVoiceSession:
 
     def _register_default_tools(self) -> None:
         async def _search_kb(sess: VoiceSessionContext, args: Dict[str, Any]) -> Dict[str, Any]:
+            raw_q = str(args.get("query", "")).strip()
+            cache_key = raw_q.lower()
+            if cache_key and cache_key in self._rag_cache:
+                return self._rag_cache[cache_key]
             t0 = time.perf_counter()
             res = await self.knowledge_gateway.search_domain_knowledge(
                 sess,
-                str(args.get("query", "")),
+                raw_q,
                 language=args.get("language"),
             )
             self.metrics.tool_latency_ms.append((time.perf_counter() - t0) * 1000.0)
+            if cache_key and res.get("status") == "grounded":
+                self._rag_cache[cache_key] = res
             return res
 
         # Exactly ONE model-accessible tool. tenant_id / domain_id are NEVER exposed.

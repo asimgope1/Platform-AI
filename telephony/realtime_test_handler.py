@@ -109,9 +109,10 @@ class RealtimePBXSession:
             "2. Stay strictly accurate to the retrieved facts—never invent rules, fees, or dates. "
             "3. Explain answers naturally in your own words: crisp, clear, and concise (1-2 short sentences max to keep responses fast and cost-effective). "
             "4. If information is missing, the caller sounds frustrated, or asks for a human agent, call request_human_agent. "
-            "5. If no agent is immediately available, politely explain why and ask them to wait briefly or call back shortly. "
-            "6. Politely redirect off-topic questions back to Odisha Jana Seva services. "
-            "7. Speak in a natural Indian accent matching the caller's language (English, Hindi, or Odia)."
+            "5. After 5 questions or turns in the same call, politely offer ONCE to connect the caller to a human agent (call request_human_agent if they agree). "
+            "6. If no agent is immediately available, politely explain why and ask them to wait briefly or call back shortly. "
+            "7. Politely redirect off-topic questions back to Odisha Jana Seva services. "
+            "8. Speak in a natural Indian accent matching the caller's language (English, Hindi, or Odia)."
         ),
     ) -> None:
         self.ws = ws
@@ -134,6 +135,8 @@ class RealtimePBXSession:
         self._pending_pcm_byte = b""
         self._logged_first_in = False
         self._recording_file: Optional[str] = None
+        self._last_activity_at: float = 0.0
+        self._idle_task: Optional[asyncio.Task[Any]] = None
 
     def on_call_start(self, event: dict) -> None:
         if self._booting or self._ready or self._closed:
@@ -203,6 +206,21 @@ class RealtimePBXSession:
 
         self._play_task = loop.create_task(_playback_loop())
 
+        async def _idle_watchdog() -> None:
+            import os
+            timeout_s = float(os.getenv("REALTIME_IDLE_TIMEOUT_SECONDS", "45"))
+            self._last_activity_at = loop.time()
+            while not self._closed:
+                await asyncio.sleep(5.0)
+                if self._closed:
+                    break
+                if (loop.time() - self._last_activity_at) >= timeout_s:
+                    logger.info("[RealtimePBX] ⏱ Idle timeout (%.0fs) — closing call uuid=%s to save cost", timeout_s, self.context.call_uuid)
+                    await self.on_hangup()
+                    break
+
+        self._idle_task = loop.create_task(_idle_watchdog())
+
         self._rt_session = RealtimeVoiceSession(
             context=self.context,
             provider=OpenRouterRealtimeAdapter(),
@@ -223,15 +241,14 @@ class RealtimePBXSession:
             try:
                 from telephony.agent_dispatcher import agent_dispatcher
 
-                ext = agent_dispatcher.select_available_extension() if hasattr(agent_dispatcher, "select_available_extension") else None
-                if not ext and getattr(agent_dispatcher, "_extensions", None):
-                    ext = agent_dispatcher._extensions[0]
+                ext = agent_dispatcher.get_available_extension()
                 if not ext:
                     return {
                         "status": "unavailable",
                         "message": "All agents are currently busy or offline. Please wait briefly or try calling back in a few minutes.",
                         "reason": "no_asterisk_agent_available",
                     }
+                agent_dispatcher.mark_extension_busy(ext, ctx.call_uuid)
                 payload = agent_dispatcher.build_transfer_payload(
                     call_uuid=ctx.call_uuid or "",
                     target_extension=ext,
@@ -309,6 +326,8 @@ class RealtimePBXSession:
             self._pending_pcm_byte = pcm_bytes[-1:]
             pcm_bytes = pcm_bytes[:-1]
         if pcm_bytes:
+            if self._loop is not None:
+                self._last_activity_at = self._loop.time()
             if not self._logged_first_in:
                 self._logged_first_in = True
                 logger.info("[RealtimePBX] 🎤 Caller audio streaming to Gemini Live (%d bytes)", len(pcm_bytes))
@@ -395,8 +414,12 @@ class RealtimePBXSession:
         except Exception as exc:
             logger.warning("[RealtimePBX] CDR intelligence save skipped: %s", exc)
 
-    async def on_call_end(self, *args: Any, **kwargs: Any) -> None:
-        await self.on_hangup(*args, **kwargs)
+    def on_call_end(self, *args: Any, **kwargs: Any) -> None:
+        try:
+            loop = asyncio.get_running_loop()
+            loop.create_task(self.on_hangup(*args, **kwargs))
+        except RuntimeError:
+            pass
 
     async def on_hangup(self, *args: Any, **kwargs: Any) -> None:
         if self._closed:
@@ -408,7 +431,7 @@ class RealtimePBXSession:
         await self._persist_cdr_summary()
         if self._rt_session is not None:
             await self._rt_session.close()
-        for t in (self._start_task, self._event_task, self._play_task):
+        for t in (self._start_task, self._event_task, self._play_task, self._idle_task):
             if t is not None and not t.done():
                 t.cancel()
         logger.info("[RealtimePBX] 📵 Session closed uuid=%s", self.context.call_uuid)
