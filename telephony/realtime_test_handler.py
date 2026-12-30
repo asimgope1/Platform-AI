@@ -39,7 +39,7 @@ async def run_realtime_audiosocket_session(
     context: VoiceSessionContext,
     *,
     instructions: str = (
-        "You are Vachan AI, a warm Odisha Jana Seva voice assistant. "
+        "You are Com-One, a warm Odisha Jana Seva voice assistant. "
         "Speak in a natural Indian accent matching the caller's language (English, Hindi, or Odia). "
         "Call search_domain_knowledge before answering factual questions. Keep replies concise."
     ),
@@ -104,7 +104,7 @@ class RealtimePBXSession:
         domain_id: Optional[str] = None,
         language: str = "en",
         instructions: str = (
-            "You are Vachan AI, strictly for Odisha Jana Seva ONLY (Subhadra Yojana, Caste/Income/Residence/Bonafide "
+            "You are Com-One, strictly for Odisha Jana Seva ONLY (Subhadra Yojana, Caste/Income/Residence/Bonafide "
             "certificates, Voter ID, PAN, Aadhaar). "
             "ALWAYS call search_domain_knowledge before answering ANY question. "
             "If a question is outside Odisha Jana Seva or search_domain_knowledge returns not_found, DO NOT answer it—"
@@ -286,7 +286,7 @@ class RealtimePBXSession:
             if dynamic_topics:
                 topic_str = ", ".join(dynamic_topics)
                 active_instructions = (
-                    f"You are Vachan AI, strictly limited to these ingested knowledge-base topics ONLY: {topic_str}. "
+                    f"You are Com-One, strictly limited to these ingested knowledge-base topics ONLY: {topic_str}. "
                     "ALWAYS call search_domain_knowledge before answering ANY question. "
                     "If a question is outside these topics or search_domain_knowledge returns not_found, DO NOT answer it—"
                     "politely refuse in 1 short sentence saying you can only help with the available topics. "

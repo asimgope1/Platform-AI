@@ -67,7 +67,8 @@ class KnowledgeGateway:
                 }
             )
 
-        min_score = 0.50
+        import os
+        min_score = float(os.getenv("KNOWLEDGE_MIN_SCORE", "0.84"))
         scored = getattr(ctx, "scored_chunks", None) or []
         top_score = float(scored[0][1]) if scored else 0.0
         relevant_texts = [
