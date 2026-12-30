@@ -67,19 +67,29 @@ class KnowledgeGateway:
                 }
             )
 
-        status = "grounded" if ctx.chunk_texts else "not_found"
+        min_score = 0.50
+        scored = getattr(ctx, "scored_chunks", None) or []
+        top_score = float(scored[0][1]) if scored else 0.0
+        relevant_texts = [
+            str(t)[:max_chunk_chars]
+            for (c, s), t in zip(scored[:top_k], ctx.chunk_texts[:top_k])
+            if float(s) >= min_score
+        ] if scored else [str(t)[:max_chunk_chars] for t in ctx.chunk_texts[:top_k]]
+
+        status = "grounded" if relevant_texts else "not_found"
         result: Dict[str, Any] = {
             "status": status,
-            "answer_context": [str(t)[:max_chunk_chars] for t in ctx.chunk_texts[:top_k]],
-            "sources": sources,
+            "answer_context": relevant_texts,
+            "sources": sources if status == "grounded" else [],
+            "top_score": round(top_score, 3),
             "language": lang,
         }
         if status == "not_found":
             result["fallback_reason"] = "out_of_scope_or_not_in_kb"
             result["fallback_message"] = (
-                "No verified Odisha Jana Seva record was found for this question. "
-                "Do not guess. Politely state that this topic is outside your available "
-                "Jana Seva information and offer to connect a human agent or help with "
-                "Subhadra Yojana, certificates, Voter ID, PAN, or Aadhaar."
+                "REFUSAL REQUIRED: This question is outside the Odisha Jana Seva knowledge base. "
+                "Do NOT answer it from general knowledge. Politely say you can only help with "
+                "Odisha Jana Seva topics (Subhadra Yojana, Caste/Income/Residence/Bonafide certificates, "
+                "Voter ID, PAN, and Aadhaar) and offer to connect a human agent."
             )
         return result
