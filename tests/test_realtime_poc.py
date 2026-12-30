@@ -152,3 +152,50 @@ async def test_openrouter_realtime_adapter_ga_schema():
     assert adapter.cost_dollars == 0.012
     assert [e.event_type for e in events] == ["session_started", "audio_delta", "session_cost", "response_done"]
 
+
+@pytest.mark.asyncio
+async def test_response_state_playback_gate_blocks_unapproved_audio():
+    from services.voice.realtime.base import RealtimeEvent
+    from services.voice.realtime.realtime_session import ResponseState
+
+    audio_24k = b"\x01\x00" * 480
+    ws = _MockWS([])
+
+    async def _conn(_u, _h):
+        return ws
+
+    provider = OpenAIRealtimeAdapter(api_key="test-key", ws_connector=_conn)
+    fake_retrieval = SimpleNamespace(
+        search=AsyncMock(
+            return_value=SimpleNamespace(chunk_texts=[], chunks=[], scored_chunks=[])
+        )
+    )
+    gw = KnowledgeGateway(retrieval_service=fake_retrieval)
+    ctx = VoiceSessionContext(tenant_id="tenant-a", language="en")
+    played = []
+    sess = RealtimeVoiceSession(
+        context=ctx,
+        provider=provider,
+        knowledge_gateway=gw,
+        on_outbound_audio=played.append,
+        require_response_gate=True,
+    )
+    await sess.start()
+    assert sess.response_state == ResponseState.IDLE
+
+    # Audio arriving BEFORE authorization must be blocked
+    await sess.handle_event(RealtimeEvent(event_type="audio_delta", payload={"audio": audio_24k}))
+    assert played == []
+
+    # Tool returns not_found -> REFUSED, audio stays blocked
+    await sess.handle_event(RealtimeEvent(
+        event_type="tool_call",
+        payload={"call_id": "c-off", "name": "search_domain_knowledge", "arguments": '{"query":"weather today"}'},
+    ))
+    assert sess.response_state == ResponseState.REFUSED
+    await sess.handle_event(RealtimeEvent(event_type="audio_delta", payload={"audio": audio_24k}))
+    assert played == []
+
+    await sess.close()
+
+

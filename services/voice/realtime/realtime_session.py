@@ -11,6 +11,7 @@ import json
 import logging
 import time
 from dataclasses import dataclass, field
+from enum import Enum
 from typing import Any, Callable, Dict, Optional
 
 from services.voice.orchestration.knowledge_gateway import KnowledgeGateway
@@ -21,6 +22,16 @@ from services.voice.realtime.interruption_manager import InterruptionManager
 from services.voice.session.session_context import SessionState, VoiceSessionContext
 
 logger = logging.getLogger(__name__)
+
+
+class ResponseState(str, Enum):
+    """Authoritative turn-level playback gate state."""
+
+    IDLE = "idle"
+    VALIDATING = "validating"
+    APPROVED = "approved"
+    REFUSED = "refused"
+    CANCELLED = "cancelled"
 
 
 @dataclass
@@ -47,6 +58,7 @@ class RealtimeVoiceSession:
         knowledge_gateway: KnowledgeGateway,
         on_outbound_audio: Optional[Callable[[bytes], Any]] = None,
         on_interrupt: Optional[Callable[[], Any]] = None,
+        require_response_gate: bool = False,
         telephony_rate: int = 8000,
         provider_rate: int = 24000,
         max_queue_frames: int = 20,  # ~400 ms at 20 ms/frame
@@ -56,6 +68,8 @@ class RealtimeVoiceSession:
         self.knowledge_gateway = knowledge_gateway
         self.on_outbound_audio = on_outbound_audio
         self.on_interrupt = on_interrupt
+        self.require_response_gate = require_response_gate
+        self.response_state: ResponseState = ResponseState.IDLE if require_response_gate else ResponseState.APPROVED
         self.interruption = InterruptionManager()
         self.in_resampler = PCM16Resampler(telephony_rate, provider_rate)
         self.out_resampler = PCM16Resampler(provider_rate, telephony_rate)
@@ -151,6 +165,7 @@ class RealtimeVoiceSession:
         if etype == "speech_started":
             self.metrics.interruptions += 1
             self._tool_calls_this_turn = 0
+            self.response_state = ResponseState.CANCELLED if self.require_response_gate else ResponseState.APPROVED
             cancelled_id = self.interruption.cancel_active()
             self._flush_outbound()
             if self.on_interrupt is not None:
@@ -168,6 +183,8 @@ class RealtimeVoiceSession:
             return
 
         if etype == "audio_delta":
+            if self.require_response_gate and self.response_state != ResponseState.APPROVED:
+                return
             resp_id = event.response_id if event.response_id is not None else self.interruption.active_response_id
             if not self.interruption.should_play(resp_id):
                 return
@@ -200,6 +217,8 @@ class RealtimeVoiceSession:
             self._tool_calls_this_turn += 1
             self.metrics.tool_calls += 1
             self.context.transition(SessionState.THINKING)
+            if self.require_response_gate:
+                self.response_state = ResponseState.VALIDATING
             name = str(event.payload.get("name", ""))
             raw_args = event.payload.get("arguments", "{}")
             try:
@@ -207,8 +226,11 @@ class RealtimeVoiceSession:
             except Exception:
                 args = {}
             result = await self._tool_gateway.execute(self.context, name, args)
-            if result.get("status") == "not_found":
-                # Cut off any speculative off-topic speech started before the tool returned
+            if result.get("status") == "grounded":
+                self.response_state = ResponseState.APPROVED
+            elif result.get("status") in ("not_found", "error", "timeout", "forbidden", "limit_reached"):
+                # Fail closed: cut off any speculative off-topic speech started before authorization
+                self.response_state = ResponseState.REFUSED if self.require_response_gate else ResponseState.APPROVED
                 self.interruption.cancel_active()
                 self._flush_outbound()
                 if self.on_interrupt is not None:
@@ -222,6 +244,8 @@ class RealtimeVoiceSession:
 
         if etype == "response_done":
             self._tool_calls_this_turn = 0
+            if self.require_response_gate:
+                self.response_state = ResponseState.IDLE
             self.context.transition(SessionState.LISTENING)
 
     async def run_event_loop(self) -> None:
