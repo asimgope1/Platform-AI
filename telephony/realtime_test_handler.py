@@ -281,7 +281,18 @@ class RealtimePBXSession:
             )
         )
         try:
-            await self._rt_session.start(instructions=self.instructions)
+            dynamic_topics = await self._load_ingested_topics()
+            active_instructions = self.instructions
+            if dynamic_topics:
+                topic_str = ", ".join(dynamic_topics)
+                active_instructions = (
+                    f"You are Vachan AI, strictly limited to these ingested knowledge-base topics ONLY: {topic_str}. "
+                    "ALWAYS call search_domain_knowledge before answering ANY question. "
+                    "If a question is outside these topics or search_domain_knowledge returns not_found, DO NOT answer it—"
+                    "politely refuse in 1 short sentence saying you can only help with the available topics. "
+                    "Speak in a natural Indian accent matching the caller's language (EN/HI/OR)."
+                )
+            await self._rt_session.start(instructions=active_instructions)
             self._ready = True
             logger.info(
                 "[RealtimePBX] ✓ Gemini Live session READY uuid=%s session=%s",
@@ -410,6 +421,27 @@ class RealtimePBXSession:
             logger.info("[RealtimePBX] ✓ CDR intelligence saved uuid=%s recording=%s", self.context.call_uuid, self._recording_file)
         except Exception as exc:
             logger.warning("[RealtimePBX] CDR intelligence save skipped: %s", exc)
+
+    async def _load_ingested_topics(self, limit: int = 15) -> list[str]:
+        """Load distinct ingested document titles for this tenant/domain from PostgreSQL."""
+        try:
+            from sqlalchemy import select
+            from storage.database import async_session
+            from storage.models.document import Document
+
+            stmt = select(Document.title).where(Document.tenant_id == self.context.tenant_id)
+            if self.context.domain_id is not None:
+                stmt = stmt.where(Document.domain_id == self.context.domain_id)
+            stmt = stmt.distinct().limit(limit)
+            async with async_session() as db:
+                rows = (await db.execute(stmt)).scalars().all()
+            topics = [str(r).strip() for r in rows if r and str(r).strip()]
+            if topics:
+                logger.info("[RealtimePBX] Loaded %d dynamic ingested topics for tenant=%s", len(topics), self.context.tenant_id)
+            return topics
+        except Exception as exc:
+            logger.debug("[RealtimePBX] dynamic topic load skipped: %s", exc)
+            return []
 
     def on_call_end(self, *args: Any, **kwargs: Any) -> None:
         try:
