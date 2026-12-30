@@ -68,9 +68,18 @@ class KnowledgeGateway:
             )
 
         status = "grounded" if ctx.chunk_texts else "not_found"
-        return {
+        result: Dict[str, Any] = {
             "status": status,
             "answer_context": [str(t)[:max_chunk_chars] for t in ctx.chunk_texts[:top_k]],
             "sources": sources,
-            "language": language or session.language,
+            "language": lang,
         }
+        if status == "not_found":
+            result["fallback_reason"] = "out_of_scope_or_not_in_kb"
+            result["fallback_message"] = (
+                "No verified Odisha Jana Seva record was found for this question. "
+                "Do not guess. Politely state that this topic is outside your available "
+                "Jana Seva information and offer to connect a human agent or help with "
+                "Subhadra Yojana, certificates, Voter ID, PAN, or Aadhaar."
+            )
+        return result

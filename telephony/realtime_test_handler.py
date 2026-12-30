@@ -111,8 +111,9 @@ class RealtimePBXSession:
             "4. If information is missing, the caller sounds frustrated, or asks for a human agent, call request_human_agent. "
             "5. After 5 questions or turns in the same call, politely offer ONCE to connect the caller to a human agent (call request_human_agent if they agree). "
             "6. If no agent is immediately available, politely explain why and ask them to wait briefly or call back shortly. "
-            "7. Politely redirect off-topic questions back to Odisha Jana Seva services. "
-            "8. Speak in a natural Indian accent matching the caller's language (English, Hindi, or Odia)."
+            "7. For ANY off-topic question (weather, jokes, news, sports, coding, general trivia, etc.), do NOT answer it—politely state that you can only assist with Odisha Jana Seva services (Subhadra Yojana, Caste/Income/Residence/Bonafide certificates, Voter ID, PAN, and Aadhaar). "
+            "8. If search_domain_knowledge returns not_found, follow its fallback_message and never guess or invent facts. "
+            "9. Speak in a natural Indian accent matching the caller's language (English, Hindi, or Odia)."
         ),
     ) -> None:
         self.ws = ws
