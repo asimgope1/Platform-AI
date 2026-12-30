@@ -221,6 +221,27 @@ class RealtimeVoiceSession:
                     except Exception:
                         pass
                 self.interruption.start_response()
+                # Speak a crisp deterministic refusal instead of leaving the caller in silence
+                try:
+                    if hasattr(self.provider, "_send_json"):
+                        await self.provider._send_json({
+                            "type": "conversation.item.create",
+                            "item": {
+                                "type": "message",
+                                "role": "user",
+                                "content": [{
+                                    "type": "input_text",
+                                    "text": (
+                                        "Politely refuse in 1 short sentence in the caller's language: "
+                                        "say you can only help with Odisha Jana Seva services like Subhadra Yojana, "
+                                        "certificates, Voter ID, PAN, and Aadhaar."
+                                    ),
+                                }],
+                            },
+                        })
+                        await self.provider._send_json({"type": "response.create"})
+                except Exception as exc:
+                    logger.debug("[RealtimeSession] refusal prompt skipped: %s", exc)
                 return
             if self.require_response_gate and any(
                 kw in text for kw in ("hindi", "english", "odia", "oriya", "हिंदी", "हिन्दी", "अंग्रेजी", "अंग्रेज़ी", "उड़िया", "ଓଡ଼ିଆ")
