@@ -56,6 +56,13 @@ class OpenRouterRealtimeAdapter(RealtimeVoiceProvider):
         self._closed = False
         input_rate = int(config.get("input_rate", 24000))
         output_rate = int(config.get("output_rate", 24000))
+        audio_output: Dict[str, Any] = {
+            "format": {"type": "audio/pcm", "rate": output_rate},
+        }
+        voice = config.get("voice") or ("marin" if self._model.startswith("openai/") else None)
+        if voice:
+            audio_output["voice"] = voice
+
         session_payload: Dict[str, Any] = {
             "type": "realtime",
             "instructions": config.get("instructions", "Be concise."),
@@ -65,10 +72,7 @@ class OpenRouterRealtimeAdapter(RealtimeVoiceProvider):
                     "format": {"type": "audio/pcm", "rate": input_rate},
                     "turn_detection": config.get("turn_detection", {"type": "server_vad"}),
                 },
-                "output": {
-                    "format": {"type": "audio/pcm", "rate": output_rate},
-                    "voice": config.get("voice", "marin"),
-                },
+                "output": audio_output,
             },
         }
         tools = config.get("tools")

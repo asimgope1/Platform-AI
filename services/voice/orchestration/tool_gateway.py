@@ -37,6 +37,7 @@ class ToolGateway:
     def list_schemas(self, session: VoiceSessionContext) -> list[Dict[str, Any]]:
         return [
             {
+                "type": "function",
                 "name": t.name,
                 "description": t.description,
                 "parameters": t.input_schema,

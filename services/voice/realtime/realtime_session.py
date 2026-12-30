@@ -123,7 +123,7 @@ class RealtimeVoiceSession:
                 },
                 permission="knowledge:read",
                 handler=_search_kb,
-                timeout_seconds=3.0,
+                timeout_seconds=8.0,
             )
         )
 

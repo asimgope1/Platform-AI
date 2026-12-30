@@ -156,20 +156,46 @@ class RealtimePBXSession:
         async def _playback_loop() -> None:
             buf = bytearray()
             frame_bytes = 320  # 20 ms @ 8 kHz mono PCM16
+            prebuffer_bytes = frame_bytes * 4  # 80 ms jitter pre-buffer on talkspurt start
             frame_s = 0.02
             next_ts = 0.0
+            playing = False
             while not self._closed:
-                if len(buf) < frame_bytes:
-                    pcm_8k = await self._play_queue.get()
-                    if self._closed:
+                # Drain any queued chunks eagerly so pre-buffering never adds extra wakeups
+                while not self._play_queue.empty():
+                    try:
+                        chunk = self._play_queue.get_nowait()
+                    except asyncio.QueueEmpty:
                         break
-                    if pcm_8k:
-                        buf.extend(pcm_8k)
-                    continue
+                    if chunk:
+                        buf.extend(chunk)
+                if len(buf) < (frame_bytes if playing else prebuffer_bytes):
+                    try:
+                        pcm_8k = await asyncio.wait_for(self._play_queue.get(), timeout=0.06 if playing else 5.0)
+                    except asyncio.TimeoutError:
+                        # Short silence gap ended the talkspurt → re-prime jitter buffer next turn
+                        if not playing:
+                            continue
+                        if len(buf) >= frame_bytes:
+                            pass
+                        else:
+                            buf.clear()
+                            playing = False
+                            next_ts = 0.0
+                            continue
+                    else:
+                        if self._closed:
+                            break
+                        if pcm_8k:
+                            buf.extend(pcm_8k)
+                        continue
+                if not playing:
+                    playing = True
+                    next_ts = loop.time()
                 frame = bytes(buf[:frame_bytes])
                 del buf[:frame_bytes]
                 now = loop.time()
-                if next_ts < now - 0.1:
+                if next_ts < now - 0.06:
                     next_ts = now
                 try:
                     await self.ws.send_bytes(frame)
