@@ -302,7 +302,7 @@ class RealtimePBXSession:
                         "role": "user",
                         "content": [{
                             "type": "input_text",
-                            "text": "Say: Namaste, welcome to Odisha Jana Seva. How can I help you in English, Hindi, or Odia?",
+                            "text": "Say in warm Hindi: नमस्ते, ओडिशा जन सेवा में आपका स्वागत है। आप अंग्रेज़ी, हिंदी या उड़िया में कैसे मदद चाहते हैं?",
                         }],
                     },
                 })
