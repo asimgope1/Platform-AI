@@ -377,6 +377,9 @@ class RealtimePBXSession:
             prompt = lang_map.get(str(digit).strip())
             if prompt:
                 try:
+                    from services.voice.realtime.realtime_session import ResponseState
+                    # Allow the language-selection confirmation reply through the playback gate
+                    self._rt_session.response_state = ResponseState.APPROVED
                     await self._rt_session.provider._send_json({
                         "type": "conversation.item.create",
                         "item": {
