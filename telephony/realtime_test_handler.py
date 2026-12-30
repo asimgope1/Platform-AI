@@ -228,7 +228,7 @@ class RealtimePBXSession:
             require_response_gate=_os.getenv("REALTIME_RESPONSE_GATE_ENABLED", "true").strip().lower() in ("1", "true", "yes", "on"),
             telephony_rate=8000,
             provider_rate=24000,
-            max_queue_frames=20,
+            max_queue_frames=250,
         )
 
         # Register controlled human-agent transfer tool reusing existing Asterisk agent_dispatcher
