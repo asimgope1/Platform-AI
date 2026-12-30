@@ -200,6 +200,14 @@ class RealtimeVoiceSession:
                 self.on_outbound_audio(pcm_8k)
             return
 
+        if etype == "transcript":
+            text = str(event.payload.get("text", "")).strip().lower()
+            if self.require_response_gate and any(
+                kw in text for kw in ("hindi", "english", "odia", "oriya", "हिंदी", "हिन्दी", "अंग्रेजी", "अंग्रेज़ी", "उड़िया", "ଓଡ଼ିଆ")
+            ):
+                self.response_state = ResponseState.APPROVED
+            return
+
         if etype == "tool_call":
             call_id = str(event.payload.get("call_id", ""))
             if call_id and call_id in self._seen_call_ids:
