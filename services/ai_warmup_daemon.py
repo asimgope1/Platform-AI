@@ -47,17 +47,25 @@ async def warmup_all_ai_components(force: bool = False) -> Dict[str, Any]:
         "crm_cache": "pending",
     }
 
-    # 1. Whisper STT Warmup
-    try:
-        from providers.registry import provider_registry
-        stt_adapter = provider_registry.get_stt_adapter("default")
-        if hasattr(stt_adapter, "warmup"):
-            await asyncio.to_thread(stt_adapter.warmup)
-            stats["whisper_stt"] = "online"
-            logger.info("[AI Warmup] ✓ Whisper STT weights pre-loaded in memory.")
-    except Exception as e:
-        stats["whisper_stt"] = f"notice: {e}"
-        logger.warning(f"[AI Warmup] Whisper STT warm-up notice: {e}")
+    realtime_only = os.getenv("VACHAN_REALTIME_ENABLED", "false").strip().lower() in (
+        "1", "true", "yes", "on",
+    )
+
+    # 1. Whisper STT Warmup (skipped in Realtime mode to avoid spiking CPU during calls)
+    if realtime_only:
+        stats["whisper_stt"] = "skipped (realtime mode)"
+        logger.info("[AI Warmup] Skipping local Whisper STT warmup (VACHAN_REALTIME_ENABLED=true).")
+    else:
+        try:
+            from providers.registry import provider_registry
+            stt_adapter = provider_registry.get_stt_adapter("default")
+            if hasattr(stt_adapter, "warmup"):
+                await asyncio.to_thread(stt_adapter.warmup)
+                stats["whisper_stt"] = "online"
+                logger.info("[AI Warmup] ✓ Whisper STT weights pre-loaded in memory.")
+        except Exception as e:
+            stats["whisper_stt"] = f"notice: {e}"
+            logger.warning(f"[AI Warmup] Whisper STT warm-up notice: {e}")
 
     # 2. Dynamic Helpline Config Sync + TTS Audio Prompt Cache Warmup
     try:
@@ -78,16 +86,20 @@ async def warmup_all_ai_components(force: bool = False) -> Dict[str, Any]:
         stats["dynamic_config"] = f"notice: {e}"
         logger.warning(f"[AI Warmup] Dynamic helpline sync notice: {e}")
 
-    try:
-        from audio.service import AudioService
-        from telephony.ivr_audio_cache import warm_up_ivr_prompts
-        audio_service = AudioService()
-        asyncio.create_task(warm_up_ivr_prompts(audio_service))
-        stats["tts_prompts"] = "online"
-        logger.info("[AI Warmup] ✓ TTS engine & dynamic audio prompt cache warming in background.")
-    except Exception as e:
-        stats["tts_prompts"] = f"notice: {e}"
-        logger.warning(f"[AI Warmup] TTS prompt warm-up notice: {e}")
+    if realtime_only:
+        stats["tts_prompts"] = "skipped (realtime mode)"
+        logger.info("[AI Warmup] Skipping local TTS prompt warmup (VACHAN_REALTIME_ENABLED=true).")
+    else:
+        try:
+            from audio.service import AudioService
+            from telephony.ivr_audio_cache import warm_up_ivr_prompts
+            audio_service = AudioService()
+            asyncio.create_task(warm_up_ivr_prompts(audio_service))
+            stats["tts_prompts"] = "online"
+            logger.info("[AI Warmup] ✓ TTS engine & dynamic audio prompt cache warming in background.")
+        except Exception as e:
+            stats["tts_prompts"] = f"notice: {e}"
+            logger.warning(f"[AI Warmup] TTS prompt warm-up notice: {e}")
 
     # 3. Ollama LLM Warmup (optional; disabled by default when using OpenRouter)
     ollama_warmup_enabled = os.getenv("OLLAMA_WARMUP_ENABLED", "false").strip().lower() in (
