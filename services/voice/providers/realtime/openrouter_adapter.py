@@ -51,7 +51,14 @@ class OpenRouterRealtimeAdapter(RealtimeVoiceProvider):
         else:
             import websockets
 
-            self._ws = await websockets.connect(url, additional_headers=headers)
+            self._ws = await websockets.connect(
+                url,
+                additional_headers=headers,
+                compression=None,
+                ping_interval=15,
+                ping_timeout=30,
+                open_timeout=20,
+            )
 
         self._closed = False
         input_rate = int(config.get("input_rate", 24000))
@@ -156,14 +163,25 @@ class OpenRouterRealtimeAdapter(RealtimeVoiceProvider):
             audio_bytes = base64.b64decode(delta_b64) if delta_b64 else b""
             return RealtimeEvent(event_type="audio_delta", payload={"audio": audio_bytes, "raw": raw})
         if etype == "conversation.item.input_audio_transcription.completed":
-            return RealtimeEvent(event_type="transcript", payload={"text": raw.get("transcript", ""), "raw": raw})
+            text = str(raw.get("transcript", "") or "").strip()
+            if text:
+                logger.info("[RealtimeTranscript] CALLER: %s", text)
+            return RealtimeEvent(event_type="transcript", payload={"text": text, "raw": raw})
+        if etype in ("response.output_audio_transcript.done", "response.audio_transcript.done"):
+            text = str(raw.get("transcript", "") or "").strip()
+            if text:
+                logger.info("[RealtimeTranscript] AI: %s", text)
+            return RealtimeEvent(event_type="ai_transcript", payload={"text": text, "raw": raw})
         if etype == "response.function_call_arguments.done":
+            name = raw.get("name", "")
+            arguments = raw.get("arguments", "{}")
+            logger.info("[RealtimeTranscript] TOOL %s args=%s", name, arguments)
             return RealtimeEvent(
                 event_type="tool_call",
                 payload={
                     "call_id": raw.get("call_id", ""),
-                    "name": raw.get("name", ""),
-                    "arguments": raw.get("arguments", "{}"),
+                    "name": name,
+                    "arguments": arguments,
                 },
             )
         if etype == "response.done":
